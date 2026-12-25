@@ -298,8 +298,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | Take back (a listing the person shared) | Retirar | Ends the listing only; copies people added stay, so it never reads as deleting. |
 | Take control / Return control (a task's browser) | Tomar el control / Devolver el control | The browser's two buttons, and the words around them, on a computer and on a phone. |
 | task | tarea | Feminine, so feed lines agree: "Iniciada", "Terminada", "Fusionada". |
-| task board / its lanes | tablero de tareas / Esperándote, Pendientes, En cola, Trabajando, Terminadas · 7 d | |
-| task status (Backlog / Queued / Starting / Working / Idle / Interrupted / Waiting on you / Done / Dropped) | Pendientes / En cola / Iniciándose / Trabajando / En reposo / Interrumpida / Esperándote / Hecha / Abandonada | The word beside a task's status mark, on the desktop and the phone alike. |
+| task board / its lanes | tablero de tareas / Esperándote, Pendientes, En cola, Trabajando, Terminadas, últimos 7 días | |
 | tenant (a Microsoft Entra tenant) | inquilino | Microsoft's own Spanish word ("restricciones de inquilino"); in the administrator guide's section on the crew's browser. |
 | test call (a live voice model's check) | llamada de prueba | "una breve llamada de prueba". |
 | Text size; Text Size, Control Center (iOS's own names) | Tamaño del texto; Tamaño del texto, Centro de control | iOS's own Spanish names for the control. |

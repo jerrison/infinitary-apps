@@ -1,3 +1,4 @@
+import { FACT_GAP } from "@shared/factGap";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { AccountView } from "../../../shared/accounts";
@@ -128,16 +129,10 @@ export function creditsLine(
     ? creditsFact(provider, credits)
     : m.settingsSubscriptionsCreditsOpenCodeUnknown();
   if (!fact) return undefined;
-  const refused = learned && (credits?.state === "off" || credits?.state === "spent");
-  const after = !keepsGoing
-    ? m.settingsSubscriptionsCreditsWhere({ site })
-    : refused
-      ? m.settingsSubscriptionsCreditsWhereRefresh({
-          site,
-          refresh: m.settingsSubscriptionsRefresh(),
-        })
-      : m.settingsSubscriptionsCreditsKeepsGoing();
-  return `${fact} · ${after}`;
+  const after = keepsGoing
+    ? m.settingsSubscriptionsCreditsKeepsGoing()
+    : m.settingsSubscriptionsCreditsWhere({ site });
+  return `${fact}${FACT_GAP}${after}`;
 }
 
 /**

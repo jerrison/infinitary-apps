@@ -13,6 +13,7 @@ import type {
 import {
   Button,
   DROP_WORDS,
+  FACT_GAP,
   focusWithRing,
   NamedLines,
   namedLinesText,
@@ -1122,7 +1123,7 @@ export default function TaskBoardCard({
           <span className="fm-board-tile-key">{task.key}</span>
           {word && (
             <span className="fm-board-tile-word" data-board-word={word.split(" ")[0]}>
-              {`· ${word}`}
+              {word}
             </span>
           )}
         </span>
@@ -1221,7 +1222,7 @@ export default function TaskBoardCard({
           data-board-lit={windowView.litTaskId === task.id ? "" : undefined}
           data-board-movable={movable ? "" : undefined}
           tabIndex={stop === task.id ? 0 : -1}
-          aria-label={`${task.key} · ${task.title} · ${project} · ${waits ? reading.word : label}${taskPriorityLabelPart(task)}`}
+          aria-label={`${task.key}, ${task.title}, ${project}, ${showsKanbanWait(task, row) ? reading.word : label}${taskPriorityLabelPart(task)}`}
           aria-describedby={
             [
               waits ? `wait-${task.id}` : "",
@@ -1339,7 +1340,7 @@ export default function TaskBoardCard({
       </span>
       {name === "backlog" && failed > 0 && (
         <span className="fm-board-n" data-board-failed={name}>
-          {`· ${m.nowPanelSummaryFailed({ count: failed })}`}
+          {m.nowPanelSummaryFailed({ count: failed })}
         </span>
       )}
       {extra}
@@ -1405,10 +1406,9 @@ export default function TaskBoardCard({
             name,
             <>
               {name === "backlog" && fresh > 0 && (
-                <span
-                  className="fm-board-n"
-                  data-board-new=""
-                >{`· ${m.nowPanelBoardNewCount({ count: fresh })}`}</span>
+                <span className="fm-board-n" data-board-new="">
+                  {m.nowPanelBoardNewCount({ count: fresh })}
+                </span>
               )}
               {name === "dropped" && (
                 <span className="fm-board-lane-note">{m.nowPanelBoardReadOnly()}</span>
@@ -1711,7 +1711,11 @@ function KanbanWait({ task, word }: { task: PanelTaskRow; word: string }) {
       id={`wait-${task.id}`}
     >
       <span className="fm-board-wait-head">
-        {lead && <span className="fm-board-tile-word-status">{lead}</span>}
+        <span className="fm-board-tile-word-status">
+          {word}
+          {task.program &&
+            `${FACT_GAP}${m.nowPanelBoardPartsFinished({ closed: String(task.children.closed), count: task.children.total })}`}
+        </span>
         {/* A flex item drops a leading plain space, so the dot's space before it is a no-break one. */}
         <span className="fm-board-wait-names">{lead ? `\u00a0· ${names}` : names}</span>
       </span>

@@ -1,4 +1,5 @@
 import { HERE } from "@shared/deviceNames";
+import { FACT_GAP } from "@shared/factGap";
 import * as m from "@shared/i18n/messages.generated";
 import { loadRunUnavailableWords, loadRunWords } from "@shared/load";
 import { RESOURCE_DEMAND_RENEW_MS } from "@shared/panelResources";
@@ -53,14 +54,7 @@ export function TaskResourceUse({ taskId }: { taskId: string }) {
       if (reading.status !== "fresh" || reading.observation.processes?.status !== "sampled")
         return [];
       const share = reading.observation.processes.tasks.find((task) => task.taskId === taskId);
-      return share
-        ? [
-            <Fragment key={computer.computerId ?? "home"}>
-              {/* Isolated, or a Latin name pulls the figure after it out of place in Arabic. */}
-              <bdi>{computer.label}</bdi> · {taskResourceWords(share)}
-            </Fragment>,
-          ]
-        : [];
+      return share ? [`${computer.label}${FACT_GAP}${taskResourceWords(share)}`] : [];
     }) ?? [];
   const runs =
     view?.computers.flatMap((computer) => {

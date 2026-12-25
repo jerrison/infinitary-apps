@@ -6,6 +6,9 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.doubleOrNull
 
+/** What stands between separate facts in one line of text: an em space, as the desktop's `FACT_GAP`. */
+const val FACT_GAP: String = "\u2003"
+
 /**
  * A line the Mac saved as a fact (docs/i18n.md, "Saved facts"): a catalog message by name and what fills its blanks, so
  * the phone words it in its own language when it shows it. The Mac's `said.ts` owns the shape.
@@ -242,8 +245,16 @@ object PhoneWords {
     private fun tally(part: PhoneSaid): String? {
         val given = part.a.orEmpty()
         val items = mutableListOf<String>()
-        while (given[items.size.toString()] != null) items += numbered(part, items.size) ?: return null
-        return if (items.isEmpty()) null else items.joinToString(" · ")
+        var at = 0
+        while (true) {
+            val fill = given[at.toString()] ?: break
+            val name = (fill as? PhoneSaid.Fill.words)?.words ?: return null
+            val lead = "$at."
+            val own = given.filterKeys { it.startsWith(lead) }.mapKeys { it.key.removePrefix(lead) }
+            items += word(PhoneSaid(name, own.ifEmpty { null })) ?: return null
+            at++
+        }
+        return if (items.isEmpty()) null else items.joinToString(FACT_GAP)
     }
 
     /**

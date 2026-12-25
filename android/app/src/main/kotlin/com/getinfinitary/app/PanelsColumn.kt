@@ -69,6 +69,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import com.getinfinitary.kit.FACT_GAP
 import com.getinfinitary.kit.PhoneCardFileOpening
 import com.getinfinitary.kit.PhoneFileSize
 import com.getinfinitary.kit.PhoneMessages
@@ -507,7 +509,7 @@ fun PanelFileStrip(opening: PhoneCardFileOpening, computer: String) {
     val file = state.kept
     Column(Modifier.fillMaxWidth().padding(bottom = PhoneTheme.space3).testTag("panel-file"), verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space3)) {
-            Text(PhoneMessages.`cardFileLabel`().uppercase(), style = PhoneFonts.micro, color = palette.secondary, maxLines = 1)
+            Text(PhoneMessages.`cardFileLabel`(), style = PhoneFonts.caption, color = palette.secondary, maxLines = 1)
             if (file != null) {
                 val size = received?.let { PhoneMessages.`phoneCardFileProgress`(PhoneFileSize.words(it), PhoneFileSize.words(file.bytes)) }
                     ?: PhoneFileSize.words(file.bytes)
@@ -558,7 +560,7 @@ fun PanelCardPage(model: PanelsModel, entryId: String, shown: Boolean) {
             Row(Modifier.fillMaxWidth().padding(start = PhoneTheme.space4, end = PhoneTheme.space2, top = PhoneTheme.space2), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(entry.title, style = PhoneFonts.headline.ownDirectionFromLeading(), color = palette.text, maxLines = 2, modifier = Modifier.testTag("panel-card-title"))
-                    model.panelOf(entryId)?.owner?.let { Text(it, style = PhoneFonts.micro.ownDirectionFromLeading(), color = palette.muted, maxLines = 1) }
+                    model.panelOf(entryId)?.owner?.let { Text(it, style = PhoneFonts.caption.ownDirectionFromLeading(), color = palette.muted, maxLines = 1) }
                 }
                 CardAsideKeys.Register(active = true, inPanel = true) { model.hide(entryId) }
                 IconButton(

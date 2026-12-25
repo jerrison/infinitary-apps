@@ -780,8 +780,8 @@ internal fun CardDeck(
 }
 
 /**
- * The bookmark: the choice's words on a tab behind the edge the card moves away from. The card's place is read only as the
- * tab is placed and drawn, so a finger's step never composes it again.
+ * The Undo capsule in the count's place while a choice is held: the undo mark, "Undo", a gap, the choice and a ring that drains
+ * over the 4 seconds, drawn again no faster than the crew scene's level allows, and whole and still with animations off.
  */
 @Composable
 private fun Bookmark(
