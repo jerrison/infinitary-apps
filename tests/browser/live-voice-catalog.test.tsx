@@ -256,7 +256,7 @@ test.each([
   expect(document.querySelector('[data-live-voice-unlock="gemini"]')).toBeNull();
   // Its key is not gone, so the pick is named as it is when a list no longer holds it.
   expect(text("[data-live-voice-pick-gone]")).toBe(
-    "gemini-4-live · unavailable. Pick another voice.",
+    "gemini-4-live, unavailable. Pick another voice.",
   );
   google?.querySelector<HTMLButtonElement>('[aria-haspopup="menu"]')?.click();
   await expect

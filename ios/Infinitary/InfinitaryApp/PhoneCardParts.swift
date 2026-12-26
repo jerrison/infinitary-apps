@@ -70,7 +70,7 @@ struct PhoneTheirsChip: View {
     let theirs: PhoneTheirs
 
     var body: some View {
-        Text(theirs.label).font(PhoneFont.micro).foregroundStyle(PhoneTheme.secondary).lineLimit(1).truncationMode(.middle)
+        Text(theirs.label).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary).lineLimit(1).truncationMode(.middle)
             .padding(.horizontal, 6).padding(.vertical, 2).overlay { Capsule().strokeBorder(PhoneTheme.line) }
             .accessibilityElement(children: .ignore).accessibilityLabel(theirs.label).accessibilityHint(theirs.rest)
             .accessibilityIdentifier("card-theirs")

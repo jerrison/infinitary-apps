@@ -332,7 +332,7 @@
   "taskStartWaitsTag": "لا يمكن بدء {task} بعد: تبدأ حين يحمل أحد وسوم مشروعها كل العمل المدمج الذي تنتظره.",
   "taskStartWithFirstmate": "{task} لدى نائب القبطان الآن: يعمل عليها بأدواته، فلا يبدؤها أي فرد من الطاقم.",
   "taskStatusAnswerReady": "الإجابة جاهزة",
-  "taskStatusAnswerReadyWaiting": "الإجابة جاهزة · بالانتظار منذ {duration}",
+  "taskStatusAnswerReadyWaiting": "الإجابة جاهزة، بالانتظار منذ {duration}",
   "taskStatusBlocked": "تعيقها مهمة أخرى",
   "taskStatusClosedAnswered": "تمت الإجابة",
   "taskStatusClosedFailed": "فشلت",
@@ -355,7 +355,7 @@
     "many": "يؤدي العمل {count} جزءًا تابعًا لها",
     "other": "يؤدي العمل {count} جزء تابع لها"
   },
-  "taskStatusStartedInBacklog": "بدأت · عملها ينتظر «بدء» منك",
+  "taskStatusStartedInBacklog": "بدأت. عملها ينتظر «بدء» منك",
   "taskStatusStartsOnStart": "تبدأ عندما تضغط «بدء»",
   "taskStatusStartsWhenReady": "تبدأ تلقائيًا عندما تجهز",
   "taskStatusStepBackOnAnyTag": "تظهر بطاقتها عندما يتضمن وسم عملها",

@@ -230,13 +230,6 @@
   "feedNoChecksEnded": "Project {name}: requires pull request checks again: {check} ran on {change}.",
   "feedNoChecksRecorded": "Project {name}: runs no pull request checks, as the crewmate of {task} found. Its changes merge without waiting for checks.",
   "feedNoted": "Noted: {text}",
-  "feedNotedMergeEndedChanged": "Noted: {approval} ended: {reason}. You decide on its new merge card.",
-  "feedNotedMergeEndedChangedDirections": "Noted: {approval} ended: {reason}. Its new merge card asks you unless one of your standing directions covers it.",
-  "feedNotedMergeEndedChangedSelf": "Noted: {approval} ended: {reason}. The task merges on its own, so the app approves its new merge card once its checks pass.",
-  "feedNotedMergeKeptEndedApp": "Noted: The app's kept merge approval ended: {why}.",
-  "feedNotedMergeKeptEndedCaptain": "Noted: The captain's kept merge approval ended: {why}.",
-  "feedNotedMergeKeptEndedDirection": "Noted: The app under a standing direction's kept merge approval ended: {why}.",
-  "feedNotedMergeQueuedEndedToo": "Noted: The kept merge approvals of {names} ended too: {why}.",
   "feedPersonalized": "First mate\u2003personalized: {text}",
   "feedProblem": "Problem: {problem}",
   "feedProblemClientStartShortage": "the computer had no room to start the crewmate's program - try again shortly",
@@ -300,6 +293,16 @@
   "feedRunsOnHere": "{name} runs on {computer} now. Its next task starts {here}.",
   "feedRunsOnThere": "{name} runs {where} now. Its next task starts there; one already running finishes where it started.",
   "feedServerReason": "{line}\u2003The server said: {reason}",
+  "feedServerRestarted": {
+    "plural": "minutes",
+    "one": "Nothing in Infinitary ran on {computer} for {minutes} minute, and waking it did not help, so it was restarted.",
+    "other": "Nothing in Infinitary ran on {computer} for {minutes} minutes, and waking it did not help, so it was restarted."
+  },
+  "feedServerWoken": {
+    "plural": "minutes",
+    "one": "The system paused Infinitary on {computer} for {minutes} minute. It was woken and carried on where it stopped.",
+    "other": "The system paused Infinitary on {computer} for {minutes} minutes. It was woken and carried on where it stopped."
+  },
   "feedSignedOff": "Its crewmate signed the answer off under your reply",
   "feedStarted": "Started",
   "feedStopUnasked": "Infinitary was stopped without being asked to stop, such as by another program or a log out, and has started again.",

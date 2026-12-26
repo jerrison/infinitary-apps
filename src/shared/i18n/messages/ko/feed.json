@@ -222,13 +222,6 @@
   "feedNoChecksEnded": "프로젝트 {name}: 끌어오기 요청 검사를 다시 요구해요: {change}에서 {check}가 실행됐어요.",
   "feedNoChecksRecorded": "프로젝트 {name}: {task}의 선원이 확인한 대로 끌어오기 요청 검사를 실행하지 않아요. 변경은 검사를 기다리지 않고 병합돼요.",
   "feedNoted": "기록함: {text}",
-  "feedNotedMergeEndedChanged": "기록함: {approval}이 끝났어요: {reason}. 새 병합 카드는 직접 결정해요.",
-  "feedNotedMergeEndedChangedDirections": "기록함: {approval}이 끝났어요: {reason}. 상시 지침 중 하나에 해당하지 않으면 새 병합 카드에서 직접 결정해요.",
-  "feedNotedMergeEndedChangedSelf": "기록함: {approval}이 끝났어요: {reason}. 알아서 병합하는 작업이므로, 검사를 통과하면 앱이 새 병합 카드를 승인해요.",
-  "feedNotedMergeKeptEndedApp": "기록함: 보관된 앱의 병합 승인이 끝났어요: {why}.",
-  "feedNotedMergeKeptEndedCaptain": "기록함: 보관된 선장님의 병합 승인이 끝났어요: {why}.",
-  "feedNotedMergeKeptEndedDirection": "기록함: 지침에 따른 보관된 앱의 병합 승인이 끝났어요: {why}.",
-  "feedNotedMergeQueuedEndedToo": "기록함: {names}의 보관된 병합 승인도 끝났어요: {why}.",
   "feedPersonalized": "일등항해사\u2003맞춤 설정: {text}",
   "feedProblem": "문제: {problem}",
   "feedProblemClientStartShortage": "컴퓨터에 선원의 프로그램을 시작할 여유가 없었어요. 잠시 후 다시 시도하세요",
@@ -291,6 +284,14 @@
   "feedRunsOnHere": "{name}은(는) 이제 {computer}에서 실행돼요. 다음 작업은 {here} 시작해요.",
   "feedRunsOnThere": "{name}은(는) 이제 {where} 실행돼요. 다음 작업은 그곳에서 시작하고, 이미 실행 중인 작업은 시작한 곳에서 끝나요.",
   "feedServerReason": "{line}\u2003서버 응답: {reason}",
+  "feedServerRestarted": {
+    "plural": "minutes",
+    "other": "{computer}에서 Infinitary가 {minutes}분 동안 전혀 실행되지 않았고 깨워도 소용이 없어 다시 시작했어요."
+  },
+  "feedServerWoken": {
+    "plural": "minutes",
+    "other": "{computer}에서 시스템이 Infinitary를 {minutes}분 동안 멈춰 두었어요. 다시 깨워서 멈춘 곳부터 이어 가고 있어요."
+  },
   "feedSignedOff": "선원이 선장 답장을 받고 답변을 마무리함",
   "feedStarted": "시작함",
   "feedStopUnasked": "다른 프로그램이나 로그아웃 등으로 요청 없이 Infinitary가 멈췄다가 다시 시작했어요.",

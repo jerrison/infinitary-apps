@@ -68,6 +68,7 @@
   "settleBranchOpenElsewhere": "la branche dans laquelle il fusionne est ouverte dans un autre dossier – passez d'abord ce dossier sur une autre branche",
   "settleCannotMerge": "Fusion impossible : {problem}",
   "settleCare": "Soin : {care}",
+  "settleCareAuthorRecordRest": "D'après le relevé Infinitary de @{handle} ; votre équipage n'a pas fixé ce soin.",
   "settleChangeDraft": "brouillon, votre clic la marque comme prête",
   "settleChangeDraftAgain": "sa demande de tirage est de nouveau un brouillon",
   "settleChangeDraftUnanswered": "la demande pour la marquer comme prête est restée sans réponse, et elle est toujours en brouillon",

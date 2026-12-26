@@ -127,7 +127,7 @@ internal fun CardBar(
 internal fun CardTheirsChip(theirs: PhoneTheirs, modifier: Modifier = Modifier) {
     val palette = LocalPalette.current
     Text(
-        theirs.label, style = PhoneFonts.micro, color = palette.secondary, maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
+        theirs.label, style = PhoneFonts.caption, color = palette.secondary, maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
         modifier = modifier.border(1.dp, palette.line, CircleShape).padding(horizontal = 6.dp, vertical = 2.dp)
             .semantics { contentDescription = "${theirs.label}. ${theirs.rest}" }.testTag("card-theirs"),
     )

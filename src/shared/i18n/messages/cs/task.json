@@ -298,7 +298,7 @@
   "taskStartWaitsTag": "Úkol {task} zatím nelze spustit: spustí se, až některý z tagů jeho projektu bude obsahovat veškerou sloučenou práci, na kterou čeká.",
   "taskStartWithFirstmate": "Úkol {task} už má váš první důstojník: udělá ho vlastními nástroji, takže ho žádný člen posádky nespouští.",
   "taskStatusAnswerReady": "Odpověď připravena",
-  "taskStatusAnswerReadyWaiting": "Odpověď připravena · čeká {duration}",
+  "taskStatusAnswerReadyWaiting": "Odpověď připravena, čeká {duration}",
   "taskStatusBlocked": "Blokuje ho jiný úkol",
   "taskStatusClosedAnswered": "Zodpovězeno",
   "taskStatusClosedFailed": "Selhalo",
@@ -319,7 +319,7 @@
     "many": "Práci dělá jeho {count} části",
     "other": "Práci dělá jeho {count} částí"
   },
-  "taskStatusStartedInBacklog": "Spuštěn · práce čeká, až stisknete „Spustit“",
+  "taskStatusStartedInBacklog": "Spuštěn. Práce čeká, až stisknete „Spustit“",
   "taskStatusStartsOnStart": "Spustí se, až stisknete „Spustit“",
   "taskStatusStartsWhenReady": "Spustí se sám, až bude připraven",
   "taskStatusStepBackOnAnyTag": "Karta se objeví, jakmile jeho práci bude obsahovat nějaký tag",

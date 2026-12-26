@@ -230,13 +230,6 @@
   "feedNoChecksEnded": "Projekt {name}: verlangt wieder Überprüfungen für Pull Requests: {check} lief auf {change}.",
   "feedNoChecksRecorded": "Projekt {name}: führt keine Überprüfungen für Pull Requests aus, wie das Crewmitglied von {task} feststellte. Seine Änderungen werden ohne Warten auf Überprüfungen zusammengeführt.",
   "feedNoted": "Notiert: {text}",
-  "feedNotedMergeEndedChanged": "Notiert: {approval} ist beendet: {reason}. Du entscheidest auf ihrer neuen Karte zum Zusammenführen.",
-  "feedNotedMergeEndedChangedDirections": "Notiert: {approval} ist beendet: {reason}. Ihre neue Karte zum Zusammenführen fragt dich, außer eine deiner dauerhaften Anweisungen gilt dafür.",
-  "feedNotedMergeEndedChangedSelf": "Notiert: {approval} ist beendet: {reason}. Die Aufgabe führt selbst zusammen, deshalb bestätigt die App ihre neue Karte zum Zusammenführen, sobald ihre Überprüfungen erfolgreich sind.",
-  "feedNotedMergeKeptEndedApp": "Notiert: Die vorgemerkte Bestätigung der App zum Zusammenführen ist beendet: {why}.",
-  "feedNotedMergeKeptEndedCaptain": "Notiert: Die vorgemerkte Bestätigung des Kapitäns zum Zusammenführen ist beendet: {why}.",
-  "feedNotedMergeKeptEndedDirection": "Notiert: Die vorgemerkte Bestätigung zum Zusammenführen, die die App gemäß einer dauerhaften Vorgabe erteilt hat, ist beendet: {why}.",
-  "feedNotedMergeQueuedEndedToo": "Notiert: Die vorgemerkten Bestätigungen zum Zusammenführen von {names} sind ebenfalls beendet: {why}.",
   "feedPersonalized": "Erster Offizier\u2003personalisiert: {text}",
   "feedProblem": "Problem: {problem}",
   "feedProblemClientStartShortage": "auf dem Computer war kein Platz, um das Programm des Crewmitglieds zu starten – versuche es gleich erneut",
@@ -300,6 +293,16 @@
   "feedRunsOnHere": "{name} läuft jetzt auf {computer}. Seine nächste Aufgabe startet {here}.",
   "feedRunsOnThere": "{name} läuft jetzt {where}. Seine nächste Aufgabe startet dort; eine bereits laufende endet dort, wo sie begonnen hat.",
   "feedServerReason": "{line}\u2003Der Server meldete: {reason}",
+  "feedServerRestarted": {
+    "plural": "minutes",
+    "one": "Auf {computer} lief {minutes} Minute lang nichts in Infinitary, und Wecken half nicht. Deshalb wurde es neu gestartet.",
+    "other": "Auf {computer} lief {minutes} Minuten lang nichts in Infinitary, und Wecken half nicht. Deshalb wurde es neu gestartet."
+  },
+  "feedServerWoken": {
+    "plural": "minutes",
+    "one": "Das System hat Infinitary auf {computer} für {minutes} Minute angehalten. Es wurde geweckt und hat dort weitergemacht, wo es stehen geblieben war.",
+    "other": "Das System hat Infinitary auf {computer} für {minutes} Minuten angehalten. Es wurde geweckt und hat dort weitergemacht, wo es stehen geblieben war."
+  },
   "feedSignedOff": "Sein Crewmitglied hat die Antwort abgeschlossen, als du darunter geantwortet hast",
   "feedStarted": "Gestartet",
   "feedStopUnasked": "Infinitary wurde ohne Aufforderung gestoppt, etwa durch ein anderes Programm oder eine Abmeldung, und ist wieder gestartet.",

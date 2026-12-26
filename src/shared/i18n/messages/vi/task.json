@@ -247,7 +247,7 @@
   "taskStartWaitsTag": "Chưa thể khởi chạy {task}: tác vụ sẽ khởi chạy khi một tag của dự án chứa tất cả công việc đã gộp mà nó đang chờ.",
   "taskStartWithFirstmate": "{task} đã ở chỗ thuyền phó của bạn: thuyền phó tự thực hiện bằng các công cụ của mình, nên không có thủy thủ nào khởi chạy nó.",
   "taskStatusAnswerReady": "Đã có câu trả lời",
-  "taskStatusAnswerReadyWaiting": "Đã có câu trả lời · đang chờ {duration}",
+  "taskStatusAnswerReadyWaiting": "Đã có câu trả lời, đang chờ {duration}",
   "taskStatusBlocked": "Đang bị chặn bởi tác vụ khác",
   "taskStatusClosedAnswered": "Đã trả lời",
   "taskStatusClosedFailed": "Thất bại",
@@ -265,7 +265,7 @@
     "plural": "count",
     "other": "{count} phần của tác vụ này thực hiện công việc"
   },
-  "taskStatusStartedInBacklog": "Đã khởi chạy · công việc đang chờ bạn nhấn Bắt đầu",
+  "taskStatusStartedInBacklog": "Đã khởi chạy. Công việc đang chờ bạn nhấn Bắt đầu",
   "taskStatusStartsOnStart": "Khởi chạy khi bạn nhấn Bắt đầu",
   "taskStatusStartsWhenReady": "Tự khởi chạy khi sẵn sàng",
   "taskStatusStepBackOnAnyTag": "Thẻ hiện ra khi một tag chứa công việc của nó",

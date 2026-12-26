@@ -369,6 +369,9 @@ export function taskResourceWords(share: {
       ? m.uiTaskResourceUseProcessorsUnavailable()
       : processorsWords(share.cpuCores),
     memoryWords(share),
+    ...(share.graphicsFraction === undefined
+      ? []
+      : [m.uiTaskResourceGraphics({ percent: fixed(share.graphicsFraction * 100, 0) })]),
     m.uiTaskResourceUseProcesses({ processes: share.processCount }),
   ].join(FACT_GAP);
 }

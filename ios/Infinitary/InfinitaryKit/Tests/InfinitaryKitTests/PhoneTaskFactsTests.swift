@@ -88,7 +88,7 @@ struct PhoneTaskFactsTests {
     @Test func writesAPlansCountsInItsRegionsDigits() throws {
         let row = try #require(fixture().cases.first { $0.name == "a long plan, folded and clipped" }).row
         let counts = PhoneTaskFacts.planCounts(try #require(row.plan).items)
-        for (region, done, skipped) in [("ar_EG", "٨ of ٢٣", "· ١ skipped"), ("ar_AE", "8 of 23", "· 1 skipped")] {
+        for (region, done, skipped) in [("ar_EG", "٨ of ٢٣", "١ skipped"), ("ar_AE", "8 of 23", "1 skipped")] {
             let locale = Locale(identifier: region)
             #expect(counts.countWords(locale: locale) == done)
             #expect(PhoneWords.format("uiTaskFactsPlanSkipped", [counts.skipped], locale: locale) == skipped)

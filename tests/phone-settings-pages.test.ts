@@ -746,7 +746,7 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
     // script leads the line with a right-to-left mark; a figure with no Arabic in it takes none.
     vm.runInContext('PhoneSettingsWords.language("ar")', context);
     const arabic = page<PhoneUsage>("usage", { summary: pages.usage, unit: "tokens", home: HOME });
-    expect(arabic.summary).toBe("\u200F19.00M رمز · آخر 30 يومًا");
+    expect(arabic.summary).toBe("\u200F19.00M رمز\u2003آخر 30 يومًا");
     expect(arabic.readouts[0]?.value).toBe("19.00M");
   } finally {
     await home.close();

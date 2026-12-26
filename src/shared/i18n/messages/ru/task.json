@@ -298,7 +298,7 @@
   "taskStartWaitsTag": "Пока нельзя запустить задачу {task}: она запустится, как только один из тегов её проекта будет содержать всю слитую работу, которую она ждёт.",
   "taskStartWithFirstmate": "Задача {task} уже у вашего старпома: он делает работу своими инструментами, поэтому член экипажа её не запускает.",
   "taskStatusAnswerReady": "Ответ готов",
-  "taskStatusAnswerReadyWaiting": "Ответ готов · ждёт {duration}",
+  "taskStatusAnswerReadyWaiting": "Ответ готов, ждёт {duration}",
   "taskStatusBlocked": "Заблокирована другой задачей",
   "taskStatusClosedAnswered": "Ответ дан",
   "taskStatusClosedFailed": "Не удалась",
@@ -319,7 +319,7 @@
     "many": "Работу делают её {count} частей",
     "other": "Работу делают её {count} части"
   },
-  "taskStatusStartedInBacklog": "Запущена · работа ждёт кнопки «Запустить»",
+  "taskStatusStartedInBacklog": "Запущена. Работа ждёт кнопки «Запустить»",
   "taskStatusStartsOnStart": "Запустится, когда вы нажмёте «Запустить»",
   "taskStatusStartsWhenReady": "Запустится сама, когда будет готова",
   "taskStatusStepBackOnAnyTag": "Карточка появится, когда тег будет содержать её работу",

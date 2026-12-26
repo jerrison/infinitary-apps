@@ -82,6 +82,10 @@ The strip is the shared `TabStrip` (design skill `components/core/TabStrip`); th
 A tab's panel is that computer's `AccountGroup` as it draws alone, inside the box: another computer's opens with "Its own sign-ins.
 A task that runs on … uses only these." and its away or waiting note, then its rows, custom connections and Add account foot; the first mate's computer's own Custom API connections sit under its rows.
 Every panel stays mounted and the others are hidden, so a sign-in step, a rename or a refusal open in one survives a switch.
+A computer out of reach keeps its rows' items as the version it last came into reach with takes them (`DeviceSignIns.view`).
+The home drops a computer's version when its last connection closes, so it keeps that one in memory, as it keeps the rows.
+Each order checks reach first: an item pressed while the computer is away sends nothing and says it is out of reach, or for Check for new models that the check failed.
+The note to update Infinitary there shows only when that version lacks the item's change.
 A tab carries a `--warn` dot while a row there needs a sign-in,
 or its computer is out of reach,
 connecting or updating;

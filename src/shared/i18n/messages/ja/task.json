@@ -247,7 +247,7 @@
   "taskStartWaitsTag": "{task} はまだ開始できません。待っているマージ済みの作業すべてをプロジェクトのいずれかのタグが含んだときに開始します。",
   "taskStartWithFirstmate": "{task} はすでに一等航海士が担当しています。自分のツールで作業するので、クルーは開始しません。",
   "taskStatusAnswerReady": "回答の準備完了",
-  "taskStatusAnswerReadyWaiting": "回答の準備完了 · {duration}待機中",
+  "taskStatusAnswerReadyWaiting": "回答の準備完了、{duration}待機中",
   "taskStatusBlocked": "別のタスク待ち",
   "taskStatusClosedAnswered": "回答済み",
   "taskStatusClosedFailed": "失敗",
@@ -265,7 +265,7 @@
     "plural": "count",
     "other": "{count}件のパートが作業を行います"
   },
-  "taskStatusStartedInBacklog": "開始済み · 作業は「開始」を待っています",
+  "taskStatusStartedInBacklog": "開始済み。作業は「開始」を待っています",
   "taskStatusStartsOnStart": "「開始」を押すと開始",
   "taskStatusStartsWhenReady": "準備ができると自動で開始",
   "taskStatusStepBackOnAnyTag": "タグに作業が含まれるとカードが表示されます",

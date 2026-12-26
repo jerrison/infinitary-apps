@@ -281,7 +281,7 @@
   "taskStartWaitsTag": "Ainda não é possível iniciar {task}: ela começa quando uma das tags do projeto contém todo o trabalho mesclado que ela aguarda.",
   "taskStartWithFirstmate": "{task} já está com seu imediato: ele faz o trabalho com as próprias ferramentas, então nenhum tripulante a inicia.",
   "taskStatusAnswerReady": "Resposta pronta",
-  "taskStatusAnswerReadyWaiting": "Resposta pronta · aguardando há {duration}",
+  "taskStatusAnswerReadyWaiting": "Resposta pronta, aguardando há {duration}",
   "taskStatusBlocked": "Bloqueada por outra tarefa",
   "taskStatusClosedAnswered": "Respondida",
   "taskStatusClosedFailed": "Falhou",
@@ -301,7 +301,7 @@
     "many": "As {count} partes dela fazem o trabalho",
     "other": "As {count} partes dela fazem o trabalho"
   },
-  "taskStatusStartedInBacklog": "Iniciada · o trabalho dela aguarda o seu Iniciar",
+  "taskStatusStartedInBacklog": "Iniciada. O trabalho dela aguarda o seu Iniciar",
   "taskStatusStartsOnStart": "Inicia quando você pressionar Iniciar",
   "taskStatusStartsWhenReady": "Inicia sozinha quando estiver pronta",
   "taskStatusStepBackOnAnyTag": "O cartão aparece quando uma tag contiver o trabalho",

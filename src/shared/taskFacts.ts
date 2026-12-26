@@ -7,6 +7,7 @@ import {
 import { type ChecksSpan, checksSpanOf, runChecksSpanOf } from "./checksSpan";
 import type { FactDotState } from "./factDot";
 import { FACT_GAP } from "./factGap";
+import { wordedLine } from "./i18n/said.ts";
 import { type ModelChoice, type ModelChoiceCandidate, modelChoiceLine } from "./modelChoice";
 import { type ModelReason, modelReasonLine } from "./modelReason";
 import type { Slot } from "./modelSlots";

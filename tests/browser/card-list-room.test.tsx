@@ -112,6 +112,12 @@ test("the card list keeps within the stage's room and sizes its key column to th
   // key is whole, and every row, waiting or put aside, keeps one key column.
   await userEvent.click(asideLine() as HTMLButtonElement);
   await expect.poll(() => firstmateKey()?.textContent).toMatch(/\sFirst mate$/);
+  const asideWords = [
+    ...document.querySelectorAll<HTMLElement>("[data-card-list-resting] [data-list-aside-row]"),
+  ].map((row) => row.textContent ?? "");
+  for (const title of ASIDE)
+    expect(asideWords.filter((words) => words.includes(title))).toHaveLength(1);
+  expect(asideWords.filter((words) => words.includes(TASK_WORDS))).toEqual([]);
   const key = firstmateKey();
   if (!key) throw new Error("The open fold drew no first mate row");
   expect(key.scrollWidth, "the first mate row's key is drawn whole").toBeLessThanOrEqual(

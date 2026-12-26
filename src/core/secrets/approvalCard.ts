@@ -269,7 +269,7 @@ export function secretCheckedLine(
   secret: { ref: string; version: number },
 ): string {
   const text = escapeCardText;
-  return `${text(secretName(identities, secret.ref))} · <code>${text(secret.ref)}</code> · version ${secret.version}`;
+  return `${text(secretName(identities, secret.ref))}${FACT_GAP}<code>${text(secret.ref)}</code>${FACT_GAP}version ${secret.version}`;
 }
 
 /** One checked fact's value: the arguments as every command is drawn, any other as words. */
@@ -381,10 +381,7 @@ export function secretApprovalBody(
         row(words.request, text(run.operation));
   const checked = [
     ...use.secrets.map((secret) =>
-      row(
-        SECRET_CHECKED_WORDS.secret,
-        `${text(secretName(identities, secret.ref))}${FACT_GAP}<code>${text(secret.ref)}</code>${FACT_GAP}version ${secret.version}`,
-      ),
+      row(SECRET_CHECKED_WORDS.secret, secretCheckedLine(identities, secret)),
     ),
     // Each check reads as words; a path inside one wraps anywhere.
     ...use.facts.map((fact) => row(fact.name, factDrawn(fact, use.request))),
@@ -514,7 +511,7 @@ export function secretRowsBody(
     const checked = [
       ...use.secrets.map(
         (secret) =>
-          `<div><dt>${text(SECRET_CHECKED_WORDS.secret)}</dt><dd>${text(secretName(identities, secret.ref))}${FACT_GAP}<code>${text(secret.ref)}</code>${FACT_GAP}version ${secret.version}</dd></div>`,
+          `<div><dt>${text(SECRET_CHECKED_WORDS.secret)}</dt><dd>${secretCheckedLine(identities, secret)}</dd></div>`,
       ),
       ...use.facts.map(
         (fact) => `<div><dt>${text(fact.name)}</dt><dd>${factDrawn(fact, use.request)}</dd></div>`,

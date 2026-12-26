@@ -222,13 +222,6 @@
   "feedNoChecksEnded": "Dự án {name}: lại yêu cầu các kiểm tra cho pull request: {check} đã chạy trên {change}.",
   "feedNoChecksRecorded": "Dự án {name}: không chạy các kiểm tra cho pull request, như thủy thủ của {task} đã ghi nhận. Các thay đổi của dự án sẽ được gộp mà không chờ kiểm tra.",
   "feedNoted": "Đã ghi nhận: {text}",
-  "feedNotedMergeEndedChanged": "Đã ghi nhận: {approval} đã kết thúc: {reason}. Bạn quyết định trên thẻ gộp mới.",
-  "feedNotedMergeEndedChangedDirections": "Đã ghi nhận: {approval} đã kết thúc: {reason}. Thẻ gộp mới sẽ hỏi bạn, trừ khi một chỉ dẫn thường trực của bạn áp dụng cho nó.",
-  "feedNotedMergeEndedChangedSelf": "Đã ghi nhận: {approval} đã kết thúc: {reason}. Tác vụ này tự động gộp, nên ứng dụng phê duyệt thẻ gộp mới khi các kiểm tra đạt.",
-  "feedNotedMergeKeptEndedApp": "Đã ghi nhận: Phê duyệt gộp được giữ lại của ứng dụng đã kết thúc: {why}.",
-  "feedNotedMergeKeptEndedCaptain": "Đã ghi nhận: Phê duyệt gộp được giữ lại của thuyền trưởng đã kết thúc: {why}.",
-  "feedNotedMergeKeptEndedDirection": "Đã ghi nhận: Phê duyệt gộp được giữ lại mà ứng dụng cấp theo một chỉ dẫn cố định đã kết thúc: {why}.",
-  "feedNotedMergeQueuedEndedToo": "Đã ghi nhận: Các phê duyệt gộp được giữ lại của {names} cũng đã kết thúc: {why}.",
   "feedPersonalized": "Thuyền phó\u2003đã cá nhân hóa: {text}",
   "feedProblem": "Sự cố: {problem}",
   "feedProblemClientStartShortage": "máy tính không còn chỗ để khởi động chương trình của thủy thủ - hãy thử lại sau ít phút",
@@ -291,6 +284,14 @@
   "feedRunsOnHere": "{name} hiện chạy trên {computer}. Tác vụ tiếp theo sẽ bắt đầu {here}.",
   "feedRunsOnThere": "{name} hiện chạy {where}. Tác vụ tiếp theo sẽ bắt đầu ở đó; tác vụ đang chạy sẽ hoàn tất ở nơi nó bắt đầu.",
   "feedServerReason": "{line}\u2003Máy chủ cho biết: {reason}",
+  "feedServerRestarted": {
+    "plural": "minutes",
+    "other": "Infinitary hoàn toàn không chạy trên {computer} trong {minutes} phút, và đánh thức cũng không có tác dụng, nên đã được khởi động lại."
+  },
+  "feedServerWoken": {
+    "plural": "minutes",
+    "other": "Hệ thống đã tạm dừng Infinitary trên {computer} trong {minutes} phút. Infinitary đã được đánh thức và tiếp tục từ chỗ đã dừng."
+  },
   "feedSignedOff": "Thủy thủ đã khép lại câu trả lời sau khi bạn trả lời bên dưới",
   "feedStarted": "Đã khởi chạy",
   "feedStopUnasked": "Infinitary đã bị dừng dù không có yêu cầu, chẳng hạn do chương trình khác hoặc do đăng xuất, và đã khởi chạy lại.",

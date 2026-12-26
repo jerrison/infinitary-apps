@@ -281,7 +281,7 @@
   "taskStartWaitsTag": "Impossible de démarrer {task} pour l’instant : elle démarre dès qu’un des tags de son projet contient tout le travail fusionné qu’elle attend.",
   "taskStartWithFirstmate": "{task} est déjà chez votre second : il fait le travail avec ses propres outils, donc aucun membre d’équipage ne la démarre.",
   "taskStatusAnswerReady": "Réponse prête",
-  "taskStatusAnswerReadyWaiting": "Réponse prête · attend depuis {duration}",
+  "taskStatusAnswerReadyWaiting": "Réponse prête, attend depuis {duration}",
   "taskStatusBlocked": "Bloquée par une autre tâche",
   "taskStatusClosedAnswered": "Réponse donnée",
   "taskStatusClosedFailed": "Échouée",
@@ -301,7 +301,7 @@
     "many": "{count} parties font le travail",
     "other": "{count} parties font le travail"
   },
-  "taskStatusStartedInBacklog": "Démarrée · son travail attend votre Démarrer",
+  "taskStatusStartedInBacklog": "Démarrée. Son travail attend votre Démarrer",
   "taskStatusStartsOnStart": "Démarre quand vous appuyez sur Démarrer",
   "taskStatusStartsWhenReady": "Démarre d’elle-même quand elle est prête",
   "taskStatusStepBackOnAnyTag": "Sa carte apparaît quand un tag contient son travail",

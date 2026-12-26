@@ -245,15 +245,7 @@ object PhoneWords {
     private fun tally(part: PhoneSaid): String? {
         val given = part.a.orEmpty()
         val items = mutableListOf<String>()
-        var at = 0
-        while (true) {
-            val fill = given[at.toString()] ?: break
-            val name = (fill as? PhoneSaid.Fill.words)?.words ?: return null
-            val lead = "$at."
-            val own = given.filterKeys { it.startsWith(lead) }.mapKeys { it.key.removePrefix(lead) }
-            items += word(PhoneSaid(name, own.ifEmpty { null })) ?: return null
-            at++
-        }
+        while (given[items.size.toString()] != null) items += numbered(part, items.size) ?: return null
         return if (items.isEmpty()) null else items.joinToString(FACT_GAP)
     }
 

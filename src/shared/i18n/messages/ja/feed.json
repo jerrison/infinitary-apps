@@ -222,13 +222,6 @@
   "feedNoChecksEnded": "プロジェクト {name}：プルリクエストのチェックを再び必須にしました：{change}で{check}が実行されました。",
   "feedNoChecksRecorded": "プロジェクト {name}：{task}の乗組員が確認したとおり、プルリクエストのチェックを実行しません。変更はチェックを待たずにマージされます。",
   "feedNoted": "メモ：{text}",
-  "feedNotedMergeEndedChanged": "メモ：{approval}は終了しました：{reason}。新しいマージカードで判断するのはあなたです。",
-  "feedNotedMergeEndedChangedDirections": "メモ：{approval}は終了しました：{reason}。常設の指示のいずれかが該当しない限り、新しいマージカードであなたに確認します。",
-  "feedNotedMergeEndedChangedSelf": "メモ：{approval}は終了しました：{reason}。このタスクは自動でマージするので、新しいマージカードはチェックに合格した時点でアプリが承認します。",
-  "feedNotedMergeKeptEndedApp": "メモ：アプリの保留中のマージ承認は終了しました：{why}。",
-  "feedNotedMergeKeptEndedCaptain": "メモ：あなたの保留中のマージ承認は終了しました：{why}。",
-  "feedNotedMergeKeptEndedDirection": "メモ：方針に基づくアプリの保留中のマージ承認は終了しました：{why}。",
-  "feedNotedMergeQueuedEndedToo": "メモ：{names} の保留中のマージ承認も終了しました：{why}。",
   "feedPersonalized": "一等航海士\u2003パーソナライズ：{text}",
   "feedProblem": "問題：{problem}",
   "feedProblemClientStartShortage": "コンピューターに乗組員のプログラムを起動する余裕がありませんでした - 少し待ってからもう一度お試しください",
@@ -291,6 +284,14 @@
   "feedRunsOnHere": "{name} は今後 {computer} で実行されます。次のタスクは{here}開始します。",
   "feedRunsOnThere": "{name} は今後{where}実行されます。次のタスクはそちらで開始し、実行中のタスクは開始した場所で完了します。",
   "feedServerReason": "{line}\u2003サーバーの説明：{reason}",
+  "feedServerRestarted": {
+    "plural": "minutes",
+    "other": "{computer}で、Infinitary の処理が {minutes} 分間まったく動かず、再開もできなかったため、再起動しました。"
+  },
+  "feedServerWoken": {
+    "plural": "minutes",
+    "other": "{computer}で、システムが Infinitary を {minutes} 分間一時停止していました。再開させ、止まったところから続いています。"
+  },
   "feedSignedOff": "あなたの返信を受けて、担当の乗組員が回答を締めくくりました",
   "feedStarted": "開始",
   "feedStopUnasked": "Infinitary は、ほかのプログラムやログアウトなどにより、依頼なしに停止しましたが、もう一度開始しました。",

@@ -264,7 +264,7 @@
   "taskStartWaitsTag": "Cannot start {task} yet: it starts once one of its project's tags holds all the merged work it waits on.",
   "taskStartWithFirstmate": "{task} is with your first mate already: it does the work with its own tools, so no crewmate starts it.",
   "taskStatusAnswerReady": "Answer ready",
-  "taskStatusAnswerReadyWaiting": "Answer ready · waiting {duration}",
+  "taskStatusAnswerReadyWaiting": "Answer ready, waiting {duration}",
   "taskStatusBlocked": "Blocked by another task",
   "taskStatusClosedAnswered": "Answered",
   "taskStatusClosedFailed": "Failed",
@@ -283,7 +283,7 @@
     "one": "Its {count} part does the work",
     "other": "Its {count} parts do the work"
   },
-  "taskStatusStartedInBacklog": "Started · its work waits for your Start",
+  "taskStatusStartedInBacklog": "Started. Its work waits for your Start",
   "taskStatusStartsOnStart": "Starts when you press Start",
   "taskStatusStartsWhenReady": "Starts by itself when ready",
   "taskStatusStepBackOnAnyTag": "Its card comes up once a tag holds its work",

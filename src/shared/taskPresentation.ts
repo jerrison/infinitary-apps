@@ -101,19 +101,17 @@ export const PRESSING_STATUS = [
   "backlog",
 ] as const satisfies readonly TaskStatus[];
 
-/** The reason beside Backlog on started work that went back there (INF-2062). */
-export const STARTED_BACKLOG_REASON = "Started. Its work waits for your Start";
-
-const words: Record<TaskStatus, string> = {
-  backlog: "Backlog",
-  queued: "Queued",
-  starting: "Starting",
-  working: "Working",
-  idle: "Idle",
-  interrupted: "Interrupted",
-  waiting: "Waiting on you",
-  done: "Done",
-  dropped: "Dropped",
+/** Each status's word, in the language the process speaks. */
+const words: Record<TaskStatus, () => string> = {
+  backlog: m.taskStatusWordBacklog,
+  queued: m.taskStatusWordQueued,
+  starting: m.taskStatusWordStarting,
+  working: m.taskStatusWordWorking,
+  idle: m.taskStatusWordIdle,
+  interrupted: m.taskStatusWordInterrupted,
+  waiting: m.taskStatusWordWaiting,
+  done: m.taskStatusWordDone,
+  dropped: m.taskStatusWordDropped,
 };
 
 /**

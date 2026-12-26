@@ -264,7 +264,7 @@
   "taskStartWaitsTag": "{task} kann noch nicht starten: Sie startet, sobald eines der Tags ihres Projekts die gesamte zusammengeführte Arbeit enthält, auf die sie wartet.",
   "taskStartWithFirstmate": "{task} liegt schon bei deinem ersten Offizier: Er erledigt sie mit seinen eigenen Werkzeugen, daher startet sie kein Crewmitglied.",
   "taskStatusAnswerReady": "Antwort bereit",
-  "taskStatusAnswerReadyWaiting": "Antwort bereit · wartet seit {duration}",
+  "taskStatusAnswerReadyWaiting": "Antwort bereit, wartet seit {duration}",
   "taskStatusBlocked": "Von einer anderen Aufgabe blockiert",
   "taskStatusClosedAnswered": "Beantwortet",
   "taskStatusClosedFailed": "Fehlgeschlagen",
@@ -283,7 +283,7 @@
     "one": "Ihr {count} Teil erledigt die Arbeit",
     "other": "Ihre {count} Teile erledigen die Arbeit"
   },
-  "taskStatusStartedInBacklog": "Begonnen · ihre Arbeit wartet auf dein „Starten“",
+  "taskStatusStartedInBacklog": "Begonnen. Ihre Arbeit wartet auf dein „Starten“",
   "taskStatusStartsOnStart": "Startet, wenn du auf „Starten“ drückst",
   "taskStatusStartsWhenReady": "Startet von selbst, sobald sie bereit ist",
   "taskStatusStepBackOnAnyTag": "Ihre Karte erscheint, sobald ein Tag ihre Arbeit enthält",

@@ -247,7 +247,7 @@
   "taskStartWaitsTag": "{task}은(는) 아직 시작할 수 없어요. 기다리는 병합된 일을 프로젝트의 태그 하나가 모두 담게 되면 시작해요.",
   "taskStartWithFirstmate": "{task}은(는) 이미 일등항해사가 맡고 있어요. 자기 도구로 일하므로 크루가 시작하지 않아요.",
   "taskStatusAnswerReady": "답변 준비됨",
-  "taskStatusAnswerReadyWaiting": "답변 준비됨 · {duration}째 기다리는 중",
+  "taskStatusAnswerReadyWaiting": "답변 준비됨, {duration}째 기다리는 중",
   "taskStatusBlocked": "다른 작업에 막혀 있음",
   "taskStatusClosedAnswered": "답변함",
   "taskStatusClosedFailed": "실패함",
@@ -265,7 +265,7 @@
     "plural": "count",
     "other": "부분 {count}개가 작업을 해요"
   },
-  "taskStatusStartedInBacklog": "시작됨 · 작업이 선장님의 시작을 기다려요",
+  "taskStatusStartedInBacklog": "시작됨. 작업이 선장님의 시작을 기다려요",
   "taskStatusStartsOnStart": "시작을 누르면 시작해요",
   "taskStatusStartsWhenReady": "준비되면 알아서 시작해요",
   "taskStatusStepBackOnAnyTag": "태그에 작업이 포함되면 카드가 표시돼요",

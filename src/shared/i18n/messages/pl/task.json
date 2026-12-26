@@ -298,7 +298,7 @@
   "taskStartWaitsTag": "Nie można jeszcze uruchomić zadania {task}: uruchomi się, gdy jeden z tagów jego projektu obejmie całą scaloną pracę, na którą ono czeka.",
   "taskStartWithFirstmate": "Zadaniem {task} zajmuje się już twój pierwszy oficer: wykonuje pracę własnymi narzędziami, więc nie uruchamia go żaden członek załogi.",
   "taskStatusAnswerReady": "Odpowiedź gotowa",
-  "taskStatusAnswerReadyWaiting": "Odpowiedź gotowa · czeka {duration}",
+  "taskStatusAnswerReadyWaiting": "Odpowiedź gotowa, czeka {duration}",
   "taskStatusBlocked": "Zablokowane przez inne zadanie",
   "taskStatusClosedAnswered": "Odpowiedziano",
   "taskStatusClosedFailed": "Niepowodzenie",
@@ -319,7 +319,7 @@
     "many": "Pracę wykonuje jego {count} części",
     "other": "Pracę wykonuje jego {count} części"
   },
-  "taskStatusStartedInBacklog": "Uruchomione · praca czeka, aż naciśniesz „Uruchom”",
+  "taskStatusStartedInBacklog": "Uruchomione. Praca czeka, aż naciśniesz „Uruchom”",
   "taskStatusStartsOnStart": "Rusza, gdy naciśniesz „Uruchom”",
   "taskStatusStartsWhenReady": "Rusza samo, gdy będzie gotowe",
   "taskStatusStepBackOnAnyTag": "Jego karta wróci, gdy jakiś tag będzie zawierał jego pracę",
