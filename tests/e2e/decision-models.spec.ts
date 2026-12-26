@@ -316,8 +316,12 @@ test.describe("the surface", () => {
     return page.locator('[data-slot-group="decisions"]');
   }
 
+  /**
+   * By its Back button: a closed dialog hands focus to the button that opened
+   * it, and once that button's fact shows, Escape lets the fact go and stops.
+   */
   async function closeSettings(page: Page) {
-    await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: "Back", exact: true }).click();
     await expect(page.locator("[data-screen-label]")).not.toHaveAttribute(
       "data-screen-label",
       "Settings",
