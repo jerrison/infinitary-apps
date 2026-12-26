@@ -40,10 +40,12 @@ public enum PhoneJSON: Codable, Sendable, Equatable {
 
 /// The "You asked" line's message: when the captain sent it and their words, whole (INF-1610).
 /// A question's words, shared by the card's asked line and the conversation's question bubble.
-/// Folded, whitespace runs together; opened, the original paragraphs remain (INF-1963, INF-2219).
+/// Folded, whitespace runs together, save the gap between a click's words and what was written with it; opened, the
+/// original paragraphs remain (INF-1963, INF-2219).
 public func phoneQuestionWords(_ text: String, open: Bool) -> String {
-    let words = open ? text.trimmingCharacters(in: .whitespacesAndNewlines)
-        : text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+    let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+    let words = open ? trimmed
+        : trimmed.split { $0.isWhitespace && String($0) != PhoneWords.factGap }.joined(separator: " ")
     return words.isEmpty ? PhoneMessages.phoneAskedPicture() : words
 }
 

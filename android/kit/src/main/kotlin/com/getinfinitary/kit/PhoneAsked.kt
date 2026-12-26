@@ -4,10 +4,11 @@ import java.time.ZoneId
 
 /**
  * A question's words, shared by a card's asked line and the conversation's question bubble, as the iPhone kit's
- * `phoneQuestionWords`: folded, whitespace runs together; opened, the original paragraphs remain (INF-1963, INF-2219).
+ * `phoneQuestionWords`: folded, whitespace runs together, save the gap between a click's words and what was written with
+ * it; opened, the original paragraphs remain (INF-1963, INF-2219). Android's `\s` matches [FACT_GAP], the JVM's does not.
  */
 fun phoneQuestionWords(text: String, open: Boolean): String {
-    val words = if (open) text.trim() else text.split(Regex("\\s+")).filter { it.isNotEmpty() }.joinToString(" ")
+    val words = if (open) text.trim() else text.trim().split(Regex("[\\s&&[^$FACT_GAP]]+")).joinToString(" ")
     return words.ifEmpty { PhoneMessages.`phoneAskedPicture`() }
 }
 
