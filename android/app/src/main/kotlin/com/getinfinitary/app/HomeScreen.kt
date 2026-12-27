@@ -566,7 +566,8 @@ internal fun NewCards(count: Int, onPress: () -> Unit) {
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            words, style = PhoneFonts.caption, fontWeight = FontWeight.Medium, color = palette.accent, maxLines = 1, softWrap = false,
+            // Digits of one width: Space Grotesk's own differ, so the pill beside the message box would move as the count changes.
+            words, style = PhoneFonts.caption.copy(fontFeatureSettings = "tnum"), fontWeight = FontWeight.Medium, color = palette.accent, maxLines = 1, softWrap = false,
             modifier = Modifier.background(palette.accentDim, RoundedCornerShape(6.dp)).padding(horizontal = PhoneTheme.space2, vertical = 3.dp),
         )
     }

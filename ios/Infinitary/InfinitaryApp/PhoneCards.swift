@@ -596,7 +596,8 @@ struct PhoneCards<Content: View>: View {
             if !undoInPill, !notSentInPill, !unshown.isEmpty {
                 Button { showNew() } label: {
                     let words = PhoneMessages.uiCardStackNew(count: fresh.count)
-                    Text(words).font(PhoneFont.caption).fontWeight(.medium)
+                    // Digits of one width: Space Grotesk's own differ, so the pill beside the message box would move as the count changes.
+                    Text(words).font(PhoneFont.caption.monospacedDigit()).fontWeight(.medium)
                         .foregroundStyle(PhoneTheme.accent)
                         .padding(.horizontal, PhoneTheme.space2).padding(.vertical, 3)
                         .background(PhoneTheme.accentDim, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
