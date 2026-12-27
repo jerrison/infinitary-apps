@@ -40,7 +40,7 @@ extension PhoneJourney {
         let detail = app.staticTexts.matching(identifier: "share-detail").firstMatch
         XCTAssertTrue(detail.waitForPresence(timeout: 30), "The Share sheet lists no private detail\n\(app.debugDescription)")
         XCTAssertEqual(detail.label, path)
-        XCTAssertTrue(app.staticTexts["Possible password or key · 1 time"].exists, app.debugDescription)
+        XCTAssertTrue(app.staticTexts["Possible password or key\u{2003}1 time"].exists, app.debugDescription)
         XCTAssertTrue(app.staticTexts.matching(identifier: "share-detail").matching(NSPredicate(format: "label == %@", named)).firstMatch.exists,
                       app.debugDescription)
         XCTAssertTrue(app.switches["Show \(named) on the page"].exists, app.debugDescription)
