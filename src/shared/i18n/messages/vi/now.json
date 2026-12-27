@@ -11,7 +11,6 @@
   "nowPanelBoardAskStart": "Khởi chạy {key} ngay? Tác vụ sẽ dùng hạn mức gói của bạn; các mục đang chờ sẽ được kiểm tra lại trước.",
   "nowPanelBoardAskStartAgain": "Khởi chạy lại {key}? Thủy thủ phụ trách sẽ tiếp tục trong cùng cuộc trò chuyện và dùng hạn mức gói của bạn.",
   "nowPanelBoardAskedAt": "Bạn đã yêu cầu\u2003{when}",
-  "nowPanelBoardAsksHint": "Phím mũi tên di chuyển\u2003{enter} mở",
   "nowPanelBoardAsksLabel": {
     "plural": "count",
     "other": "Yêu cầu của bạn, {count} tin nhắn"
@@ -34,10 +33,6 @@
   "nowPanelBoardDragStarted": "Kéo sang một cột. Mỗi cột sẽ cho biết thao tác thả làm gì.",
   "nowPanelBoardDropAsks": "Thao tác bỏ qua tác vụ sẽ hỏi lại một lần. Hủy sẽ không ghi gì.",
   "nowPanelBoardDropChanged": "{key} đã thay đổi. Hãy xem lại trước khi bỏ qua.",
-  "nowPanelBoardDroppedToggle": {
-    "plural": "count",
-    "other": "Đã bỏ qua\u2003{count}"
-  },
   "nowPanelBoardEarlierCapped": "Tìm kiếm dừng ở các kết quả mới nhất. Nhập thêm mã hoặc tiêu đề để thu hẹp.",
   "nowPanelBoardEarlierReading": "Đang tìm các tác vụ cũ hơn…",
   "nowPanelBoardEarlierUnavailable": "Hiện không thể xem kết quả cũ hơn. “Xong, 7 ngày qua” vẫn liệt kê các tác vụ trong tuần này.",

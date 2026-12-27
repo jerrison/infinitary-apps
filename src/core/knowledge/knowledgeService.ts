@@ -2,6 +2,7 @@ import { randomBytes } from "node:crypto";
 import { existsSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { FACT_GAP } from "@shared/factGap";
+import { removePastRefusals } from "../removePastRefusals";
 import type { AppDatabase } from "../storage/db";
 import {
   type ConceptBody,

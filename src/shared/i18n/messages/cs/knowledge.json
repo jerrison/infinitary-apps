@@ -193,7 +193,7 @@
   "knowledgePanelInstruction": "Pokyn",
   "knowledgePanelItsSources": "Jeho zdroje",
   "knowledgePanelKeptSources": "Uložené zdroje",
-  "knowledgePanelKeyHint": "Šipky: vybrat · Shift + šipky: otočit · Enter: prozkoumat · Home: obnovit pohled",
+  "knowledgePanelKeyHint": "Šipky: vybrat, Shift + šipky: otočit, Enter: prozkoumat, Home: obnovit pohled",
   "knowledgePanelMethod": "Metoda",
   "knowledgePanelMoreFindings": {
     "plural": "count",
@@ -246,7 +246,7 @@
   "knowledgePanelOriginQuote": "Citováno ze zdroje {citation}",
   "knowledgePanelOriginReport": "Hlášení úkolu {key}",
   "knowledgePanelOriginYourWords": "Vaše slova",
-  "knowledgePanelPointerHint": "Tažení doleva nebo doprava: otočit · Rolování při zaměření: přiblížit",
+  "knowledgePanelPointerHint": "Tažení doleva nebo doprava: otočit, Rolování při zaměření: přiblížit",
   "knowledgePanelPrevious": "Předchozí",
   "knowledgePanelPrivateCollection": "Soukromá",
   "knowledgePanelProject": "Projekt",

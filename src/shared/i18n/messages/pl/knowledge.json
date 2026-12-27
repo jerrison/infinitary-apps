@@ -193,7 +193,7 @@
   "knowledgePanelInstruction": "Polecenie",
   "knowledgePanelItsSources": "Źródła",
   "knowledgePanelKeptSources": "Zachowane źródła",
-  "knowledgePanelKeyHint": "Strzałki: zaznacz · Shift + strzałki: obróć · Enter: zbadaj · Home: przywróć",
+  "knowledgePanelKeyHint": "Strzałki: zaznacz, Shift + strzałki: obróć, Enter: zbadaj, Home: przywróć",
   "knowledgePanelMethod": "Metoda",
   "knowledgePanelMoreFindings": {
     "plural": "count",
@@ -246,7 +246,7 @@
   "knowledgePanelOriginQuote": "Cytat ze źródła: {citation}",
   "knowledgePanelOriginReport": "Raport zadania {key}",
   "knowledgePanelOriginYourWords": "Twoje słowa",
-  "knowledgePanelPointerHint": "Przeciąganie w lewo lub w prawo: obrót · Przewijanie przy aktywnym grafie: powiększenie",
+  "knowledgePanelPointerHint": "Przeciąganie w lewo lub w prawo: obrót, Przewijanie przy aktywnym grafie: powiększenie",
   "knowledgePanelPrevious": "Wstecz",
   "knowledgePanelPrivateCollection": "Prywatna",
   "knowledgePanelProject": "Projekt",

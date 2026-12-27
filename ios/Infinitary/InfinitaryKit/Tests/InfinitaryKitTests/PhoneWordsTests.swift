@@ -52,7 +52,7 @@ struct PhoneWordsTests {
         let decoded = try JSONDecoder().decode([PhoneTask.QueueWait].self, from: JSONSerialization.data(withJSONObject: waits))
         let english = "Waiting: openrouter/meter-1, the model named for this task, is now at On demand, and an on demand model was not asked for. Existing work stays where it started."
         #expect(decoded.map(\.line).first == "\(english) · start of wait not recorded")
-        #expect(decoded[1].line.hasPrefix("\(english) · since "))
+        #expect(decoded[1].line.hasPrefix("\(english)\u{2003}since "))
         #expect(decoded[1].since == 1_795_975_200_000)
         #expect(decoded[2].line == "Waiting for a computer to start it · start of wait not recorded")
     }

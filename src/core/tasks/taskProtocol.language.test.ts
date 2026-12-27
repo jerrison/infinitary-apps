@@ -24,7 +24,7 @@ describe("the board after a language change", () => {
       await f.settle();
       const [english] = f.boards();
       const englishLine = english?.tasks.find((row) => row.id === "queued")?.queueWait?.line;
-      expect(englishLine?.startsWith(`${UNCOMPARED_WAIT.words} · since Jan `)).toBe(true);
+      expect(englishLine?.startsWith(`${UNCOMPARED_WAIT.words}\u2003since Jan `)).toBe(true);
       const seq = f.tasks.boardSeq();
 
       await speakLanguage("de");

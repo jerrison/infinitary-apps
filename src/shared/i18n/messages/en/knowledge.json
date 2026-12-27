@@ -165,7 +165,7 @@
   "knowledgePanelInstruction": "Instruction",
   "knowledgePanelItsSources": "Its sources",
   "knowledgePanelKeptSources": "Kept sources",
-  "knowledgePanelKeyHint": "Arrows: select · Shift + arrows: orbit · Enter: inspect · Home: reset",
+  "knowledgePanelKeyHint": "Arrows: select, Shift + arrows: orbit, Enter: inspect, Home: reset",
   "knowledgePanelMethod": "Method",
   "knowledgePanelMoreFindings": {
     "plural": "count",
@@ -216,7 +216,7 @@
   "knowledgePanelOriginQuote": "Quoted from {citation}",
   "knowledgePanelOriginReport": "{key}'s report",
   "knowledgePanelOriginYourWords": "Your words",
-  "knowledgePanelPointerHint": "Left or right drag: orbit · Scroll while focused: zoom",
+  "knowledgePanelPointerHint": "Left or right drag: orbit, Scroll while focused: zoom",
   "knowledgePanelPrevious": "Previous",
   "knowledgePanelPrivateCollection": "Private",
   "knowledgePanelProject": "Project",

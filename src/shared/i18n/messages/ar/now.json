@@ -16,7 +16,6 @@
   "nowPanelBoardAskStart": "بدء {key} الآن؟ تستهلك من رصيد باقتك، ويُتحقق أولًا مجددًا مما تنتظره.",
   "nowPanelBoardAskStartAgain": "بدء {key} من جديد؟ يواصل فرد الطاقم في المحادثة نفسها ويستهلك من رصيد باقتك.",
   "nowPanelBoardAskedAt": "طلبتَ\u2003{when}",
-  "nowPanelBoardAsksHint": "الأسهم للتنقل\u2003{enter} للفتح",
   "nowPanelBoardAsksLabel": {
     "plural": "count",
     "zero": "طلباتك، {count} رسالة",
@@ -44,15 +43,6 @@
   "nowPanelBoardDragStarted": "اسحب إلى عمود. يوضح كل عمود ما سيفعله الإفلات.",
   "nowPanelBoardDropAsks": "يسأل «إسقاط المهمة» مرة واحدة. الإلغاء لا يكتب شيئًا.",
   "nowPanelBoardDropChanged": "تغيّرت {key}. انظر إليها مجددًا قبل إفلاتها.",
-  "nowPanelBoardDroppedToggle": {
-    "plural": "count",
-    "zero": "أُسقطت\u2003{count}",
-    "one": "أُسقطت\u2003{count}",
-    "two": "أُسقطت\u2003{count}",
-    "few": "أُسقطت\u2003{count}",
-    "many": "أُسقطت\u2003{count}",
-    "other": "أُسقطت\u2003{count}"
-  },
   "nowPanelBoardEarlierCapped": "يتوقف البحث عند أحدث نتائجه. اكتب المزيد من معرّف أو عنوان لتضييقها.",
   "nowPanelBoardEarlierReading": "جارٍ البحث عن مهام أقدم…",
   "nowPanelBoardEarlierUnavailable": "النتائج الأقدم غير متاحة الآن. لا تزال «تمّت، آخر 7 أيام» تعرض مهام هذا الأسبوع.",

@@ -165,7 +165,7 @@
   "knowledgePanelInstruction": "Anweisung",
   "knowledgePanelItsSources": "Ihre Quellen",
   "knowledgePanelKeptSources": "Aufbewahrte Quellen",
-  "knowledgePanelKeyHint": "Pfeile: auswählen · Shift + Pfeile: drehen · Enter: ansehen · Home: zurücksetzen",
+  "knowledgePanelKeyHint": "Pfeile: auswählen, Shift + Pfeile: drehen, Enter: ansehen, Home: zurücksetzen",
   "knowledgePanelMethod": "Methode",
   "knowledgePanelMoreFindings": {
     "plural": "count",
@@ -216,7 +216,7 @@
   "knowledgePanelOriginQuote": "Zitiert aus {citation}",
   "knowledgePanelOriginReport": "Bericht von {key}",
   "knowledgePanelOriginYourWords": "Deine Worte",
-  "knowledgePanelPointerHint": "Nach links oder rechts ziehen: drehen · Scrollen mit Fokus: zoomen",
+  "knowledgePanelPointerHint": "Nach links oder rechts ziehen: drehen, Scrollen mit Fokus: zoomen",
   "knowledgePanelPrevious": "Zurück",
   "knowledgePanelPrivateCollection": "Privat",
   "knowledgePanelProject": "Projekt",

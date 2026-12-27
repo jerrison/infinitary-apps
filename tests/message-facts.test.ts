@@ -4,19 +4,6 @@ import { readCatalogs } from "../scripts/generate-messages";
 // The ask: small labels read in sentence
 // case, and space sets facts apart across the whole app, in every language.
 
-/**
- * Lines whose view another change of the same plan redraws: a queued task's
- * wait and the board's and the knowledge browser's hints. Remove a name once
- * its line is gone or takes the gap.
- */
-const STILL_DOTTED = new Set([
-  "taskQueueWaitSince",
-  "taskQueueWaitSinceUnrecorded",
-  "nowPanelBoardHint",
-  "knowledgePanelKeyHint",
-  "knowledgePanelPointerHint",
-]);
-
 /** Names shown alone as a heading, a tag or a speaker, where no style leads them with a capital. */
 const LABELS = [
   "accountsConnectCrewOnly",
@@ -59,10 +46,8 @@ function wordings(message: unknown): string[] {
 
 describe("the words of every language", () => {
   it.each(catalogs)("%s sets facts apart by space, never by a dot", (_tag, messages) => {
-    const dotted = Object.keys(messages).filter(
-      (name) =>
-        !STILL_DOTTED.has(name) &&
-        wordings(messages[name]).some((words) => /(^|\s)[·•・](\s|$)/.test(words)),
+    const dotted = Object.keys(messages).filter((name) =>
+      wordings(messages[name]).some((words) => /(^|\s)[·•・](\s|$)/.test(words)),
     );
     expect(dotted).toEqual([]);
   });

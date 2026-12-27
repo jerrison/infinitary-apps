@@ -1856,7 +1856,6 @@
           "en-XA info"
         ],
         "issues": [
-          "data-record-attention-title text: Waiting for Start\u2003wait recorded <local time>",
           "data-record-card horizontal overflow",
           "data-record-title vertical overflow",
           "data-task-fact-label vertical overflow",

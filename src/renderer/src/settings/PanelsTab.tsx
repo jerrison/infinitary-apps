@@ -651,6 +651,12 @@ export function PanelsTab() {
         <span style={KEY_WORDS}>{PANELS_WORDS.keys.openOrCollapse}</span>
         <KeyCap>{chordLabel({ key: "p" }, keys)}</KeyCap>
         <span style={KEY_WORDS}>{PANELS_WORDS.keys.projects}</span>
+        {anyMine && (
+          <>
+            <KeyCap>{chordLabel({ key: "s" }, keys)}</KeyCap>
+            <span style={KEY_WORDS}>{PANELS_WORDS.keys.share}</span>
+          </>
+        )}
         <KeyCap>{chordLabel({ key: "Backspace" }, keys)}</KeyCap>
         <span>{PANELS_WORDS.keys.remove}</span>
       </p>

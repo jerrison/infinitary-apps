@@ -151,7 +151,7 @@
   "knowledgePanelInstruction": "Chỉ thị",
   "knowledgePanelItsSources": "Các nguồn của mục này",
   "knowledgePanelKeptSources": "Nguồn đã lưu",
-  "knowledgePanelKeyHint": "Phím mũi tên: chọn · Shift + mũi tên: xoay · Enter: xem chi tiết · Home: đặt lại",
+  "knowledgePanelKeyHint": "Phím mũi tên: chọn, Shift + mũi tên: xoay, Enter: xem chi tiết, Home: đặt lại",
   "knowledgePanelMethod": "Phương pháp",
   "knowledgePanelMoreFindings": {
     "plural": "count",
@@ -201,7 +201,7 @@
   "knowledgePanelOriginQuote": "Trích từ {citation}",
   "knowledgePanelOriginReport": "Báo cáo của {key}",
   "knowledgePanelOriginYourWords": "Lời của bạn",
-  "knowledgePanelPointerHint": "Kéo trái hoặc phải: xoay · Cuộn khi đang chọn: thu phóng",
+  "knowledgePanelPointerHint": "Kéo trái hoặc phải: xoay, Cuộn khi đang chọn: thu phóng",
   "knowledgePanelPrevious": "Trước đó",
   "knowledgePanelPrivateCollection": "Riêng tư",
   "knowledgePanelProject": "Dự án",

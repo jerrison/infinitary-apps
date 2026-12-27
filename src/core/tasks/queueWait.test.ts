@@ -80,7 +80,7 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
       const linkedAt = f.now();
 
       expect(f.line(early.id)).toMatchObject({
-        line: expect.stringMatching(/^Waiting for the plan's parts to be filed · since /),
+        line: expect.stringMatching(/^Waiting for the plan's parts to be filed\u2003since /),
         since: answeredAt,
       });
       expect(f.line(late.id)?.since).toBe(linkedAt);

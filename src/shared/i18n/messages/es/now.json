@@ -13,7 +13,6 @@
   "nowPanelBoardAskStart": "¿Iniciar {key} ahora? Gasta la asignación de tu plan; antes se vuelve a comprobar lo que espera.",
   "nowPanelBoardAskStartAgain": "¿Volver a iniciar {key}? Su tripulante sigue en la misma conversación y gasta la asignación de tu plan.",
   "nowPanelBoardAskedAt": "Pediste\u2003{when}",
-  "nowPanelBoardAsksHint": "Flechas mueven\u2003{enter} abre",
   "nowPanelBoardAsksLabel": {
     "plural": "count",
     "one": "Tus peticiones, {count} mensaje",
@@ -38,12 +37,6 @@
   "nowPanelBoardDragStarted": "Arrastra a una columna. Cada una dice qué haría al soltarla ahí.",
   "nowPanelBoardDropAsks": "Abandonar tarea pregunta una vez. Cancelar no escribe nada.",
   "nowPanelBoardDropChanged": "{key} cambió. Vuelve a mirarla antes de soltarla.",
-  "nowPanelBoardDroppedToggle": {
-    "plural": "count",
-    "one": "Abandonadas\u2003{count}",
-    "many": "Abandonadas\u2003{count}",
-    "other": "Abandonadas\u2003{count}"
-  },
   "nowPanelBoardEarlierCapped": "La búsqueda se detiene en sus coincidencias más recientes. Escribe más de una clave o un título para acotarlas.",
   "nowPanelBoardEarlierReading": "Buscando tareas anteriores…",
   "nowPanelBoardEarlierUnavailable": "Los resultados anteriores no están disponibles ahora. “Terminadas, últimos 7 días” sigue listando las de esta semana.",

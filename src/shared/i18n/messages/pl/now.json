@@ -14,7 +14,6 @@
   "nowPanelBoardAskStart": "Uruchomić zadanie {key} teraz? Zużywa limit twojego planu; najpierw zostanie ponownie sprawdzone, na co czeka.",
   "nowPanelBoardAskStartAgain": "Uruchomić zadanie {key} ponownie? Jego członek załogi kontynuuje w tej samej rozmowie i zużywa limit twojego planu.",
   "nowPanelBoardAskedAt": "Poprosiłeś\u2003{when}",
-  "nowPanelBoardAsksHint": "Strzałki przesuwają\u2003{enter} otwiera",
   "nowPanelBoardAsksLabel": {
     "plural": "count",
     "one": "Twoje prośby, {count} wiadomość",
@@ -40,13 +39,6 @@
   "nowPanelBoardDragStarted": "Przeciągnij do kolumny. Każda mówi, co się stanie po upuszczeniu.",
   "nowPanelBoardDropAsks": "„Porzuć zadanie” pyta raz. „Anuluj” niczego nie zapisuje.",
   "nowPanelBoardDropChanged": "Zadanie {key} się zmieniło. Przyjrzyj mu się jeszcze raz, zanim je porzucisz.",
-  "nowPanelBoardDroppedToggle": {
-    "plural": "count",
-    "one": "Porzucone\u2003{count}",
-    "few": "Porzucone\u2003{count}",
-    "many": "Porzucone\u2003{count}",
-    "other": "Porzucone\u2003{count}"
-  },
   "nowPanelBoardEarlierCapped": "Wyszukiwanie kończy się na najnowszych wynikach. Wpisz większą część klucza lub tytułu, aby je zawęzić.",
   "nowPanelBoardEarlierReading": "Szukanie wcześniejszych zadań…",
   "nowPanelBoardEarlierUnavailable": "Wcześniejsze wyniki są teraz niedostępne. „Gotowe, ostatnie 7 dni” nadal pokazuje zadania z tego tygodnia.",

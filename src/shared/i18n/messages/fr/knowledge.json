@@ -179,7 +179,7 @@
   "knowledgePanelInstruction": "Instruction",
   "knowledgePanelItsSources": "Ses sources",
   "knowledgePanelKeptSources": "Sources conservées",
-  "knowledgePanelKeyHint": "Flèches : sélectionner · Maj + flèches : pivoter · Entrée : inspecter · Début : réinitialiser",
+  "knowledgePanelKeyHint": "Flèches : sélectionner, Maj + flèches : pivoter, Entrée : inspecter, Début : réinitialiser",
   "knowledgePanelMethod": "Méthode",
   "knowledgePanelMoreFindings": {
     "plural": "count",
@@ -231,7 +231,7 @@
   "knowledgePanelOriginQuote": "Cité depuis {citation}",
   "knowledgePanelOriginReport": "Rapport de {key}",
   "knowledgePanelOriginYourWords": "Vos mots",
-  "knowledgePanelPointerHint": "Glisser à gauche ou à droite : pivoter · Défiler avec le focus : zoomer",
+  "knowledgePanelPointerHint": "Glisser à gauche ou à droite : pivoter, Défiler avec le focus : zoomer",
   "knowledgePanelPrevious": "Précédent",
   "knowledgePanelPrivateCollection": "Privée",
   "knowledgePanelProject": "Projet",

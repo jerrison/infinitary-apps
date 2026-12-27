@@ -14,7 +14,6 @@
   "nowPanelBoardAskStart": "Запустить задачу {key} сейчас? Она расходует лимит вашего тарифа; сначала будет заново проверено то, чего она ждёт.",
   "nowPanelBoardAskStartAgain": "Запустить задачу {key} снова? Её член экипажа продолжит в том же разговоре и будет расходовать лимит вашего тарифа.",
   "nowPanelBoardAskedAt": "Вы просили\u2003{when}",
-  "nowPanelBoardAsksHint": "Стрелки — перемещение\u2003{enter} — открыть",
   "nowPanelBoardAsksLabel": {
     "plural": "count",
     "one": "Ваши просьбы, {count} сообщение",
@@ -40,13 +39,6 @@
   "nowPanelBoardDragStarted": "Перетащите в столбец. Каждый подскажет, что произойдёт.",
   "nowPanelBoardDropAsks": "«Снять задачу» спросит один раз. «Отменить» ничего не записывает.",
   "nowPanelBoardDropChanged": "Задача {key} изменилась. Посмотрите на неё ещё раз, прежде чем снимать.",
-  "nowPanelBoardDroppedToggle": {
-    "plural": "count",
-    "one": "Снято\u2003{count}",
-    "few": "Снято\u2003{count}",
-    "many": "Снято\u2003{count}",
-    "other": "Снято\u2003{count}"
-  },
   "nowPanelBoardEarlierCapped": "Поиск показывает только самые новые совпадения. Введите номер или название подробнее, чтобы сузить их.",
   "nowPanelBoardEarlierReading": "Поиск более ранних задач…",
   "nowPanelBoardEarlierUnavailable": "Более ранние результаты сейчас недоступны. В «Готово, за 7 дней» по-прежнему есть задачи этой недели.",

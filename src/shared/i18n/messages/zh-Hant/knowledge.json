@@ -151,7 +151,7 @@
   "knowledgePanelInstruction": "指示",
   "knowledgePanelItsSources": "它的來源",
   "knowledgePanelKeptSources": "保存的來源",
-  "knowledgePanelKeyHint": "方向鍵：選取 · Shift + 方向鍵：旋轉 · Enter：檢閱 · Home：重設",
+  "knowledgePanelKeyHint": "方向鍵：選取，Shift + 方向鍵：旋轉，Enter：檢閱，Home：重設",
   "knowledgePanelMethod": "方法",
   "knowledgePanelMoreFindings": {
     "plural": "count",
@@ -201,7 +201,7 @@
   "knowledgePanelOriginQuote": "引自 {citation}",
   "knowledgePanelOriginReport": "{key} 的回報",
   "knowledgePanelOriginYourWords": "你的原話",
-  "knowledgePanelPointerHint": "左右拖曳：旋轉 · 聚焦時捲動：縮放",
+  "knowledgePanelPointerHint": "左右拖曳：旋轉，聚焦時捲動：縮放",
   "knowledgePanelPrevious": "上一頁",
   "knowledgePanelPrivateCollection": "私人",
   "knowledgePanelProject": "專案",

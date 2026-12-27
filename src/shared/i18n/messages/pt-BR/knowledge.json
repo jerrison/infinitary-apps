@@ -179,7 +179,7 @@
   "knowledgePanelInstruction": "Instrução",
   "knowledgePanelItsSources": "As fontes",
   "knowledgePanelKeptSources": "Fontes guardadas",
-  "knowledgePanelKeyHint": "Setas: selecionar · Shift + setas: girar · Enter: inspecionar · Home: redefinir",
+  "knowledgePanelKeyHint": "Setas: selecionar, Shift + setas: girar, Enter: inspecionar, Home: redefinir",
   "knowledgePanelMethod": "Método",
   "knowledgePanelMoreFindings": {
     "plural": "count",
@@ -231,7 +231,7 @@
   "knowledgePanelOriginQuote": "Citado de {citation}",
   "knowledgePanelOriginReport": "Relatório de {key}",
   "knowledgePanelOriginYourWords": "Suas palavras",
-  "knowledgePanelPointerHint": "Arrastar para a esquerda ou direita: girar · Rolar com o foco: zoom",
+  "knowledgePanelPointerHint": "Arrastar para a esquerda ou direita: girar, Rolar com o foco: zoom",
   "knowledgePanelPrevious": "Anterior",
   "knowledgePanelPrivateCollection": "Privada",
   "knowledgePanelProject": "Projeto",

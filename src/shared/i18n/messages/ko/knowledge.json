@@ -151,7 +151,7 @@
   "knowledgePanelInstruction": "지시",
   "knowledgePanelItsSources": "출처",
   "knowledgePanelKeptSources": "보관한 출처",
-  "knowledgePanelKeyHint": "화살표: 선택 · Shift + 화살표: 돌리기 · Enter: 자세히 보기 · Home: 재설정",
+  "knowledgePanelKeyHint": "화살표: 선택, Shift + 화살표: 돌리기, Enter: 자세히 보기, Home: 재설정",
   "knowledgePanelMethod": "방법",
   "knowledgePanelMoreFindings": {
     "plural": "count",
@@ -201,7 +201,7 @@
   "knowledgePanelOriginQuote": "{citation}에서 인용",
   "knowledgePanelOriginReport": "{key}의 보고",
   "knowledgePanelOriginYourWords": "선장님의 말",
-  "knowledgePanelPointerHint": "왼쪽 또는 오른쪽으로 끌기: 돌리기 · 초점 상태에서 스크롤: 확대/축소",
+  "knowledgePanelPointerHint": "왼쪽 또는 오른쪽으로 끌기: 돌리기, 초점 상태에서 스크롤: 확대/축소",
   "knowledgePanelPrevious": "이전",
   "knowledgePanelPrivateCollection": "개인",
   "knowledgePanelProject": "프로젝트",

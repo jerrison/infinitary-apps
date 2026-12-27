@@ -473,7 +473,7 @@ describe("the record's attention sentence", () => {
   // starts again by itself, so the attention sentence says neither its wait line nor Waiting for Start.
   it("leaves a failed start's wait line and Waiting for Start to the bar's notice", () => {
     const queueWait = {
-      line: "Could not start. No crewmate could start · since Sep 16, 7:00 AM",
+      line: "Could not start. No crewmate could start\u2003since Sep 16, 7:00 AM",
       since: now - 60_000,
     };
     const waits: NonNullable<TaskDetail["waits"]> = [
@@ -541,14 +541,14 @@ describe("the record's attention sentence", () => {
       ["Ihre 3 Teile erledigen die Arbeit", "1 geschlossen, 2 noch offen."],
       ["Wartet auf Starten", ""],
     ]);
-    expect(de[6]?.[0]).toMatch(/^Geplanter Start · Startzeit war fällig /);
+    expect(de[6]?.[0]).toMatch(/^Geplanter Start\u2003Startzeit war fällig /);
     expect(de[6]?.[1]).toBe(
       "Die festgehaltene Startzeit verspricht nicht, dass die Arbeit wieder aufgenommen wurde.",
     );
     const ja = titles("ja");
     expect(ja[0]?.[0]).toBe("タスクが失敗しました");
     expect(ja[5]).toEqual(["開始待ち", ""]);
-    expect(ja[6]?.[0]).toMatch(/^開始予定 · 開始は .+ の予定でした$/);
+    expect(ja[6]?.[0]).toMatch(/^開始予定\u2003開始は .+ の予定でした$/);
     expect(titles("ar")[5]).toEqual(["بانتظار «بدء»", ""]);
     expect(titles("en").slice(0, 6)).toEqual([
       ["Task failed", "Ask your first mate how to continue."],

@@ -3,7 +3,7 @@ import type {
   PanelKnowledgeEntryConnection,
   PanelKnowledgeGraph,
 } from "@infinitary/contracts";
-import { Button, FACT_GAP, focusWithRing } from "@infinitary/ui";
+import { Button, FACT_GAP, focusWithRing, IconButton } from "@infinitary/ui";
 import {
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,

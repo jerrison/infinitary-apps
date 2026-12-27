@@ -98,8 +98,8 @@ import * as m from "../messages.generated";
  * the stack by its header's Open task board, its key and its commands, and
  * drawn in its own page like any panel's card. It is a focused board:
  * under the app's title row, one row of its own - the views (Board,
- * Backlog, Done · 7d, Your asks, Earlier matches while Find has words,
- * Dropped · 7d), the project chips and Find - then Waiting on you, at most three tiles
+ * Backlog, Done, last 7 days, Your asks, Earlier matches while Find has words,
+ * Dropped, last 7 days), the project chips and Find - then Waiting on you, at most three tiles
  * of it, above the view: the Board's three columns of work not yet done,
  * Backlog, Queued and Working, five tiles a page, or one lane as a list
  * of twenty rows a page. Your asks (../boardAsksView.tsx) takes Waiting on
@@ -240,18 +240,6 @@ const ASK_VIEWS: Partial<Record<FocusAsk, BoardView>> = {
 function focusAskOf(data: StoreValue): FocusAsk | null {
   const focus = (data as { focus?: unknown } | null)?.focus;
   return ASKS.includes(focus as FocusAsk) ? (focus as FocusAsk) : null;
-}
-
-/** What a message is handed in place of the `index`th part the board draws itself, such as a key cap. */
-function fill(index: number): string {
-  return `\uE000${index}\uE001`;
-}
-
-/** A worded sentence with each `fill` replaced by the part it stands for. */
-function filled(worded: string, parts: readonly ReactNode[]): ReactNode[] {
-  return worded
-    .split(/\uE000(\d+)\uE001/)
-    .map((piece, i) => (i % 2 === 0 ? piece : parts[Number(piece)]));
 }
 
 /** How long Find waits for the earlier matches before saying they cannot be read. */
@@ -1149,8 +1137,8 @@ export default function TaskBoardCard({
             ) : (
               <>
                 {status.word && <span className="fm-board-tile-word-status">{status.word}</span>}
-                {status.word && facts.length > 0 && " · "}
-                {facts.join(" · ")}
+                {status.word && facts.length > 0 && FACT_GAP}
+                {facts.join(FACT_GAP)}
               </>
             )}
           </span>
@@ -1228,7 +1216,7 @@ export default function TaskBoardCard({
           data-board-lit={windowView.litTaskId === task.id ? "" : undefined}
           data-board-movable={movable ? "" : undefined}
           tabIndex={stop === task.id ? 0 : -1}
-          aria-label={`${task.key}, ${task.title}, ${project}, ${showsKanbanWait(task, row) ? reading.word : label}${taskPriorityLabelPart(task)}`}
+          aria-label={`${task.key}, ${task.title}, ${project}, ${waits ? reading.word : label}${taskPriorityLabelPart(task)}`}
           aria-describedby={
             [
               waits ? `wait-${task.id}` : "",
@@ -1447,7 +1435,7 @@ export default function TaskBoardCard({
   };
 
   /**
-   * A view's button: Board, Backlog · N, Done · 7d · N, Earlier matches · N,
+   * A view's button: Board, Backlog N, Done, last 7 days N, Earlier matches N,
    * with the key of the command that shows the same list after its count.
    */
   const viewTab = (target: BoardView, label: string, extra?: string) => {
@@ -1496,7 +1484,7 @@ export default function TaskBoardCard({
               String(lane("backlog").length),
               ...(fresh > 0 ? [m.nowPanelBoardNewCount({ count: fresh })] : []),
               ...(failed > 0 ? [m.nowPanelSummaryFailed({ count: failed })] : []),
-            ].join(" · "),
+            ].join(FACT_GAP),
           )}
           {viewTab("landed", m.nowPanelBoardViewLanded(), String(lane("landed").length))}
           {asksRead && viewTab("asks", m.nowPanelBoardViewAsks(), String(askRows.length))}
@@ -1708,7 +1696,7 @@ function KanbanWait({ task, word }: { task: PanelTaskRow; word: string }) {
       }),
   ]
     .filter(Boolean)
-    .join(" · ");
+    .join(FACT_GAP);
   return (
     <span
       className="fm-board-wait"
@@ -1717,13 +1705,8 @@ function KanbanWait({ task, word }: { task: PanelTaskRow; word: string }) {
       id={`wait-${task.id}`}
     >
       <span className="fm-board-wait-head">
-        <span className="fm-board-tile-word-status">
-          {word}
-          {task.program &&
-            `${FACT_GAP}${m.nowPanelBoardPartsFinished({ closed: String(task.children.closed), count: task.children.total })}`}
-        </span>
-        {/* A flex item drops a leading plain space, so the dot's space before it is a no-break one. */}
-        <span className="fm-board-wait-names">{lead ? `\u00a0· ${names}` : names}</span>
+        {lead && <span className="fm-board-tile-word-status">{lead}</span>}
+        <span className="fm-board-wait-names">{lead ? `${FACT_GAP}${names}` : names}</span>
       </span>
       {event && (
         <span

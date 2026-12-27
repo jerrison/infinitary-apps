@@ -193,7 +193,7 @@
   "knowledgePanelInstruction": "Инструкция",
   "knowledgePanelItsSources": "Его источники",
   "knowledgePanelKeptSources": "Сохранённые источники",
-  "knowledgePanelKeyHint": "Стрелки: выбор · Shift + стрелки: вращение · Enter: подробности · Home: сброс",
+  "knowledgePanelKeyHint": "Стрелки: выбор, Shift + стрелки: вращение, Enter: подробности, Home: сброс",
   "knowledgePanelMethod": "Метод",
   "knowledgePanelMoreFindings": {
     "plural": "count",
@@ -246,7 +246,7 @@
   "knowledgePanelOriginQuote": "Цитата: {citation}",
   "knowledgePanelOriginReport": "Отчёт задачи {key}",
   "knowledgePanelOriginYourWords": "Ваши слова",
-  "knowledgePanelPointerHint": "Перетаскивание левой или правой кнопкой: вращение · Прокрутка в фокусе: масштаб",
+  "knowledgePanelPointerHint": "Перетаскивание левой или правой кнопкой: вращение, Прокрутка в фокусе: масштаб",
   "knowledgePanelPrevious": "Назад",
   "knowledgePanelPrivateCollection": "Личная",
   "knowledgePanelProject": "Проект",

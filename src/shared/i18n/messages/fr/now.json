@@ -13,7 +13,6 @@
   "nowPanelBoardAskStart": "Démarrer {key} maintenant ? Elle consomme l’allocation de votre forfait ; ce qu’elle attend est d’abord revérifié.",
   "nowPanelBoardAskStartAgain": "Redémarrer {key} ? Son équipier poursuit dans la même conversation et consomme l’allocation de votre forfait.",
   "nowPanelBoardAskedAt": "Vous avez demandé\u2003{when}",
-  "nowPanelBoardAsksHint": "Flèches : déplacer\u2003{enter} : ouvrir",
   "nowPanelBoardAsksLabel": {
     "plural": "count",
     "one": "Vos demandes, {count} message",
@@ -38,12 +37,6 @@
   "nowPanelBoardDragStarted": "Faites glisser vers une colonne. Chacune indique ce que le dépôt ferait.",
   "nowPanelBoardDropAsks": "Écarter la tâche demande une fois. Annuler n’écrit rien.",
   "nowPanelBoardDropChanged": "{key} a changé. Regardez-la de nouveau avant de la déposer.",
-  "nowPanelBoardDroppedToggle": {
-    "plural": "count",
-    "one": "Écartées\u2003{count}",
-    "many": "Écartées\u2003{count}",
-    "other": "Écartées\u2003{count}"
-  },
   "nowPanelBoardEarlierCapped": "La recherche s’arrête à ses résultats les plus récents. Tapez davantage d’une clé ou d’un titre pour les affiner.",
   "nowPanelBoardEarlierReading": "Recherche de tâches plus anciennes…",
   "nowPanelBoardEarlierUnavailable": "Les résultats plus anciens sont indisponibles pour l’instant. « Terminées, 7 derniers jours » liste toujours celles de cette semaine.",

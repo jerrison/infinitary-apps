@@ -14,7 +14,6 @@
   "nowPanelBoardAskStart": "Spustit úkol {key} hned? Čerpá limit vašeho tarifu; nejdřív se znovu ověří, na co čeká.",
   "nowPanelBoardAskStartAgain": "Spustit úkol {key} znovu? Jeho člen posádky pokračuje ve stejné konverzaci a čerpá limit vašeho tarifu.",
   "nowPanelBoardAskedAt": "Požádali jste\u2003{when}",
-  "nowPanelBoardAsksHint": "Šipky přesouvají\u2003{enter} otevře",
   "nowPanelBoardAsksLabel": {
     "plural": "count",
     "one": "Vaše žádosti, {count} zpráva",
@@ -40,13 +39,6 @@
   "nowPanelBoardDragStarted": "Přetáhněte ho do sloupce. U každého je vidět, co by se po puštění stalo.",
   "nowPanelBoardDropAsks": "„Vzdát úkol“ se jednou zeptá. „Zrušit“ nic nezapíše.",
   "nowPanelBoardDropChanged": "Úkol {key} se změnil. Než ho vzdáte, podívejte se na něj znovu.",
-  "nowPanelBoardDroppedToggle": {
-    "plural": "count",
-    "one": "Vzdáno\u2003{count}",
-    "few": "Vzdáno\u2003{count}",
-    "many": "Vzdáno\u2003{count}",
-    "other": "Vzdáno\u2003{count}"
-  },
   "nowPanelBoardEarlierCapped": "Hledání končí u nejnovějších shod. Pro zúžení napište víc ze zkratky nebo názvu.",
   "nowPanelBoardEarlierReading": "Hledají se starší úkoly…",
   "nowPanelBoardEarlierUnavailable": "Starší výsledky teď nejsou k dispozici. „Hotovo, posledních 7 dní“ dál ukazuje úkoly z tohoto týdne.",

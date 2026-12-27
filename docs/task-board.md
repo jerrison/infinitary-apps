@@ -110,15 +110,15 @@ The row is one Tab stop: ← and → move along it, Home and End go to its ends,
 
 ### The views
 
-Under that row are the views,
-a row of buttons:
+The views lead the board's row as buttons:
 Board,
 Backlog with its count (and `N new`,
 then `N could not start`),
 Done, last 7 days with its count,
 Your asks with its count,
 By tag while one project's tags apply,
-and Earlier matches with its count only while Find has words.
+Earlier matches with its count only while Find has words,
+and Dropped · 7d with its count last.
 The pressed one is the view shown; Board opens first.
 Every view but By tag and Your asks draws Waiting on you above it, at most three of its tasks as one-line rows, and Show all N when there are more, which opens Waiting on you as a list of its own.
 
@@ -127,11 +127,9 @@ Every view but By tag and Your asks draws Waiting on you above it, at most three
   Done, last 7 days is not a column: its view button, with its count, opens it.
   Five is a page, never a limit on how much work runs.
 - **Backlog**,
-  **Done,
-  last 7 days**,
+  **Done, last 7 days**,
   Waiting on you's own list,
-  **Dropped,
-  last 7 days** (the foot's Dropped N) and **Earlier matches**:
+  **Dropped, last 7 days** and **Earlier matches**:
   one lane as a list,
   twenty one-line rows a page - the key,
   the title and the status - with Previous and Next above the rows and the range with Previous and Next below them,
@@ -228,7 +226,13 @@ Open and active work at priority 0, 1 or 3 adds the priority mark between the st
 The mark has its own place, so a blocked, held or first mate task still shows it, and urgent is no longer the dim word; the tile's accessible label and the mark's rest label name the priority's word.
 The same mark leads a Tasks row's title, sits before the key in a card list row, a card's head and a past card's strip, and the crew summary names it as the record does, a Priority cell.
 Nothing in the window sets priority, and the mark reorders nothing.
-Its existing two-line status area holds the lifecycle word, grouped wait names and the earliest recorded event; full recorded-since dates stay on the task card.
+Its two-line status area says only what the lane does not (`tileStatusOf`,
+`src/panels/now/boardTiles.ts`):
+the lifecycle word where it differs from the lane's own,
+grouped wait names and the earliest recorded event;
+full recorded-since dates stay on the task card.
+A backlog tile or row that only waits for Start, as all of Backlog does, has no status line; a blocker, a stop, a crew filing's wait or a failed start still says so there.
+A queued tile whose one wait is a set time says when it starts, as its Tasks row does (`queueWait.starts`).
 When its one wait is another task whose line goes further,
 or ends in a hold,
 the second line names where it stops instead of the event,

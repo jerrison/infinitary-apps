@@ -151,7 +151,7 @@
   "knowledgePanelInstruction": "指示",
   "knowledgePanelItsSources": "它的来源",
   "knowledgePanelKeptSources": "保存的来源",
-  "knowledgePanelKeyHint": "方向键：选择 · Shift + 方向键：旋转 · Enter：查看 · Home：重置",
+  "knowledgePanelKeyHint": "方向键：选择，Shift + 方向键：旋转，Enter：查看，Home：重置",
   "knowledgePanelMethod": "方法",
   "knowledgePanelMoreFindings": {
     "plural": "count",
@@ -201,7 +201,7 @@
   "knowledgePanelOriginQuote": "引自 {citation}",
   "knowledgePanelOriginReport": "{key} 的汇报",
   "knowledgePanelOriginYourWords": "你的原话",
-  "knowledgePanelPointerHint": "左右拖动：旋转 · 聚焦时滚动：缩放",
+  "knowledgePanelPointerHint": "左右拖动：旋转，聚焦时滚动：缩放",
   "knowledgePanelPrevious": "上一页",
   "knowledgePanelPrivateCollection": "私人",
   "knowledgePanelProject": "项目",

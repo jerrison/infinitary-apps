@@ -21,7 +21,9 @@ The first mate's input stays under it.
 
 The surface is the card stack's own, as tall as a card may be, under the panel card's one row of chrome, Tasks and Hide (`PanelCard.prompt.md`); the board's own rows stay while its body scrolls inside.
 
-- **Its row**, over a `--line-1` hairline: the count of every task in Waiting on you and the four lanes of work in mono `--text-xs` `--fg-3`, the project chips, and Find at the right.
+- **Its one row**, over a `--line-1` hairline, so the board opens on the tasks: the views at the left, then the project chips and Find at the right.
+  When they do not all fit, the chips and Find take a second row together; no view is cut to make room.
+  No count of all tasks, no key hint and no foot: each lane and view carries its own count, and the keys are the same as every list's.
   Chips are pills in `--text-xs`: All projects, then each project's key in mono, shown only when two or more projects have tiles; the pressed one is `--accent-dim` with an `--accent` border.
   Find is a small input ("Find a task") that narrows this board alone by key or title, never the panel; the chip and Find narrow every lane before it is paged.
   While Find on task board has a key, the key sits at the empty field's far end in mono `--text-sm` `--fg-3`, as the placeholder's partner, and goes once the field has focus or words.
@@ -29,10 +31,10 @@ The surface is the card stack's own, as tall as a card may be, under the panel c
   A count is how many tiles of Waiting on you and the four lanes pressing it would show, after the project chip and Find.
   The pressed tag narrows every view, as the chip and Find do; it is the board's own, separate from the Tasks panel's, and stays until let go (All tags, or a project that lacks it).
   The row is one Tab stop named "Tags": ← and → move along it, and Enter or Space presses.
-- **The views**, over a `--line-1` hairline: Board, Backlog, Done, last 7 days, Your asks, By tag while one project's tags apply, and Earlier matches only while Find has words - text buttons in `--text-sm` `--fg-2`, each list's whole count after it in mono `--text-xs` `--fg-3` (Backlog also `N new` for crew filings not yet opened and `N could not start` for tasks whose start failed, Earlier matches a `+` when the search may have been cut); the pressed one is `--accent-dim` with an `--accent` border, `--fg-1`.
+- **The views**: Board, Backlog, Done, last 7 days, Your asks, By tag while one project's tags apply, Earlier matches only while Find has words, and Dropped · 7d last - text buttons in `--text-sm` `--fg-2`, each list's whole count after it in mono `--text-xs` `--fg-3` (Backlog also `N new` for crew filings not yet opened and `N could not start` for tasks whose start failed, Earlier matches a `+` when the search may have been cut); the pressed one is `--accent-dim` with an `--accent` border, `--fg-1`.
   Board opens first.
-  Backlog and Done, last 7 days show the key of Show the backlog and Show done tasks after their count while it has one, as a text button's key is drawn (`Button.prompt.md`): quiet mono `--text-sm` at six tenths of the button's color; Board has no command, so no key.
-- **Waiting on you**, above every view but By tag and Your asks: its micro label and count, "Cards waiting for you" in `--text-sm` `--fg-3` at the right, and Show all N while more than three wait; then at most three one-line rows (as a list's rows), or "Nothing waits on you".
+  Backlog, Done, last 7 days and Dropped, last 7 days show the key of the command that shows the same list after their count while it has one, as a text button's key is drawn (`Button.prompt.md`): quiet mono `--text-sm` at six tenths of the button's color; Board has no command, so no key.
+- **Waiting on you**, above every view but By tag and Your asks: its micro label and count, and Show all N at the right while more than three wait; then at most three one-line rows (as a list's rows), or "Nothing waits on you".
   Show all N opens its own list, where these rows are not drawn again.
 - **Board**: three columns, Backlog, Queued and Working, Backlog led by the tasks that could not start, `--space-3` apart with no rule between them, since each tile has its own edge: a micro label and mono count, then a page of five tiles `--space-2` apart, or one quiet line: "Nothing in the backlog", "Nothing queued", "Nothing working".
   Over a hairline at a column's foot, once it has a second page: its range ("6–10 of 12") in mono `--text-xs` `--fg-3` and Previous and Next.
@@ -54,14 +56,15 @@ The surface is the card stack's own, as tall as a card may be, under the panel c
 - **A list** - Backlog, Done, last 7 days, Waiting on you, Dropped, last 7 days (with "Read-only"), Earlier matches: its micro label and count with Previous and Next at the right, a page of twenty one-line rows, then over a hairline its range ("21–40 of 300") and Previous and Next again; the rows scroll between head and foot while the list has the room.
   Earlier matches may carry one `--text-sm` `--fg-3` line under its head: looking for earlier tasks, that the search stops at its newest matches and narrower words help, or that earlier results are unavailable right now.
 - Previous, Next and Show all are small quiet buttons, `--text-sm` `--fg-2` with a `--line-1` border and `--radius-m`, `--bg-3` on hover; at a lane's end Previous or Next stays, at half opacity, so focus stays on it.
-- **Foot**, over a hairline: Dropped N at the left (a quiet text button, `--fg-1` while its list is shown, Show dropped tasks' key after it while it has one), the Drop task tray beside it only while a tile is in the air, and the key hint at the right, "Arrows move `Enter` opens `Space` menu" ("Arrows move `Enter` opens" on Your asks, which has no menus), in `--text-sm` `--fg-3`.
-- **Live line**, under the foot: what the last move did or why it was refused, `--text-sm` `--fg-2`, `--warn` for a refusal (`role="status"`, read once); no height while empty.
+- **The Drop task tray**, under the body over a hairline, only while a tile is in the air; it moves no tile.
+- **Live line**, under the body and the tray: what the last move did or why it was refused, `--text-sm` `--fg-2`, `--warn` for a refusal (`role="status"`, read once); no height while empty.
 
 ## A tile
 
 A tile is `--bg-1` with a `--line-1` border, `--radius-m`, `--space-2` by `--space-3` of padding, `--bg-3` on hover:
 
-1. The shared status mark, the priority mark on urgent, high or low open and active work (`TaskPriorityMark`, its own place, so a dim word never hides it), and the key in mono `--fg-2`, then one dim word after the gap: blocked, held, first mate, found on KEY, or part of KEY (a child standing alone in another column than its parent); and, while All projects shows and the tile is at least 200px wide, the project's name in mono `--fg-3` at the right edge.
+1. The shared status mark, the priority mark on urgent, high or low open and active work (`TaskPriorityMark`, its own place, so a dim word never hides it), and the key in mono `--fg-2`, then one dim word after the gap: blocked, held, first mate, found on KEY, or part of KEY (a child standing alone in another column than its parent).
+   No project name: the key's prefix says the project, and the tile's accessible label and summary name it whole.
 2. The title in `--text-base` `--fg-1`, two lines at most.
 3. What the lane's name does not already say, in `--text-sm`, or no line at all: each fact shows once.
    The status word shows only where it differs from the lane's own (Idle under Working, Starting under Queued), never Queued under Queued or Done under Done · 7d, and a backlog tile that only waits for Start, as all of Backlog does, has no status line.

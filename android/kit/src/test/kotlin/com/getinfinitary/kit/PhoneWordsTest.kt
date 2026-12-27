@@ -57,13 +57,13 @@ class PhoneWordsTest {
         val waits = (json(listOf(
             mapOf("line" to "$german · Beginn der Wartezeit nicht erfasst", "said" to premium),
             mapOf("line" to "$german · seit 29. Nov., 10:00", "since" to 1_795_975_200_000, "said" to premium),
-            mapOf("line" to "Waiting for a computer to start it · start of wait not recorded"),
+            mapOf("line" to "Waiting for a computer to start it\u2003start of wait not recorded"),
         )) as JsonArray).map(PhoneTask.QueueWait::read)
         val english = "Waiting: openrouter/meter-1, the model named for this task, is now at On demand, and an on demand model was not asked for. Existing work stays where it started."
-        assertEquals("$english · start of wait not recorded", waits[0].line)
-        assertTrue(waits[1].line, waits[1].line.startsWith("$english · since "))
+        assertEquals("$english\u2003start of wait not recorded", waits[0].line)
+        assertTrue(waits[1].line, waits[1].line.startsWith("$english\u2003since "))
         assertEquals(1_795_975_200_000.0, waits[1].since!!, 0.0)
-        assertEquals("Waiting for a computer to start it · start of wait not recorded", waits[2].line)
+        assertEquals("Waiting for a computer to start it\u2003start of wait not recorded", waits[2].line)
     }
 
     /** A start wait that began today keeps its date, as the desktop's line does, so the phone and the desktop read alike. */

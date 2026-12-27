@@ -221,7 +221,7 @@
   "knowledgePanelInstruction": "تعليمة",
   "knowledgePanelItsSources": "مصادرها",
   "knowledgePanelKeptSources": "المصادر المحفوظة",
-  "knowledgePanelKeyHint": "الأسهم: تحديد · Shift + الأسهم: تدوير · Enter: فحص · Home: إعادة ضبط",
+  "knowledgePanelKeyHint": "الأسهم: تحديد، Shift + الأسهم: تدوير، Enter: فحص، Home: إعادة ضبط",
   "knowledgePanelMethod": "الطريقة",
   "knowledgePanelMoreFindings": {
     "plural": "count",
@@ -276,7 +276,7 @@
   "knowledgePanelOriginQuote": "مقتبس من {citation}",
   "knowledgePanelOriginReport": "تقرير {key}",
   "knowledgePanelOriginYourWords": "كلماتك",
-  "knowledgePanelPointerHint": "السحب يسارًا أو يمينًا: تدوير · التمرير أثناء التركيز: تكبير",
+  "knowledgePanelPointerHint": "السحب يسارًا أو يمينًا: تدوير، التمرير أثناء التركيز: تكبير",
   "knowledgePanelPrevious": "السابق",
   "knowledgePanelPrivateCollection": "خاص",
   "knowledgePanelProject": "المشروع",

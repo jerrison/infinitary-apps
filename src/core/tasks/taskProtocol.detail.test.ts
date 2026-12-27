@@ -1192,7 +1192,7 @@ describe("the task protocol (task-system P3)", () => {
       ["Captain: build it", null],
       ["Started", "NIA-1"],
       ["First mate\u2003remembered: squash merges", null],
-      ["Reported: Built.", "NIA-1"],
+      ["Built.", "NIA-1"],
     ]);
     expect(feed.map((line) => line.kind)).toEqual(["you", "info", "info", "info"]);
     // A task line names the timeline event it was authored from; a task-less
@@ -1201,7 +1201,7 @@ describe("the task protocol (task-system P3)", () => {
     // The limit cuts the oldest, whichever table they came from.
     expect(recentFeed(tasks, activity, 2).map((line) => line.text)).toEqual([
       "First mate\u2003remembered: squash merges",
-      "Reported: Built.",
+      "Built.",
     ]);
   });
 
