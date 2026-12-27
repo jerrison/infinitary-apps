@@ -173,7 +173,7 @@
   "shellSectionNth": "{kind}, {of}개 중 {nth}번째",
   "shellSectionQuestion": "질문",
   "shellSectionSearchGroup": "섹션",
-  "shellSectionSearchHint": "화살표 키로 고르기 · Enter로 이동 · Escape로 돌아가기",
+  "shellSectionSearchHint": "화살표 키로 고르기\u2003Enter로 이동\u2003Escape로 돌아가기",
   "shellSectionSearchLabel": "이 카드의 섹션 검색",
   "shellSettingSearchGroup": "설정",
   "shellSettingSearchHint": "화살표 키로 고르기\u2003Enter로 열기\u2003Escape로 돌아가기",

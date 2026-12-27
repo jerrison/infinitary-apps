@@ -177,7 +177,7 @@
   "shellSectionNth": "{kind}, {nth} von {of}",
   "shellSectionQuestion": "Frage",
   "shellSectionSearchGroup": "Abschnitte",
-  "shellSectionSearchHint": "Pfeiltasten wählen · Enter springt hin · Esc geht zurück",
+  "shellSectionSearchHint": "Pfeiltasten wählen\u2003Enter springt hin\u2003Esc geht zurück",
   "shellSectionSearchLabel": "Abschnitte dieser Karte suchen",
   "shellSettingSearchGroup": "Einstellungen",
   "shellSettingSearchHint": "Pfeiltasten wählen\u2003Enter öffnet\u2003Esc geht zurück",

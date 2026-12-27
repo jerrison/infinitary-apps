@@ -185,7 +185,7 @@
   "shellSectionNth": "{kind}, {nth} z {of}",
   "shellSectionQuestion": "Otázka",
   "shellSectionSearchGroup": "Oddíly",
-  "shellSectionSearchHint": "Šipky vybírají · Enter tam přejde · Escape vrátí zpět",
+  "shellSectionSearchHint": "Šipky vybírají\u2003Enter tam přejde\u2003Escape vrátí zpět",
   "shellSectionSearchLabel": "Hledat v oddílech této karty",
   "shellSettingSearchGroup": "Nastavení",
   "shellSettingSearchHint": "Šipky vybírají\u2003Enter otevře\u2003Escape vrátí zpět",

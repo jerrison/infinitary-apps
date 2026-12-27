@@ -193,7 +193,7 @@
   "shellSectionNth": "{kind}، {nth} من {of}",
   "shellSectionQuestion": "سؤال",
   "shellSectionSearchGroup": "الأقسام",
-  "shellSectionSearchHint": "مفاتيح الأسهم للاختيار · Enter للانتقال · Escape للرجوع",
+  "shellSectionSearchHint": "مفاتيح الأسهم للاختيار\u2003Enter للانتقال\u2003Escape للرجوع",
   "shellSectionSearchLabel": "البحث في أقسام هذه البطاقة",
   "shellSettingSearchGroup": "الإعدادات",
   "shellSettingSearchHint": "مفاتيح الأسهم للاختيار\u2003Enter للفتح\u2003Escape للرجوع",

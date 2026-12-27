@@ -181,7 +181,7 @@
   "shellSectionNth": "{kind}, {nth} de {of}",
   "shellSectionQuestion": "Pergunta",
   "shellSectionSearchGroup": "Seções",
-  "shellSectionSearchHint": "Setas escolhem · Enter vai até lá · Esc volta",
+  "shellSectionSearchHint": "Setas escolhem\u2003Enter vai até lá\u2003Esc volta",
   "shellSectionSearchLabel": "Buscar as seções deste cartão",
   "shellSettingSearchGroup": "Ajustes",
   "shellSettingSearchHint": "Setas escolhem\u2003Enter abre\u2003Esc volta",

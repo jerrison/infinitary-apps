@@ -173,7 +173,7 @@
   "shellSectionNth": "{kind}, {nth} trên {of}",
   "shellSectionQuestion": "Câu hỏi",
   "shellSectionSearchGroup": "Các phần",
-  "shellSectionSearchHint": "Phím mũi tên để chọn · Enter để đi tới · Escape để quay lại",
+  "shellSectionSearchHint": "Phím mũi tên để chọn\u2003Enter để đi tới\u2003Escape để quay lại",
   "shellSectionSearchLabel": "Tìm các phần của thẻ này",
   "shellSettingSearchGroup": "Cài đặt",
   "shellSettingSearchHint": "Phím mũi tên chọn\u2003Enter mở\u2003Escape quay lại",

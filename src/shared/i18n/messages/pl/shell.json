@@ -185,7 +185,7 @@
   "shellSectionNth": "{kind}, {nth} z {of}",
   "shellSectionQuestion": "Pytanie",
   "shellSectionSearchGroup": "Sekcje",
-  "shellSectionSearchHint": "Strzałki wybierają · Enter przechodzi · Escape cofa",
+  "shellSectionSearchHint": "Strzałki wybierają\u2003Enter przechodzi\u2003Escape cofa",
   "shellSectionSearchLabel": "Szukaj w sekcjach tej karty",
   "shellSettingSearchGroup": "Ustawienia",
   "shellSettingSearchHint": "Strzałki wybierają\u2003Enter otwiera\u2003Escape cofa",

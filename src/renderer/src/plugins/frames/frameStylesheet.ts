@@ -322,7 +322,7 @@ export const FRAME_BASE_STYLE = `
   [data-inf-copy-button]::before { content: attr(data-inf-word); }
   [data-inf-copy-button][data-inf-copied] { color: var(--ok); }
   /* Something new (card pictures, contract v4.69): a figure marked
-     data-inf-new carries a mono New tag over its first corner, so a picture
+     data-inf-new carries a New tag over its first corner, so a picture
      with no before reads as new, never as an omission. */
   [data-inf-new] { position: relative; }
   [data-inf-new]::before {

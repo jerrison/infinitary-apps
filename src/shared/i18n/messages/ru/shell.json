@@ -185,7 +185,7 @@
   "shellSectionNth": "{kind}, {nth} из {of}",
   "shellSectionQuestion": "Вопрос",
   "shellSectionSearchGroup": "Разделы",
-  "shellSectionSearchHint": "Стрелки — выбор · Enter — перейти · Escape — назад",
+  "shellSectionSearchHint": "Стрелки — выбор\u2003Enter — перейти\u2003Escape — назад",
   "shellSectionSearchLabel": "Поиск разделов этой карточки",
   "shellSettingSearchGroup": "Настройки",
   "shellSettingSearchHint": "Стрелки — выбор\u2003Enter — открыть\u2003Escape — назад",

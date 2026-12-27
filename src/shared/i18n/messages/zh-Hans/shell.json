@@ -173,7 +173,7 @@
   "shellSectionNth": "{kind}，第 {nth} 个，共 {of} 个",
   "shellSectionQuestion": "问题",
   "shellSectionSearchGroup": "各部分",
-  "shellSectionSearchHint": "方向键选择 · Enter 前往 · Escape 返回",
+  "shellSectionSearchHint": "方向键选择\u2003Enter 前往\u2003Escape 返回",
   "shellSectionSearchLabel": "搜索此卡片的各部分",
   "shellSettingSearchGroup": "设置",
   "shellSettingSearchHint": "方向键选择\u2003Enter 打开\u2003Escape 返回",

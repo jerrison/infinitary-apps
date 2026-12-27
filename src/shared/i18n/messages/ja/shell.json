@@ -173,7 +173,7 @@
   "shellSectionNth": "{kind}、{of} 件中 {nth} 件目",
   "shellSectionQuestion": "質問",
   "shellSectionSearchGroup": "セクション",
-  "shellSectionSearchHint": "矢印キーで選択 · Enter で移動 · Escape で戻る",
+  "shellSectionSearchHint": "矢印キーで選択\u2003Enter で移動\u2003Escape で戻る",
   "shellSectionSearchLabel": "このカードのセクションを検索",
   "shellSettingSearchGroup": "設定",
   "shellSettingSearchHint": "矢印キーで選択\u2003Enter で開く\u2003Escape で戻る",

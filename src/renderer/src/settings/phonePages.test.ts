@@ -843,7 +843,7 @@ describe("the phone's Runbooks page for a runbook added from Community", () => {
   it("names where it came from, says a newer version is listed and offers Update and Remove", () => {
     const marked = row({ update: "1.1.0" });
     expect(marked?.from).toBe(
-      "By ana-r · https://github.com/ana-r/desk/standup-notes · version 1.0.0",
+      "By ana-r\u2003https://github.com/ana-r/desk/standup-notes\u2003version 1.0.0",
     );
     expect(marked?.notes).toEqual(["Version 1.1.0 is in Community."]);
     expect(marked?.presses?.map((press) => [press.kind, press.label])).toEqual([

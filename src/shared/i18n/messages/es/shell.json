@@ -181,7 +181,7 @@
   "shellSectionNth": "{kind}, {nth} de {of}",
   "shellSectionQuestion": "Pregunta",
   "shellSectionSearchGroup": "Secciones",
-  "shellSectionSearchHint": "Las flechas eligen · Enter va allí · Escape vuelve",
+  "shellSectionSearchHint": "Las flechas eligen\u2003Enter va allí\u2003Escape vuelve",
   "shellSectionSearchLabel": "Buscar las secciones de esta tarjeta",
   "shellSettingSearchGroup": "Configuración",
   "shellSettingSearchHint": "Las flechas eligen\u2003Enter abre\u2003Escape vuelve",
