@@ -266,7 +266,17 @@ The strip is at most two parts: the status line, and under it what needs the cap
   A state keeps its detail for rest: the checks' counts, how long they took, when they started and when they were last read (`3 skipped · 1 passed in 7m · started 9:01 PM · read 9:13 PM`, `docs/forge.md` "The checks cell's time"); a review's version, risk and risk note; a batch check's own words while nothing is wrong; the captain's words behind an override and how long they stand; the plain words a section's runbook draws for rest.
   Words on rest ride the state's `title` for the pointer.
   For the keyboard a state with such words is a Tab stop, by itself or through the link its words hold, and while it holds focus the same words show on a line under the states (`data-rest`), which never moves the reference.
-  At the line's far end stands the reference, in quiet mono: the project (or "Default workspace"), the PR number as a link for the change the card offers (its completion offer or merge review, else the task's current change), the lines the offered change adds and deletes (`+128 −42`, with `+128 added · −42 deleted` on rest, INF-820; omitted for a card whose target is not the task's current change so it never shows another change's counts), and the task's effective care only when it is not Default (`Quick care`, `Careful care`, including a per-task ask).
+  At the line's far end stands the quiet reference:
+  the project (or "Default workspace"),
+  the PR number as a link for the change the card offers (its completion offer or merge review,
+  else the task's current change),
+  the lines the offered change adds and deletes (`+128 −42`,
+  with `+128 added · −42 deleted` on rest,
+  INF-820;
+  omitted for a card whose target is not the task's current change so it never shows another change's counts),
+  and the task's effective care only when it is not Default (`Quick care`,
+  `Careful care`,
+  including a per-task ask).
   On a card about someone else's pull request,
   its author's own Infinitary Careful record fills the Review state the crew's own review leaves empty,
   as Review passed with Careful rigor when it covers the version on offer and as passed at an earlier version when it does not,

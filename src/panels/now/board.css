@@ -137,8 +137,8 @@
   white-space: nowrap;
 }
 
-/* The views: Board, Backlog, Done, last 7 days, Earlier matches while Find has
-   words, and Dropped, last 7 days, each with its whole count; the pressed one is the view shown. */
+/* The views: Board, Backlog, Done, 7d, Earlier matches while Find has
+   words, and Dropped, 7d, each with its whole count; the pressed one is the view shown. */
 .fm-board-views {
   display: flex;
   align-items: center;

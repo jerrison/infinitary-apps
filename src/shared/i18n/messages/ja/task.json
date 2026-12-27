@@ -108,7 +108,7 @@
   "taskFilesOpenPicture": "画像を開く: {alt}",
   "taskFilesPlayRecording": "録画を再生: {caption}",
   "taskGroupBacklog": "バックログ",
-  "taskGroupLanded": "完了、過去7日間",
+  "taskGroupLanded": "完了、7日",
   "taskGroupPutOffByYou": "あなたが後回し",
   "taskGroupQueued": "待機中",
   "taskGroupWaiting": "あなた待ち",

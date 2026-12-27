@@ -497,11 +497,7 @@ private fun TaskRow(
                         Text(trailing.reach, style = PhoneFonts.caption, color = if (trailing.connecting) palette.muted else palette.warning, maxLines = 1)
                     }
                 }
-                wait?.let { Text(it, style = PhoneFonts.mono.ownDirectionFromLeading(), color = palette.secondary) }
-                match?.let {
-                    Text("${it.place} · ${PhoneWords.apart(it.snippet)}", style = PhoneFonts.caption, color = palette.muted,
-                        maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("task-match-${task.id}"))
-                }
+                wait?.let { Text(it, style = PhoneFonts.caption.ownDirectionFromLeading(), color = palette.secondary) }
             }
             // One press starts the task with no ask, as on the Mac; a start it cannot make says why in the row's moves.
             controls.start?.takeIf { it.reason == null }?.let { rowStart ->

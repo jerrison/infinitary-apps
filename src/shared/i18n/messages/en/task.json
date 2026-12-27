@@ -123,7 +123,7 @@
   "taskFilesOpenPicture": "Open picture: {alt}",
   "taskFilesPlayRecording": "Play recording: {caption}",
   "taskGroupBacklog": "Backlog",
-  "taskGroupLanded": "Done, last 7 days",
+  "taskGroupLanded": "Done, 7d",
   "taskGroupPutOffByYou": "Put off by you",
   "taskGroupQueued": "Queued",
   "taskGroupWaiting": "Waiting on you",

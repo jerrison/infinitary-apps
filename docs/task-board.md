@@ -57,8 +57,8 @@ It reads the whole board, the week's closed rows included, so while it shows the
 Each ordinary task appears once, under its own shared group (`nowGroupOf`, `src/shared/nowPanel.ts`), named with the panel's words, in one of its lanes:
 
 - Waiting on you, with "Decisions, not another stage" beside its label.
-- Backlog, Queued, Working and Done, last 7 days; Backlog also counts crew filings the captain has not opened (`N new`) and tasks that could not start (`N could not start`).
-- Dropped, last 7 days: work dropped in the board's seven days, read-only.
+- Backlog, Queued, Working and Done, 7d; Backlog also counts crew filings the captain has not opened (`N new`) and tasks that could not start (`N could not start`).
+- Dropped, 7d: work dropped in the board's seven days, read-only.
 
 Work closed before the seven days is still on the board as the parent of open or recently closed work, such as a plan whose parts are still open, for a put-aside card, or for the Tasks panel's Pinned.
 It is never in Done,
@@ -114,22 +114,22 @@ The views lead the board's row as buttons:
 Board,
 Backlog with its count (and `N new`,
 then `N could not start`),
-Done, last 7 days with its count,
+Done, 7d with its count,
 Your asks with its count,
 By tag while one project's tags apply,
 Earlier matches with its count only while Find has words,
-and Dropped · 7d with its count last.
+and Dropped, 7d with its count last.
 The pressed one is the view shown; Board opens first.
 Every view but By tag and Your asks draws Waiting on you above it, at most three of its tasks as one-line rows, and Show all N when there are more, which opens Waiting on you as a list of its own.
 
 - **Board**: the work not yet done in three columns, Backlog, Queued and Working, five tiles a page.
   Each column shows its range ("6–10 of 12") and Previous and Next in its foot once it has a second page; the Backlog view opens the whole backlog as a list.
-  Done, last 7 days is not a column: its view button, with its count, opens it.
+  Done, 7d is not a column: its view button, with its count, opens it.
   Five is a page, never a limit on how much work runs.
 - **Backlog**,
-  **Done, last 7 days**,
+  **Done, 7d**,
   Waiting on you's own list,
-  **Dropped, last 7 days** and **Earlier matches**:
+  **Dropped, 7d** and **Earlier matches**:
   one lane as a list,
   twenty one-line rows a page - the key,
   the title and the status - with Previous and Next above the rows and the range with Previous and Next below them,
@@ -137,7 +137,7 @@ Every view but By tag and Your asks draws Waiting on you above it, at most three
   A child whose parent is on another page stands alone there as part of it, so paging never hides or repeats a task.
   At either end of a lane, Previous or Next stays, dim, so focus stays on it.
 - **Your asks**: each of your messages that started work, newest first, ten a page, with Previous and Next above and the range below ("Your asks" below).
-- **By tag**: a table, "Tasks by tag", of each of the project's tags, then No tag, against Waiting on you, Backlog, Queued, Working and Done, last 7 days (`boardTagRowsOf`).
+- **By tag**: a table, "Tasks by tag", of each of the project's tags, then No tag, against Waiting on you, Backlog, Queued, Working and Done, 7d (`boardTagRowsOf`).
   Its counts are whole, never paged: a task with two tags counts in both rows, and the project chip and Find narrow them.
   Its rows are one Tab stop: ↑ and ↓ move, Home and End go to the ends, and Enter or a click opens the Board view with that tag pressed.
   Opening By tag lets go of the board's tag, and the tag row steps aside while the table shows.
@@ -216,7 +216,7 @@ The phones' Tasks tab draws the same view from the same read (`docs/ios.md`, "Yo
 
 Find narrows every lane by a task's key or title.
 While it has words, it also asks the app for done work from before the board's seven days (`tasks.search`, the panel read), and Earlier matches lists what came back: work only, done only, in the chosen project, matching the key or title, each task once and never one the board already lists, newest first.
-These never count toward Done, last 7 days.
+These never count toward Done, 7d.
 The search answers at most 50; an answer that long may have been cut before the board narrowed it, so the count carries a plus ("12+") and the list asks for narrower words: these are partial results, never a total.
 With no answer in five seconds the list says earlier results are unavailable, never that nothing matches.
 Blank Find asks for nothing earlier, and Earlier matches goes away.
@@ -282,7 +282,7 @@ A move counts only from the captain's own click or key in the board's page, and 
   Queued work that waits for a computer with room is the first exception ("Start now on a task that waits for room").
   Started work in the backlog is the second: Start asks once and picks it up again.
 - Waiting on you is never a target: only a reachable ready decision puts a task there.
-- Done, last 7 days is not a column on the Board, so it takes no drop.
+- Done, 7d is not a column on the Board, so it takes no drop.
   Show the card, on a waiting tile's menu, brings the task's waiting card forward, its merge card included; the card's own button merges, the board never does.
 - The Drop task tray,
   under the body only while a tile is in the air,
@@ -474,7 +474,7 @@ When a live change takes the focused tile away - another surface moved its task,
   the board's controls naming the keys its commands are given,
   changed and removed in Keyboard settings,
   `tests/e2e/key-reminder.spec.ts`,
-  a mouse click on Backlog and Done, last 7 days naming their keys at the bottom of the window,
+  a mouse click on Backlog and Done, 7d naming their keys at the bottom of the window,
   and `tests/e2e/tasks-from-elsewhere.spec.ts`,
   the same folder added from elsewhere under another id running the board's journey by keys,
   drag and menu.

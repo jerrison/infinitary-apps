@@ -2,7 +2,7 @@ A project can hold several repositories, and each task still works in exactly on
 Settings → Projects lists projects one line each, and every project, of one repository or several, opens the same page (`ProjectPage.prompt.md`).
 
 **The project's line.**
-A project of several names itself in the UI font, then, in quiet mono words, its task key and how many repositories it holds: "Harbor Ledger  HBL 2 repositories", with a chevron pointing right.
+A project of several names itself, then, quietly, its task key in mono and how many repositories it holds in the reading font: "Harbor Ledger  HBL 2 repositories", with a chevron pointing right.
 
 **On its page.**
 The Whole project tab holds the project's Name: an Input and a small secondary Save, with an info mark saying "Your project keeps its key HBL and its history.

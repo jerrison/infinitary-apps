@@ -35,7 +35,7 @@ import {
  * It is a focused board: Waiting on you above whichever view is open, the
  * Board view's three columns of work not yet done, Backlog, Queued and
  * Working, and the paged lists the rest of the work is browsed in - Backlog,
- * Done, last 7 days, Waiting on you, Dropped, last 7 days, and the earlier matches Find
+ * Done, 7d, Waiting on you, Dropped, 7d, and the earlier matches Find
  * reaches. Nothing draws more than a page at once.
  */
 
@@ -65,7 +65,7 @@ export function laneName(lane: BoardLane): string {
   return label.charAt(0).toUpperCase() + label.slice(1);
 }
 
-/** The Board view's columns, left to right: the work not yet done. Done, last 7 days is a list. */
+/** The Board view's columns, left to right: the work not yet done. Done, 7d is a list. */
 export const BOARD_FOCUS_COLUMNS = ["backlog", "queued", "working"] as const;
 
 /**
@@ -139,7 +139,7 @@ export type BoardFilter = { query: string; projectId: string | null; tag?: TagFi
 /**
  * Where a task's tile is, or null when the board leaves it out: pinned work
  * closed before the week lists in Tasks' Pinned alone (INF-3127), and other
- * work closed before the week is never in Done, last 7 days or Dropped, last 7 days
+ * work closed before the week is never in Done, 7d or Dropped, 7d
  * (`closedPastWeek`), such as a plan the board holds as the parent of open
  * parts, which still name it. `at` is when the board was read.
  */

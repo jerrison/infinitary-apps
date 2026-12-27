@@ -178,7 +178,7 @@ The status line holds one state per fact the task has - Checks, each requested r
 The states are sorted failing, warning, running or waiting, passed, so what needs the captain reads first; a failing or warning state is `--fg-1` at medium weight, and the rest are `--fg-2`.
 A state says one word in the open (`passed`, `failed`, `running for 15m`, `findings`), with how long ago finished checks finished in `--fg-3` (`5m ago`); words that say the whole state stand without a label (`No checks`).
 Check counts, how long the checks took, when they started and were read, a review's version and risk, and the batch's words while nothing is wrong wait for rest: the pointer's rest shows them, and a state with such words is a Tab stop that draws the focus ring and shows the same words on a `--text-xs` `--fg-3` line under the states while it holds focus.
-At the line's far end, or right after the states beside the buttons, stands the reference in quiet mono (`--font-mono`, `--text-xs`, `--fg-3`): the project, the pull request link, the change's lines as `+316 −13`, and the rigor level only when it is not Default (`Careful care`).
+At the line's far end, or right after the states beside the buttons, stands the quiet reference (`--text-xs`, `--fg-3`): the project in the reading font, the pull request link and the change's lines as `+316 −13` in mono, and the rigor level only when it is not Default (`Careful care`).
 The reference wraps under the states as a whole when the card is narrow.
 The foot names no model and no computer: the card's top line shows both.
 What needs the captain stands under the status line in body color, and only under a state that is not passing.

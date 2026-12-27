@@ -278,7 +278,7 @@ The Tasks tab follows the desktop’s five groups: Waiting on you, Working, Queu
 Each group header is a micro label with its count, as on the Mac.
 The first three groups start expanded; Backlog and Done start collapsed, with their counts and disclosure chevrons.
 A row starts with its status mark, mono key, title, then the project in mono; dividers start past the mark, and active parent trees stay together.
-An unstarted task adds the home’s quiet mono wait line below its title, wrapping in full, and its record carries the same line.
+An unstarted task adds the home’s quiet wait line in `PhoneFont.caption` below its title, wrapping in full, and its record carries the same line.
 The search waits above the list until it is pulled down from the top; Shift-Command-F opens it, and VoiceOver always shows it.
 While the only project with tags that is not archived has them, the Mac's tag row sits under the field (NowPanel, "Tags"): a horizontal scroller of capsule chips in `PhoneFont.mono`, `secondary` words on a `line` hairline, each 44 points tall to press, All tags first, each tag with its open-task count in `muted`, then No tag.
 The pressed chip turns its words to `text` on the `raised` fill and reads as selected; it narrows the list as words do and keeps the search shown.

@@ -244,9 +244,9 @@ The app's own Tasks panel is an ordinary panel folder (`docs/ui-plugins.md`, "Th
 | `panel:now/board`, Open task board | puts the task board up at the front with focus on its tiles' stop (`docs/task-board.md`); the header's Open task board does the same without moving focus | ⌘B (kanban and columns find it too) |
 | `panel:now/board-find`, Find on task board | the board, with the caret in its Find | none: chosen by name |
 | `panel:now/board-backlog`, Show the backlog | the board, its Backlog list shown with focus on its rows | none: chosen by name |
-| `panel:now/board-done`, Show done tasks | the board, its Done, last 7 days list shown with focus on its rows | none: chosen by name |
+| `panel:now/board-done`, Show done tasks | the board, its Done, 7d list shown with focus on its rows | none: chosen by name |
 | `panel:now/board-asks`, Show your asks | the board, its Your asks view shown with focus on its first line | none: chosen by name (messages, requests and asked find it too) |
-| `panel:now/board-dropped`, Show dropped tasks | the board, its Dropped, last 7 days list shown with focus on its rows | none: chosen by name |
+| `panel:now/board-dropped`, Show dropped tasks | the board, its Dropped, 7d list shown with focus on its rows | none: chosen by name |
 | `panel:now/board-move`, Move the selected task | the board, the selected tile's ⋯ menu open with focus on its first entry | none: chosen by name |
 | `panel:now/collapse-parts`, Collapse all parts | asks the panel to collapse every task with parts listed under it (`.claude/skills/infinitary-design/components/now/NowPanel.prompt.md`, "Parts"); focus on a hidden part goes to its task's row | none: chosen by name (fold, subtasks, children and hide find it too) |
 | `panel:now/expand-parts`, Expand all parts | asks the panel to expand every collapsed task | none: chosen by name (unfold, subtasks, children and show find it too) |
@@ -1214,8 +1214,7 @@ The empty reply field shows Go to the card's reply at its far end until it has f
 A panel's own page shows its commands' keys from `PanelProps.keys` the same ways:
 the task board's empty Find shows Find on task board's key at its far end until it has focus or words,
 its Backlog,
-Done,
-last 7 days and Dropped show Show the backlog's,
+Done, 7d and Dropped show Show the backlog's,
 Show done tasks' and Show dropped tasks' inside them after their counts,
 and a tile's ⋯ names Move the selected task's in its label (`RowMenu`'s `keys`).
 Each names the key in `aria-keyshortcuts` and hides the drawn key from the accessible name.
@@ -1245,7 +1244,7 @@ Only a pointer's click shows it: Enter or Space on a button, a command's own key
 Any key or another press takes it away at once, and a click on another control with a key shows that one instead.
 It gives way to the line that says the disk did not confirm a change (`docs/composer.md`, "Recall and a failed send"), which the same click can bring to the same place.
 It takes no pointer and no focus, nothing moves for it, and a screen reader skips it, since the control already names its key.
-It shows on home and in Settings alike, and for a control inside a panel's own page, such as the task board's Backlog, Done, last 7 days, Dropped and a tile's ⋯.
+It shows on home and in Settings alike, and for a control inside a panel's own page, such as the task board's Backlog, Done, 7d, Dropped and a tile's ⋯.
 The window does not hear a click inside a panel's frame, so each of the page's keys (`PanelProps.keys`) carries the same mark under the command's id in its manifest, and the page's runtime (`followKeyClicks`, `src/renderer/src/frameRealm/keyClicks.ts`) tells the window of a mouse click on a marked control by one panel action, `keys.clicked`.
 The window answers it only while that page's frame holds focus, as for any of its gestures, and names the command under the page's own panel (`panel:<panel>/<command>`), so a page shows only its own commands' keys; a crewmate's draft of a panel gets no answer.
 A press inside a panel's page takes a reminder away as one in the window does, through the press the page already tells the window.
@@ -1278,8 +1277,7 @@ and its rules are in `docs/live-voice/mute-key.md`.
   and Keyboard settings' switch,
   reached by Tab and switched by Space,
   turns every reminder off;
-  a mouse click on the task board's Backlog and Done,
-  last 7 days names the key the Tasks panel's command has,
+  a mouse click on the task board's Backlog and Done, 7d names the key the Tasks panel's command has,
   a press inside the board takes it away,
   and that command's key pressed once stops it.
   `tests/e2e/key-hints.spec.ts`:
@@ -1288,8 +1286,7 @@ and its rules are in `docs/live-voice/mute-key.md`.
   followed by Settings' Automation tab's label and `aria-keyshortcuts`;
   and the task board's Find,
   Backlog,
-  Done,
-  last 7 days,
+  Done, 7d,
   Dropped and a tile's ⋯ naming the keys the Tasks panel's commands have,
   Find's going while the caret is in it,
   and a changed and a removed key followed.

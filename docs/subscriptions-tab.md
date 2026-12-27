@@ -183,7 +183,7 @@ It offers All projects or Selected projects; while Selected, it adds a search by
 The projects already saved come first, and a chosen project stays chosen while the search hides it.
 Save sends only listed projects, so a project removed since the account named it drops out.
 Save is off until Selected names a project, and says so; Escape or Cancel closes it unsaved; an error the save met shows beside the buttons.
-A limited row shows a quiet mono tag, such as "2 projects", a Tab stop whose rest label names the projects (`docs/keyboard.md`, "Facts shown on rest").
+A limited row shows a quiet tag, such as "2 projects", a Tab stop whose rest label names the projects (`docs/keyboard.md`, "Facts shown on rest").
 A Custom API connection, here or on a computer, has a Use on button beside its actions that opens the same picker.
 This Mac saves it with `inf:accounts:use-on`; a computer that runs work saves its own with the `inf:sign-ins:use-on` order (`account-use-on`), and a computer whose Infinitary predates it shows the item dimmed with "update Infinitary there first".
 Add project appends the new project on the account’s own computer using `inf:sign-ins:allow-new-project`;

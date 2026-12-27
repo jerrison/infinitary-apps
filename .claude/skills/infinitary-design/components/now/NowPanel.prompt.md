@@ -1,8 +1,8 @@
 The now panel: what IS, as the `Now` panel of the right side rail (the activity feed on the left says what happened).
 When expanded, it has no waiting/working counts line: the host title row carries the panel's three header buttons, a dim search icon, the Group tasks list icon and the Open task board icon, beside the title and collapse button (`components/panel/Panel.prompt.md`, "Header buttons").
 Their accessible names and tooltips are "Search tasks", "Group tasks" and "Open task board".
-The list starts below that row with rows for "waiting on you", "working" and "queued", and two collapsed groups that show only their count until clicked: "backlog", "done, last 7 days".
-The order is nearest to happening first: waiting on you, working, queued, backlog, done, last 7 days.
+The list starts below that row with rows for "waiting on you", "working" and "queued", and two collapsed groups that show only their count until clicked: "backlog", "done, 7d".
+The order is nearest to happening first: waiting on you, working, queued, backlog, done, 7d.
 Queued is open work that starts by itself when nothing holds it (start policy when ready), a task that is starting until its crewmate begins, and a step only the captain can do whose card is still held on its waits, since that card comes up by itself once they clear; backlog is open work that waits for the captain's word (start policy on request).
 A blocker or a hold never moves a row between them: it is the row's one dim word and its status reason.
 The task board opened from the panel (`TaskBoard.prompt.md`) names its row and columns with the same five words.
@@ -16,7 +16,7 @@ A ready decision behind another card counts because its task can bring it forwar
 Count each task once.
 A waiting child separates into Waiting on you while its nonwaiting parent and siblings keep their existing working grouping; do not duplicate parent context or add row decoration.
 Working lists a working task's live tree beside it: its parent and the parent's other open parts.
-A finished part - a done review, plan or piece of work - stays under done, last 7 days, never in Working, and finished work does not hold a tree together.
+A finished part - a done review, plan or piece of work - stays under done, 7d, never in Working, and finished work does not hold a tree together.
 Working lists last the started tasks that rest: those only someone outside can move under a "waiting on others" sub-line, then the captain's own put-offs under "put off by you", each sub-line in `--text-xs`, `--fg-3`, a size under the group titles, above its first row.
 A resting row's one dim word names who holds it: "maintainers", the declared owner's own words, or "put off"; a tree rests only when every live row in it rests the same way, and resting rows leave the `N working` count; the board's Working column still counts every tile it shows.
 
@@ -27,7 +27,7 @@ The key's prefix says the project, and the row's summary names both.
 Only while the task's computer cannot take work does the row end with why, in dim mono: `out of reach` or `takes no new work` in `--warn`, `connecting` in `--fg-3` with no warn mark while its connection is being made, `updating` in `--fg-3` with no warn mark while Infinitary there is updated, and `catching up` in `--fg-3` with no warn mark while it is connected and the app is still catching up with the task, its time left to the status reason the row's summary shows (`../devices/RunsOn.prompt.md`).
 Those words name no computer; their track is `auto`, as wide as they are, so a long title gives way and never cuts them, at every panel width.
 Count from the full board, not the visible-task filter.
-Only an unstarted row in the Queued section adds one quiet mono line below its title: what it waits for and since when, or, for a set start time, only when it starts ("Starts Dec 29, 5:00 PM"), supplied by the home and shared with the first mate.
+Only an unstarted row in the Queued section adds one quiet line in the reading font below its title: what it waits for and since when, or, for a set start time, only when it starts ("Starts Dec 29, 5:00 PM"), supplied by the home and shared with the first mate.
 Backlog keeps its compact row without that extra line, since it normally waits for an explicit go; the task's record and first-mate reads retain the wait fact.
 The Queued line wraps without ellipsis, and carries no control or new status.
 The row keeps the full project name and where it runs in its accessible label; the preview shows them, and the row has no hover title.
@@ -71,7 +71,7 @@ In the app this is a Tier-2 frame template (`src/renderer/src/plugins/builtin/no
 ## Parts (INF-3823)
 
 The captain's words: "allow parent tasks that have children nodes in the tasks panel to be "collapsed". ideally, after collapsing, we can see the progress of the overall parent like how many steps are done, not losing visibility", with direction B, count and bar.
-A task with parts ends its row with how many are finished and how many there are, in dim mono on its first line, `3/7`, collapsed or expanded; it is the one place the panel shows a task's finished parts beside it, since finished parts list under done, last 7 days.
+A task with parts ends its row with how many are finished and how many there are, in dim mono on its first line, `3/7`, collapsed or expanded; it is the one place the panel shows a task's finished parts beside it, since finished parts list under done, 7d.
 The count reads every task filed under it, reviews and dropped ones included, a dropped one counted as finished, as the app counts a task's parts everywhere (the captain's answer "Every task filed under it, reviews and dropped ones included, as the app counts today").
 It counts its whole tree, the parts of its parts at every depth included (INF-13436, the captain's choice "Count and bar read the whole tree"), so work filed under a finished part, such as a plan's builds under the answered plan, still counts and shows; an older home that sends no tree counts the direct parts alone.
 A row with rows listed under it in its group adds the host panel expand chevron after the count, the same 14px stroke as a folding group's header, in `--fg-2`, pointing down while expanded and up while collapsed.
@@ -123,7 +123,7 @@ The choice is kept across restarts in the panel's own store.
 Where no tags apply (the tag row would not show), By tag stays listed, dim, with a line saying why, such as `SCR has no tags yet`, and Tasks lists by status; the choice stays as picked and comes back when tags apply.
 
 **By tag.**
-With By tag picked, the order is Pinned, one group per tag alphabetically, No tag, then Done, last 7 days; a tag no listed task carries has no group, and there is no Waiting on you group.
+With By tag picked, the order is Pinned, one group per tag alphabetically, No tag, then Done, 7d; a tag no listed task carries has no group, and there is no Waiting on you group.
 A tag group lists the tasks waiting on you, working, queued and in the backlog carrying it, by priority first, then in that order, oldest first (INF-11097's plan, the captain's words: "even in other grouping, we should use priority to rank within each group"), each as a flat row reading exactly as in its own group (no indentation, no parts count button), a waiting row's title in `--fg-1` as in Waiting on you; a task with two tags lists under both.
 An untagged task waiting on you, or a put-away card with no task, lists under No tag, and a pinned task stays in Pinned.
 The captain's words: "fold "waiting on you" into the tag groups as well. color of the segments in the preview line can already differentiate them".
@@ -132,12 +132,12 @@ Tag groups start folded, and each fold is kept in the panel's store; a folded gr
 A folded tag group shows a bar under its name, in the look of a collapsed task's parts bar (Parts, above): one segment per task in the group's order, priority first, waiting on you in `--accent`, working in `--warn`, queued and backlog as a `--line-2` outline.
 Under the bar it still lists its rows waiting on you, as a collapsed task never hides a part waiting on you, so no decision hides behind a fold; the count includes them.
 Resting on a segment and pressing it work as on a collapsed task's bar: the rest shows that task's summary level with the header, and a press opens that task; a press elsewhere on the header folds or opens the group.
-An open tag group shows all its rows instead of the bar; folded Backlog and Done, last 7 days get no bar.
+An open tag group shows all its rows instead of the bar; folded Backlog and Done, 7d get no bar.
 While a tag is pressed, grouping by tag shows only that tag's group, open.
 
 **By priority.**
 INF-11097's plan, the captain's ask: "support grouping by priority", with answer B, every unfinished task, urgent and high open.
-With By priority picked, the order is Pinned, urgent, high, normal, low, then Done, last 7 days; a level no listed task holds has no group, and there is no Waiting on you, Working, Queued or Backlog group.
+With By priority picked, the order is Pinned, urgent, high, normal, low, then Done, 7d; a level no listed task holds has no group, and there is no Waiting on you, Working, Queued or Backlog group.
 Each level lists every task waiting on you, working, queued or in the backlog at that priority, in that order, oldest first, each as a flat row reading exactly as in its own group, its priority mark included; a part lists in its own level, apart from its parent.
 A put-away card with no task lists under normal, as its number reads no level, and a pinned task stays in Pinned.
 A level's header is the panel's micro label after the level's priority mark (`TaskPriorityGlyph`, hidden from assistive technology, since the word names it); normal has no mark, as a normal row has none.
@@ -172,7 +172,7 @@ A pinned task lists there, whatever its state or age, done and dropped work incl
 Its parts, and theirs, move there with it (INF-3512, the captain's words: "when pinning a parent task, i think all child tasks should move with it into the pinned section (only at presentation layer, child tasks aren't really "pinned" in their data)"): each lists under it, indented as a part is in any group, by priority then age, and leaves its own group.
 A part that moved there is not pinned: its pin stays an outline, and pinning or unpinning the parent writes nothing to it, so unpinning the parent sends each part back to its own group.
 Only parts some group would list move; a dropped part lists nowhere, as before.
-A finished part stays in done, last 7 days unless it is pinned itself (the captain's words: "in the pinned section of the tasks panel, we should not show already completed children that aren't pinned themselves"), and its own open parts move up in its place.
+A finished part stays in done, 7d unless it is pinned itself (the captain's words: "in the pinned section of the tasks panel, we should not show already completed children that aren't pinned themselves"), and its own open parts move up in its place.
 A part pinned itself lists once, under its pinned parent, and at the top level of Pinned once its parent is unpinned.
 The top-level rows keep that order, each reading as every other row does: the mark, the key, the title, the one dim word and the trailing words.
 A pinned task that waits for a free crewmate keeps its dated wait line, and a pinned backlog task keeps its Start.
@@ -191,7 +191,7 @@ The first mate pins and unpins a task on the captain's words (`update_task` `pin
 Typing in the filter also searches work the panel does not list: closed work older than seven days, and dropped work of any age.
 Matches are by key, title and goal first, then by words in its reports, cards, card answers, the captain's messages and thread replies.
 Nothing earlier is listed until text is typed; clearing the field removes the group at once, and the normal groups (and their seven-day window) are unchanged.
-Matches appear as one more group labelled `earlier` after `done, last 7 days`, open (it exists only while text is typed), with the same row, status mark and accessible label as any row, newest closed first, at most 50.
+Matches appear as one more group labelled `earlier` after `done, 7d`, open (it exists only while text is typed), with the same row, status mark and accessible label as any row, newest closed first, at most 50.
 A row follows the same card-first rule as any row, including an answer or decision record the first mate owns.
 The project chips narrow earlier matches like any others; a query matching nothing shows no group.
 The panel stays read-only: this is a pointing gesture, never a write.

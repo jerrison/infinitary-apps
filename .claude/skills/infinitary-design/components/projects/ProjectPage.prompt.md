@@ -1,9 +1,8 @@
 Each project in Settings → Projects opens a page of its own, which replaces the list inside the Projects tab while it is open (the captain asked for it once the settings inline in an open row had grown too many to read and use).
 
 **The list.**
-The Projects list box holds one line per project, each a button the width of the box: the project's name, then, in quiet mono words, the same words a project's line has always said (only what is set differently from a new project, `docs/fleet.md` in the app), then a chevron pointing right at the line's end.
-A project of several names itself in the UI font, followed by its task key and how many repositories it holds: "Harbor Ledger  HBL 2 repositories".
-A project of one names itself in mono, as its repository is named.
+The Projects list box holds one line per project, each a button the width of the box: the project's name, then, in quiet words in the reading font, the same words a project's line has always said (only what is set differently from a new project, `docs/fleet.md` in the app), then a chevron pointing right at the line's end.
+Every project's name is in the reading font; one of several repositories is followed by its task key and how many repositories it holds: "Harbor Ledger  HBL 2 repositories".
 No line opens in place.
 Pressing a line, or Enter or Space on it, opens its page with focus on Back.
 One Add project button stays at the foot of the list box and opens the choices and the projects folder's line in place (`AddProject.prompt.md`, `ProjectsFolder.prompt.md`).
@@ -11,7 +10,7 @@ One Add project button stays at the foot of the list box and opens the choices a
 **The page, top to bottom.**
 The settings follow the project's name at once.
 1. Back: a small ghost Button with a chevron pointing left and the word "Projects", pulled into the gutter so its words line up with the page.
-2. The heading: the project's name at `--text-md`, weight 500, then in quiet mono words its task key and its count of repositories, "HBL 2 repositories".
+2. The heading: the project's name at `--text-md`, weight 500, then, quiet at `--text-sm`, its task key in mono and its count of repositories in the reading font, "HBL 2 repositories".
    In a project of one, Add a repository, a small secondary Button, ends the heading's line.
 3. One framed panel, the list box's own `--bg-1`, hairline and `--radius-m`, holding the settings.
 
@@ -23,19 +22,19 @@ A project of one has them among its settings: Tags, Accounts and Integrations en
 A project of several has them in the last tab, Whole project: Name, which names the project alone and says each repository keeps its own name, then Tags, Accounts and Integrations.
 
 **Tags.**
-The project's tags, alphabetical: each row names the tag at `--text-sm`, weight 500, with how many tasks carry it in quiet mono words beside it, its description under it in `--fg-3`, and small ghost Edit and Remove at its end, their names saying which tag.
+The project's tags, alphabetical: each row names the tag at `--text-sm`, weight 500, with how many tasks carry it in quiet words beside it, its description under it in `--fg-3`, and small ghost Edit and Remove at its end, their names saying which tag.
 Add a tag, a small secondary Button, ends the rows.
 With no tags and no form open, the row is Tags with an info mark that says what a tag is for and that Suggest tags asks the first mate, who answers on a card; Suggest tags, a small secondary Button, leads Add a tag at its end, and while the main message is held one quiet `--text-xs` `--fg-3` line says why.
 Edit and Add a tag open a form in the row's place: the name, then which tasks qualify, each an Input, then a small secondary Save and a ghost Cancel; Escape puts the row back without leaving the page.
 Remove turns its row into one question naming how many tasks lose the tag, with Cancel focused and a danger Remove, as `RemoveProject.prompt.md`'s question.
 Under Add a tag, once the project has a tag, a quiet `--text-xs` `--fg-3` line says whether Tag tasks automatically checks each new task against these tags and which model answers, or that it is off in Settings → Intelligence.
 While it is on, Check existing tasks follows at `--text-sm`, weight 500: a select of which tasks (open tasks; open tasks and those done in the last 7 days; every task), a small secondary Start, and under them a quiet line saying how many requests that choice makes, one per task, and who answers them; Start is disabled when every one of those tasks is already checked.
-While a check runs, the same place says in quiet mono words how many tasks it has checked of how many, with a small ghost Stop; while another project's check runs, it names that project instead of offering Start.
+While a check runs, the same place says in quiet words how many tasks it has checked of how many, with a small ghost Stop; while another project's check runs, it names that project instead of offering Start.
 After a tag is added or its description changed, the title names that tag and the check asks only it, with a ghost Not now beside Start that returns it to every tag.
 
 **The tabs of several repositories.**
-With several repositories, or while a second is being added, the panel's top edge is a strip of tabs, one per repository, drawn like the tabs on a task card: the repository's name in mono at `--text-sm`, `--fg-3`, and the chosen tab in `--fg-1` with a 2px `--accent` line under it, sitting on the strip's hairline.
-After the repositories comes Whole project, in the UI font, and after the tabs Add a repository, drawn the same way with a plus; it is pressed in while its form is open.
+With several repositories, or while a second is being added, the panel's top edge is a strip of tabs, one per repository, drawn like the tabs on a task card: the repository's name in the reading font at `--text-sm`, `--fg-3`, and the chosen tab in `--fg-1` with a 2px `--accent` line under it, sitting on the strip's hairline.
+After the repositories comes Whole project, and after the tabs Add a repository, drawn the same way with a plus; it is pressed in while its form is open.
 A project of one has no strip, since it has nothing to switch between.
 A strip too long for one line wraps onto a second, so no name is cut short.
 The strip stays at the top of the Settings view while the page scrolls, on a solid fill also where the boxes are see-through, so the chosen repository is named beside whichever setting is being changed.

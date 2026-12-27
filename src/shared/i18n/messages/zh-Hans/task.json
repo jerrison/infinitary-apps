@@ -108,7 +108,7 @@
   "taskFilesOpenPicture": "打开图片：{alt}",
   "taskFilesPlayRecording": "播放录屏：{caption}",
   "taskGroupBacklog": "待办",
-  "taskGroupLanded": "完成，最近 7 天",
+  "taskGroupLanded": "完成，7 天",
   "taskGroupPutOffByYou": "你已推迟",
   "taskGroupQueued": "排队中",
   "taskGroupWaiting": "等你处理",

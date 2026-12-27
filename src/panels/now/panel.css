@@ -209,7 +209,6 @@
   grid-column: 2 / -1;
   grid-row: 2;
   color: var(--fg-3);
-  font-family: var(--font-mono);
   font-size: var(--text-xs);
   line-height: var(--leading-body);
   overflow-wrap: anywhere;

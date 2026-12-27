@@ -98,8 +98,8 @@ import * as m from "../messages.generated";
  * the stack by its header's Open task board, its key and its commands, and
  * drawn in its own page like any panel's card. It is a focused board:
  * under the app's title row, one row of its own - the views (Board,
- * Backlog, Done, last 7 days, Your asks, Earlier matches while Find has words,
- * Dropped, last 7 days), the project chips and Find - then Waiting on you, at most three tiles
+ * Backlog, Done, 7d, Your asks, Earlier matches while Find has words,
+ * Dropped, 7d), the project chips and Find - then Waiting on you, at most three tiles
  * of it, above the view: the Board's three columns of work not yet done,
  * Backlog, Queued and Working, five tiles a page, or one lane as a list
  * of twenty rows a page. Your asks (../boardAsksView.tsx) takes Waiting on
@@ -1435,7 +1435,7 @@ export default function TaskBoardCard({
   };
 
   /**
-   * A view's button: Board, Backlog N, Done, last 7 days N, Earlier matches N,
+   * A view's button: Board, Backlog N, Done, 7d N, Earlier matches N,
    * with the key of the command that shows the same list after its count.
    */
   const viewTab = (target: BoardView, label: string, extra?: string) => {

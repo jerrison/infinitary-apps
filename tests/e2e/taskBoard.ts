@@ -59,7 +59,7 @@ export function boardTile(page: Page, key: string, panel = BOARD_PANEL): Locator
 
 /**
  * One of the board's views as its button: `board`, `backlog`, `landed`
- * (Done, last 7 days) or `earlier` (while Find has words); `aria-pressed` says
+ * (Done, 7d) or `earlier` (while Find has words); `aria-pressed` says
  * which is shown.
  */
 export function boardViewTab(page: Page, view: string, panel = BOARD_PANEL): Locator {
