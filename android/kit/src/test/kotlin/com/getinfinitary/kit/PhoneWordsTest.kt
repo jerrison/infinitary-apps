@@ -55,8 +55,8 @@ class PhoneWordsTest {
         val premium = mapOf("m" to "placePremiumModelWait", "a" to mapOf("model" to "openrouter/meter-1"))
         val german = "Wartet: openrouter/meter-1, das für diese Aufgabe genannte Modell, liegt jetzt in der Stufe „Auf Abruf“, und ein Modell auf Abruf wurde nicht angefragt. Bestehende Arbeit bleibt, wo sie begonnen hat."
         val waits = (json(listOf(
-            mapOf("line" to "$german · Beginn der Wartezeit nicht erfasst", "said" to premium),
-            mapOf("line" to "$german · seit 29. Nov., 10:00", "since" to 1_795_975_200_000, "said" to premium),
+            mapOf("line" to "$german\u2003Beginn der Wartezeit nicht erfasst", "said" to premium),
+            mapOf("line" to "$german\u2003seit 29. Nov., 10:00", "since" to 1_795_975_200_000, "said" to premium),
             mapOf("line" to "Waiting for a computer to start it\u2003start of wait not recorded"),
         )) as JsonArray).map(PhoneTask.QueueWait::read)
         val english = "Waiting: openrouter/meter-1, the model named for this task, is now at On demand, and an on demand model was not asked for. Existing work stays where it started."

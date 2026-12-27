@@ -33,7 +33,7 @@ describe("the board after a language change", () => {
       const [delta] = f.deltas();
       expect(f.tasks.boardSeq()).toBeGreaterThan(seq);
       const line = delta?.upserts.find((row) => row.id === "queued")?.queueWait?.line;
-      expect(line?.startsWith(`${m.placeUncomparedWait()} · seit `)).toBe(true);
+      expect(line?.startsWith(`${m.placeUncomparedWait()}\u2003seit `)).toBe(true);
       expect(line).toMatch(/ Jan\., /);
       expect(line).not.toContain(UNCOMPARED_WAIT.words);
       // The pushed rows equal a board built from nothing in German, and a

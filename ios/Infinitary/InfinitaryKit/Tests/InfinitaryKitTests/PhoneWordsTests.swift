@@ -45,16 +45,16 @@ struct PhoneWordsTests {
         let premium: [String: Any] = ["m": "placePremiumModelWait", "a": ["model": "openrouter/meter-1"]]
         let german = "Wartet: openrouter/meter-1, das für diese Aufgabe genannte Modell, liegt jetzt in der Stufe „Auf Abruf“, und ein Modell auf Abruf wurde nicht angefragt. Bestehende Arbeit bleibt, wo sie begonnen hat."
         let waits: [[String: Any]] = [
-            ["line": "\(german) · Beginn der Wartezeit nicht erfasst", "said": premium],
-            ["line": "\(german) · seit 29. Nov., 10:00", "since": 1_795_975_200_000, "said": premium],
-            ["line": "Waiting for a computer to start it · start of wait not recorded"],
+            ["line": "\(german)\u{2003}Beginn der Wartezeit nicht erfasst", "said": premium],
+            ["line": "\(german)\u{2003}seit 29. Nov., 10:00", "since": 1_795_975_200_000, "said": premium],
+            ["line": "Waiting for a computer to start it\u{2003}start of wait not recorded"],
         ]
         let decoded = try JSONDecoder().decode([PhoneTask.QueueWait].self, from: JSONSerialization.data(withJSONObject: waits))
         let english = "Waiting: openrouter/meter-1, the model named for this task, is now at On demand, and an on demand model was not asked for. Existing work stays where it started."
-        #expect(decoded.map(\.line).first == "\(english) · start of wait not recorded")
+        #expect(decoded.map(\.line).first == "\(english)\u{2003}start of wait not recorded")
         #expect(decoded[1].line.hasPrefix("\(english)\u{2003}since "))
         #expect(decoded[1].since == 1_795_975_200_000)
-        #expect(decoded[2].line == "Waiting for a computer to start it · start of wait not recorded")
+        #expect(decoded[2].line == "Waiting for a computer to start it\u{2003}start of wait not recorded")
     }
 
     /// A start wait that began today keeps its date, as the desktop's line does, so the phone and the desktop read alike
