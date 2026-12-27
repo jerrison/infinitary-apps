@@ -154,7 +154,7 @@ object PhoneWords {
      * is set apart, so a text that takes its direction from its first letter lays the parts in the language's order
      * and a Latin name keeps its own. A row all in Latin letters stays as it is, reading left to right as on the desktop.
      */
-    fun row(parts: List<String>, between: String = " · "): List<String> {
+    fun row(parts: List<String>, between: String = FACT_GAP): List<String> {
         val turns = words().rightToLeft && parts.any { part -> part.any { readsRightToLeft(it.code) == true } }
         return parts.mapIndexed { at, part ->
             (if (at == 0) (if (turns) "\u200F" else "") else between) + (if (turns) apart(part) else part)
