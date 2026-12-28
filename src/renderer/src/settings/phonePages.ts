@@ -25,6 +25,7 @@ import { COST_LIMIT_DEFAULT_USD, type CostLimit } from "@shared/costLimit";
 import { isCustomApiProvider } from "@shared/customApi";
 import { DECISION_CARDS, DECISION_CARDS_WORDS, decisionCardsOf } from "@shared/decisionCards";
 import { hereAs } from "@shared/deviceNames";
+import { FACT_GAP } from "@shared/factGap";
 import { joinedRow } from "@shared/i18n/direction";
 import { formatList } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
