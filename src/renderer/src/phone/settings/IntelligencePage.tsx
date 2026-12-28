@@ -108,7 +108,9 @@ function Meter({ meter }: { meter: PhoneMeter }) {
         <i style={{ width: `${meter.fill}%`, background: `var(--${meter.bar})` }} />
         {meter.clock !== undefined && <b style={{ insetInlineStart: `${meter.clock}%` }} />}
       </span>
-      <span className="phone-meter-figure" style={{ color: `var(--${meter.figure})` }}>{meter.text}</span>
+      <span className="phone-meter-figure" style={{ color: `var(--${meter.figure})` }}>
+        {meter.text}
+      </span>
       {meter.reset && <small>{meter.reset}</small>}
     </div>
   );
