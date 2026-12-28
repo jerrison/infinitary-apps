@@ -11,6 +11,8 @@
   "communityAddedNoRunbooks": "Bạn chưa thêm quy trình nào.",
   "communityAllFiles": "Tất cả tệp",
   "communityAllKinds": "Tất cả",
+  "communityAwayAdd": "{computer} đang ngoài tầm với nên hiện chưa thể thêm gì.",
+  "communityAwayRead": "{computer} đang ngoài tầm với. Những gì mọi người chia sẻ sẽ hiện khi máy trở lại.",
   "communityBackTo": "Quay lại {tab}",
   "communityBy": "của {author}\u2003v{version}",
   "communityByAuthor": "của {author}",

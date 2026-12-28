@@ -13,6 +13,8 @@
   "communityAddedNoRunbooks": "Vous n’avez encore ajouté aucune procédure.",
   "communityAllFiles": "Tous les fichiers",
   "communityAllKinds": "Tout",
+  "communityAwayAdd": "{computer} est hors de portée : rien ne peut être ajouté pour le moment.",
+  "communityAwayRead": "{computer} est hors de portée. Ce que les autres partagent s’affichera dès son retour.",
   "communityBackTo": "Retour à {tab}",
   "communityBy": "par {author}\u2003v{version}",
   "communityByAuthor": "par {author}",

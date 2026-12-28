@@ -14,6 +14,8 @@
   "communityAddedNoRunbooks": "Вы пока не добавили ни одного руководства.",
   "communityAllFiles": "Все файлы",
   "communityAllKinds": "Все",
+  "communityAwayAdd": "Компьютер {computer} вне досягаемости, поэтому сейчас ничего нельзя добавить.",
+  "communityAwayRead": "Компьютер {computer} вне досягаемости. То, чем делятся люди, появится, когда он снова будет на связи.",
   "communityBackTo": "Назад: {tab}",
   "communityBy": "автор {author}\u2003v{version}",
   "communityByAuthor": "автор {author}",

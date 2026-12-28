@@ -1,3 +1,4 @@
+import { FACT_GAP } from "@shared/factGap";
 import * as m from "@shared/i18n/messages.generated";
 import { AUTOMATIC_COMPUTER } from "@shared/placement";
 import { type RepoView, runsHereOnly } from "@shared/repos";
@@ -80,8 +81,8 @@ export function RunsInControl({
   const unknown = chosen !== null && !runsInSchema.safeParse(chosen).success;
   const option = (runtime: ContainerRuntime) => {
     const fact = apps?.find((each) => each.runtime === runtime);
-    const mark = fact ? containerAppMark(fact) : "";
-    return `${runsInLabel(runtime)}${mark && ` · ${mark}`}`;
+    const mark = fact ? containerAppMark(fact.state) : "";
+    return `${runsInLabel(runtime)}${mark && FACT_GAP + mark}`;
   };
   return (
     <select

@@ -1066,7 +1066,7 @@ internal fun PageName(words: String) {
 }
 
 @Composable
-private fun SectionLabel(words: String) {
+internal fun SectionLabel(words: String) {
     Text(words, style = PhoneFonts.caption.ownDirectionFromLeading(), color = LocalPalette.current.secondary,
         modifier = Modifier.semantics { heading() })
 }

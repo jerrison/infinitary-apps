@@ -76,6 +76,7 @@ class SettingsPagesJourney : SettingsJourney() {
         rowSays("runbooks", "$on on\u2003${books.length() - on} off")
         rowSays("usage", "19.00M tokens\u2003Last 30 days")
         rowSays("automation", "1 active\u20031 paused")
+        rowSays("community", "Runbooks and panels people share")
         settingsToTop()
         appearances("settings-pages", By.res("settings-computer"), "the Settings list")
         fact("The script ran in the sandbox where the system offers it, and in the web view otherwise") { engine() }
@@ -509,6 +510,72 @@ class SettingsPagesJourney : SettingsJourney() {
         requireSoon("The waiting change never applied", 20_000) { device.findObject(apply) == null }
         keeps("runbookChanges.release", "none")
         settingsToTop()
+    }
+
+    /**
+     * INF-17153's approved plan, "Community on the phone apps": the rows people share with their search, a refused add's
+     * reason, out of reach, and Add, which closes Settings on the computer's own consent card.
+     */
+    private fun community() {
+        tap(By.res("settings-button"))
+        pressRow("community")
+        val recap = By.res("community-item-evening-recap")
+        val clock = By.res("community-item-tokyo-clock")
+        val addRecap = By.res("community-add-evening-recap")
+        fact("A shared runbook names its author, its version and what it does, over the panels") {
+            for (words in listOf("Evening recap", "by ana-r\u2003v1.0.0", "Gathers what each task did today into one evening note.")) {
+                requireWordsIn(recap, words, whole = false)
+            }
+            settingsToTop()
+            val top = settingsReveal(recap, "the shared runbook").visibleBounds.top
+            requireThat(top < settingsReveal(clock, "the shared panel").visibleBounds.top, "A panel stands over the runbooks")
+        }
+        settingsToTop()
+        appearances("settings-community", recap, "the shared runbook")
+
+        val field = By.res("community-find")
+        fact("The search keeps the rows that hold every word, and says when none does") {
+            type(field, "tokyo clock")
+            requireSoon("The runbook still shows for another item's words") { !exists(recap) }
+            settingsReveal(clock, "the panel the words name")
+            type(field, "abacus")
+            requireWordsIn(By.res("community-none"), "Nothing shared matches “abacus”.")
+            still("settings-community-none")
+            requireVisible(field, "the search").text = ""
+            settingsReveal(recap, "the shared runbook once the search is empty")
+        }
+        keyboardDownIfUp()
+        pressWhenOn(By.res("community-add-lost-clock"))
+        fact("An add the computer refuses says why on its row, and no card goes up") {
+            requireWordsIn(By.res("community-error-lost-clock"), "Its files could not be fetched. Try again later.")
+            keeps("shared.asks", "0")
+        }
+
+        home("offline")
+        fact("Out of reach the rows stay, nothing can be added, and the project's pages still open") {
+            settingsReveal(addRecap, "Add on the runbook")
+            requireSoon("Add stayed on out of reach", OUT_OF_REACH_MS + REACH_MS) { device.findObject(addRecap)?.let { !control(it).isEnabled } == true }
+            requireWordsIn(By.res("community-notice"), "Test Mac mini is out of reach, so nothing can be added now.")
+            for (link in listOf("github", "discord", "x")) {
+                requireThat(control(settingsReveal(By.res("community-$link"), "$link's Open")).isEnabled, "$link waits for the computer")
+            }
+        }
+        still("settings-community-away")
+        backInReach { home("online") }
+
+        settingsToTop()
+        pressWhenOn(addRecap)
+        val card = By.res("card-title").text("Add Evening recap?")
+        requireVisible(card, "the runbook's consent card", REACH_MS)
+        requireThat(waitForGone(By.res("settings-sheet")), "Settings stayed over the card")
+        waitForShownBodyRevealed()
+        still("settings-community-card")
+        keeps("shared.asks", "1")
+        keeps("shared.added.evening-recap", "false")
+        CardNodes.reveal(device) { CardNodes.bounds(instrumentation, "card-action-add") }
+        tap(By.res("card-action-add").enabled(true))
+        requireThat(waitForGone(card, REACH_MS), "The consent card stayed after Add it")
+        keeps("shared.added.evening-recap", "true")
     }
 
     /**

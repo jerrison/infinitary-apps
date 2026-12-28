@@ -66,6 +66,65 @@ extension PhoneJourney {
         waitForSteadyTarget(rows[3])
         tapOnPhone(rows[3], repeatDiscarded: false)
         try await settingsRunbooks()
+
+        settingsShows(rows[7], "Runbooks and panels people share")
+        waitForSteadyTarget(rows[7])
+        tapOnPhone(rows[7], repeatDiscarded: false)
+        try await settingsCommunity()
+    }
+
+    private func settingsCommunity() async throws {
+        let recap = settingsPart("community-item-evening-recap"), clock = settingsPart("community-item-tokyo-clock")
+        let addRecap = app.buttons["community-add-evening-recap"], addLost = app.buttons["community-add-lost-clock"]
+        XCTAssertTrue(recap.waitForPresence(timeout: 20), app.debugDescription)
+        for words in ["Evening recap", "by ana-r\u{2003}v1.0.0", "Gathers what each task did today into one evening note."] { settingsShows(recap, words) }
+        XCTAssertEqual(addRecap.label, "Add Evening recap", "VoiceOver names what Add adds")
+        XCTAssertLessThan(recap.frame.minY, clock.frame.minY, "Runbooks come before panels")
+        try await appearances("settings-community", showing: recap)
+
+        let field = app.textFields["community-find"]
+        tapOnPhone(field, repeatDiscarded: false)
+        field.typeText("tokyo clock")
+        XCTAssertTrue(recap.waitForAbsence(timeout: 10), "The search leaves out what holds none of its words\n\(app.debugDescription)")
+        XCTAssertTrue(clock.exists, app.debugDescription)
+        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: "tokyo clock".count) + "abacus")
+        settingsShows(settingsPart("community-none"), "Nothing shared matches “abacus”.")
+        picture("settings-community-none")
+        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: "abacus".count) + "\n")
+        XCTAssertTrue(recap.waitForPresence(timeout: 10), app.debugDescription)
+
+        // An add the computer refuses says why on its row, and no card goes up.
+        settingsScroll(to: addLost)
+        waitUntilEnabled(addLost)
+        tapOnPhone(addLost, repeatDiscarded: false)
+        settingsShows(settingsPart("community-error-lost-clock"), "Its files could not be fetched. Try again later.")
+        try await settingsKeeps("shared.asks", "0")
+
+        // Out of reach the rows stay, nothing can be added, and the project's own pages still open.
+        _ = try await home("offline")
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in !addRecap.isEnabled }, object: nil, timeout: 40), .completed, app.debugDescription)
+        settingsShows(settingsPart("community-notice"), "Test Mac mini is out of reach, so nothing can be added now.")
+        waitForSteadyTarget(addRecap)
+        picture("settings-community-away")
+        for link in ["github", "discord", "x"] { XCTAssertTrue(app.buttons["community-\(link)"].isEnabled, "\(link) opens without the computer") }
+        _ = try await home("online")
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in addRecap.isEnabled }, object: nil, timeout: 40), .completed, app.debugDescription)
+
+        // Add closes Settings on the computer's own consent card, whose Add it adds the runbook there.
+        for _ in 0..<6 where !(addRecap.exists && addRecap.isHittable) { app.swipeDown(velocity: .slow) }
+        waitForSteadyTarget(addRecap)
+        tapOnPhone(addRecap, repeatDiscarded: false)
+        XCTAssertTrue(cardHeading("Add Evening recap?").waitForPresence(timeout: 30), app.debugDescription)
+        XCTAssertTrue(app.buttons["close-phone-settings"].waitForAbsence(timeout: 10), "Settings makes way for the card")
+        waitForShownBodyRevealed()
+        picture("settings-community-card")
+        try await settingsKeeps("shared.asks", "1")
+        try await settingsKeeps("shared.added.evening-recap", "false")
+        let add = app.buttons["card-action-add"]
+        reveal(add)
+        tapOnPhone(add, repeatDiscarded: false)
+        XCTAssertTrue(cardHeading("Add Evening recap?").waitForAbsence(timeout: 30), app.debugDescription)
+        try await settingsHolds("shared.added.evening-recap", "true")
     }
 
     private func settingsIntelligence(from row: XCUIElement) async throws {

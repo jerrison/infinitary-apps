@@ -40,8 +40,8 @@ describe("Runs in's options", () => {
       ]),
     ).toEqual([
       "Working copy",
-      "Docker · not running",
-      "Podman · not installed",
+      "Docker\u2003not running",
+      "Podman\u2003not installed",
       "Apple container",
       "Tart (Linux)",
       "Tart (macOS) · needs a Mac with Apple silicon",

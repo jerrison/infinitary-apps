@@ -13,6 +13,8 @@
   "communityAddedNoRunbooks": "Aún no has agregado manuales.",
   "communityAllFiles": "Todos los archivos",
   "communityAllKinds": "Todo",
+  "communityAwayAdd": "{computer} está fuera de alcance, así que ahora no se puede agregar nada.",
+  "communityAwayRead": "{computer} está fuera de alcance. Lo que comparte la gente aparecerá cuando vuelva.",
   "communityBackTo": "Volver a {tab}",
   "communityBy": "por {author}\u2003v{version}",
   "communityByAuthor": "por {author}",

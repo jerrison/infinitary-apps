@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { sentLineFields, sentPicturesSchema } from "./attachments.ts";
 import { FACT_GAP } from "./factGap.ts";
+import { secretMarksSchema } from "./hiddenSecrets";
 import * as m from "./i18n/messages.generated.ts";
 import { planItemStateSchema } from "./taskPlan";
 
