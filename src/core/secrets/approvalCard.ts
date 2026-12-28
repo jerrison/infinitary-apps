@@ -9,6 +9,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { wordSaid } from "@shared/i18n/said";
 import { SECRET_INSIDE_WORDS } from "@shared/secretInsideWords";
 import { FACT_GAP } from "@shared/factGap";
+import { SECRET_INSIDE_WORDS } from "@shared/secretInsideWords";
 import { secretName } from "@shared/secretNames";
 import {
   SECRET_APPROVAL_CARD_WORDS,
