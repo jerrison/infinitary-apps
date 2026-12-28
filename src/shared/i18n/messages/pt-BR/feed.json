@@ -199,6 +199,7 @@
   "feedFirstMateRenewedInstructions": "As instruções do seu imediato mudaram, então ele continua em uma nova conversa em {provider} ({model}).",
   "feedFirstMateSaid": "Imediato: {text}",
   "feedFirstMateSet": "Imediato\u2003{text}",
+  "feedFirstmateInterrupted": "Você interrompeu seu imediato.",
   "feedFirstmateStepFiled": "Registrada para seu imediato quando {change} foi mesclada, como o cartão de mesclagem listava",
   "feedFirstmateStepFiledWhy": "Registrada para seu imediato quando {change} foi mesclada, como o cartão de mesclagem listava: {why}",
   "feedFirstmateWaitedOnCommand": "seu imediato vai tentar de novo sozinho - o comando do app {command} não respondeu a tempo",
