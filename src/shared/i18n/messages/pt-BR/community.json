@@ -9,6 +9,8 @@
   },
   "communityAddNamed": "Adicionar {name}",
   "communityAdded": "Adicionado",
+  "communityAddedNoPanels": "Você ainda não adicionou painéis.",
+  "communityAddedNoRunbooks": "Você ainda não adicionou manuais.",
   "communityBy": "por {author}\u2003v{version}",
   "communityDoorPanels": "Painéis que as pessoas compartilham",
   "communityDoorPanelsLine": "Encontre um painel que alguém fez e adicione-o.",

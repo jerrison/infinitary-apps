@@ -45,9 +45,9 @@ describe("a task record's Run value", () => {
     const rebuild = (tag: string) =>
       inLanguage(tag, () => loadRunWords({ ...inLine, priority: 3, rebuild: true }, "Mac mini"));
     expect(rebuild("en")).toBe(
-      `Waiting in line to run on ${name} · goes ahead: rebuilds an approved change · waited 5 minutes · 2 ahead · 1 processor · 1.50 GB declared`,
+      `Waiting in line to run on ${name}\u2003goes ahead: rebuilds an approved change\u2003waited 5 minutes\u20032 ahead\u20031 processor\u20031.50 GB declared`,
     );
-    expect(rebuild("de")).toContain(" · hat Vorrang: baut eine freigegebene Änderung neu · ");
+    expect(rebuild("de")).toContain("\u2003hat Vorrang: baut eine freigegebene Änderung neu\u2003");
   });
 
   it("reads whole in German, Russian and Arabic, with the language's decimals and plurals", () => {

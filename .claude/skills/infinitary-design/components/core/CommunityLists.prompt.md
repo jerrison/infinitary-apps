@@ -23,7 +23,8 @@ With words, a list with no match goes; when nothing is left, one quiet line says
 
 **A row.**
 Left to right: one button holding a 12 px Lucide chevron-right at `--fg-3`, the name at `--text-base` / 500 over "by {author}", a gap, "v{version}" in the reading font at `--text-xs`, and the item's line at `--text-sm` / `--fg-2`; then a secondary `sm` Button "Add".
-"Added" or "Blocked by your organization" stands in place of Add, as a quiet word with no control.
+"Mine", "Added" or "Blocked by your organization" stands in place of Add, as a quiet word with no control; "Mine" wins over the others.
+An added item with a newer version listed offers a primary `sm` Button "Update" there instead.
 Why an Add was refused shows under the row as every Settings row shows an error.
 The chevron points at the item's page and never turns.
 

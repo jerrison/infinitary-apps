@@ -9,6 +9,8 @@
   },
   "communityAddNamed": "Ajouter {name}",
   "communityAdded": "Ajouté",
+  "communityAddedNoPanels": "Vous n’avez encore ajouté aucun panneau.",
+  "communityAddedNoRunbooks": "Vous n’avez encore ajouté aucune procédure.",
   "communityBy": "par {author}\u2003v{version}",
   "communityDoorPanels": "Panneaux partagés par d’autres",
   "communityDoorPanelsLine": "Trouvez un panneau créé par quelqu’un et ajoutez-le.",

@@ -300,7 +300,7 @@ struct PhoneBrowserRow: View {
     }
 
     private var line: some View {
-        Text("\(Text(site ?? "").font(PhoneFont.mono).foregroundStyle(PhoneTheme.text))\(site == nil ? "" : PhoneWords.factGap)\(words)")
+        said
             .font(PhoneFont.caption)
             .fixedSize(horizontal: false, vertical: true)
             // The ideal width is the room, not the words' own, so the button stays put when the words land or change.
@@ -565,7 +565,8 @@ private struct PhoneThreadMessage: View {
                 DisclosureGroup(PhoneCardWords.settingsCount(rows.count), isExpanded: $settingsOpen) {
                     VStack(alignment: .leading, spacing: 2) {
                         ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
-                            Text("\(Text(row.key).foregroundStyle(PhoneTheme.secondary))  \(row.value)").font(PhoneFont.caption)
+                            let said = PhoneWords.row([row.key, row.value], between: "  ")
+                            (Text(said[0]).foregroundStyle(PhoneTheme.secondary) + Text(said[1])).font(PhoneFont.caption)
                         }
                     }.frame(maxWidth: .infinity, alignment: .leading)
                 }.font(PhoneFont.caption).tint(PhoneTheme.secondary).accessibilityIdentifier("thread-settings")

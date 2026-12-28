@@ -96,7 +96,7 @@ Bảng hiển thị Đang chờ bạn ở trên cùng, rồi ba cột: Kho chờ
 Các chế độ xem của bảng còn liệt kê toàn bộ kho chờ, **Xong, 7 ng**, và công việc đã bỏ qua trong tuần này.
 **Yêu cầu của bạn** liệt kê từng tin nhắn của bạn đã bắt đầu công việc trên bảng, mới nhất trước, kèm các tác vụ nó đã bắt đầu.
 Một tác vụ đã hợp nhất cho biết ứng dụng của bạn đã có nó chưa, và các tác vụ đã xong được gộp vào một dòng bạn có thể mở.
-Gõ một mã hoặc tiêu đề vào **Tìm một tác vụ** để thu hẹp mọi làn, kể cả công việc đã xong từ lâu hơn.
+Gõ từ vào **Tìm một tác vụ** để thu hẹp mọi làn theo mã hoặc tiêu đề; **Kết quả cũ hơn** liệt kê công việc đã xong từ lâu hơn có chứa các từ đó ở bất cứ đâu trong hồ sơ.
 Khi dự án của bạn có nhãn, bảng hiển thị một hàng nhãn, và nhấn vào một nhãn sẽ thu hẹp bảng về các tác vụ của nhãn đó; xem [Nhãn](#tags).
 
 Để di chuyển một tác vụ, hãy kéo ô của nó sang cột khác, hoặc dùng menu ⋯ của nó:

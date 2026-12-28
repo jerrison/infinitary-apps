@@ -1,3 +1,4 @@
+import { HERE } from "@shared/deviceNames";
 import { FACT_GAP } from "@shared/factGap";
 import * as m from "@shared/i18n/messages.generated";
 import type { KeySystem } from "@shared/platform";
@@ -1714,7 +1715,7 @@ export function TaskBrowserView({
             </button>
             <span data-browser-sign-ins="" style={{ color: "var(--fg-3)", whiteSpace: "nowrap" }}>
               {FACT_GAP}
-              {signInCaption(fact, captain, signInPlace(fact, place), hidePage)}
+              {signInCaption(fact, captain, signInPlace(fact, typedPlace), hidePage)}
             </span>
           </div>
           {(refusal || saveWarning || (captain && offNote)) && (

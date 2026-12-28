@@ -1077,7 +1077,7 @@ export function CustomApiForm({
                       {approved("exception")
                         ? `${FACT_GAP}${CUSTOM_EXCEPTION_WORDS.line}`
                         : network
-                          ? `${FACT_GAP}${customNetworkLabel(network, who)}`
+                          ? `${FACT_GAP}${customNetworkLabel(network, place?.who)}`
                           : ""}
                     </>
                   ) : (

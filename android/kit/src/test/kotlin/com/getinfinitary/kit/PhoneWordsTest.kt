@@ -70,9 +70,9 @@ class PhoneWordsTest {
     @Test fun keepsTheDateOnAWaitThatBeganToday() {
         val now = System.currentTimeMillis().toDouble()
         val wait = PhoneTask.QueueWait.read(json(mapOf(
-            "line" to "Wartet auf ihre Teile · seit heute", "since" to now, "said" to mapOf("m" to "taskQueueWaitParts"),
+            "line" to "Wartet auf ihre Teile\u2003seit heute", "since" to now, "said" to mapOf("m" to "taskQueueWaitParts"),
         )))
-        assertEquals("Waiting for its parts · since ${PhoneFormats.monthDayTime(now)}", wait.line)
+        assertEquals("Waiting for its parts\u2003since ${PhoneFormats.monthDayTime(now)}", wait.line)
     }
 
     /**

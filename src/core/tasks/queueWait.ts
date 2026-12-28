@@ -1,4 +1,3 @@
-import { FACT_GAP } from "@shared/factGap";
 import { regionalLocale } from "@shared/i18n/current";
 import { dateTimeFormat, formatList } from "@shared/i18n/format";
 import type { MessageName } from "@shared/i18n/messages.generated";
@@ -197,7 +196,11 @@ export function queueWaitOf(
     const reason = typeof wait === "string" ? wait : (wordSaid(wait) ?? wait.m);
     if (failed) return failedLine(failed, failed.at ?? since, reason);
     return {
-      line: `${reason}${FACT_GAP}${since === undefined ? "start of wait not recorded" : `since ${sinceWords(since)}`}`,
+      line:
+        since === undefined
+          ? m.taskQueueWaitSinceUnrecorded({ wait: reason })
+          : m.taskQueueWaitSince({ wait: reason, since: sinceWords(since) }),
+      ...(typeof wait === "string" ? {} : { said: wait }),
       ...(since === undefined ? {} : { since }),
     };
   };

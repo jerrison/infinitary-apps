@@ -399,7 +399,7 @@ struct PhoneTasks: View {
             + Text(said[1]).font(PhoneFont.body)
             .foregroundStyle(part.section == .group(.waiting) ? PhoneTheme.text : PhoneTheme.secondary)
         if !word.isEmpty {
-            title = title + Text("\(PhoneWords.factGap)\(word)").font(PhoneFont.body)
+            title = title + Text(said[2]).font(PhoneFont.body)
                 .foregroundStyle(word == PhoneTaskRowWords.couldNotStart ? PhoneTheme.warning : PhoneTheme.muted)
         }
         // Where a search's words matched a row of Earlier, as the Mac's row says under its title.
@@ -440,7 +440,7 @@ struct PhoneTasks: View {
                     }
                     if let match {
                         // The snippet keeps its own direction beside words in another, as the Mac's `bdi` does.
-                        Text("\(match.place) · \u{2068}\(match.snippet)\u{2069}").font(PhoneFont.caption).foregroundStyle(PhoneTheme.muted)
+                        Text("\(match.place)\(PhoneWords.factGap)\u{2068}\(match.snippet)\u{2069}").font(PhoneFont.caption).foregroundStyle(PhoneTheme.muted)
                             .lineLimit(1).truncationMode(.tail)
                     }
                 }

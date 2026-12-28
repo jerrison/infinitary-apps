@@ -115,9 +115,9 @@ describe("the earlier group", () => {
       match: { in: "report", ref: "7", snippet: "…idle rows close themselves" },
     });
     expect(inReport).toContain(
-      '<span data-now-match="">In a report · <bdi>…idle rows close themselves</bdi></span>',
+      '<span data-now-match="">In a report <bdi>…idle rows close themselves</bdi></span>',
     );
-    expect(inReport).toContain('· Done · In a report: …idle rows close themselves"');
+    expect(inReport).toContain(', Done, In a report: …idle rows close themselves"');
     expect(group("earlier", true, { ...earlierTask, match: { in: "title" } })).not.toContain(
       "data-now-match",
     );

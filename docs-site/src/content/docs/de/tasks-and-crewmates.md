@@ -96,7 +96,7 @@ Das Board zeigt oben „Wartet auf dich“, darunter drei Spalten: Backlog, Eing
 Seine Ansichten listen auch das ganze Backlog, **Fertig, 7 T.** und die in dieser Woche aufgegebene Arbeit auf.
 **Deine Anfragen** listet jede deiner Nachrichten, die Arbeit auf dem Board gestartet hat, die neueste zuerst, mit den Aufgaben, die sie gestartet hat.
 Eine gemergte Aufgabe sagt, ob deine App sie schon hat, und fertige Aufgaben sind in einer Zeile zusammengefasst, die du öffnen kannst.
-Gib in **Aufgabe suchen** ein Kürzel oder einen Titel ein, um jede Spalte einzugrenzen, auch ältere fertige Arbeit.
+Gib in **Aufgabe suchen** Wörter ein, um jede Spalte nach Kürzel oder Titel einzugrenzen; **Frühere Treffer** listet ältere fertige Arbeit, die die Wörter irgendwo in ihrem Protokoll enthält.
 Hat dein Projekt Tags, zeigt das Board sie in einer Reihe, und wenn du auf eines drückst, zeigt das Board nur noch dessen Aufgaben; siehe [Tags](#tags).
 
 Um eine Aufgabe zu verschieben, zieh ihre Kachel in eine andere Spalte oder nutz ihr Menü ⋯:

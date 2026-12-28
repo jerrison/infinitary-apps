@@ -1063,6 +1063,8 @@ try {
       ["its review's finding away for its advice", { workPosture: { state: "active", reason: "job", advice: { model: "GPT-6.2 Sol" } },
         awayCardId: "card-finding" }, null],
       ["backlog, never started", { ...unstarted, startPolicy: "on-request", dropEffects: effects([], ["INF-3002"], ["INF-3003", "INF-3004"]) }, null],
+      ["backlog, its card still asking", { ...unstarted, startPolicy: "on-request", openQuestions: [{ id: "card-3000", title: "Make the charts public?" }],
+        dropEffects: effects([], ["INF-3002"], []) }, null],
       ["queued behind other work, held by a gate", { ...unstarted, queueWait: { line: "Waiting for a free crewmate\u2003since 9:40 AM", since: now - 20 * min },
         hold: { title: "Held until the allowance resets", text: "It starts once your plan's allowance resets." } }, null],
       ["queued, waiting on two tasks", { ...unstarted, startPolicy: "on-request", blockedBy: ["INF-3010", "INF-3011"], flags: { blocked: true, held: false, needsYou: false, ready: false },

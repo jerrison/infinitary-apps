@@ -69,7 +69,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.viewinterop.AndroidView
 import com.getinfinitary.kit.PhoneCardFileOpening
 import com.getinfinitary.kit.PhoneFileSize
 import com.getinfinitary.kit.PhoneMessages

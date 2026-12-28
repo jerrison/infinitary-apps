@@ -573,21 +573,25 @@ describe("a start wait in the window's language", () => {
       const shown = (id: string) => f.view(id).queueWait;
       const firstKey = f.tasks.get("first")?.key || "first";
       const goneKey = f.tasks.get("gone")?.key || "gone";
-      expect(shown("go")?.line).toMatch(/^Wartet auf das Startsignal des ersten Offiziers · seit /);
+      expect(shown("go")?.line).toMatch(
+        /^Wartet auf das Startsignal des ersten Offiziers\u2003seit /,
+      );
       expect(shown("go")?.said).toEqual({ m: "taskQueueWaitFirstmateGo" });
-      expect(shown("ready")?.line).toMatch(/^Wartet auf einen Computer, der sie startet · seit /);
+      expect(shown("ready")?.line).toMatch(
+        /^Wartet auf einen Computer, der sie startet\u2003seit /,
+      );
       expect(shown("ready")?.said).toEqual({ m: "taskQueueWaitComputer" });
       expect(shown("behind")?.line).toMatch(
-        new RegExp(`^Wartet auf ${firstKey} \\(nicht gestartet\\) · seit `),
+        new RegExp(`^Wartet auf ${firstKey} \\(nicht gestartet\\)\u2003seit `),
       );
       // A mark beside a key is worded here, so the wait keeps no fact.
       expect(shown("behind")?.said).toBeUndefined();
       expect(shown("level")?.line).toMatch(
-        /^Wartet auf ein Modell für schwere Aufgaben, das Bilder liest · /,
+        /^Wartet auf ein Modell für schwere Aufgaben, das Bilder liest\u2003/,
       );
       expect(shown("level")?.said).toEqual({ m: "taskQueueWaitLevelHighPictures" });
       expect(shown("after-gone")?.line).toMatch(
-        new RegExp(`^Wartet auf ${goneKey} \\(aufgegeben\\) · `),
+        new RegExp(`^Wartet auf ${goneKey} \\(aufgegeben\\)\u2003`),
       );
       for (const id of ["go", "ready", "behind", "level", "after-gone"]) {
         expect(shown(id)?.line, id).not.toContain("Waiting");
@@ -595,13 +599,15 @@ describe("a start wait in the window's language", () => {
         // The first mate's reader reads the same wait in English.
         expect(english(id), id).toBe(before[id]);
       }
-      expect(before.go).toMatch(/^Waiting for the first mate’s go · since /);
-      expect(before.ready).toMatch(/^Waiting for a computer to start it · since /);
+      expect(before.go).toMatch(/^Waiting for the first mate’s go\u2003since /);
+      expect(before.ready).toMatch(/^Waiting for a computer to start it\u2003since /);
       expect(before.behind).toMatch(
-        new RegExp(`^Waiting for ${firstKey} \\(not started\\) · since `),
+        new RegExp(`^Waiting for ${firstKey} \\(not started\\)\u2003since `),
       );
-      expect(before.level).toMatch(/^Waiting for a model for hard tasks that reads pictures · /);
-      expect(before["after-gone"]).toMatch(new RegExp(`^Waiting for ${goneKey} \\(dropped\\) · `));
+      expect(before.level).toMatch(/^Waiting for a model for hard tasks that reads pictures\u2003/);
+      expect(before["after-gone"]).toMatch(
+        new RegExp(`^Waiting for ${goneKey} \\(dropped\\)\u2003`),
+      );
     } finally {
       f.protocol.dispose();
       f.db.close();

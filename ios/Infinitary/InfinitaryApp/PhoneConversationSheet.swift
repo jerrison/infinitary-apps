@@ -336,7 +336,7 @@ private struct PhoneConversationRoundView: View {
         let struck = round?.takenBack == true
         return BubbleColumn {
             VStack(alignment: .trailing, spacing: 4) {
-                if round.through {
+                if round?.through == true {
                     Text(PhoneMessages.shellLastTurnFromCommand(command: "infinitary-axi")).font(PhoneFont.caption).foregroundStyle(PhoneTheme.muted) // i18n-exempt: the command's own name
                 }
                 // A message taken back reads Reverted before its struck bubble, as on the strip and the Mac.

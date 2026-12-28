@@ -1154,7 +1154,7 @@ export default function TaskBoardCard({
           )}
         {match && (
           <span id={`match-${task.id}`} className="fm-board-tile-match" data-board-match="">
-            {`${match.place} · `}
+            {`${match.place}${FACT_GAP}`}
             <bdi>{match.snippet}</bdi>
           </span>
         )}

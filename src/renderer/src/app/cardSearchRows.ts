@@ -173,7 +173,13 @@ export function cardSearchRows(
       row: {
         cardId: card.id,
         label: card.title,
-        context: [place, key, states[state]].filter(Boolean).join(FACT_GAP),
+        context: [
+          place,
+          key,
+          state === "away" && card.reviewTaskId ? m.shellCardSearchAwayAdvice() : states[state],
+        ]
+          .filter(Boolean)
+          .join(FACT_GAP),
         refusal:
           state === "waiting"
             ? waitRefusal(holder, wait, thisMac)

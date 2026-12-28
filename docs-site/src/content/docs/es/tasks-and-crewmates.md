@@ -96,7 +96,7 @@ El tablero muestra Esperándote arriba, y luego tres columnas: Pendientes, En co
 Sus vistas también enumeran todos los pendientes, **Terminadas, 7 d** y el trabajo abandonado esta semana.
 **Tus peticiones** enumera cada mensaje tuyo que inició trabajo en el tablero, el más reciente primero, con las tareas que inició.
 Una tarea fusionada dice si tu app ya la tiene, y las tareas terminadas se pliegan en una línea que puedes abrir.
-Escribe una clave o un título en **Buscar una tarea** para filtrar todas las columnas, incluido el trabajo terminado más antiguo.
+Escribe palabras en **Buscar una tarea** para filtrar todas las columnas por clave o título; **Coincidencias anteriores** muestra el trabajo terminado más antiguo que contiene las palabras en cualquier parte de su registro.
 Cuando tu proyecto tiene etiquetas, el tablero muestra una fila con ellas, y presionar una limita el tablero a sus tareas; consulta [Etiquetas](#tags).
 
 Para mover una tarea, arrastra su ficha a otra columna, o usa su menú ⋯:

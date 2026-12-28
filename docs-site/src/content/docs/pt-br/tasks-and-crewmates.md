@@ -96,7 +96,7 @@ O quadro mostra Aguardando você no alto e depois três colunas: Backlog, Na fil
 As visualizações dele também listam o backlog inteiro, **Concluídas, 7 d** e o trabalho abandonado nesta semana.
 **Seus pedidos** lista cada mensagem sua que iniciou trabalho no quadro, a mais recente primeiro, com as tarefas que ela iniciou.
 Uma tarefa mesclada diz se o seu app já a tem, e as tarefas concluídas ficam recolhidas em uma linha que você pode abrir.
-Digite uma chave ou um título em **Buscar uma tarefa** para filtrar todas as faixas, inclusive trabalhos concluídos mais antigos.
+Digite palavras em **Buscar uma tarefa** para filtrar todas as faixas por chave ou título; **Resultados anteriores** lista trabalhos concluídos mais antigos que contêm as palavras em qualquer parte do registro.
 Quando seu projeto tem etiquetas, o quadro mostra uma fileira com elas, e pressionar uma delas deixa no quadro só as tarefas que a levam; veja [Etiquetas](#tags).
 
 Para mover uma tarefa, arraste o bloco dela para outra coluna ou use o menu ⋯ dela:

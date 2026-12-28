@@ -401,24 +401,63 @@ private fun RoundView(session: PhoneSession, shown: PhoneShownRound, before: Pho
     }
 }
 
-        // A message that sent only pictures or files shows what it sent alone, as on the Mac.
-        val choice = round.kind == PhoneConversationRound.Kind.choice
-        val rowsOnly = !choice && round.shown.isBlank() && (round.sent != null || round.files.isNotEmpty())
-        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            if (round.through) Text(PhoneMessages.`shellLastTurnFromCommand`(`command` = "infinitary-axi"), style = PhoneFonts.caption, color = palette.muted)
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (round.takenBack) Text(PhoneMessages.`shellLastTurnReverted`(), style = PhoneFonts.caption, color = palette.muted,
-                    modifier = Modifier.testTag("conversation-reverted"))
-                if (round.spoken) PhoneSpokenMark()
-                if (!rowsOnly) SelectionContainer(Modifier.weight(1f, fill = false)) {
-                    Text(
-                        if (choice) PhoneMessages.`shellConversationChose`(`label` = round.you) else round.cue,
-                        style = PhoneFonts.callout.copy(textDecoration = if (round.takenBack) TextDecoration.LineThrough else null).ownDirectionFromLeading(),
-                        color = if (round.takenBack) palette.muted else palette.text,
-                        modifier = Modifier.background(palette.text.copy(alpha = if (round.takenBack) 0.04f else 0.1f), BUBBLE)
-                            .padding(horizontal = 12.dp, vertical = 6.dp).testTag("conversation-you"),
-                    )
-                }
+@Composable
+private fun Recorded(session: PhoneSession, round: PhoneConversationRound, working: Boolean, openCard: (String) -> Unit) {
+    round.card?.let { Tile(it.id, it.title, it.presentation, it.taskKey, openCard) }
+    // A message that sent only pictures or files shows what it sent alone, as on the Mac.
+    val choice = round.kind == PhoneConversationRound.Kind.choice
+    val rowsOnly = !choice && round.shown.isBlank() && (round.sent != null || round.files.isNotEmpty())
+    You(session, if (rowsOnly) null else AnnotatedString(if (choice) PhoneMessages.`shellConversationChose`(`label` = round.you) else round.cue), round, round.spoken)
+    val answer = round.answer
+    val reply = round.reply
+    when {
+        answer != null -> Mate(answer.text, problem = false, crewmate = answer.who == "crewmate", working = false)
+        reply != null -> Mate(reply.whole, problem = reply.problem == true, crewmate = false, working = false)
+        working -> Mate(null, problem = false, crewmate = false, working = true)
+    }
+}
+
+@Composable
+private fun Turn(session: PhoneSession, shown: PhoneShownRound, working: Boolean) {
+    val words = shown.words
+    val live = shown.live
+    val replies = shown.standing.mapNotNull { it.reply }
+    val busy = working || live?.turn?.working == true
+    if (words == null || words.text.isNotEmpty() || live?.heard == true) You(
+        session, words?.parts?.inked(LocalPalette.current.muted) ?: AnnotatedString(shown.standing.joinToString(" ") { it.cue }),
+        shown.round, spoken = true, hearing = words?.text?.isEmpty() == true && live?.turn?.hearing == true,
+    )
+    replies.forEachIndexed { index, reply ->
+        Mate(reply.whole, problem = reply.problem == true, crewmate = false, working = busy && index == replies.lastIndex)
+    }
+    if (replies.isNotEmpty()) return
+    when (val line = live?.let(PhoneCallTurns::line)) {
+        is PhoneTurnLine.Answer -> Mate(line.text, problem = false, crewmate = false, working = working)
+        is PhoneTurnLine.Said -> Mate(line.text, problem = false, crewmate = false, working = working)
+        PhoneTurnLine.Working, null -> if (busy) Mate(null, problem = false, crewmate = false, working = true)
+    }
+}
+
+/** The captain's bubble; `round` is what the record holds of it, null while only the call does. */
+@Composable
+private fun You(session: PhoneSession, words: AnnotatedString?, round: PhoneConversationRound?, spoken: Boolean, hearing: Boolean = false) {
+    val palette = LocalPalette.current
+    var showsReplaced by remember(round?.id) { mutableStateOf(false) }
+    val struck = round?.takenBack == true
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        if (round?.through == true) Text(PhoneMessages.`shellLastTurnFromCommand`(`command` = "infinitary-axi"), style = PhoneFonts.caption, color = palette.muted)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            if (struck) Text(PhoneMessages.`shellLastTurnReverted`(), style = PhoneFonts.caption, color = palette.muted,
+                modifier = Modifier.testTag("conversation-reverted"))
+            if (spoken) PhoneSpokenMark(session.call.takeIf { hearing })
+            if (words != null) SelectionContainer(Modifier.weight(1f, fill = false)) {
+                Text(
+                    words,
+                    style = PhoneFonts.callout.copy(textDecoration = if (struck) TextDecoration.LineThrough else null).ownDirectionFromLeading(),
+                    color = if (struck) palette.muted else palette.text,
+                    modifier = Modifier.background(palette.text.copy(alpha = if (struck) 0.04f else 0.1f), BUBBLE)
+                        .padding(horizontal = 12.dp, vertical = 6.dp).testTag("conversation-you"),
+                )
             }
         }
         if (round != null) {

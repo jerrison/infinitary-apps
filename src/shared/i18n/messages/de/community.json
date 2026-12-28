@@ -8,6 +8,8 @@
   },
   "communityAddNamed": "{name} hinzufügen",
   "communityAdded": "Hinzugefügt",
+  "communityAddedNoPanels": "Du hast noch keine Panels hinzugefügt.",
+  "communityAddedNoRunbooks": "Du hast noch keine Leitfäden hinzugefügt.",
   "communityBy": "von {author}\u2003v{version}",
   "communityDoorPanels": "Panels, die andere teilen",
   "communityDoorPanelsLine": "Finde ein Panel, das jemand erstellt hat, und füge es hinzu.",

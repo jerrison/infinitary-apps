@@ -122,6 +122,8 @@ export const Row = memo(function Row({
   const word = wordOf(task);
   const trailing = rowTrailing(task);
   const waitLine = rowWaitLine(task, group, home);
+  const match = taskMatchLine(task.match);
+  const matchWords = match ? `, ${match.place}: ${match.snippet}` : "";
   const place = task.place ? `, ${task.place.where}` : "";
   const waiting =
     task.blockedBy.length > 0
@@ -130,7 +132,7 @@ export const Row = memo(function Row({
   const [closedParts = "", allParts = ""] = parts?.split("/") ?? [];
   const partsWords = parts ? `, ${partsCountWords(Number(closedParts), Number(allParts))}` : "";
   const shutWords = shut ? `, ${ROW_COLLAPSED_WORDS}` : "";
-  const label = `${task.key}, ${task.title}, ${projectName}${place}, ${taskStatusLabel(taskStatusOf(task))}${taskPriorityLabelPart(task)}${waiting}${partsWords}${shutWords}`;
+  const label = `${task.key}, ${task.title}, ${projectName}${place}, ${taskStatusLabel(taskStatusOf(task))}${taskPriorityLabelPart(task)}${waiting}${partsWords}${shutWords}${matchWords}`;
   const row = (
     <button
       type="button"
@@ -179,7 +181,7 @@ export const Row = memo(function Row({
       {waitLine !== undefined && <span data-now-queue-wait="">{waitLine}</span>}
       {match && (
         <span data-now-match="">
-          {`${match.place} · `}
+          {`${match.place}${FACT_GAP}`}
           <bdi>{match.snippet}</bdi>
         </span>
       )}

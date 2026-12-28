@@ -454,7 +454,8 @@ export function loadRunWords(run: LoadRun, label: string): string {
               })
             : m.uiTaskResourceRunAhead({ ahead: formatNumber(run.ahead) });
   const waited = run.ageMs === undefined ? undefined : loadWaitedWords(run.ageMs);
-  const priority = loadPriorityWords(run.priority);
+  // The rebuild, not the task's own priority, is what ranks such a run.
+  const priority = run.rebuild ? m.uiTaskResourceRunRebuild() : loadPriorityWords(run.priority);
   return [loadRunPlace(run, label), priority, waited, reason, demand]
     .filter(Boolean)
     .join(FACT_GAP);

@@ -1607,7 +1607,7 @@ Live rows, and work done this week, are the board's: a view narrows them by key 
 
 Each row carries `match` (`foundTaskViewSchema`): the place, its id where it has one, and a snippet.
 A view draws one muted line from it,
-such as `In a report · …Columnar parquet came out`,
+such as `In a report  …Columnar parquet came out`,
 in the words of `taskMatchLine` (`src/shared/taskMatch.ts`),
 which the panels,
 the board and both phones say alike.

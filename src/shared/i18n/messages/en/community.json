@@ -8,6 +8,8 @@
   },
   "communityAddNamed": "Add {name}",
   "communityAdded": "Added",
+  "communityAddedNoPanels": "You added no panels yet.",
+  "communityAddedNoRunbooks": "You added no runbooks yet.",
   "communityBy": "by {author}\u2003v{version}",
   "communityDoorPanels": "Panels people share",
   "communityDoorPanelsLine": "Find a panel someone made and add it.",

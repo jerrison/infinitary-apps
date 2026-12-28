@@ -10,6 +10,8 @@
   },
   "communityAddNamed": "Добавить {name}",
   "communityAdded": "Добавлено",
+  "communityAddedNoPanels": "Вы пока не добавили ни одной панели.",
+  "communityAddedNoRunbooks": "Вы пока не добавили ни одного руководства.",
   "communityBy": "автор {author}\u2003v{version}",
   "communityDoorPanels": "Панели, которыми делятся люди",
   "communityDoorPanelsLine": "Найдите панель, которую кто-то сделал, и добавьте её.",

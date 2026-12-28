@@ -10,6 +10,8 @@
   },
   "communityAddNamed": "Přidat {name}",
   "communityAdded": "Přidáno",
+  "communityAddedNoPanels": "Zatím jste nepřidali žádné panely.",
+  "communityAddedNoRunbooks": "Zatím jste nepřidali žádné postupy.",
   "communityBy": "od {author}\u2003v{version}",
   "communityDoorPanels": "Panely, které lidé sdílejí",
   "communityDoorPanelsLine": "Najděte panel, který někdo vytvořil, a přidejte si ho.",

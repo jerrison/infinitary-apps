@@ -722,7 +722,7 @@ describe("the phone's rows joined from a name and Arabic words", () => {
       }),
     );
     const after = page.facts.find((fact) => fact.term === inArabic(m.projectFilesAfter));
-    expect(after?.value).toMatch(/^\u200F\u2068Triage new items\u2069 · .*\p{sc=Arab}/u);
+    expect(after?.value).toMatch(/^\u200F\u2068Triage new items\u2069\u2003.*\p{sc=Arab}/u);
   });
 
   it("lead a project's key and its repository count", () => {
@@ -754,7 +754,7 @@ describe("the phone's rows joined from a name and Arabic words", () => {
     const page = inArabic(() =>
       projectsPage({ repos, projects: [project], folder: null, devices: null, home: "Studio Mac" }),
     );
-    expect(page.projects[0]?.group?.line).toBe("\u200F\u2068HBL\u2069 · 2 مستودعان");
+    expect(page.projects[0]?.group?.line).toBe("\u200F\u2068HBL\u2069\u20032 مستودعان");
   });
 
   it("lead an account's plan and its Arabic words, and leave a plan and an email as they are", () => {
@@ -777,8 +777,8 @@ describe("the phone's rows joined from a name and Arabic words", () => {
       }).groups.flatMap((group) => group.rows),
     );
     const sub = (id: string) => rows.find((row) => row.id === id)?.sub;
-    expect(sub("acct_claude")).toMatch(/^\u200F\u2068Max\u2069 · .*\p{sc=Arab}/u);
-    expect(sub("acct_codex")).toBe("Plus · ada@example.com");
+    expect(sub("acct_claude")).toMatch(/^\u200F\u2068Max\u2069\u2003.*\p{sc=Arab}/u);
+    expect(sub("acct_codex")).toBe("Plus\u2003ada@example.com");
   });
 });
 
