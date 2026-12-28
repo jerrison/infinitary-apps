@@ -525,5 +525,5 @@ test("says who made an added panel, and only that it was added when it names no 
   const badges = (id: string) => words(one(`[data-observe-mount="${id}"] .row-badges`));
   expect(badges("mine")).not.toContain("added");
   expect(badges("nameless")).toMatch(/added$/);
-  expect(badges("named")).toMatch(/added · Acme$/);
+  expect(badges("named")).toMatch(/added\u2003Acme$/);
 });

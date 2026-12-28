@@ -825,22 +825,22 @@ describe("Subscriptions rowView: credits past the allowance (INF-4104 piece 1)",
 
     it("says nothing with the switch off and nothing known, and that it is not known with it on", () => {
       expect(line(go, undefined)).toBeUndefined();
-      expect(line(on, undefined)).toBe("Use balance not known yet · keeps going on credits");
+      expect(line(on, undefined)).toBe("Use balance not known yet\u2003keeps going on credits");
       expect(line(on, { state: "available", inUse: true })).toBe(
-        "Answering on your OpenCode balance now · keeps going on credits",
+        "Answering on your OpenCode balance now\u2003keeps going on credits",
       );
     });
 
     it("says what a refusal said and where to change it, and to press Refresh while the switch is on", () => {
-      expect(line(go, { state: "off" })).toBe("Use balance off · change it on opencode.ai");
+      expect(line(go, { state: "off" })).toBe("Use balance off\u2003change it on opencode.ai");
       expect(line(go, { state: "spent" })).toBe(
-        "OpenCode balance or budget used up · change it on opencode.ai",
+        "OpenCode balance or budget used up\u2003change it on opencode.ai",
       );
       expect(line(on, { state: "off" })).toBe(
-        "Use balance off · change it on opencode.ai, then press Refresh",
+        "Use balance off\u2003change it on opencode.ai, then press Refresh",
       );
       expect(line(on, { state: "spent" })).toBe(
-        "OpenCode balance or budget used up · change it on opencode.ai, then press Refresh",
+        "OpenCode balance or budget used up\u2003change it on opencode.ai, then press Refresh",
       );
     });
 

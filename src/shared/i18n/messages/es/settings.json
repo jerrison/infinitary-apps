@@ -63,6 +63,8 @@
   "settingsAddRepositoryTitle": "Agregar un repositorio",
   "settingsAddedAsking": "Su tarjeta espera tu respuesta.",
   "settingsAddedFrom": "De {author}\u2003{source}\u2003versión {version}",
+  "settingsAddedFromFolder": "{source}\u2003versión {version}",
+  "settingsAddedFromUnversioned": "De {author}\u2003{source}",
   "settingsAddedPanelRemoveAsk": "¿Quitar {name}? Sus archivos y datos guardados se quitan con él.",
   "settingsAddedPanels": "Agregados",
   "settingsAddedStopped": "Detenido: se retiró de Comunidad por ser dañino. No hace nada hasta que lo vuelvas a activar.",

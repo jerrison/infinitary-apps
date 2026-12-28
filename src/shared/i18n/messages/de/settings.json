@@ -61,6 +61,8 @@
   "settingsAddRepositoryTitle": "Ein Repository hinzufügen",
   "settingsAddedAsking": "Die Karte wartet auf deine Antwort.",
   "settingsAddedFrom": "Von {author}\u2003{source}\u2003Version {version}",
+  "settingsAddedFromFolder": "{source}\u2003Version {version}",
+  "settingsAddedFromUnversioned": "Von {author}\u2003{source}",
   "settingsAddedPanelRemoveAsk": "{name} entfernen? Die Dateien und gespeicherten Daten werden mit entfernt.",
   "settingsAddedPanels": "Hinzugefügt",
   "settingsAddedStopped": "Gestoppt: als schädlich aus Community zurückgezogen. Es passiert nichts, bis du es wieder einschaltest.",

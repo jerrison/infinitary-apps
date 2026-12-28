@@ -61,6 +61,8 @@
   "settingsAddRepositoryTitle": "Add a repository",
   "settingsAddedAsking": "Its card is waiting for your answer.",
   "settingsAddedFrom": "By {author}\u2003{source}\u2003version {version}",
+  "settingsAddedFromFolder": "{source}\u2003version {version}",
+  "settingsAddedFromUnversioned": "By {author}\u2003{source}",
   "settingsAddedPanelRemoveAsk": "Remove {name}? Its files and saved data go with it.",
   "settingsAddedPanels": "Added",
   "settingsAddedStopped": "Stopped: it was withdrawn from Community as harmful. It does nothing until you turn it back on.",

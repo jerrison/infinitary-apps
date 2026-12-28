@@ -389,7 +389,7 @@ describe("an OpenCode Go account", () => {
     const [offer] = creditsOffers(read(0, {}), ["opencode-go"], new Set(), () => false, NOW);
     const card = creditsOfferCard(offer as CreditsOffer);
     expect(card.title).toContain(
-      `OpenCode Go · Personal has used up its allowance until ${localDay}, `,
+      `OpenCode Go\u2003Personal has used up its allowance until ${localDay}, `,
     );
     expect(wordSaidMarks(card.body)).toContain(
       "OpenCode does not say whether Use balance is on for this account.",
@@ -422,12 +422,12 @@ describe("an OpenCode Go account", () => {
     const paid = { ...on, learnedCredits: () => ({ state: "available" as const, inUse: true }) };
     expect(watch.observe(read(0, paid), NOW).lines).toEqual([
       expect.stringContaining(
-        `OpenCode Go · Personal is spending credits now: its allowance is used up until ${localDay}, `,
+        `OpenCode Go\u2003Personal is spending credits now: its allowance is used up until ${localDay}, `,
       ),
     ]);
     const refused = { learnedCredits: () => ({ state: "spent" as const }) };
     expect(watch.observe(read(0, refused), NOW).lines).toEqual([
-      "OpenCode Go · Personal has used up its credits. Work on it waits until its allowance resets.",
+      "OpenCode Go\u2003Personal has used up its credits. Work on it waits until its allowance resets.",
     ]);
   });
 });

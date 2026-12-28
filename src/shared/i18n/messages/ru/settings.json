@@ -65,6 +65,8 @@
   "settingsAddRepositoryTitle": "Добавить репозиторий",
   "settingsAddedAsking": "Карточка ждёт вашего ответа.",
   "settingsAddedFrom": "Автор: {author}\u2003{source}\u2003версия {version}",
+  "settingsAddedFromFolder": "{source}\u2003версия {version}",
+  "settingsAddedFromUnversioned": "Автор: {author}\u2003{source}",
   "settingsAddedPanelRemoveAsk": "Удалить {name}? Файлы и сохранённые данные тоже удалятся.",
   "settingsAddedPanels": "Добавленные",
   "settingsAddedStopped": "Остановлено: публикация отозвана из раздела «Сообщество» как вредоносная. Ничего не делает, пока вы не включите снова.",

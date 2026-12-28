@@ -129,9 +129,15 @@ export function creditsLine(
     ? creditsFact(provider, credits)
     : m.settingsSubscriptionsCreditsOpenCodeUnknown();
   if (!fact) return undefined;
-  const after = keepsGoing
-    ? m.settingsSubscriptionsCreditsKeepsGoing()
-    : m.settingsSubscriptionsCreditsWhere({ site });
+  const refused = learned && (credits?.state === "off" || credits?.state === "spent");
+  const after = !keepsGoing
+    ? m.settingsSubscriptionsCreditsWhere({ site })
+    : refused
+      ? m.settingsSubscriptionsCreditsWhereRefresh({
+          site,
+          refresh: m.settingsSubscriptionsRefresh(),
+        })
+      : m.settingsSubscriptionsCreditsKeepsGoing();
   return `${fact}${FACT_GAP}${after}`;
 }
 

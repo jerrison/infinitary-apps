@@ -116,7 +116,18 @@ such as "1 saved reset use it on chatgpt.com" (`savedResetsLine`,
 none held,
 or an unknown count,
 says nothing.
-A Claude or Codex row's menu holds "Keep going on credits", the account's switch (`docs/quota.md`, "Keep going on credits"), with "Only after every included allowance" under it; while the provider says its credits are off the item is dim and says so, such as "Extra usage is off on claude.ai".
+A Claude,
+Codex or OpenCode Go row's menu holds "Keep going on credits",
+the account's switch (`docs/quota.md`,
+"Keep going on credits"),
+with "Only after every included allowance" under it;
+while the provider says its credits are off the item is dim and says so,
+such as "Extra usage is off on claude.ai".
+An OpenCode Go row's item stays pressable after a refusal,
+since OpenCode's answer is the only word on its balance;
+its line under the meters says "Use balance not known yet" while the switch is on and nothing has answered,
+and after a refusal what OpenCode said and where to change it,
+then to press Refresh while the switch is on, since only that press tries the account again.
 Its switch shows whether it is on, and while it is on the credits line ends "keeps going on credits" in place of where to change it, so the line stays one line.
 The item is reached like every menu item, by Tab to the row's menu and the arrows inside it; it is a setting chosen now and then, so it adds no command.
 While a saved reset applies now, a Codex row's menu also holds "Use a saved reset", with "Codex signs in and uses the one that expires first" under it (`savedResetItem`, `docs/codex-client.md`).

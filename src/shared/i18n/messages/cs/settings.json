@@ -65,6 +65,8 @@
   "settingsAddRepositoryTitle": "Přidat repozitář",
   "settingsAddedAsking": "Jeho karta čeká na vaši odpověď.",
   "settingsAddedFrom": "Autor {author}\u2003{source}\u2003verze {version}",
+  "settingsAddedFromFolder": "{source}\u2003verze {version}",
+  "settingsAddedFromUnversioned": "Autor {author}\u2003{source}",
   "settingsAddedPanelRemoveAsk": "Odebrat {name}? Odeberou se i soubory a uložená data.",
   "settingsAddedPanels": "Přidané",
   "settingsAddedStopped": "Zastaveno: položka byla stažena z Komunity jako škodlivá. Nic nedělá, dokud ji znovu nezapnete.",
