@@ -131,7 +131,7 @@ private class OpenSound(
     /** The Bluetooth headset whose voice link `routeByLink` last asked for, by its id. */
     private var linked: Int? = null
 
-    private val focusHeard = AudioManager.OnAudioFocusChangeListener { change ->
+    private val focusHeard: AudioManager.OnAudioFocusChangeListener = AudioManager.OnAudioFocusChangeListener { change ->
         if (change != AudioManager.AUDIOFOCUS_LOSS && change != AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) return@OnAudioFocusChangeListener
         // A card's page never ends the call: it plays on more quietly while the call has the sound back, which Android
         // refuses while the phone rings.
@@ -142,7 +142,7 @@ private class OpenSound(
     }
     private val focus = focus(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
     /** Android knows a request by its listener, so each of the call's takes the place of the one before. */
-    private fun focus(gain: Int) = AudioFocusRequest.Builder(gain).setAudioAttributes(VOICE).setOnAudioFocusChangeListener(focusHeard, main).build()
+    private fun focus(gain: Int): AudioFocusRequest = AudioFocusRequest.Builder(gain).setAudioAttributes(VOICE).setOnAudioFocusChangeListener(focusHeard, main).build()
     private val devices = object : AudioDeviceCallback() {
         override fun onAudioDevicesAdded(added: Array<out AudioDeviceInfo>) = route()
         override fun onAudioDevicesRemoved(removed: Array<out AudioDeviceInfo>) = route()
