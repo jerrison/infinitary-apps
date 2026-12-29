@@ -124,7 +124,6 @@ function yesOf(kind: SecretUseAnswer, covers: Covers): AllowYes | undefined {
           covers.project
             ? said("allowReachProjectSecret", { project: covers.project })
             : said("allowReachEachProject"),
-          said("secretsApprovalAlwaysCap"),
         ],
       };
     case "allow-always":

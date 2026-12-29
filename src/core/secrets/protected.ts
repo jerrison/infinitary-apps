@@ -22,18 +22,13 @@ import type { SourceOutput } from "./bringOutput";
 import { BrokeredUses, type BrokerUseDescription } from "./brokeredUses";
 import type { SecretBroker } from "./brokers";
 import type { MoveSeal, StandbyFiles } from "./carriedApprovers";
-import {
-  type Coverage,
-  type CoverageFacts,
-  coverageOf,
-  projectYesesOf,
-  stillCovered,
-} from "./coverage";
+import { type Coverage, projectYesesOf } from "./coverage";
 import { type CustodyRefusal, canonical, RootKeys, type SecretCustody, sha256 } from "./custody";
+import { HeldYeses, type OpenedYeses } from "./heldYeses";
 import { prepareInside, type RunEnvironment } from "./insideRecipient";
 import { type HistoryItem, type JournalEntry, UseJournal } from "./journal";
 import type { DecisionEntries } from "./keptDecisions";
-import { type ProjectUse, ProjectUses, type YesProject } from "./projectUses";
+import type { ProjectUse, YesProject } from "./projectUses";
 import { ReadAccess, type ReadPermission } from "./readAccess";
 import {
   elsewhereOperations,
@@ -80,7 +75,7 @@ import { SecretCopies } from "./secretCopies";
 import { putWithCopies, sourceCurrent } from "./secretGiveCopies";
 import { SecretWrites } from "./secretWrites";
 import { checkSignedUses } from "./signedUses";
-import { type TaskUse, type TaskUseSecret, TaskUses } from "./taskUses";
+import type { TaskUse, TaskUseSecret } from "./taskUses";
 import { UseChecks } from "./useChecks";
 import { UseConfirmations } from "./useConfirmations";
 import {
@@ -90,7 +85,6 @@ import {
   SecretVault,
   type VaultEntry,
 } from "./vault";
-import { PastYeses, whySecretAsks } from "./whyAsks";
 
 export type { BrokerUseDescription, PreparedSecret, RecoveryBackup, RecoverySave };
 
@@ -200,8 +194,7 @@ type Ready = {
   journal: UseJournal;
   local: LocalApprovals;
   remote: RemoteApprovals;
-  taskUses: { saved: SavedTaskUses; loaded: TaskUse[] };
-  projectUses: { saved: SavedProjectUses; loaded: ProjectUse[] };
+  yeses: OpenedYeses;
 };
 
 type Ended = Exclude<UseState, "waiting" | "executing" | "completed">;
@@ -250,14 +243,11 @@ export class ProtectedSecrets implements SecretsBackend {
    * in place, and a computer that runs work hears so with its values.
    */
   private readonly firstInPlace = new Set<string>();
-  private readonly pastYeses = new PastYeses();
   private readonly now: () => number;
   private readonly brokered: BrokeredUses;
   private readonly readAccess: ReadAccess;
   private readonly copies: SecretCopies;
-  private readonly taskUses: TaskUses;
-  private readonly projectUses: ProjectUses;
-  private readonly coverageFacts: CoverageFacts;
+  private readonly yeses: HeldYeses;
   private readEpoch = 0;
   private materialEpoch = 0;
   private readonly secretWrites = new SecretWrites();
@@ -285,15 +275,13 @@ export class ProtectedSecrets implements SecretsBackend {
       current: () => this.custodyCurrent(),
       change: (work) => this.change(work),
     });
-    this.taskUses = new TaskUses(this.now, ready?.taskUses.loaded);
-    this.projectUses = new ProjectUses(this.now, ready?.projectUses.loaded);
-    this.coverageFacts = {
-      taskUses: this.taskUses,
-      projectUses: this.projectUses,
-      alwaysAllowed: () =>
-        this.standing() ? (ready?.authority.authority.alwaysAllowed ?? []) : [],
-      projectOf: (task) => (this.standing() ? this.projectOf(task)?.id : undefined),
-    };
+    this.yeses = new HeldYeses(ready?.yeses, {
+      now: this.now,
+      standing: () => this.standing(),
+      alwaysAllowed: () => ready?.authority.authority.alwaysAllowed ?? [],
+      projectOf: (task) => this.projectOf(task),
+      sameProject: (task, other) => options.sameProject?.(task, other) ?? false,
+    });
     this.brokered = new BrokeredUses(ready, {
       now: this.now,
       stopped: () => this.recovering || this.retired,
@@ -370,8 +358,10 @@ export class ProtectedSecrets implements SecretsBackend {
       journal: await UseJournal.open(home.dir, keys, now),
       local: new LocalApprovals(options.authentication, now),
       remote: new RemoteApprovals(now),
-      taskUses: { saved, loaded: await saved.load() },
-      projectUses: { saved: savedProjects, loaded: await savedProjects.load() },
+      yeses: {
+        taskUses: { saved, loaded: await saved.load() },
+        projectUses: { saved: savedProjects, loaded: await savedProjects.load() },
+      },
     });
   }
 
@@ -515,8 +505,7 @@ export class ProtectedSecrets implements SecretsBackend {
     // A task whose yeses name these secrets runs in place when they cover
     // their records and no saved decision meets the run; otherwise the run is
     // prepared again as an exact run, from private copies.
-    const covered =
-      !capture && asker && coverageOf(this.coverageFacts, asker.task, undefined, entries);
+    const covered = !capture && asker && this.yeses.coverage(asker.task, undefined, entries);
     // A run whose every secret is set to Always allowed starts where it is too,
     // as its facts and keys are the exact run's (docs/secrets.md, "Always
     // allowed"); one a saved Never refuses is prepared again as an exact run.
@@ -578,7 +567,7 @@ export class ProtectedSecrets implements SecretsBackend {
       recipient,
     );
     if (saved.effect !== "ask" || saved.matched.length > 0) return undefined;
-    return coverageOf(this.coverageFacts, asker.task, computer, entries);
+    return this.yeses.coverage(asker.task, computer, entries);
   }
 
   /**
@@ -662,49 +651,6 @@ export class ProtectedSecrets implements SecretsBackend {
       dispose: async () => {},
     };
     return this.offerUse(ready, request, input, entries, recipient, {}, use.computer, true);
-  }
-
-  /** Why a task's use waits, from the evaluation that decided it does. */
-  private whyAsks(
-    ready: Pick<Ready, "journal">,
-    task: string,
-    secrets: readonly TaskUseSecret[],
-    evaluation: Evaluation,
-    request: string,
-    computer?: string,
-  ): AllowWhy {
-    const project = this.projectOf(task)?.id;
-    const always = this.coverageFacts.alwaysAllowed();
-    // A secret some other yes covers is not why it asks.
-    const uncovered = secrets.filter(
-      (one) =>
-        !always.includes(one.ref) &&
-        !(project !== undefined && this.standing() && this.projectUses.find(project, one)),
-    );
-    // Each secret has a yes and it still asks, as on a computer whose build runs nothing in place.
-    const unused = uncovered.length === 0 && evaluation.matched.length === 0;
-    if (unused && project !== undefined) return { reason: "other-request", of: "project" };
-    return whySecretAsks({
-      task,
-      secrets: uncovered.length > 0 ? uncovered : secrets,
-      ...(project !== undefined
-        ? {
-            project: {
-              id: project,
-              off: !this.standing(),
-              holds: (ref) => this.projectUses.naming(project, ref) !== undefined,
-              gave: (refs) => ready.journal.gaveProject(project, refs),
-            },
-          }
-        : {}),
-      ...(computer ? { computer } : {}),
-      ruled: evaluation.matched.length > 0,
-      allowances: this.taskUses,
-      past: this.pastYeses,
-      history: ready.journal.history().filter((use) => use.request !== request),
-      sameProject: (other) => this.options.sameProject?.(task, other) ?? false,
-      now: this.now(),
-    });
   }
 
   /** Every secret a crew request names, each one the crew may use; nothing when any is not. */
@@ -814,7 +760,14 @@ export class ProtectedSecrets implements SecretsBackend {
         ? {
             asks: {
               task: asker.task,
-              why: this.whyAsks(ready, asker.task, versions, saved, request, computer?.id),
+              why: this.yeses.whyAsks({
+                journal: ready.journal,
+                task: asker.task,
+                secrets: versions,
+                ruled: saved.matched.length > 0,
+                request,
+                computer: computer?.id,
+              }),
             },
           }
         : {}),
@@ -850,7 +803,7 @@ export class ProtectedSecrets implements SecretsBackend {
       this.ready === ready &&
       writes() === written &&
       canonical(this.evaluate(ready, refs, recipient)) === decided &&
-      (!covered || (!!forTask && stillCovered(this.coverageFacts, forTask, covered)));
+      (!covered || (!!forTask && this.yeses.stillCovers(forTask, covered)));
     // The effect began, so a yes given on this use's card holds from here on,
     // and the ones it ran under were used today. Never earlier: a run that did
     // not start saves nothing.
@@ -864,8 +817,9 @@ export class ProtectedSecrets implements SecretsBackend {
         !this.recovering &&
         !this.retired &&
         this.offersProject(request)?.id === given.id;
-      if (grants) this.projectUses.grant(given.id, versions);
-      if (this.projectUses.used(projectYesesOf(covered)) || grants) kept = this.saveProjectUses();
+      if (grants) this.yeses.projects.grant(given.id, versions);
+      if (this.yeses.projects.used(projectYesesOf(covered)) || grants)
+        kept = this.yeses.saveProjects();
       began?.();
     };
     // The run that starts: the card's, or the same run bound again in place
@@ -1107,8 +1061,8 @@ export class ProtectedSecrets implements SecretsBackend {
     }
     if (script?.asks) {
       const refs = script.secrets.map((one) => one.ref);
-      if (forTask || forProject) this.pastYeses.lasting(script.asks.task, refs);
-      else this.pastYeses.once(script.asks.task, refs);
+      if (forTask || forProject) this.yeses.past.lasting(script.asks.task, refs);
+      else this.yeses.past.once(script.asks.task, refs);
     }
     if (shortRead && broker) {
       if (epoch !== this.readEpoch || this.now() >= expires) return false;
@@ -1126,7 +1080,7 @@ export class ProtectedSecrets implements SecretsBackend {
       const records = this.forTaskRecords.get(request);
       if (!records || !(await this.stillSaved(ready, records)) || this.recovering || this.retired)
         return false;
-      this.taskUses.grant({
+      this.yeses.tasks.grant({
         task: script.forTask,
         // A run on a computer that runs work is allowed there only.
         ...(script.computer ? { computer: { ...script.computer } } : {}),
@@ -1134,7 +1088,7 @@ export class ProtectedSecrets implements SecretsBackend {
         secrets: records,
       });
       // A yes that could not be saved still holds until Infinitary stops.
-      await this.saveTaskUses();
+      await this.yeses.saveTasks();
       // The captain's choice on INF-7917's plan: the run on the card starts
       // where it is too, as the later runs this allowance covers do.
       this.firstInPlace.add(request);
@@ -1184,77 +1138,28 @@ export class ProtectedSecrets implements SecretsBackend {
 
   /** The task allowances held now, for Settings. */
   taskAllowances(): TaskUse[] {
-    return this.taskUses.list();
+    return this.yeses.tasks.list();
   }
 
-  /**
-   * Ends one task allowance by its id, or every allowance one task holds, and
-   * tells whether one ended. It covers nothing from the call on. Only with
-   * `saved` is the end sure to outlast a restart: an end custody refused can
-   * come back, so a caller the person asked tells them.
-   */
-  async endTaskAllowance(
-    which: { id: string } | { task: string },
-  ): Promise<{ ended: boolean; saved: boolean }> {
-    const going = this.taskUses.list().filter((kept) => "id" in which && kept.id === which.id);
-    const ended = this.taskUses.end(which);
-    for (const { task, secrets } of going)
-      this.pastYeses.endedInSettings(
-        task,
-        secrets.map((one) => one.ref),
-      );
-    return { ended, saved: await this.saveTaskUses() };
+  endTaskAllowance(which: { id: string } | { task: string }) {
+    return this.yeses.endTask(which);
   }
 
-  /** Ends each allowance whose task closed at or after the time it was given, as at a start after tasks closed meanwhile. */
-  async endClosedTaskAllowances(closed: (task: string, since: number) => boolean): Promise<void> {
-    let ended = false;
-    for (const { id, task, since } of this.taskUses.list())
-      if (closed(task, since)) ended = this.taskUses.end({ id }) || ended;
-    // A start that could not read them holds none, and must not save that over them.
-    if (ended) await this.saveTaskUses();
+  endClosedTaskAllowances(closed: (task: string, since: number) => boolean): Promise<void> {
+    return this.yeses.endClosedTasks(closed);
   }
 
   /** The project yeses held now, for Settings. */
   projectYeses(): ProjectUse[] {
-    return this.projectUses.list();
+    return this.yeses.projects.list();
   }
 
-  /** Ends one project's yes to one secret, as Settings asks; `ended` and `saved` as `endTaskAllowance` answers them. */
-  async endProjectYes(id: string): Promise<{ ended: boolean; saved: boolean }> {
-    const ended = this.projectUses.end((kept) => kept.id === id);
-    for (const { project, secret } of ended)
-      this.pastYeses.projectEndedInSettings(project, [secret.ref]);
-    return { ended: ended.length > 0, saved: await this.saveProjectUses() };
+  endProjectYes(id: string) {
+    return this.yeses.endProject(id);
   }
 
-  /** Ends every yes of a project since removed; true when one ended. */
-  async endRemovedProjects(removed: (project: string) => boolean): Promise<boolean> {
-    const ended = this.projectUses.end((kept) => removed(kept.project));
-    // A start that could not read them holds none, and must not save that over them.
-    if (ended.length > 0) await this.saveProjectUses();
-    return ended.length > 0;
-  }
-
-  /** Takes a secret being replaced or removed out of every task and project yes naming it, and remembers whose. */
-  private endReplaced(ref: string): void {
-    this.pastYeses.replaced(this.taskUses.naming(ref), ref);
-    this.taskUses.end({ ref });
-    const ended = this.projectUses.end((kept) => kept.secret.ref === ref);
-    this.pastYeses.replacedForProjects(
-      ended.map((kept) => kept.project),
-      ref,
-    );
-  }
-
-  /** Saves the allowances held now, retrying what an earlier save could not write; false when custody refused them. */
-  private async saveTaskUses(): Promise<boolean> {
-    return (await this.ready?.taskUses.saved.save(() => this.taskUses.list())) ?? true;
-  }
-
-  /** `saveTaskUses`, for the project yeses. */
-  private async saveProjectUses(): Promise<boolean> {
-    return (await this.ready?.projectUses.saved.save(() => this.projectUses.list())) ?? true;
+  endRemovedProjects(removed: (project: string) => boolean): Promise<boolean> {
+    return this.yeses.endRemovedProjects(removed);
   }
 
   confirmTaskUse(
@@ -1528,7 +1433,7 @@ export class ProtectedSecrets implements SecretsBackend {
         if (saved === "stored") {
           this.endReadAccess();
           for (const ref of ready.authority.authority.alwaysAllowed ?? [])
-            if (!allowed.includes(ref)) this.pastYeses.always(ref);
+            if (!allowed.includes(ref)) this.yeses.past.always(ref);
         }
         return saved;
       } catch (error) {
@@ -1586,9 +1491,9 @@ export class ProtectedSecrets implements SecretsBackend {
       this.materialEpoch += 1;
       this.endReadAccess();
       // Only this secret leaves the yeses naming it; another secret's write, such as a sign-in renewing its token, leaves them.
-      this.endReplaced(ref);
+      this.yeses.endReplaced(ref);
       return this.secretWrites.write(ref, async () => {
-        await Promise.all([this.saveTaskUses(), this.saveProjectUses()]);
+        await this.yeses.save();
         const put = { ref, label, value, options, previous };
         return putWithCopies(vault, put, this.secretWrites, this.options.copiesReplaced);
       });
@@ -1610,9 +1515,9 @@ export class ProtectedSecrets implements SecretsBackend {
         return false;
       this.materialEpoch += 1;
       this.endReadAccess();
-      this.endReplaced(ref);
+      this.yeses.endReplaced(ref);
       return this.secretWrites.write(ref, async () => {
-        await Promise.all([this.saveTaskUses(), this.saveProjectUses()]);
+        await this.yeses.save();
         await this.ready?.vault.remove(ref);
         return true;
       });
@@ -1775,8 +1680,7 @@ export class ProtectedSecrets implements SecretsBackend {
           this.recoveries += 1;
           this.materialEpoch += 1;
           this.endReadAccess();
-          this.taskUses.end();
-          this.projectUses.end();
+          this.yeses.endAll();
         },
         retire: () => {
           this.retired = true;
@@ -1790,7 +1694,7 @@ export class ProtectedSecrets implements SecretsBackend {
     } finally {
       this.recovering = false;
       // A replacement that did not happen still ended them (`begin`).
-      if (!this.retired) await Promise.all([this.saveTaskUses(), this.saveProjectUses()]);
+      if (!this.retired) await this.yeses.save();
     }
   }
 

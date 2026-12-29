@@ -6,7 +6,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { allowButton, askTitle, expectYeses, pressAllow } from "./allowMenu";
 import { cardBody } from "./frames";
 import type { LaunchedApp } from "./launch";
-import { resizeWindow } from "./layout";
+import { atRest, resizeWindow } from "./layout";
 import { heroShot } from "./pictures";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingsSection } from "./settings";
@@ -92,7 +92,20 @@ test("For this project on one card lets the project's other tasks run, until End
       const card = cardOf(first);
       await expectYeses(card, ["once", "task", "project", "always"]);
       await allowButton(card, "project");
-      await heroShot(launched.app, launched.page, { region: card, name: "secret-project-yes" });
+      const menu = launched.page.getByRole("menu", { name: m.allowMenuHead(), exact: true });
+      await heroShot(launched.app, launched.page, {
+        region: card,
+        anchors: [menu],
+        name: "secret-project-yes",
+        ready: async () => {
+          if ((await menu.count()) === 0)
+            await pressKey(card.locator("[data-allow-menu]"), "ArrowDown");
+          await expect(menu).toBeVisible();
+          await atRest(menu);
+        },
+      });
+      await launched.page.keyboard.press("Escape");
+      await expect(menu).toHaveCount(0);
       await pressAllow(card, "project");
       await expect.poll(runs, { timeout: 30_000 }).toEqual(["n1"]);
       for (const [index, title] of others.entries())

@@ -13,7 +13,8 @@ import { secretFailureWords } from "@shared/secretUseFailure";
 import { useState } from "react";
 import { Button } from "../design";
 import { SecretQuestion } from "./SecretQuestion";
-import { type Asking, answeringOf, dayOf, useThere } from "./secretsPage";
+import { dayOf } from "./secretDays";
+import { type Asking, answeringOf, useThere } from "./secretsPage";
 
 export function historySummary(history: SecretsView["history"]): string {
   if (history.length === 0) return SECRETS_WORDS.noHistory;

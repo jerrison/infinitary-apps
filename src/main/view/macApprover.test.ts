@@ -125,6 +125,7 @@ function world(signedSettings = false) {
       restart: async () => {},
     }),
     homeName: () => "MacBook Pro",
+    projectName: (project) => (project === "site" ? "Site" : undefined),
   });
   const brings: SecretBrings = new SecretBrings({
     owner: async (initialize) => (await settings.ready(initialize))?.protected,

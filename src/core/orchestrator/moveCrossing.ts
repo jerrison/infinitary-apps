@@ -76,6 +76,7 @@ export type CrossingRow = {
   readonly where: StoreWhere;
 } & { readonly [P in MovePath]: Outcome };
 
+// i18n-exempt: an outcome for the build and its readers, never shown to a person
 const SECRET_PROJECT_CROSSES =
   "the captain's yes names the task's project and no computer, so a run where the task lands needs no card (docs/secrets.md)";
 

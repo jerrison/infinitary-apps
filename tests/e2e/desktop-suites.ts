@@ -309,6 +309,7 @@ export const DESKTOP_SUITES = [
   "secrets-cannot-confirm.spec.ts",
   "secrets-history-counts.spec.ts",
   "secrets-paired-copy.spec.ts",
+  "secrets-project-yes.spec.ts",
   "secrets-recovery-beside-command.spec.ts",
   "secrets-shared-card.spec.ts",
   "secrets-signed-removals.spec.ts",

@@ -1,4 +1,5 @@
 import { writeFile } from "node:fs/promises";
+import { wordSaid } from "@shared/i18n/said";
 import { SECRETS_WORDS } from "@shared/secrets";
 import { describe, expect, it } from "vitest";
 import { SECRET_REQUEST_LIFETIME_MS } from "./requests";
@@ -170,7 +171,17 @@ describe("For this project", () => {
     await f.put("release-key");
     const w = await scriptFolder();
     await given(f, w);
+    const check = () =>
+      f.settings.commandFor({ task: "site-2" }).check({
+        cwd: w.cwd,
+        argv: ["/bin/sh", w.script, "--after"],
+        env: { KEY: "release-key" },
+      });
+    expect(await check()).toMatchObject({ decision: "allow", allowedBy: "project" });
     await saveRule(f, effect);
+    const ruled = await check();
+    expect(ruled).toMatchObject({ decision: effect });
+    expect(ruled).not.toHaveProperty("allowedBy");
     const after = await run(f, w, "site-2", "after");
     expect(after.state).toBe(effect === "ask" ? "waiting" : "denied");
     if (effect === "ask") expect(labels(f)).not.toContain(SECRETS_WORDS.project);
@@ -196,8 +207,12 @@ describe("For this project", () => {
     const held = await run(f, w, "site-2", "held");
     expect(await f.state(held.request)).toBe("waiting");
     expect(labels(f)).not.toContain(SECRETS_WORDS.project);
-    expect(card(f)?.body).toContain("Your administrator&#39;s policy turned this off");
-    expect(why(f)).toBe("Your administrator&#39;s policy turned off your yes to this project.");
+    const dim = card(f)?.actions.flatMap(({ yes }) => yes?.without ?? []) ?? [];
+    expect(dim.map(({ kind, why }) => [kind, wordSaid(why)])).toEqual([
+      ["project", "Your administrator's policy turned this off"],
+      ["always", "Your administrator's policy turned this off"],
+    ]);
+    expect(why(f)).toBe("Your administrator's policy turned off your yes to this project.");
     policy(false);
     const back = await run(f, w, "site-3", "back");
     await f.ended(back.request);

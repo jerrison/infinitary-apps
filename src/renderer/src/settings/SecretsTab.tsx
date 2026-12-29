@@ -53,8 +53,10 @@ import {
 } from "./KeyringPasswordForm";
 import { PolicyLockedLine, useManagedPolicy } from "./policyLock";
 import { alwaysAddRefusal, CrewUseChoice } from "./SecretCrewUse";
+import { ProjectYeses, projectYesesOf } from "./SecretProjectYeses";
 import { SecretQuestion, useKeptQuestion } from "./SecretQuestion";
 import { History, historySummary } from "./SecretsHistory";
+import { dayOf } from "./secretDays";
 import { startSecretsMove } from "./secretsMove";
 import {
   type Act,
@@ -65,7 +67,6 @@ import {
   answeringOf,
   CONFIRM,
   cannotConfirmNote,
-  dayOf,
   KEEP,
   notInViews,
   useThere,
@@ -919,39 +920,6 @@ function SecretRow({
       ))}
     </li>
   );
-}
-
-function projectYesesOf(view: SecretsView, ref: string) {
-  return (view.projectAllowances ?? []).filter((yes) => yes.secret === ref);
-}
-
-/**
- * Each project whose tasks may use the secret with no card, under its crew
- * use (docs/secrets.md, "For this project"). A yes the administrator's policy
- * holds back stays listed, so it can still be ended.
- */
-function ProjectYeses({ entry, asking, act }: { entry: Entry; asking: Asking; act: Act }) {
-  const { view, busy } = asking;
-  return projectYesesOf(view, entry.ref).map((yes) => (
-    <div key={yes.id} className="fm-secrets-key-read" data-secret-project-yes={yes.project}>
-      <span>
-        {m.settingsSecretsAllowedForProjectRow({ project: yes.project })}
-        <span className="fm-secrets-muted">
-          {" · "}
-          {view.alwaysOff
-            ? m.allowOffPolicy()
-            : m.settingsSecretsAllowedForProjectUsed({ when: dayOf(yes.usedOn) })}
-        </span>
-      </span>
-      <Button
-        variant="secondary"
-        pending={busy === `allowance:${yes.id}`}
-        onClick={() => void act(`allowance:${yes.id}`, { kind: "end-allowance", id: yes.id })}
-      >
-        {m.settingsSecretsEndAllowance()}
-      </Button>
-    </div>
-  ));
 }
 
 /** The captain's own secret: Replace, Forget and its saved decisions; Forget asks on this row. */
