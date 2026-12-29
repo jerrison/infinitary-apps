@@ -158,12 +158,6 @@ describe("command search's list", () => {
         refusal: null,
       },
       {
-        id: "cards.build-settings",
-        label: "Open the settings menu on this plan's button",
-        keys: "⌥⌘1",
-        refusal: null,
-      },
-      {
         id: "cards.previous",
         label: "Show the previous card",
         keys: "⇧⌘[",
@@ -293,7 +287,6 @@ describe("command search's list", () => {
       ["cards.choice-3", "⌘3"],
       ["cards.choice-4", "⌘4"],
       ["cards.review-model", "⌥⌘2"],
-      ["cards.build-settings", "⌥⌘1"],
       ["cards.previous", "⇧⌘["],
       ["cards.next", "⌘J"],
       ["cards.next-new", "⌥⇧⌘]"],

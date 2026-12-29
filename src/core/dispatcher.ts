@@ -865,7 +865,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         cardId,
         actionId,
         computer,
-        services.homeComputerName(),
+        services.devices.names.own() ?? services.ownComputerName,
       ),
     "inf:cards:draft": (cardId, change) => services.cardDrafts.change(cardId, change),
 

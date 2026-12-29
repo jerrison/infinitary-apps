@@ -26,8 +26,10 @@ fakeCrewTimersEachTest();
 const MINI = "device-mini";
 const HOME = "Studio";
 
+/** The paired computer joins once the plan's card is up, so its planner runs here. */
+let paired = false;
 const machines = {
-  computers: () => [MINI],
+  computers: () => (paired ? [MINI] : []),
   ready: () => true,
   nameOf: () => "Mac mini",
   signInWait: () => undefined,
@@ -49,7 +51,7 @@ const ANSWER = {
   id: "first-read",
   title: "Find where the reading goes negative",
   goal: "Name the reading that first goes below zero and why.",
-  kind: "investigate" as const,
+  kind: "research" as const,
   repo: "meter",
   needs: [],
 };
@@ -58,8 +60,9 @@ const GPT = { provider: "openai-codex", id: "gpt-6" };
 const GROK = { provider: "xai", id: "grok-5-heavy" };
 const HAIKU = { provider: "anthropic-claude", id: "claude-haiku-5-5" };
 
-function planUp(parts: object[], extras: SetupExtras = { machines }) {
-  return plannerWithPlanCard(
+async function planUp(parts: object[], extras: SetupExtras = { machines }) {
+  paired = false;
+  const h = await plannerWithPlanCard(
     undefined,
     (h) => {
       seedProject(h.db, {
@@ -83,6 +86,8 @@ function planUp(parts: object[], extras: SetupExtras = { machines }) {
       ],
     },
   );
+  paired = true;
+  return h;
 }
 
 const PICKS: BuildSettings = { computer: "this-mac", priority: "urgent", merging: "own" };
@@ -160,13 +165,19 @@ describe("whose press carries the picks", () => {
     const press = async (actionId: string) => {
       const h = await planUp([BUILD]);
       const drafts = new CardDrafts(h.db, () => {});
-      drafts.change(h.plan.id, { since: 0, buildSettings: { actionId: "build", settings: PICKS } });
-      homeVoiceCardHost({ supervisor: h.supervisor, drafts, tasks: h.tasks }).press(
+      const picked = drafts.change(h.plan.id, {
+        since: 0,
+        ...(h.plan.lifecycleId ? { lifecycle: h.plan.lifecycleId } : {}),
+        buildSettings: { actionId: "build", settings: PICKS },
+      });
+      expect(picked).not.toHaveProperty("refused");
+      const came = homeVoiceCardHost({ supervisor: h.supervisor, drafts, tasks: h.tasks }).press(
         h.plan.id,
         actionId,
         [],
-        { id: "spoken", lifecycleId: h.plan.lifecycleId, offerId: h.plan.offerId } as never,
+        { id: "spoken-press", lifecycleId: h.plan.lifecycleId, offerId: h.plan.offerId } as never,
       );
+      expect(came).not.toHaveProperty("refusal");
       await tick();
       return h.supervisor.cards.newestResolutionForTask(h.taskId)?.buildSettings;
     };

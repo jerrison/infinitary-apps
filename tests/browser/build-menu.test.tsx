@@ -19,8 +19,8 @@ import { openSize, openWindow } from "./window";
  * the menu opens on Usual settings, checked while nothing is picked; each of
  * five rows shows its value; a pick starts nothing, stands in one line above
  * the buttons in every window, and the press carries it; Usual settings or
- * Delete clears every pick; a plain press sends none; a home that cannot take
- * the picks draws no arrow.
+ * Delete clears every pick; a plain press sends none.
+ * `build-menu-older-home.test.tsx` holds a home that cannot take the picks.
  */
 
 const TITLE = "Plan: read the meter on its first paint";
@@ -182,7 +182,7 @@ test("a plan's approval opens a menu of settings whose picks stand above it and 
   await expect.poll(() => bridge.requests("inf:cards:act").length).toBe(1);
   const pressed = bridge.requests("inf:cards:act")[0];
   expect(pressed?.slice(0, 2)).toEqual([card.id, "approve"]);
-  expect(pressed?.[4]).toMatchObject({ buildSettings: EVERY_PICK(zone).settings });
+  expect(pressed?.[3]).toMatchObject({ buildSettings: EVERY_PICK(zone).settings });
 
   // Section: Delete on the arrow clears every pick; Usual settings does too, and one row's first choice only its own.
   await stageAtRest();
@@ -203,7 +203,7 @@ test("a plan's approval opens a menu of settings whose picks stand above it and 
   // Section: a plain press carries no settings.
   await userEvent.click(approve());
   await expect.poll(() => bridge.requests("inf:cards:act").length).toBe(2);
-  expect(bridge.requests("inf:cards:act")[1]?.[4]).not.toHaveProperty("buildSettings");
+  expect(bridge.requests("inf:cards:act")[1]?.[3] ?? {}).not.toHaveProperty("buildSettings");
 
   // Section: another window's picks show here as they arrive.
   await expect.poll(keptPicks).toBeNull();
@@ -245,29 +245,4 @@ test("a plan's approval opens a menu of settings whose picks stand above it and 
     await menuGone();
   }
   speak("en");
-});
-
-test("against a home from before the menu, a plan's approval has no arrow and presses as it did", async () => {
-  const { bridge, card } = await openPlan();
-  bridge.answer("inf:devices:this-mac", {
-    role: "view",
-    deviceId: "dev-air",
-    name: "Kestrel",
-    address: "192.0.2.4:4710",
-    joinedAt: 1_798_000_000_000,
-    contact: "in-reach",
-    readOnly: null,
-    heardAt: 1_798_000_000_000,
-    caughtUp: 0,
-  });
-  await openSize();
-  await openWindow(bridge);
-  await bodyDrawn(TITLE);
-  await stageAtRest();
-  expect(document.querySelector("[data-build-menu]")).toBeNull();
-  await userEvent.click(inShown("[data-card-action-default]"));
-  await expect.poll(() => bridge.requests("inf:cards:act").length).toBe(1);
-  const pressed = bridge.requests("inf:cards:act")[0];
-  expect(pressed?.slice(0, 2)).toEqual([card.id, "approve"]);
-  expect(pressed?.[4] ?? {}).not.toHaveProperty("buildSettings");
 });

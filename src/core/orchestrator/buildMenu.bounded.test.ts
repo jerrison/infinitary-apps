@@ -48,8 +48,10 @@ const MERGINGS = [undefined, "own", "asks"] as const;
 /** A task's priority number for each pick; Normal is what an approval files today. */
 const NUMBER = { normal: 2, urgent: 0, high: 1, low: 3 } as const;
 
+/** The paired computer joins once the plan's card is up, so its planner runs here. */
+let paired = false;
 const machines = {
-  computers: () => [MINI],
+  computers: () => (paired ? [MINI] : []),
   ready: () => true,
   nameOf: () => "Mac mini",
   signInWait: () => undefined,
@@ -72,7 +74,7 @@ const PARTS = (release: string) => [
     id: "first-read",
     title: "Find where the reading goes negative",
     goal: "Name the reading that first goes below zero and why.",
-    kind: "investigate" as const,
+    kind: "research" as const,
     repo: "meter",
     needs: [],
   },
@@ -95,7 +97,8 @@ type PartId = "meter-page" | "first-read" | "library-bump";
 
 /** The plan's card up in its project, with Automation reading the library's release. */
 async function planUp(merges: boolean) {
-  return plannerWithPlanCard(
+  paired = false;
+  const h = await plannerWithPlanCard(
     undefined,
     (h) => {
       seedProject(h.db, {
@@ -127,6 +130,8 @@ async function planUp(merges: boolean) {
     },
     { machines },
   );
+  paired = true;
+  return h;
 }
 
 /** What a record says of the five settings, and whether its merges need no click. */
@@ -188,9 +193,13 @@ describe("an approval's settings on every build it files", () => {
                     computer,
                     model,
                     priority: NUMBER[priority ?? "normal"],
-                    // An answer ships nothing, so the press's merging never reaches it.
+                    // An answer ships nothing, so it has no merging to set.
                     merges:
-                      part === "first-read" || merging === undefined ? merges : merging === "own",
+                      part === "first-read"
+                        ? undefined
+                        : merging === undefined
+                          ? merges
+                          : merging === "own",
                   };
                   expect(settingsOf(h, h.tasks.get(ids[part])), `${part} ${where}`).toEqual(
                     carries,

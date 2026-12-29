@@ -270,7 +270,7 @@ test("a picked computer and start time hold every build for that time there, and
     expect(record.hold?.text).toContain(clock);
   }
   await openRecord(page, first.key, first.id);
-  await expect(recordFrame(page)).toContainText(clock);
+  await expect(recordFrame(page).locator("body")).toContainText(clock);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/build-menu-held.png` });
 });
 
