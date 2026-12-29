@@ -5,6 +5,7 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { allowButton, askTitle, expectYeses, pressAllow } from "./allowMenu";
 import { cardBody } from "./frames";
+import { leaveSettings } from "./handoverCards";
 import type { LaunchedApp } from "./launch";
 import { atRest, resizeWindow } from "./layout";
 import { heroShot } from "./pictures";
@@ -32,7 +33,7 @@ import { adoptProject } from "./workComputerSecrets";
 
 const TOKEN = "invented-project-yes-token";
 const ENTRY = { ref: "release-upload", label: "Release upload key", environment: "" };
-const PROJECT = "Harbor site";
+const PROJECT = "Harbor-site";
 const TITLES = [
   "Publish the news page",
   "Upload the photo set",
@@ -154,6 +155,7 @@ test("For this project on one card lets the project's other tasks run, until End
         "Enter",
       );
       await expect(line).toHaveCount(0);
+      await leaveSettings(launched.page);
       expect(await run("Update the opening hours", site, "n8")).toBe("waiting");
       const title = askTitle.secret("Update the opening hours", ENTRY.label);
       await expect(
