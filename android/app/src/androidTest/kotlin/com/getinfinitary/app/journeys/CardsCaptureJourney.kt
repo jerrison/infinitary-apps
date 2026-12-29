@@ -2,6 +2,7 @@ package com.getinfinitary.app.journeys
 
 import android.content.ClipData
 import android.content.ClipboardManager
+import android.media.AudioFocusRequest
 import android.media.AudioManager
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
@@ -22,7 +23,8 @@ import org.junit.runner.RunWith
  * Completion: nothing opens before Allow and Android's own question; the card draws the pictures and records the sound;
  * a chip with its own Stop shows while the row is scrolled out of sight; the row's menu changes the camera and the
  * capture goes on; Stop, a ringing phone, the page behind the app, another tab, a sheet and a revised card each end it,
- * and nothing but a press starts it again; a call takes the microphone and leaves the camera; what a card heard leaves
+ * and nothing but a press starts it again; a call takes the microphone and leaves the camera, and goes on
+ * while a card starts to capture or plays until another app takes the sound; what a card heard leaves
  * only from a press, and words typed on the on-screen keyboard or pasted are one; a card's own Play plays; and a card that
  * asks as it loads, beside the shown one or in front, draws its row.
  */
@@ -114,6 +116,20 @@ class CardsCaptureJourney : CardBodyJourney() {
         on(PhoneMessages.`captureOnBoth`())
         tap(STOP)
 
+        // A card that starts to capture during a call leaves the call on; another app that takes the sound ends it.
+        call()
+        start()
+        tap(ALLOW)
+        on(PhoneMessages.`captureCallBoth`())
+        CardNodes.staysTrue(CALL_HOLDS_MS, "The card's capture ended the call, or its row lost it") { exists(CALL_TIME) && exists(IN_CALL) }
+        picture("capture-in-call")
+        val otherApp = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN).setOnAudioFocusChangeListener {}.build()
+        audio.requestAudioFocus(otherApp)
+        on(PhoneMessages.`captureFreeBoth`())
+        assertTrue("The call outlived another app taking the sound\n${dump()}", waitForGone(CALL_TIME))
+        audio.abandonAudioFocusRequest(otherApp)
+        tap(STOP)
+
         // The card's own code sends nothing it heard; a press on its button does.
         showCard(sender)
         press("Start listening")
@@ -129,7 +145,13 @@ class CardsCaptureJourney : CardBodyJourney() {
         says("sound in a frame it makes: held")
         press("Play the clip")
         says("sound: running")
-        says("video: playing")
+        says("video: playing, press 1")
+        call()
+        press("Play the clip")
+        says("video: playing, press 2")
+        CardNodes.staysTrue(CALL_HOLDS_MS, "The card's clip ended the call") { exists(CALL_TIME) }
+        chromeBack()
+        tap(By.res("call-end"))
 
         // A card that asks as it loads, next to the newest card: it draws its row as it comes to the front, and again once
         // revised there.
@@ -154,9 +176,18 @@ class CardsCaptureJourney : CardBodyJourney() {
         assertEquals("The press sends the card's choice", 1, calls())
     }
 
+    /** On a call whose sound is open. */
+    private fun call() {
+        chromeBack()
+        tap(By.res("call-start"))
+        requireVisible(CALL_TIME, "the call's time", 20_000)
+    }
+
+    private val audio get() = instrumentation.targetContext.getSystemService(AudioManager::class.java)
+
     /** The phone's sound as it stands while a call rings, which the phone's own app sets the same way. */
     private fun ring(rings: Boolean) {
-        instrumentation.targetContext.getSystemService(AudioManager::class.java).mode = if (rings) AudioManager.MODE_RINGTONE else AudioManager.MODE_NORMAL
+        audio.mode = if (rings) AudioManager.MODE_RINGTONE else AudioManager.MODE_NORMAL
     }
 
     /**
@@ -227,6 +258,10 @@ class CardsCaptureJourney : CardBodyJourney() {
         val ALLOW = By.res("capture-allow")
         val NOT_NOW = By.res("capture-not-now")
         val STOP = By.res("capture-stop-button")
+        val CALL_TIME = By.res("call-time")
+        val IN_CALL = By.res("capture-words").text(PhoneMessages.`captureCallBoth`())
+        /** The call ended a third of a second after a page took the sound. */
+        const val CALL_HOLDS_MS = 5_000L
         /** Past the look at what covers the card, four times a second, which would have ended the capture by now. */
         const val LOOKED_AGAIN_MS = 1_000L
         const val PRESS_IS_OVER_MS = 6_000L

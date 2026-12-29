@@ -67,18 +67,23 @@ const PLAYER = `<p>A picture and a tone, played by this card's own button.</p>
   let hue = 0;
   setInterval(() => { pen.fillStyle = "hsl(" + (hue += 20) + " 80% 50%)"; pen.fillRect(0, 0, 160, 120); }, 50);
   const clip = document.getElementById("clip");
+  let presses = 0;
   document.getElementById("play").addEventListener("click", async () => {
+    const press = ++presses;
     const context = new AudioContext();
     const tone = context.createOscillator();
     const quiet = context.createGain();
     quiet.gain.value = 0; // A simulator plays through the speakers of the computer it runs on.
     tone.connect(quiet).connect(context.destination);
     tone.start();
-    clip.srcObject = canvas.captureStream(20);
+    // A clip with a sound track, which has a phone's web engine ask for the phone's sound.
+    const track = context.createMediaStreamDestination();
+    quiet.connect(track);
+    clip.srcObject = new MediaStream([...canvas.captureStream(20).getTracks(), ...track.stream.getTracks()]);
     await clip.play();
     setTimeout(() => {
       say("sound", context.state);
-      say("video", clip.currentTime > 0 && !clip.paused ? "playing" : "still");
+      say("video", clip.currentTime > 0 && !clip.paused ? "playing, press " + press : "still");
       tone.stop();
     }, 700);
   });

@@ -569,6 +569,7 @@ and each app's `CardCapture` (`CardCapture.swift`, `CardCapture.kt`) draws the r
   on Android a page that does not answer the end within two seconds is closed whole.
 - A call with the first mate takes the microphone before its own opens, and the row offers it again after (`PhoneCaptures`).
   The call waits only for a card that has the microphone, two seconds at most, and then closes that card's page whole.
+  A card may start to capture or play its sound during a call, which goes on (`docs/live-voice.md`, "What ends it").
 - Turning the card to its thread or scrolling the row away keeps the capture and draws a chip at the top of the screen with Stop (`CardCaptureChip`).
   The screen stays awake while a card captures.
 - WebKit has no `MediaStreamTrackProcessor` for a page's own pictures, so there `startDrawnFeed` (`src/renderer/src/capture/drawnFeed.ts`) reads them from a video,
