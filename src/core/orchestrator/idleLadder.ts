@@ -927,15 +927,6 @@ export class IdleLadder {
     });
   }
 
-  /** Whether open work past its start time still waits on other work, or on the first mate's go. */
-  private stillHeld(record: TaskRecord): boolean {
-    const { graph } = this.host.tasks;
-    return (
-      graph.requestedStartHolds(record, "tool").holds.length > 0 ||
-      graph.awaitsFirstmateGo(record) !== undefined
-    );
-  }
-
   /**
    * The ready sweep (R1, the ready query since P2). Open rows: a decision
    * or host-card row whose card is gone closes, held work whose gate
@@ -981,11 +972,7 @@ export class IdleLadder {
       if (!gate) continue;
       const { continuation, allowance } = gateFacts(gate);
       if (continuation?.until !== undefined && continuation.until <= now) {
-        // The clock ends only its own wait: queued work that still waits on
-        // other work, or on the first mate's go, is left to the ready query.
-        if (record.startPolicy === "when-ready" && this.stillHeld(record))
-          tasks.placement.setGate(record.id, null);
-        else await this.host.dispatchQueuedTask(record.id);
+        if (this.timedWaits.startIsDue(record)) await this.host.dispatchQueuedTask(record.id);
       } else if (
         allowance?.ref &&
         ((await this.host.quotaGateCleared?.(allowance.ref, record.deviceId ?? null, record.id)) ||

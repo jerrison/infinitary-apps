@@ -1289,10 +1289,7 @@ export class CrewSupervisor {
       },
       notifyOp: (wake, origin, ref) => this.hooks.notifyOp(wake, origin, ref),
       sweepGates: () => void this.watch.sweepGates(this.now()),
-      events: {
-        refusal: (event) => this.holdRules.eventRefusal(event),
-        watch: (taskId, event) => this.holdRules.watchPlanned(taskId, event),
-      },
+      events: this.holdRules.planEvents,
       now: () => this.now(),
     };
   }

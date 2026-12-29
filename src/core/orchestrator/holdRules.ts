@@ -6,6 +6,7 @@ import { eventStartWait, gateAfterStartEvent, waitingStep } from "../tasks/queue
 import { isSideEffectWait } from "../tasks/sideEffectMoment";
 import { liveGate, liveGates } from "../tasks/taskHolds";
 import type { TaskService } from "../tasks/taskService";
+import type { PlanStartHost } from "./planStarts";
 
 /** The event a hold ends sooner on, as a put-off's event names it (`PutOffUntil`). */
 export type HoldEvent = { integration: string; event: string; filter?: Record<string, string> };
@@ -85,6 +86,12 @@ export class HoldRules {
   private lookedAtStart = false;
   /** The app version each computer last said it runs, the home computer's under `HOME_COMPUTER` (`appRan`). */
   private readonly running = new Map<string, string>();
+
+  /** Automation as start_plan asks it about a part's or a step's outside event (`PlanStartHost.events`). */
+  readonly planEvents: NonNullable<PlanStartHost["events"]> = {
+    refusal: (event) => this.eventRefusal(event),
+    watch: (taskId, event) => this.watchPlanned(taskId, event),
+  };
 
   constructor(private readonly host: HoldRulesHost) {
     host.tasks.onChange((change) => {
