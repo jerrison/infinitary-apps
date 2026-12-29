@@ -10,9 +10,11 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.isDisplayed
+import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.printToString
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
@@ -40,7 +42,19 @@ class PlayListingCapture {
     private val args = InstrumentationRegistry.getArguments()
     private val device = UiDevice.getInstance(instrumentation)
 
-    @Test fun capture() {
+    @Test fun capture() = try {
+        pictures()
+    } catch (failure: Throwable) {
+        // The rule closes the activity as the test ends, so only the test can keep the screen it failed on.
+        val out = File(instrumentation.targetContext.filesDir, "play-failure").apply { mkdirs() }
+        fun keep(name: String, write: (File) -> Unit) = runCatching { write(File(out, name)) }.onFailure(failure::addSuppressed)
+        keep("screen.png") { file -> file.outputStream().use { screen().compress(Bitmap.CompressFormat.PNG, 100, it) } }
+        keep("nodes.txt") { it.writeText(CardNodes.describe(CardNodes.read(instrumentation))) }
+        keep("compose.txt") { it.writeText(compose.onAllNodes(isRoot(), useUnmergedTree = true).printToString(Int.MAX_VALUE)) }
+        throw failure
+    }
+
+    private fun pictures() {
         assertEquals(args.getString("catalogLanguage"), compose.activity.getString(R.string.catalog_language))
         val shape = requireNotNull(args.getString("listingShape"))
         front()
@@ -137,13 +151,7 @@ class PlayListingCapture {
         }
         CardNodes.awaitSettled(compose)
         front()
-        val display = args.getString("captureDisplay")?.takeUnless { it == "none" }?.let {
-            require(it.all(Char::isDigit) && it.isNotEmpty())
-            " -d $it"
-        }.orEmpty()
-        val image = ParcelFileDescriptor.AutoCloseInputStream(
-            instrumentation.uiAutomation.executeShellCommand("screencap -p$display")
-        ).use { requireNotNull(BitmapFactory.decodeStream(it)) }
+        val image = screen()
         // Play's PNGs must be opaque; keep the emulator's full raster without scaling or framing it.
         image.setHasAlpha(false)
         val out = File(compose.activity.filesDir, "play-listing").apply { mkdirs() }
@@ -153,6 +161,16 @@ class PlayListingCapture {
         } finally {
             image.recycle()
         }
+    }
+
+    private fun screen(): Bitmap {
+        val display = args.getString("captureDisplay")?.takeUnless { it == "none" }?.let {
+            require(it.all(Char::isDigit) && it.isNotEmpty())
+            " -d $it"
+        }.orEmpty()
+        return ParcelFileDescriptor.AutoCloseInputStream(
+            instrumentation.uiAutomation.executeShellCommand("screencap -p$display")
+        ).use { requireNotNull(BitmapFactory.decodeStream(it)) }
     }
 
     private fun front() {

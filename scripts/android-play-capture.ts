@@ -8,11 +8,14 @@
  * (scripts/android-adb-link.ts): the Android CLI gives up its boot wait at a closed link, so the wait is finished here;
  * each language's `PlayListingCapture` runs on the emulator detached from the link; and its pictures arrive as one tar
  * stream that must match the digest the emulator takes of the same stream, read again only when the watch saw a drop.
+ *
+ * A capture that fails keeps what says why under `failure/<locale>-<shape>` of the output folder, which the workflow
+ * uploads with the pictures as `play-partial-<profile>-attempt-<n>` (`keepFailure`).
  */
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { copyFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { type AdbLink, adbAsync, adbLink, BACK_MS, throughDrop, watchLink } from "./android-adb-link.ts";
@@ -22,6 +25,8 @@ const PACKAGE = "com.getinfinitary.app";
 const RUNNER = `${PACKAGE}.test/androidx.test.runner.AndroidJUnitRunner`;
 /** Where `PlayListingCapture` leaves a language's pictures, under the app's own data folder. */
 const PICTURES = "files/play-listing";
+/** Where a failed `PlayListingCapture` leaves the screen and its nodes as they stood when it failed. */
+const MOMENT = "files/play-failure";
 /** The emulator folder one language's capture keeps its state in, cleared before each language. */
 const DEVICE_RUN = "/data/local/tmp/play-capture";
 /** The Android CLI's own boot wait, which the capture finishes when the CLI gave up at a drop. */
@@ -50,26 +55,26 @@ export async function finishBoot(
 }
 
 /**
- * Reads the pictures one language's capture left, as a tar archive, or none when it left none. The emulator first takes
+ * Reads the pictures one language's capture left in `folder`, as a tar archive, or none when it left none. The emulator first takes
  * the SHA-256 of the same archive, which tar writes the same way each time for files that have not changed; an archive
  * that arrived cut short or changed is read again only when the watch saw a drop since it was asked for, and otherwise
  * fails the capture.
  */
-export async function readPictures(link: AdbLink): Promise<Buffer | undefined> {
+export async function readPictures(link: AdbLink, folder = PICTURES): Promise<Buffer | undefined> {
   const there = await throughDrop(link, [
     "shell",
-    `run-as ${PACKAGE} sh -c ${quoted(`if [ -d ${PICTURES} ]; then echo yes; else echo no; fi`)}`,
+    `run-as ${PACKAGE} sh -c ${quoted(`if [ -d ${folder} ]; then echo yes; else echo no; fi`)}`,
   ]);
   if (there.stdout.trim() !== "yes") return undefined;
   const digest = await throughDrop(link, [
     "shell",
-    `run-as ${PACKAGE} sh -c ${quoted(`tar -C ${PICTURES} -cf - . | sha256sum`)}`,
+    `run-as ${PACKAGE} sh -c ${quoted(`tar -C ${folder} -cf - . | sha256sum`)}`,
   ]);
   const expected = /^[0-9a-f]{64}\b/.exec(digest.stdout.trim())?.[0];
   if (expected === undefined) throw new Error(`The emulator's digest of the pictures was ${JSON.stringify(digest.stdout)}`);
   for (let read = 1; ; read += 1) {
     const sent = link.now();
-    const archive = await link.run(["exec-out", "run-as", PACKAGE, "tar", "-C", PICTURES, "-cf", "-", "."]);
+    const archive = await link.run(["exec-out", "run-as", PACKAGE, "tar", "-C", folder, "-cf", "-", "."]);
     const got = createHash("sha256").update(archive.bytes).digest("hex");
     if (archive.status === 0 && got === expected) return archive.bytes;
     const why = `${archive.bytes.length} bytes with digest ${got}, not the emulator's ${expected} (adb exited ${archive.status})`;
@@ -126,29 +131,73 @@ function cli(...args: string[]) {
   return result.status === 0;
 }
 
-async function capture(link: AdbLink, scratch: string, output: string, shape: string, folder: string, displayIndex?: number) {
+/** Unpacks a tar archive the emulator sent into `target`. */
+function unpack(archive: Buffer, target: string) {
+  mkdirSync(target, { recursive: true });
+  const unpacked = spawnSync("tar", ["-xf", "-", "-C", target], { input: archive, stdio: ["pipe", "inherit", "inherit"] });
+  if (unpacked.status !== 0) throw new Error(`tar could not unpack ${target}`);
+}
+
+/** `screencap`'s arguments for the display a capture reads, or for the only one. */
+const onDisplay = (display: string) => (display === "none" ? [] : ["-d", display]);
+
+/**
+ * Keeps what a failed capture leaves behind in `folder`: the screen and its nodes as the test failed, which only the
+ * test can read since its activity closes with it, then the emulator's log, crash trace, reason for each end of the
+ * app's process, crash records, windows and screen. A process that crashed leaves no moment of its own. A reading that
+ * fails leaves its error beside the others, so the capture's own failure is still the one the job ends with. The crash
+ * trace and the process's ends go to the job's log too, which outlasts the artifact.
+ */
+export async function keepFailure(link: AdbLink, folder: string, display: string): Promise<void> {
+  mkdirSync(folder, { recursive: true });
+  const missed = (name: string, why: string) => writeFileSync(join(folder, `${name}.unread.txt`), `${why}\n`);
+  try {
+    const moment = await readPictures(link, MOMENT);
+    if (moment === undefined) missed("moment", "The test left no picture of its failure, as when its process ended first");
+    else unpack(moment, join(folder, "moment"));
+  } catch (error) {
+    missed("moment", String(error));
+  }
+  const readings: [name: string, args: string[], logged?: "logged"][] = [
+    ["device-log.txt", ["logcat", "-d", "-b", "all", "-v", "threadtime"]],
+    ["crash-trace.txt", ["logcat", "-d", "-b", "crash", "-v", "threadtime"], "logged"],
+    ["process-ends.txt", ["shell", `dumpsys activity exit-info ${PACKAGE}`], "logged"],
+    ["crash-records.txt", ["shell", "dumpsys dropbox --print"]],
+    ["windows.txt", ["shell", "dumpsys window displays"]],
+    ["screen.png", ["exec-out", "screencap", "-p", ...onDisplay(display)]],
+  ];
+  for (const [name, args, logged] of readings) {
+    const read = await link.run(args, 120_000);
+    writeFileSync(join(folder, name), read.bytes);
+    if (read.status !== 0) missed(name, `adb ${args.join(" ")} exited ${read.status}: ${read.stderr}`);
+    if (logged) console.log(`${name}\n${read.stdout}`);
+  }
+  console.log(`The failed capture's log, crash trace and pictures are kept under ${folder}`);
+}
+
+export async function capture(link: AdbLink, scratch: string, output: string, shape: string, folder: string, displayIndex?: number) {
   const display =
     displayIndex === undefined ? "none"
     : displayAt((await throughDrop(link, ["shell", "dumpsys SurfaceFlinger --display-id"])).stdout, displayIndex);
   for (const [locale, language, catalog] of LISTING_LANGUAGES) {
-    await throughDrop(link, ["shell", `pm clear ${PACKAGE}`]);
-    await throughDrop(link, ["shell", `cmd locale set-app-locales ${PACKAGE} --user 0 --locales ${language}`]);
-    const result = await instrumentDetached(link, scratch, {
-      class: "com.getinfinitary.app.store.PlayListingCapture",
-      listingShape: shape,
-      catalogLanguage: catalog,
-      captureDisplay: display,
-    });
-    console.log(`${locale} ${shape}\n${result}`);
-    const target = join(output, "listings", locale, "graphics", folder);
-    mkdirSync(target, { recursive: true });
-    const pictures = await readPictures(link);
-    if (pictures !== undefined) {
-      const unpacked = spawnSync("tar", ["-xf", "-", "-C", target], { input: pictures, stdio: ["pipe", "inherit", "inherit"] });
-      if (unpacked.status !== 0) throw new Error(`tar could not unpack ${locale}'s ${shape} pictures`);
+    try {
+      await throughDrop(link, ["shell", `pm clear ${PACKAGE}`]);
+      await throughDrop(link, ["shell", `cmd locale set-app-locales ${PACKAGE} --user 0 --locales ${language}`]);
+      const result = await instrumentDetached(link, scratch, {
+        class: "com.getinfinitary.app.store.PlayListingCapture",
+        listingShape: shape,
+        catalogLanguage: catalog,
+        captureDisplay: display,
+      });
+      console.log(`${locale} ${shape}\n${result}`);
+      const pictures = await readPictures(link);
+      if (pictures !== undefined) unpack(pictures, join(output, "listings", locale, "graphics", folder));
+      // ADB can return success for a failed instrumentation case; the runner's completed case is the receipt.
+      if (!/^OK \(1 test\)$/m.test(result)) throw new Error(`${locale}'s ${shape} capture did not pass`);
+    } catch (error) {
+      await keepFailure(link, join(output, "failure", `${locale}-${shape}`), display);
+      throw error;
     }
-    // ADB can return success for a failed instrumentation case; the runner's completed case is the receipt.
-    if (!/^OK \(1 test\)$/m.test(result)) throw new Error(`${locale}'s ${shape} capture did not pass`);
   }
 }
 
@@ -168,6 +217,8 @@ async function main() {
     const link = adbLink(watch);
     const shell = (command: string) => throughDrop(link, ["shell", command]);
     try {
+      // The emulator's own log buffers hold a few minutes; a failure in a sweep's last language still reads from its boot.
+      await throughDrop(link, ["logcat", "-G", "16M"]);
       // A locale sweep can outlast the emulator's idle screen timeout between fold postures.
       await shell("svc power stayon true");
       await throughDrop(link, ["install", join(apks, "app-debug.apk")]);
@@ -208,6 +259,13 @@ async function main() {
     } finally {
       await watch.stop();
     }
+  } catch (error) {
+    const emulatorLog = join(homedir(), ".android", profile, "emulator.log");
+    if (existsSync(emulatorLog)) {
+      mkdirSync(join(output, "failure"), { recursive: true });
+      copyFileSync(emulatorLog, join(output, "failure", "emulator.log"));
+    }
+    throw error;
   } finally {
     cli("emulator", "stop", profile);
   }
