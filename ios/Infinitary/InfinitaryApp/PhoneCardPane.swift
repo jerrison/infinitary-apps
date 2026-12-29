@@ -499,6 +499,8 @@ struct PhoneCardPane: View {
     static let contentEnd = "card-content-end"
     static let noteReveal = "card-note-reveal"
     static let captureRow = "card-capture-row"
+    /// The row that says the camera or microphone is on stands in view, so a returning bar pushes it down.
+    var captureRowFollows: Bool { host.capture.map { $0.shows && $0.rowSeen } ?? false }
     /// INF-3746: the part an open note points at, and the note editor with the margin under it.
     static let notePart = "card-note-part"
     static let noteRest = "card-note-rest"
@@ -741,7 +743,7 @@ struct PhoneCardPane: View {
                     guard tucked, replyFocus != .face, !showsBack || backScroll.offset < backScroll.end - 1 else { return }
                     // A bar that returns pushes a capture's row down with it: held, the words went up under the bar's room and
                     // took the row's words, light and time out of sight, as after a tap on the card's head.
-                    if shift.by > 0, let capture = host.capture, capture.shows, capture.rowSeen { return }
+                    if shift.by > 0, captureRowFollows { return }
                     messageContext.chromeSettles()
                     (showsBack ? backHold : frontHold).hold(by: shift.by, follows: !messageContext.chromeBarMoving,
                                                                   for: messageContext.chromeSeconds(hiding: shift.by < 0) + 0.1) {
@@ -754,7 +756,7 @@ struct PhoneCardPane: View {
                 }
                 // The bar's leaving or return moves the scroller's top in one step, so the words move in that same frame.
                 .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minY } action: { old, new in
-                    if tucked, messageContext.chromeBarMoving, replyFocus != .face {
+                    if tucked, messageContext.chromeBarMoving, replyFocus != .face, !(new > old && captureRowFollows) {
                         (showsBack ? backHold : frontHold).edgeMoved(by: new - old)
                     }
                 }
