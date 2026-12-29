@@ -16,6 +16,7 @@ import type { RepoView } from "@shared/repos";
 import type { RequiredAction } from "@shared/requiredActions";
 import { KINDS_BY_DELIVERABLE } from "@shared/routingPolicy";
 import { tagExpressionRefusal } from "@shared/tagExpression";
+import { type EffectiveTaskPolicies, effectiveTaskPolicies } from "@shared/taskPolicies";
 import { zodRefusal } from "@shared/zodRefusal";
 import type { SpawnIntent } from "../orchestrator/intentBrief";
 import type { TaskGate, TaskRecord } from "../storage/taskRecords";
@@ -74,6 +75,24 @@ export function partRepoId(
   planRepo: string | undefined,
 ): string | undefined {
   return part.repo ? resolveRepo(repos, part.repo)?.id : planRepo;
+}
+
+/**
+ * The policies a part's work is filed under, none where it merges nothing:
+ * an answer, or work in the personal workspace. The plan card's strip, the
+ * approval's menu and start_plan all read whether a part merges here.
+ */
+export function partPolicies(
+  repos: Repos,
+  part: Pick<PlanPart, "repo" | "kind">,
+  planRepo: string | undefined,
+): EffectiveTaskPolicies | null {
+  if (isAnswerPart(part)) return null;
+  const repoId = partRepoId(repos, part, planRepo);
+  return effectiveTaskPolicies(
+    { kind: "work", status: "open", shape: {} },
+    repoId ? repos.get(repoId) : undefined,
+  );
 }
 
 /**
@@ -408,15 +427,6 @@ export function resolvePlan(
       parts.set(change.id, changed);
     }
   }
-  const answersNever = changes.find((change) => {
-    const part = parts.get(change.id);
-    return change.autonomy !== undefined && part && isAnswerPart(part);
-  });
-  if (answersNever)
-    // i18n-exempt: served only to the model that declared or files the chain
-    return {
-      refused: `changes sets autonomy on part ${answersNever.id}, an answer, which merges nothing; leave it out.`,
-    };
   // A review reason is the planner's recommendation, never the approval's words, so only new needs are read.
   const merging = answerPartRefusal(
     [...parts.values()].map(({ id, kind }) => ({ id, kind })),
@@ -508,11 +518,12 @@ export type FiledSettings = {
 /**
  * What a part is filed with (docs/task-graph.md, "Settings picked at
  * approval"): what the approval's button set on every build, and over it
- * the words sent about this one. An answer part never merges, so it takes
- * no merging.
+ * the words sent about this one. A part that merges nothing (`partPolicies`)
+ * takes no merging.
  */
 export function settingsOfPart(
-  part: Pick<PlanPart, "id" | "kind">,
+  part: Pick<PlanPart, "id">,
+  merges: boolean,
   pressed: PressedBuildSettings | undefined,
   changes: readonly PlanChange[],
 ): FiledSettings {
@@ -536,12 +547,12 @@ export function settingsOfPart(
       (change) => change.priority,
       pressed?.priority && BUILD_PRIORITY_NUMBERS[pressed.priority],
     ),
-    autonomy: isAnswerPart(part)
-      ? undefined
-      : over<boolean>(
+    autonomy: merges
+      ? over<boolean>(
           (change) => change.autonomy,
           pressed?.merging === undefined ? undefined : pressed.merging === "own",
-        ),
+        )
+      : undefined,
   };
   return Object.fromEntries(
     Object.entries(settings).filter(([, value]) => value !== undefined),
@@ -708,6 +719,18 @@ export function startPlan(
   if (chain.filed) return { ...summary(tasks, chain, chain.filed, [], [], true), carried: [] };
   const resolved = resolvePlan(chain, offer.actions, input.changes, input.answers);
   if ("refused" in resolved) return resolved;
+  const merges = (part: PlanPart) =>
+    partPolicies(deps.repos, part, plan.repoId ?? undefined) !== null;
+  const unmerged = resolved.parts.find(
+    (part) =>
+      !merges(part) &&
+      input.changes.some((change) => change.id === part.id && change.autonomy !== undefined),
+  );
+  if (unmerged)
+    // i18n-exempt: served only to the model that declared or files the chain
+    return {
+      refused: `changes sets autonomy on part ${unmerged.id}, which merges nothing; leave it out.`,
+    };
   const refusal = planChainRefusal(
     deps,
     planId,
@@ -783,7 +806,7 @@ export function startPlan(
           const clears = (need: PlanNeed) =>
             waitsForMerge(need) ? "merged" : answered.has(need.on) ? "answered" : "approved";
           const merged = own.filter(waitsForMerge).map(keyOf);
-          const settings = settingsOfPart(part, input.settings, input.changes);
+          const settings = settingsOfPart(part, merges(part), input.settings, input.changes);
           const computer =
             settings.computer === undefined
               ? undefined

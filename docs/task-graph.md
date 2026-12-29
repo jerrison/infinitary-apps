@@ -240,7 +240,7 @@ Usual settings comes first, checked while nothing is picked, then up to five row
 - **Start**: as soon as it can, or a clock time, read as the next moment the clock shows it where the person is.
 - **Model**: each model placed at a level, once, at its strongest level; one that cannot take the work now on the picked computer is dim with why.
 - **Priority**: Normal, Urgent, High or Low.
-- **Merging**: as the project does, Merges on its own, or Asks first; the row is left out when no part ships a change.
+- **Merging**: as the project does, Merges on its own, or Asks first; the row is left out when no part merges, since each is an answer or in the personal workspace (`partPolicies`).
 
 A pick starts nothing.
 It stands in one line above the buttons,
@@ -261,7 +261,7 @@ which counts as named by the captain and so holds at any hour,
 the model as `override_model_id`,
 merging as `autonomy_ask`,
 and a start time as an at-time gate.
-An answer part takes no merging, since it merges nothing.
+A part that merges nothing, an answer or work in the personal workspace, takes no merging.
 A part that also waits for an outside event keeps its start time as `start_after`,
 and `gateAfterStartEvent` holds it until then once the event has come;
 a part that also needs other work waits for both,

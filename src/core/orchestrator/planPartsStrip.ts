@@ -2,13 +2,13 @@ import { type DomNode, ELEMENT_TYPES, NON_COPY, textOf } from "@shared/cardHeadi
 import { type Said, type SaidPart, said, saidMark, saidPart } from "@shared/i18n/said";
 import { isAnswerPart, type PlanNeed, type PlanPart, type PlanTagWait } from "@shared/planParts";
 import type { RequiredAction } from "@shared/requiredActions";
-import { effectiveTaskPolicies } from "@shared/taskPolicies";
 import { parseDocument } from "htmlparser2";
 import type { TaskRecord } from "../storage/taskRecords";
 import {
   CAREFUL_TICKS_NAME,
   drawsCarefulTicks,
   needWaitsForMerge,
+  partPolicies,
   partRepoId,
 } from "../tasks/planChain";
 import { TaskGraph } from "../tasks/taskGraph";
@@ -66,14 +66,7 @@ export function planPartsStrip(
   const repoOf = (part: PlanPart) => partRepoId(repos, part, planRepo);
   // Each row is numbered, so a part names another by its number.
   const named = (id: string) => ({ part: String([...byId.keys()].indexOf(id) + 1) });
-  const policiesOf = (part: PlanPart) => {
-    if (isAnswerPart(part)) return null;
-    const repoId = repoOf(part);
-    return effectiveTaskPolicies(
-      { kind: "work", status: "open", shape: {} },
-      repoId ? repos.get(repoId) : undefined,
-    );
-  };
+  const policiesOf = (part: PlanPart) => partPolicies(repos, part, planRepo);
   // What clears a wait on an existing task, read as the graph reads it.
   const taskDone = (ref: string): { said: SaidPart; change?: TaskRecord } => {
     const task = tasks.resolve(ref) as TaskRecord;

@@ -16,7 +16,7 @@ import {
 import { formatServedLocalTime } from "../prompts/timeZone";
 import type { TaskRecord } from "../storage/taskRecords";
 import { pressAsksFirst, tagWaitWords } from "../tasks/planChain";
-import { eventStartWait } from "../tasks/queueWait";
+import { eventStartWait, startTimeOf } from "../tasks/queueWait";
 import { addedWaitRefusal } from "../tasks/sideEffectMoment";
 import { TaskGraph, TaskGraphRefusal } from "../tasks/taskGraph";
 import { TaskMarkerRefusal } from "../tasks/taskMarkers";
@@ -75,12 +75,6 @@ const STOP_OWNER_WORDS: Record<Exclude<CrewStopOwner, "captain" | "firstmate">, 
   task: "other work",
   outside: "someone outside the captain and crew",
 };
-
-/** An unstarted part's start time while it is still ahead, whether its gate or its outside event holds it now. */
-function startTimeOf(task: TaskRecord): number | undefined {
-  if (task.status !== "open") return undefined;
-  return eventStartWait(task) ? task.shape?.start_after : task.gate?.until;
-}
 
 /**
  * The graph tools' host side (P2). Each write attaches the turn's ask to

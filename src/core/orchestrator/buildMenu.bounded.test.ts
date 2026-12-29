@@ -24,6 +24,7 @@ import { fakeCrewTimersEachTest, tick } from "../../../tests/helpers/crewHarness
 import { freshDatabase } from "../../../tests/helpers/database";
 import { plannerWithPlanCard } from "../../../tests/helpers/planCards";
 import type { CrewMachines } from "../placed/crewMachines";
+import { formatServedLocalTime } from "../prompts/timeZone";
 import { ScheduleStore } from "../storage/scheduleStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { seedTask } from "../tasks/seedTask";
@@ -96,7 +97,7 @@ const PARTS = (release: string) => [
 type PartId = "meter-page" | "first-read" | "library-bump";
 
 /** The plan's card up in its project, with Automation reading the library's release. */
-async function planUp(merges: boolean) {
+async function planUp(merges: boolean, over: Partial<Record<PartId, object>> = {}) {
   paired = false;
   const h = await plannerWithPlanCard(
     undefined,
@@ -126,7 +127,13 @@ async function planUp(merges: boolean) {
       });
       h.supervisor.holdRules.bindRules(scheduler);
       lookOnClose(h.tasks, scheduler);
-      return { parts: PARTS(release.key || release.id), required_actions: [] };
+      return {
+        parts: PARTS(release.key || release.id).map((part) => ({
+          ...part,
+          ...over[part.id as PartId],
+        })),
+        required_actions: [],
+      };
     },
     { machines },
   );
@@ -266,6 +273,25 @@ describe("an approval's settings on every build it files", () => {
       merges: true,
     });
     expect(startsOf("first-read")).toEqual([]);
+  });
+
+  // The plan's rule 2 as Activity tells it: a build with a start time does not "start now".
+  it("says in Activity when each build starts, whatever else it waits for", async () => {
+    const h = await planUp(false, { "first-read": { needs: [{ on: "meter-page" }] } });
+    await approve(h, { start: { time: "03:00", zone: "America/Los_Angeles" } });
+    const time = formatServedLocalTime(NEXT_3AM);
+    const key = (title: string) => h.tasks.list().find((task) => task.title === title)?.key;
+    const [page, read, bump] = PARTS("").map(({ title }) => title);
+    const said = h.events.flatMap((event) =>
+      event.type === "firstmate_note" && event.text.startsWith("Planned ") ? [event.text] : [],
+    );
+    expect(said.sort()).toEqual(
+      [
+        `Planned "${page}" (${key(page as string)}) - waits for ${time}.`,
+        `Planned "${read}" (${key(read as string)}) - starts when ${key(page as string)} finishes and waits for ${time}.`,
+        `Planned "${bump}" (${key(bump as string)}) - waits for the library's release and ${time}.`,
+      ].sort(),
+    );
   });
 
   it.each(["its event comes", "the first mate lifts its wait"] as const)(

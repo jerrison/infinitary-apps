@@ -24,6 +24,14 @@ export function eventStartWait(record: Pick<TaskRecord, "status" | "gate">): str
   return gate && gate.until === undefined && gate.reason ? gate.reason : undefined;
 }
 
+/** The start time an unstarted row still waits for, whether its gate holds it now or its outside event does first. */
+export function startTimeOf(
+  record: Pick<TaskRecord, "status" | "gate" | "shape">,
+): number | undefined {
+  if (record.status !== "open") return undefined;
+  return eventStartWait(record) ? record.shape?.start_after : record.gate?.until;
+}
+
 /** A step for the captain whose card still waits: shown, put off or waiting on work. */
 export function waitingStep(
   record: Pick<TaskRecord, "status" | "kind" | "delivery"> | undefined,

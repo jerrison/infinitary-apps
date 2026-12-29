@@ -3,10 +3,10 @@ import { hasBuildMenu } from "@shared/buildMenu";
 import { offeringKey, SLOTS } from "@shared/modelSlots";
 import type { SwitchMiss } from "@shared/modelSwitch";
 import { AUTOMATIC_COMPUTER } from "@shared/placement";
-import { isAnswerPart, type PlanPart } from "@shared/planParts";
+import type { PlanPart } from "@shared/planParts";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import type { TaskRecord } from "../storage/taskRecords";
-import { partRepoId } from "../tasks/planChain";
+import { partPolicies, partRepoId } from "../tasks/planChain";
 import { TaskService } from "../tasks/taskService";
 import type { CrewCore } from "./crewCore";
 
@@ -44,7 +44,9 @@ export class BuildMenus {
         name: id === RUNS_ON_THIS_MAC ? home : (this.core.options.machines?.nameOf(id) ?? id),
       })),
       models: await this.models(plan, places),
-      merging: parts.some((part) => !isAnswerPart(part)),
+      merging: parts.some(
+        (part) => partPolicies(this.core.options.repos, part, plan.repoId ?? undefined) !== null,
+      ),
     };
   }
 

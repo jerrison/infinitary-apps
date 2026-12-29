@@ -13,7 +13,12 @@ import { hasBuildMenu } from "@shared/buildMenu";
 import type { BuildSettings } from "@shared/buildSettings";
 import { PLAN_CRITIQUE_ACTION } from "@shared/planCritique";
 import { describe, expect, it } from "vitest";
-import { fakeCrewTimersEachTest, type SetupExtras, tick } from "../../../tests/helpers/crewHarness";
+import {
+  fakeCrewTimersEachTest,
+  type SetupExtras,
+  type setup,
+  tick,
+} from "../../../tests/helpers/crewHarness";
 import { GOOGLE_REQUEST, plannerWithPlanCard } from "../../../tests/helpers/planCards";
 import { homeVoiceCardHost } from "../call/homeCardActs";
 import type { CrewMachines } from "../placed/crewMachines";
@@ -60,7 +65,11 @@ const GPT = { provider: "openai-codex", id: "gpt-6" };
 const GROK = { provider: "xai", id: "grok-5-heavy" };
 const HAIKU = { provider: "anthropic-claude", id: "claude-haiku-5-5" };
 
-async function planUp(parts: object[], extras: SetupExtras = { machines }) {
+async function planUp(
+  parts: object[],
+  extras: SetupExtras = { machines },
+  prepare?: (h: ReturnType<typeof setup>) => void,
+) {
   paired = false;
   const h = await plannerWithPlanCard(
     undefined,
@@ -73,6 +82,7 @@ async function planUp(parts: object[], extras: SetupExtras = { machines }) {
         delivery: "direct-pr",
         runsOn: null,
       });
+      prepare?.(h);
       return { parts, required_actions: parts.length ? [] : [GOOGLE_REQUEST] };
     },
     {
@@ -112,7 +122,8 @@ describe("the settings menu on a plan's approval", () => {
       merging: true,
     });
     // The picked computer's own sign-ins say which models can take the builds.
-    expect(await read(MINI)).toMatchObject({ ok: true, models });
+    const there = await read(MINI);
+    expect(there.ok && there.models).toEqual(models);
   });
 
   it("names no computers with only one to choose, and no merging where every part is an answer", async () => {
@@ -120,6 +131,44 @@ describe("the settings menu on a plan's approval", () => {
     expect(
       await h.supervisor.cardActions.buildMenus.read(h.plan.id, "build", null, HOME),
     ).toMatchObject({ ok: true, computers: [], merging: false });
+  });
+
+  // The plan: Merging "applies only to builds that ship a change", and nothing merges in the personal workspace.
+  it("offers no merging where every build is in the personal workspace, and files the pick only on a build that merges", async () => {
+    const NOTES = { ...BUILD, id: "notes", title: "Sort the meter notes", repo: "own" };
+    const withOwn = (parts: object[]) =>
+      planUp(parts, { machines }, (h) =>
+        seedProject(h.db, {
+          id: "own",
+          name: "own",
+          path: "/work/own",
+          kind: "personal",
+          runsOn: null,
+        }),
+      );
+    const merging = async (h: Awaited<ReturnType<typeof planUp>>) => {
+      const menu = await h.supervisor.cardActions.buildMenus.read(h.plan.id, "build", null, HOME);
+      return menu.ok && menu.merging;
+    };
+    expect(await merging(await withOwn([NOTES]))).toBe(false);
+
+    const h = await withOwn([NOTES, BUILD]);
+    expect(await merging(h)).toBe(true);
+    h.supervisor.cardActions.act(h.plan.id, "build", "chrome", {
+      answers: [],
+      buildSettings: { merging: "own" },
+    });
+    await tick();
+    expect(
+      h.supervisor.startPlan(h.taskId, { changes: [{ id: "notes", autonomy: false }] }),
+    ).toEqual({
+      refused: "changes sets autonomy on part notes, which merges nothing; leave it out.",
+    });
+    const filed = h.supervisor.startPlan(h.taskId, { changes: [] });
+    if ("refused" in filed) throw new Error(filed.refused);
+    expect(
+      Object.fromEntries(filed.filed.map(({ id, task }) => [id, task.shape?.autonomy_ask])),
+    ).toEqual({ notes: undefined, "meter-page": true });
   });
 
   it("opens from the approval of a plan with parts alone", async () => {
