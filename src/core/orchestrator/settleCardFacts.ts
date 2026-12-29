@@ -1604,7 +1604,7 @@ function neverRanThere(names: readonly string[], identity: string): string {
   if (names.length <= CHECK_ROWS && names.every((name) => short.get(name) === name))
     return ` ${saidMark(BATCH_CHECK_SAID.neverRan(names))}`;
   const kinds = checkKinds(names, short).map(({ kind, members }) => {
-    const many = members.length > 1 ? ` · ${members.length}` : "";
+    const many = members.length > 1 ? `${FACT_GAP}${members.length}` : "";
     const row = `${escapeCardText(kind)}${many}`;
     if (members.every(({ name }) => name === kind)) return `<li>${row}</li>`;
     const whole = members.map(({ name }) => `<li>${escapeCardText(name)}</li>`).join("");

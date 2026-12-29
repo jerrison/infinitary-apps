@@ -63,7 +63,7 @@ test("a batch whose checks wait in its CI's queue reads as waiting there", async
       card.locator('[data-batches-details-checks] [data-batches-count="queued"]'),
     ).toHaveText(
       new RegExp(
-        `^( · )?(${["40m", "41m"].map((duration) => words.batchesPanelCountQueuedFor({ duration })).join("|")})$`,
+        `^\\s*(${["40m", "41m"].map((duration) => words.batchesPanelCountQueuedFor({ duration })).join("|")})$`,
       ),
     );
   } finally {
