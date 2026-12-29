@@ -1,8 +1,10 @@
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
 import type { AdbAnswer, AdbLink } from "../scripts/android-adb-link.ts";
-import { finishBoot, readPictures } from "../scripts/android-play-capture.ts";
+import { capture, finishBoot, readPictures } from "../scripts/android-play-capture.ts";
 
 // The ask (INF-16913's answer, "fix six flakes nobody owns"): the Play listing capture failed twice in run 51301919616
 // at a moment the hosted emulator's adb link closed. The foldable_1_1 job's Android CLI gave up its boot wait at
@@ -46,6 +48,8 @@ const archive = readFileSync(
   new URL("./fixtures/android-play-capture/pictures.tar", import.meta.url),
 );
 const digest = `${createHash("sha256").update(archive).digest("hex")}  -\n`;
+// The picture inside that archive (its README).
+const picture = readFileSync(new URL("../packaging/build/linux-icons/48x48.png", import.meta.url));
 const cutShort = archive.subarray(0, 2048);
 
 const listed = {
@@ -110,5 +114,80 @@ describe("the emulator's boot after the Android CLI gave up its wait", () => {
     await expect(finishBoot(link, async () => {}, 240_000)).rejects.toThrow(
       "The emulator did not finish booting within 240 s",
     );
+  });
+});
+
+// The ask (INF-22998): "a failed capture keeps the evidence to say why". The foldable_4_3 job of run 52607056632 ended
+// at its first language with only "INSTRUMENTATION_RESULT: shortMsg=Process crashed." to go on.
+describe("what a failed capture keeps", () => {
+  const folders: string[] = [];
+  afterEach(() => {
+    for (const folder of folders.splice(0)) rmSync(folder, { recursive: true, force: true });
+  });
+
+  const crashed = "INSTRUMENTATION_RESULT: shortMsg=Process crashed.\nINSTRUMENTATION_CODE: 0\n";
+  const readings: Record<string, string> = {
+    "logcat -d -b all": "DEVICE LOG",
+    "logcat -d -b crash": "CRASH TRACE",
+    "shell dumpsys activity exit-info": "PROCESS ENDS",
+    "shell dumpsys dropbox": "CRASH RECORDS",
+    "shell dumpsys window displays": "WINDOWS",
+  };
+  const failing = (instrumented: string, over: Record<string, AdbAnswer[]> = {}) =>
+    emulator(
+      {
+        "shell pm clear": [answer("Success\n")],
+        "shell cmd locale": [answer("")],
+        "shell rm -rf": [answer("")],
+        push: [answer("")],
+        "shell setsid": [answer("")],
+        "shell if [ -e /data/local/tmp/play-capture/done": [answer("done\n")],
+        "shell cat": [answer(instrumented)],
+        "shell run-as com.getinfinitary.app sh -c 'if [ -d files/play-listing": [answer("no\n")],
+        "shell run-as com.getinfinitary.app sh -c 'if [ -d files/play-failure": [answer("no\n")],
+        ...Object.fromEntries(
+          Object.entries(readings).map(([start, said]) => [start, [answer(said)]]),
+        ),
+        "exec-out screencap": [answer(picture)],
+        ...over,
+      },
+      false,
+    );
+  const run = async (link: AdbLink) => {
+    const output = mkdtempSync(join(tmpdir(), "play-capture-"));
+    folders.push(output);
+    await expect(capture(link, output, output, "phone", "phone-screenshots")).rejects.toThrow(
+      "en-US's phone capture did not pass",
+    );
+    return join(output, "failure", "en-US-phone");
+  };
+  const text = (folder: string, name: string) => readFileSync(join(folder, name), "utf8");
+
+  it("keeps the log, crash trace, process ends and screen of an app that crashed before its test", async () => {
+    const kept = await run(failing(crashed).link);
+    expect(text(kept, "device-log.txt")).toBe("DEVICE LOG");
+    expect(text(kept, "crash-trace.txt")).toBe("CRASH TRACE");
+    expect(text(kept, "process-ends.txt")).toBe("PROCESS ENDS");
+    expect(text(kept, "crash-records.txt")).toBe("CRASH RECORDS");
+    expect(text(kept, "windows.txt")).toBe("WINDOWS");
+    expect(readFileSync(join(kept, "screen.png"))).toEqual(picture);
+    expect(text(kept, "moment.unread.txt")).toContain("left no picture of its failure");
+  });
+
+  it("keeps the picture the test itself took as it failed", async () => {
+    const { link } = failing(crashed, {
+      "shell run-as com.getinfinitary.app sh -c 'if [ -d files/play-failure": [answer("yes\n")],
+      "shell run-as com.getinfinitary.app sh -c 'tar -C files/play-failure": [answer(digest)],
+      "exec-out run-as": [answer(archive)],
+    });
+    expect(readFileSync(join(await run(link), "moment", "1_home.png"))).toEqual(picture);
+  });
+
+  it("keeps the rest, and the capture's own failure, when one reading fails", async () => {
+    const { link } = failing(crashed, { "logcat -d -b all": [answer("", 1)] });
+    const kept = await run(link);
+    expect(text(kept, "device-log.txt.unread.txt")).toContain("exited 1: error: closed");
+    expect(text(kept, "crash-trace.txt")).toBe("CRASH TRACE");
+    expect(existsSync(join(kept, "screen.png"))).toBe(true);
   });
 });
