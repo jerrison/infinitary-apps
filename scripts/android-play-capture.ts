@@ -30,7 +30,7 @@ const PICTURES = "files/play-listing";
 const MOMENT = "files/play-failure";
 /** The emulator folder one language's capture keeps its state in, cleared before each language. */
 const DEVICE_RUN = "/data/local/tmp/play-capture";
-/** How long a new emulator may take over its first boot's work, which took 140 to 176 s on hosted machines. */
+/** How long a new emulator may take over its first boot's work, which took 73 to 205 s on hosted machines. */
 const FIRST_BOOT_MS = 600_000;
 /** How many readings in a row, four seconds apart, find the processors idle once that work is over. */
 const QUIET_READINGS = 5;
@@ -70,7 +70,7 @@ async function processorTime(link: AdbLink): Promise<{ all: number; idle: number
 
 /**
  * Waits until a new emulator has done its first boot's work. `sys.boot_completed` comes before it: Play services, the
- * other system apps and their compiler then hold every processor for about two minutes more. An app started under them
+ * other system apps and their compiler then hold every processor for one to three minutes more. An app started under them
  * gets too little time to start, and Android ends one that takes too long ("failed to complete startup"), which the
  * test runner reports as "Process crashed". The work comes in waves, so one idle reading is no end of it: the
  * processors have to stay half idle or more through `QUIET_READINGS` readings in a row.
