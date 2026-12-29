@@ -11,7 +11,7 @@ import { resizeWindow } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { heroShot, regionShot } from "./pictures";
 import { promptInput } from "./prompt";
-import { expandDock, openRecord, recordFrame } from "./rails";
+import { expandDock, openRecord, recordFrame, showRecordTab } from "./rails";
 import {
   GITHUB_ALWAYS_CALLS,
   GITHUB_ALWAYS_MARKER,
@@ -198,6 +198,7 @@ test("a task told to change nothing asks in a project Always allow here covers, 
   if (!changer) throw new Error("the changing task has no row");
   await expandDock(page, "now");
   await openRecord(page, changer.key, changer.id);
+  await showRecordTab(page, "activity");
   const activity = recordFrame(page).locator('[data-record-section="timeline"]');
   await expect(activity).toContainText(INTEGRATION_ASK_WORDS.alwaysHere);
   if (evidenceDir) await regionShot(activity, join(evidenceDir, "timeline-after.png"));
@@ -209,6 +210,10 @@ test("a task told to change nothing asks in a project Always allow here covers, 
   const look = await approval(page, lookTitle);
   await expect(cardBody(page, lookTitle).locator("[data-inf-ask-asks]")).toHaveText(
     m.allowWhyOnlyAnswers(),
+  );
+  // No decision model screens such a task's asks, so its card must not say one may.
+  await expect(cardBody(page, lookTitle).locator("body")).not.toContainText(
+    INTEGRATION_ASK_WORDS.stillScreened,
   );
   await expectYeses(look, ["once", "task"]);
   if (evidenceDir) await regionShot(look, join(evidenceDir, "look-only-card-after.png"));
