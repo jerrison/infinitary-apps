@@ -335,7 +335,8 @@ export function startHomeIntegrations(options: {
     // A decision model may place a call inside a job the captain allowed (INF-7339 piece 6).
     jobs: {
       models: () => options.decisions(),
-      note: (taskId, text) => tasks.note(taskId, text, { news: false, feed: true, actor: "host" }),
+      note: (taskId, text, as) =>
+        tasks.note(taskId, text, { news: as?.news ?? false, feed: true, actor: "host" }),
     },
     // Settings lists each open task's yeses by task (INF-7339 piece 2).
     openAllowances: () =>

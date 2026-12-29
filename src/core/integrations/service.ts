@@ -531,7 +531,8 @@ export class IntegrationsService {
     if (placed && caller.kind === "task")
       this.options.jobs?.note(caller.taskId, placedLine(placed, answer, unknown));
     const line = yes && savedYesLine(yes, at, parsed, answer, unknown);
-    if (line && caller.kind === "task") this.options.jobs?.note(caller.taskId, line);
+    if (line && caller.kind === "task")
+      this.options.jobs?.note(caller.taskId, line, { news: true });
     if (heldBack && caller.kind === "task")
       this.options.jobs?.note(
         caller.taskId,

@@ -217,7 +217,7 @@ The choice runs the call and keeps an `IntegrationAllowance` on the task (`deliv
 The crewmate's later call that one covers runs at once, after the Off, input and key checks, and every ask of that task already waiting inside it on a card that is up, the card that comes up after the click included, runs on the same click, leaving its card; an ask on a card still waiting its turn waits for that card.
 A crewmate's call that no yes covers may still run once when the person turned on Screen approval requests ("Inside a job you allowed").
 The task's timeline keeps one line naming the allowance, and `write-answered` tells the crewmate what it covers.
-Each later change or send a crewmate's saved yes lets run adds a line of its own to that task's timeline,
+Each later change or send a crewmate's saved yes lets run adds a line of its own to that task's timeline, a row its Activity never folds,
 naming the yes - Always allowed in Settings,
 Always allow here or Allow for this task - with the action,
 its place and how it ended (`savedYesLine`,

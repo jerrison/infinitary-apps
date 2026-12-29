@@ -107,11 +107,12 @@ export type IntegrationsServiceOptions = {
    * would raise a card, and the task's timeline, which names each call a
    * model placed inside a job, each change or send a saved yes let run, and
    * each send held back with no click to say so. Absent, every such call
-   * raises its card.
+   * raises its card. A line is bookkeeping the record folds unless it is
+   * `news`, a row of its own (docs/task-record.md, "What Activity holds").
    */
   jobs?: {
     models: () => InsideJobModels;
-    note: (taskId: string, line: string | Said) => void;
+    note: (taskId: string, line: string | Said, as?: { news: true }) => void;
   };
   /**
    * The crew's mode on the computer a task runs on, and the action gate's
