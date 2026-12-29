@@ -204,7 +204,7 @@ export const planCritique: Scenario = () => {
               args: {
                 id: PLAN_CRITIQUE_CARD_ID,
                 title: PLAN_CRITIQUE_CARD_TITLE,
-                body: `<p>The plan starts the poll at once, so there is one path.</p><fieldset><legend>${PLAN_CRITIQUE_QUESTION}</legend><label><input type="radio" name="page" value="no" data-inf-recommended required> No, the fix needs no page</label><label><input type="radio" name="page" value="yes" required> Yes, on the meter's own page</label></fieldset>`,
+                body: `<p>The plan starts the poll at once, so there is one path.</p><fieldset data-inf-options-only><legend>${PLAN_CRITIQUE_QUESTION}</legend><label><input type="radio" name="page" value="no" data-inf-recommended required> No, the fix needs no page</label><label><input type="radio" name="page" value="yes" required> Yes, on the meter's own page</label></fieldset>`,
                 actions: [
                   { id: "answer", label: "Send my answer", default: true },
                   { id: "abandon", label: "Abandon", declines: true },
