@@ -2536,8 +2536,12 @@
   "settingsSecretsAdd": "Thêm bí mật",
   "settingsSecretsAddedWithProgram": "Được thêm cùng chương trình",
   "settingsSecretsAllowedBySetting": "Được cho phép theo cài đặt của bạn",
+  "settingsSecretsAllowedForItsProject": "Được cho phép cho dự án của nó",
+  "settingsSecretsAllowedForItsProjectOn": "Được cho phép cho dự án của nó trên {computer}",
   "settingsSecretsAllowedForItsTask": "Được cho phép cho tác vụ của nó",
   "settingsSecretsAllowedForItsTaskOn": "Được cho phép cho tác vụ của nó trên {computer}",
+  "settingsSecretsAllowedForProjectRow": "Mọi chương trình trong mọi tác vụ của {project} có thể dùng bí mật này",
+  "settingsSecretsAllowedForProjectUsed": "Dùng lần cuối: {when}",
   "settingsSecretsAllowedForTaskRow": "Mọi chương trình trong “{task}” có thể dùng {secrets}",
   "settingsSecretsAllowedForTaskRowOn": "Mọi chương trình trong “{task}” trên {computer} có thể dùng {secrets}",
   "settingsSecretsAlwaysConfirm": "Đặt {name} thành “Luôn cho phép”, để mọi chương trình mà thủy thủ đoàn chạy đều có thể dùng nó mà không hỏi bạn.",
@@ -2646,6 +2650,10 @@
   "settingsSecretsNotRequested": "Chưa được yêu cầu",
   "settingsSecretsOnlyThere": "Chỉ có trong Cài đặt trên {mac}.",
   "settingsSecretsPermissionsRecovery": "Quyền truy cập cần được khôi phục",
+  "settingsSecretsProjectsStatus": {
+    "plural": "count",
+    "other": "Được cho phép trong {count} dự án · {status}"
+  },
   "settingsSecretsProtected": "Bí mật được bảo vệ",
   "settingsSecretsReading": "Đang đọc Bí mật…",
   "settingsSecretsRecoveredAt": "Đã khôi phục: {at}",

@@ -171,6 +171,13 @@ export function History({ asking, refresh }: { asking: Asking; refresh: () => Pr
                       : m.settingsSecretsAllowedForItsTask()
                   }`
                 : ""}
+              {item.forProject
+                ? ` · ${
+                    item.computer
+                      ? m.settingsSecretsAllowedForItsProjectOn({ computer: item.computer })
+                      : m.settingsSecretsAllowedForItsProject()
+                  }`
+                : ""}
               {item.brought ? ` · ${m.settingsSecretsBroughtFrom({ tool: item.brought })}` : ""}
               {item.reconciled && !item.recoveredFrom
                 ? ` · ${SECRETS_RECOVERY_WORDS.reconciledAfterRestart}`

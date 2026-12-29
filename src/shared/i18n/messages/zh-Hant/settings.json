@@ -2536,8 +2536,12 @@
   "settingsSecretsAdd": "新增機密",
   "settingsSecretsAddedWithProgram": "隨程式一起新增",
   "settingsSecretsAllowedBySetting": "依你的設定允許",
+  "settingsSecretsAllowedForItsProject": "已為其專案允許",
+  "settingsSecretsAllowedForItsProjectOn": "已在 {computer} 上為其專案允許",
   "settingsSecretsAllowedForItsTask": "已為其任務允許",
   "settingsSecretsAllowedForItsTaskOn": "已在 {computer} 上為其任務允許",
+  "settingsSecretsAllowedForProjectRow": "{project} 任何任務中的任何程式都可使用",
+  "settingsSecretsAllowedForProjectUsed": "上次使用：{when}",
   "settingsSecretsAllowedForTaskRow": "「{task}」中的任何程式都可使用 {secrets}",
   "settingsSecretsAllowedForTaskRowOn": "「{task}」中在 {computer} 上的任何程式都可使用 {secrets}",
   "settingsSecretsAlwaysConfirm": "將 {name} 設為「一律允許」，讓船員執行的任何程式都能使用它，不必詢問你。",
@@ -2646,6 +2650,10 @@
   "settingsSecretsNotRequested": "尚未請求",
   "settingsSecretsOnlyThere": "只能在 {mac} 上的設定中進行。",
   "settingsSecretsPermissionsRecovery": "權限需要復原",
+  "settingsSecretsProjectsStatus": {
+    "plural": "count",
+    "other": "已在 {count} 個專案中允許 · {status}"
+  },
   "settingsSecretsProtected": "受保護的機密",
   "settingsSecretsReading": "正在讀取機密…",
   "settingsSecretsRecoveredAt": "復原時間：{at}",

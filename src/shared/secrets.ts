@@ -146,6 +146,8 @@ export const secretHistorySchema = z.strictObject({
    * card (docs/secrets.md, "Allow for this task"), so it has no `approval`.
    */
   forTask: z.literal(true).optional(),
+  /** Its project's yes covered it (docs/secrets.md, "For this project"). */
+  forProject: z.literal(true).optional(),
   /**
    * Every secret it named is set to Always allowed, so that setting allowed it
    * (docs/secrets.md, "Always allowed"); its `approval` reads `rule`, which an
@@ -189,6 +191,15 @@ export const secretTaskAllowanceSchema = z.strictObject({
   task: z.string(),
   /** The computer that runs work it covers runs on, by name; absent for this computer. */
   computer: z.string().optional(),
+});
+/** One project's yes to one secret (docs/secrets.md, "For this project"): any program in its tasks may use it. */
+export const secretProjectYesSchema = z.strictObject({
+  id: z.string(),
+  secret: secretRefSchema,
+  /** The project's name. */
+  project: z.string(),
+  /** The start of the last day a run used it. */
+  usedOn: z.number(),
 });
 export const secretReadPermissionSchema = z.strictObject({
   id: z.string(),
@@ -313,14 +324,20 @@ export const secretsViewSchema = z.strictObject({
    */
   allowances: z.array(secretTaskAllowanceSchema).optional(),
   /**
+   * The project yeses this computer holds (docs/secrets.md, "For this
+   * project"), each ended with `end-allowance` by its id; absent from an older
+   * home. While `alwaysOff` is set they apply to nothing.
+   */
+  projectAllowances: z.array(secretProjectYesSchema).optional(),
+  /**
    * The captain's own secrets set to Always allowed (docs/secrets.md, "Always
    * allowed"), each used with no card; absent from an older home, which offers
    * no such setting, so a newer view shows no switch for it.
    */
   alwaysAllowed: z.array(secretRefSchema).optional(),
   /**
-   * The administrator's policy turned Always allowed off
-   * (`disableSecretsWithoutAsking`): no switch is offered and a saved one
+   * The administrator's policy turned Always allowed and For this project off
+   * (`disableSecretsWithoutAsking`): neither is offered and a saved one
    * applies to nothing.
    */
   alwaysOff: z.literal(true).optional(),
@@ -709,7 +726,7 @@ export const secretDecisionInputSchema = z.discriminatedUnion("kind", [
    * home allows none. `pass` is the Only this time the person pressed: the
    * home allows only while it is still one of the card's offers, so a row
    * that joined after the drawing pressed makes the press allow nothing.
-   * `always` and `short` require an enrolled computer and their own signed decision lines.
+   * `always`, `short` and `project` require an enrolled computer and their own signed decision lines.
    * `allows: "task"` is a press of Allow for this task (or Allow for each
    * task), whose signature ends `decision:allow-task` and whose `pass` is
    * that answer's; sent only to a home whose approvals list
@@ -728,7 +745,7 @@ export const secretDecisionInputSchema = z.discriminatedUnion("kind", [
       .max(SECRET_CARD_ROWS),
     refused: z.array(z.string()).max(SECRET_CARD_ROWS),
     signature: z.string().min(1).max(512),
-    allows: z.enum(["task", "always", "short"]).optional(),
+    allows: z.enum(["task", "project", "always", "short"]).optional(),
   }),
 ]);
 export const secretDecisionSchema = z.strictObject({
@@ -977,6 +994,10 @@ export const SECRETS_WORDS = {
   get task() {
     return m.secretsAllowTask();
   },
+  /** Offered on a computer, for a task's ask in a project (docs/secrets.md, "For this project"). */
+  get project() {
+    return m.secretsAllowProject();
+  },
   get short() {
     return m.secretsAllowShort({ minutes: SHORT_READ_SECONDS / 60 });
   },
@@ -986,6 +1007,10 @@ export const SECRETS_WORDS = {
   /** Allow for this task on a card listing several uses: each row's own task (docs/secrets.md, "Uses that wait together"). */
   get eachTask() {
     return m.secretsAllowEachTask();
+  },
+  /** For this project on a card listing several uses: each row's own project. */
+  get eachProject() {
+    return m.secretsAllowEachProject();
   },
   waiting: "Review request",
   waitingFor: (names: string) =>
@@ -1148,6 +1173,8 @@ export const SECRET_MAC_WORDS = {
   confirmRows: (home: string, count: number) => m.secretsMacConfirmRows({ home, count }),
   /** The same, for Allow for this task, or Allow for each task on a shared card's ticked rows. */
   confirmTask: (home: string, count: number) => m.secretsMacConfirmTask({ home, count }),
+  /** The same, for For this project, or For each project on a shared card's ticked rows. */
+  confirmProject: (home: string, count: number) => m.secretsMacConfirmProject({ home, count }),
   confirmAlways: (home: string, count: number) =>
     m.secretsMacConfirmAlways({ home, count: formatNumber(count) }),
   confirmShort: (home: string) =>
@@ -1291,6 +1318,8 @@ export const SECRET_APPROVAL_CARD_WORDS = {
   /** The same line for a run on a computer that runs work, which the allowance covers only there. */
   taskOn: (many: boolean, computer: string) =>
     many ? m.secretsApprovalTaskManyOn({ computer }) : m.secretsApprovalTaskOneOn({ computer }),
+  /** For this project's line: any task of the project, until the person ends it. */
+  project: (project: string) => m.allowDetailProject({ project }),
   get read() {
     return m.secretsApprovalRead({ uses: SHORT_READ_USES });
   },
@@ -1335,6 +1364,7 @@ export const SECRET_APPROVAL_CARD_WORDS = {
   get confirmTask() {
     return m.secretsApprovalConfirmTask();
   },
+  confirmProject: (project: string) => m.secretsApprovalConfirmProject({ project }),
   get confirmRead() {
     return m.secretsApprovalConfirmRead({
       minutes: formatNumber(SHORT_READ_SECONDS / 60),
@@ -1488,6 +1518,9 @@ export const SECRET_ROWS_WORDS = {
   get task() {
     return m.secretsRowsEachTask();
   },
+  get project() {
+    return m.secretsRowsEachProject();
+  },
   get always() {
     return m.secretsRowsAlways();
   },
@@ -1502,6 +1535,7 @@ export const SECRET_ROWS_WORDS = {
   /** The system's own confirmation, which names what one press allows. */
   confirmOnce: (count: number) => m.secretsRowsConfirmOnce({ count }),
   confirmTask: (count: number) => m.secretsRowsConfirmTask({ count }),
+  confirmProject: (count: number) => m.secretsRowsConfirmProject({ count }),
   confirmAlways: (count: number) => m.secretsRowsConfirmAlways({ count }),
 };
 

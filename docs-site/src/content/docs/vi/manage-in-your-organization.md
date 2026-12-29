@@ -18,7 +18,7 @@ Mỗi cài đặt là một công tắc: `true` tắt phần của nó, còn `fa
 | `disableDiagnostics` | Chẩn đoán. Infinitary không giữ và không gửi Chẩn đoán từ máy tính được quản lý hay từ các điện thoại đã ghép nối với nó, và quên ID cài đặt cùng các sự kiện đang chờ gửi. Nó cũng không tính lượt thêm nào từ **Cộng đồng**. |
 | `disableCardSharing` | Chia sẻ thẻ dưới dạng liên kết. Không thẻ nào có **Chia sẻ**, và các liên kết đang mở vẫn được liệt kê trong Cài đặt để sao chép hoặc kết thúc. |
 | `disableUsageConnection` | Báo cáo mức sử dụng của riêng người dùng. Không thể thêm hay sửa kết nối báo cáo nào trong Cài đặt, và kết nối đã lưu không gửi gì, trong khi **Gỡ bỏ** vẫn còn. Thiết lập báo cáo của công ty trong cài đặt được quản lý của Claude Code không phải kết nối này và vẫn tiếp tục báo cáo. |
-| `disableSecretsWithoutAsking` | **Luôn cho phép** cho các bí mật được giữ. Cài đặt → **Bí mật** hiện lựa chọn này ở trạng thái tắt, thẻ của bí mật không có **Luôn cho phép**, và mọi bí mật ở Luôn cho phép lại hỏi trước mỗi lần dùng. Cài đặt vẫn được lưu và áp dụng lại khi chính sách được gỡ. |
+| `disableSecretsWithoutAsking` | **Luôn cho phép** và **Cho phép trong dự án này** cho các bí mật được giữ. Cài đặt → **Bí mật** hiện lựa chọn này ở trạng thái tắt, thẻ của bí mật không có cả hai lựa chọn, và mọi bí mật ở Luôn cho phép hoặc được cho phép trong một dự án lại hỏi trước mỗi lần dùng. Cả hai vẫn được lưu và áp dụng lại khi chính sách được gỡ. |
 
 Mỗi máy tính đọc chính sách của riêng nó.
 Khi một tác vụ chạy trên một máy tính khác của cùng người đó, nó tuân theo chính sách nghiêm ngặt hơn trong hai máy, nên chính sách trên máy tính nơi thuyền phó ở cũng áp dụng cho công việc nó gửi đi nơi khác.

@@ -2536,8 +2536,12 @@
   "settingsSecretsAdd": "シークレットを追加",
   "settingsSecretsAddedWithProgram": "プログラムと一緒に追加",
   "settingsSecretsAllowedBySetting": "あなたの設定で許可",
+  "settingsSecretsAllowedForItsProject": "そのプロジェクトで許可済み",
+  "settingsSecretsAllowedForItsProjectOn": "{computer} でそのプロジェクトに許可済み",
   "settingsSecretsAllowedForItsTask": "そのタスクで許可済み",
   "settingsSecretsAllowedForItsTaskOn": "{computer} でそのタスクに許可済み",
+  "settingsSecretsAllowedForProjectRow": "{project} のどのタスクのどのプログラムでも使えます",
+  "settingsSecretsAllowedForProjectUsed": "最終使用: {when}",
   "settingsSecretsAllowedForTaskRow": "「{task}」内のどのプログラムでも {secrets} を使えます",
   "settingsSecretsAllowedForTaskRowOn": "{computer} 上の「{task}」内のどのプログラムでも {secrets} を使えます",
   "settingsSecretsAlwaysConfirm": "{name} を「常に許可」にして、乗組員が実行するどのプログラムも確認なしで使えるようにします。",
@@ -2646,6 +2650,10 @@
   "settingsSecretsNotRequested": "まだリクエストされていません",
   "settingsSecretsOnlyThere": "{mac} の設定でのみ行えます。",
   "settingsSecretsPermissionsRecovery": "権限の復元が必要です",
+  "settingsSecretsProjectsStatus": {
+    "plural": "count",
+    "other": "{count} 件のプロジェクトで許可 · {status}"
+  },
   "settingsSecretsProtected": "保護されたシークレット",
   "settingsSecretsReading": "シークレットを読み込み中…",
   "settingsSecretsRecoveredAt": "復元日時：{at}",

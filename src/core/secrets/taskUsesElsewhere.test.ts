@@ -59,7 +59,8 @@ const OLDER = new Set([OLDER_MAC.id]);
 const TASK = "deploy-task";
 const OTHER_TASK = "other-task";
 
-function home() {
+/** `projectOf` gives a task's project, for a home whose tasks are in one. */
+function home(projectOf?: (task: string) => { id: string; name: string } | undefined) {
   const custody = disposableCustody();
   const dir = scratchDir("secrets-task-yes-home-");
   const cards: Raised[] = [];
@@ -72,6 +73,7 @@ function home() {
           custody,
           initialize,
           environment: () => ({}),
+          ...(projectOf ? { projectOf } : {}),
           authentication: {
             available: async () => true,
             confirm: async () => {
@@ -143,6 +145,8 @@ function workComputer(
     withoutAlwaysAllowed?: boolean;
     /** Lists no `secret-task-any-program`, as a computer on an older build. */
     withoutTaskAnyProgram?: boolean;
+    /** Lists no `secret-project-yes`, as a computer on an older build. */
+    withoutProjectYes?: boolean;
     /** False where the home lists no `secret-use-failure`, so it refuses a typed reason. */
     homeReadsFailure?: boolean;
     /** Each take answer as it crosses the work route, before that computer parses it. */
@@ -167,7 +171,8 @@ function workComputer(
       (!options.withoutFirstInPlace || name !== "secret-first-run-in-place") &&
       (!options.withoutFailure || name !== "secret-use-failure") &&
       (!options.withoutAlwaysAllowed || name !== "secret-always-allowed") &&
-      (!options.withoutTaskAnyProgram || name !== "secret-task-any-program"),
+      (!options.withoutTaskAnyProgram || name !== "secret-task-any-program") &&
+      (!options.withoutProjectYes || name !== "secret-project-yes"),
   );
   const uses = usesForComputer(
     {
@@ -832,6 +837,61 @@ describe("A secret set to Always allowed, used on a computer that runs work", ()
       const plain = await older.inject(f.use("older", ["/bin/sh", "upload.sh", "--older"]));
       expect(plain).not.toHaveProperty("allowedBy");
       await h.settled(plain.request);
+    },
+  );
+});
+
+// Intent: INF-18860's goal, "any program in any task of that project, on any
+// of the person's computers", and "a computer that runs work on an older build
+// gets a plain allow": the yes given for a run on one computer covers another
+// task's run on the next, and only a computer that lists the change hears whose
+// yes it was.
+describe("For this project on computers that run work", () => {
+  it(
+    "given on one computer, covers the project's other task on another, which hears whose yes it was",
+    BUDGET,
+    async () => {
+      const h = home((task) => (task === "shop-task" ? undefined : { id: "site", name: "Site" }));
+      await h.settings.put(secret("deploy-key", "Deploy key"));
+      const f = await folder();
+      const asked = await workComputer(h, BUILD_MAC).inject(
+        f.use("first", ["/bin/sh", "upload.sh", "--beta"]),
+      );
+      await h.click(SECRETS_WORDS.project);
+      await h.settled(asked.request);
+      const cards = h.cards.length;
+
+      const next = workComputer(h, LINUX_BOX, OTHER_TASK);
+      const { cwd, argv, env } = f.use("second", ["/bin/bash", "check.sh", "--second"]);
+      expect(await next.check({ cwd, argv, env })).toMatchObject({
+        decision: "allow",
+        allowedBy: "project",
+      });
+      const second = await next.inject(f.use("second", ["/bin/bash", "check.sh", "--second"]));
+      await h.settled(second.request);
+      expect(h.cards).toHaveLength(cards);
+      expect(await f.ran()).toEqual(["upload --beta", "check --second"]);
+
+      const older = await workComputer(h, LINUX_BOX, OTHER_TASK, {
+        withoutProjectYes: true,
+      }).check({ cwd, argv, env });
+      expect(older).toMatchObject({ decision: "allow" });
+      expect(older).not.toHaveProperty("allowedBy");
+
+      const outside = await workComputer(h, BUILD_MAC, "shop-task").inject(
+        f.use("outside", ["/bin/sh", "upload.sh"]),
+      );
+      expect(outside.state).toBe("waiting");
+      await h.click(SECRETS_WORDS.deny);
+
+      // A build that runs nothing in place is never covered, and its card says so.
+      const old = await workComputer(h, OLDER_MAC, OTHER_TASK).inject(
+        f.use("old", ["/bin/sh", "upload.sh"]),
+      );
+      expect(old.state).toBe("waiting");
+      expect(h.cards.at(-1)?.body).toContain(
+        "Your yes to this project did not cover this request.",
+      );
     },
   );
 });

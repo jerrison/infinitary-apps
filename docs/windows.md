@@ -147,7 +147,7 @@ Secrets work on Windows as on a Mac or Linux computer (`docs/secrets.md`): the i
 The root and the rules' head live in Windows Credential Manager,
 for this person on this PC alone,
 under `Infinitary Secrets/root` and `Infinitary Secrets/authority-head`,
-with the check on what tasks may use under `Infinitary Secrets/task-uses-head`,
+with the check on what tasks may use under `Infinitary Secrets/task-uses-head` and on what projects may use under `Infinitary Secrets/project-uses-head`,
 which Credential Manager lists under Windows Credentials.
 Each allow is confirmed with Windows Hello, or with the person's Windows password where Hello is off.
 Where Hello is off and the account has no password, that dialog can confirm nobody: once the person presses OK there with nothing typed, Settings and the card say to set a password until the app quits or one is set (`docs/secrets.md`, "On a computer that cannot confirm you").

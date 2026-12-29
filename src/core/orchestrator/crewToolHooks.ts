@@ -38,6 +38,7 @@ import {
   withoutAllowedBy,
   withoutFailure,
   withoutFirstInPlace,
+  withoutProjectAllowedBy,
   withoutRunFiles,
   withoutTaskAllowedBy,
 } from "../secrets/elsewhere";
@@ -91,6 +92,8 @@ const SECRET_USE_FAILURE = contractChange("secret-use-failure");
 const SECRET_ALWAYS_ALLOWED = contractChange("secret-always-allowed");
 /** That the asking task's allowance covered a run (`secret-task-any-program.md`). */
 const SECRET_TASK_ANY_PROGRAM = contractChange("secret-task-any-program");
+/** That its project's yes covered a run (`secret-project-yes.md`). */
+const SECRET_PROJECT_YES = contractChange("secret-project-yes");
 
 /**
  * A task's uses as `machine` reads them: the typed confirmation refusal only
@@ -103,7 +106,8 @@ const SECRET_TASK_ANY_PROGRAM = contractChange("secret-task-any-program");
  * and a failed run's typed reason only where it listed `secret-use-failure`;
  * and that the Always allowed setting allowed a run only where it listed
  * `secret-always-allowed`, and that the task's allowance covered it only
- * where it also listed `secret-task-any-program`.
+ * where it also listed `secret-task-any-program`, and that its project's yes
+ * did only where it also listed `secret-project-yes`.
  */
 export function usesForComputer<
   T extends Pick<SecretUsesElsewhere, "use"> & Partial<Pick<SecretUsesElsewhere, "take">>,
@@ -119,7 +123,17 @@ export function usesForComputer<
   const failure = machines?.listsChange?.(machine, SECRET_USE_FAILURE) === true;
   const allowedBy = machines?.listsChange?.(machine, SECRET_ALWAYS_ALLOWED) === true;
   const byTask = machines?.listsChange?.(machine, SECRET_TASK_ANY_PROGRAM) === true;
-  if (!inPlace && confirmation && runFiles && firstInPlace && failure && allowedBy && byTask)
+  const byProject = machines?.listsChange?.(machine, SECRET_PROJECT_YES) === true;
+  if (
+    !inPlace &&
+    confirmation &&
+    runFiles &&
+    firstInPlace &&
+    failure &&
+    allowedBy &&
+    byTask &&
+    byProject
+  )
     return uses;
   const take = uses.take;
   return {
@@ -131,7 +145,8 @@ export function usesForComputer<
       const started = firstInPlace ? shaped : withoutFirstInPlace(shaped);
       const told = failure ? started : withoutFailure(started);
       if (!allowedBy) return withoutAllowedBy(told);
-      return byTask ? told : withoutTaskAllowedBy(told);
+      const project = byProject ? told : withoutProjectAllowedBy(told);
+      return byTask ? project : withoutTaskAllowedBy(project);
     },
     // An older computer's strict schema refuses the field: it starts the run as bound.
     ...(take && !firstInPlace

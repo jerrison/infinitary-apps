@@ -2530,8 +2530,12 @@
   "settingsSecretsAdd": "비밀 정보 추가",
   "settingsSecretsAddedWithProgram": "프로그램과 함께 추가함",
   "settingsSecretsAllowedBySetting": "내 설정으로 허용됨",
+  "settingsSecretsAllowedForItsProject": "해당 프로젝트에 허용됨",
+  "settingsSecretsAllowedForItsProjectOn": "{computer}에서 해당 프로젝트에 허용됨",
   "settingsSecretsAllowedForItsTask": "해당 작업에 허용됨",
   "settingsSecretsAllowedForItsTaskOn": "{computer}에서 해당 작업에 허용됨",
+  "settingsSecretsAllowedForProjectRow": "{project}의 어느 작업의 어떤 프로그램이든 사용할 수 있어요",
+  "settingsSecretsAllowedForProjectUsed": "마지막 사용: {when}",
   "settingsSecretsAllowedForTaskRow": "“{task}”의 어떤 프로그램이든 {secrets}을(를) 사용할 수 있어요",
   "settingsSecretsAllowedForTaskRowOn": "{computer}에서 “{task}”의 어떤 프로그램이든 {secrets}을(를) 사용할 수 있어요",
   "settingsSecretsAlwaysConfirm": "{name}을(를) “항상 허용”으로 설정해서 선원들이 실행하는 어떤 프로그램이든 묻지 않고 사용할 수 있게 해요.",
@@ -2640,6 +2644,10 @@
   "settingsSecretsNotRequested": "아직 요청 안 함",
   "settingsSecretsOnlyThere": "{mac}의 설정에서만 할 수 있습니다.",
   "settingsSecretsPermissionsRecovery": "권한 복구 필요",
+  "settingsSecretsProjectsStatus": {
+    "plural": "count",
+    "other": "프로젝트 {count}개에 허용됨 · {status}"
+  },
   "settingsSecretsProtected": "보호된 비밀 정보",
   "settingsSecretsReading": "비밀 정보를 읽는 중…",
   "settingsSecretsRecoveredAt": "복구 시각: {at}",

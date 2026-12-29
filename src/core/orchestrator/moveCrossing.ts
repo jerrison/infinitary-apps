@@ -76,6 +76,9 @@ export type CrossingRow = {
   readonly where: StoreWhere;
 } & { readonly [P in MovePath]: Outcome };
 
+const SECRET_PROJECT_CROSSES =
+  "the captain's yes names the task's project and no computer, so a run where the task lands needs no card (docs/secrets.md)";
+
 /**
  * What a move waits for, as the task's record says it ("Moves to Mac mini
  * once its crewmate's current turn ends"). Written out rather than built with
@@ -393,6 +396,13 @@ export const MOVE_CROSSING = {
     away: {
       crosses: "the new conversation's first turn serves the task's current list and policies",
     },
+  },
+  secretProjectYeses: {
+    store: "Secrets For this project",
+    where: { held: "the first mate's computer's project uses, each bound to a project" },
+    computer: { crosses: SECRET_PROJECT_CROSSES },
+    home: { crosses: SECRET_PROJECT_CROSSES },
+    away: { crosses: SECRET_PROJECT_CROSSES },
   },
   secretAllowances: {
     store: "Secrets Allow for this task",

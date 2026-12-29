@@ -9,6 +9,7 @@ import type { IntegrationsService } from "../integrations/service";
 import type { AppPaths } from "../paths";
 import type { PlacedSessions } from "../placed/placedSessions";
 import type { ScheduleRecord } from "../storage/scheduleStore";
+import type { RepoRegistry } from "../workspace/repoRegistry";
 import type { PageKeys } from "./bringSource";
 import { appCommandFolders } from "./commandFolders";
 import { SIGNED_SECRET_REMOVALS } from "./fromAWindow";
@@ -30,6 +31,7 @@ export function startHomeSecrets({
   beforeAct,
   supervisor,
   tasks,
+  projects,
   environments,
   emit,
   homeName,
@@ -48,6 +50,7 @@ export function startHomeSecrets({
   beforeAct: SecretsOptions["beforeUse"];
   supervisor: SecretsOptions["supervisor"];
   tasks: SecretsOptions["tasks"];
+  projects: Pick<RepoRegistry, "onNames">;
   environments: Pick<TaskEnvironments, "insideOf">;
   emit: CoreEventSink;
   homeName: () => string;
@@ -79,6 +82,7 @@ export function startHomeSecrets({
     pageKeys,
     supervisor,
     tasks,
+    onProjects: (listener) => projects.onNames(listener),
     emit,
     homeName,
     computerName: (device) => deviceById(device)?.name,

@@ -820,10 +820,14 @@ function SecretRow({
         : entry.lastCopied
           ? lastCopyStatus(entry.lastRequest, latestCopy)
           : SECRETS_WORDS.used(dayOf(entry.lastRequest), entry.lastTask);
-  const status =
-    !view.alwaysOff && (view.alwaysAllowed ?? []).includes(entry.ref)
+  const projects = projectYesesOf(view, entry.ref).length;
+  const status = view.alwaysOff
+    ? usage
+    : (view.alwaysAllowed ?? []).includes(entry.ref)
       ? m.settingsSecretsAlwaysStatus({ status: usage })
-      : usage;
+      : projects > 0
+        ? m.settingsSecretsProjectsStatus({ count: projects, status: usage })
+        : usage;
   return (
     <li className="fm-secrets-key" data-secret-row={entry.ref}>
       <details
@@ -852,14 +856,17 @@ function SecretRow({
           ) : entry.kept && entry.consumer ? (
             <KeptForConnection consumer={entry.consumer} />
           ) : entry.kept ? (
-            <Kept
-              forProgram={entry.forProgram === true}
-              copy={
-                entry.forProgram ? (
-                  <CopyValue entry={entry} view={view} act={act} busy={asking.busy} />
-                ) : null
-              }
-            />
+            <>
+              <ProjectYeses entry={entry} asking={asking} act={act} />
+              <Kept
+                forProgram={entry.forProgram === true}
+                copy={
+                  entry.forProgram ? (
+                    <CopyValue entry={entry} view={view} act={act} busy={asking.busy} />
+                  ) : null
+                }
+              />
+            </>
           ) : (
             <OwnSecret
               entry={entry}
@@ -868,6 +875,7 @@ function SecretRow({
               entryNote={entryNote}
               onReplace={onReplace}
               rules={rules}
+              projects={<ProjectYeses entry={entry} asking={asking} act={act} />}
               copy={<CopyValue entry={entry} view={view} act={act} busy={asking.busy} />}
             />
           )}
@@ -913,6 +921,39 @@ function SecretRow({
   );
 }
 
+function projectYesesOf(view: SecretsView, ref: string) {
+  return (view.projectAllowances ?? []).filter((yes) => yes.secret === ref);
+}
+
+/**
+ * Each project whose tasks may use the secret with no card, under its crew
+ * use (docs/secrets.md, "For this project"). A yes the administrator's policy
+ * holds back stays listed, so it can still be ended.
+ */
+function ProjectYeses({ entry, asking, act }: { entry: Entry; asking: Asking; act: Act }) {
+  const { view, busy } = asking;
+  return projectYesesOf(view, entry.ref).map((yes) => (
+    <div key={yes.id} className="fm-secrets-key-read" data-secret-project-yes={yes.project}>
+      <span>
+        {m.settingsSecretsAllowedForProjectRow({ project: yes.project })}
+        <span className="fm-secrets-muted">
+          {" · "}
+          {view.alwaysOff
+            ? m.allowOffPolicy()
+            : m.settingsSecretsAllowedForProjectUsed({ when: dayOf(yes.usedOn) })}
+        </span>
+      </span>
+      <Button
+        variant="secondary"
+        pending={busy === `allowance:${yes.id}`}
+        onClick={() => void act(`allowance:${yes.id}`, { kind: "end-allowance", id: yes.id })}
+      >
+        {m.settingsSecretsEndAllowance()}
+      </Button>
+    </div>
+  ));
+}
+
 /** The captain's own secret: Replace, Forget and its saved decisions; Forget asks on this row. */
 function OwnSecret({
   entry,
@@ -921,6 +962,7 @@ function OwnSecret({
   entryNote,
   onReplace,
   rules,
+  projects,
   copy,
 }: {
   entry: Entry;
@@ -929,6 +971,7 @@ function OwnSecret({
   entryNote: string | undefined;
   onReplace: (trigger: HTMLButtonElement) => void;
   rules: SecretsView["rules"];
+  projects: React.ReactNode;
   copy: React.ReactNode;
 }) {
   const { view, busy } = asking;
@@ -950,6 +993,7 @@ function OwnSecret({
       ) : (
         !question && view.alwaysAllowed !== undefined && <CrewUse entry={entry} asking={asking} />
       )}
+      {projects}
       {question ? (
         <SecretQuestion question={question} {...answeringOf(asking)} onAnswer={asking.answer} />
       ) : (
