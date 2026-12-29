@@ -157,7 +157,7 @@ An unknown external effect is not retried; reconciliation or provider idempotenc
 Cleanup failure is unknown, not a claim of secure erasure.
 Removing a local record, ending future access and revoking a provider credential are distinct outcomes.
 Pending and transient permissions must not survive restart,
-while explicitly saved rules a task's Allow for this task and a project's For this project may authorize new operations,
+while explicitly saved rules, a task's Allow for this task and a project's For this project may authorize new operations,
 never replay an interrupted effect.
 Settings and secure entry use the host capability the app supplies on macOS, Linux and Windows; each consumer migration remains separate work.
 Encrypted recovery needs a separately held recovery key; platform/non-exportable keys use their owner's recovery or enrollment.

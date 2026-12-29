@@ -1294,7 +1294,11 @@ export class RepoRegistry {
     };
   }
 
-  private namesMoved(): void {
+  /**
+   * Tells `onNames` listeners. `applyMove` runs inside its caller's
+   * transaction, so that caller tells them once the write has committed.
+   */
+  namesMoved(): void {
     for (const listener of [...this.nameListeners]) listener();
   }
 

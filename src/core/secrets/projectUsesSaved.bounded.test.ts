@@ -12,7 +12,7 @@ import { SecretsSettings } from "./settings";
 // Intent: INF-18860, from INF-18856's approved plan and the captain's answer
 // "Never; it stays until I end it" (docs/secrets.md, "For this project"). The
 // rule: after any order of allowing, ending, replacing the secret, moving a
-// task, removing the project, the administrator's policy, a saved Never and
+// task, removing the project or bringing it back, the administrator's policy, a saved Never and
 // restarting, a run needs no card exactly when its task is now in a project
 // whose yes to this secret's current record stands and applies; and an older
 // saved file put back, an end custody refused, or a stop halfway through
@@ -21,7 +21,7 @@ import { SecretsSettings } from "./settings";
 // A bounded check on the real Secrets settings and protected owner over a
 // disposable custody. Bound: one secret, two projects, three tasks, two
 // computers that run work, and from one allowed project every order of 3 of
-// the 13 events below (2,197), each read in the running process and again
+// the 14 events below (2,744), each read in the running process and again
 // after a restart. A use's program is a stand-in that says it began.
 
 type Project = "a" | "b";
@@ -45,6 +45,7 @@ const EVENTS = [
   "replace the secret",
   "move A's first task to B",
   "remove A",
+  "bring A back",
   "turn the policy on",
   "turn the policy off",
   "save a Never",
@@ -166,6 +167,11 @@ async function world() {
       await settings.projectsChanged();
       return {};
     },
+    "bring A back": async () => {
+      removed.delete("a");
+      await settings.projectsChanged();
+      return {};
+    },
     "turn the policy on": async () => {
       off = true;
       return {};
@@ -247,7 +253,8 @@ function after(state: State, event: Event, parted: boolean): State {
   else if (event === "remove A") {
     next.removed = true;
     next.yes.delete("a");
-  } else if (event === "turn the policy on") next.off = true;
+  } else if (event === "bring A back") next.removed = false;
+  else if (event === "turn the policy on") next.off = true;
   else if (event === "turn the policy off") next.off = false;
   else if (event === "save a Never") next.never = true;
   if (parted) next.yes.clear();
@@ -306,7 +313,7 @@ it.each(EVENTS)(
         for (const order of next) await check(order);
       }),
     );
-    expect(read).toBe(169 * 2 * 6);
+    expect(read).toBe(196 * 2 * 6);
   },
   90_000,
 );

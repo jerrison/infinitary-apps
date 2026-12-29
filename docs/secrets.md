@@ -391,7 +391,20 @@ when no task asked,
 Its reason with a line saying Infinitary itself asked (INF-7339's approved card).
 On a narrow card, 480 pixels and under, each label sits above its value.
 Every checked fact, reference and version folds under one disclosure, what is not checked among them, ending with the sentence that allowing approves this run and the test a crewmate's reason names, never anything else (`secretsApprovalNever`).
-Last, just above the footer, one line beside each allow button's name says how far it reaches (the design skill's choice line, `inf-asks-buttons`): Only this time "This run", Allow for this task "Any program in this task with this secret, until the task closes", and Always allow "Any program, any task, any of your computers, until you switch it off in Settings"; then one muted line says what receives a secret can keep it, adds "Always allow suits a key with a spending cap." when Always allow is offered, and says each yes asks for the person's fingerprint or password.
+Last,
+just above the footer,
+one line beside each allow button's name says how far it reaches (the design skill's choice line,
+`inf-asks-buttons`):
+Only this time "This run",
+Allow for this task "Any program in this task with this secret,
+until the task closes",
+Allow for this project "Any task in Harbor site,
+until you end it in Settings" with the project's own name,
+and Always allow "Any task in any project,
+until you switch it off in Settings";
+then one muted line says what receives a secret can keep it,
+adds "Always allow suits a key with a spending cap." when Always allow is offered,
+and says each yes asks for the person's fingerprint or password.
 Each line carries `data-secret-allow`, `once` or `lasting`, so a window that offers fewer answers leaves the others' lines out.
 A window that draws the Allow menu shows none of these lines, since its rows and its one line above the footer say the same ("The Allow menu").
 A failed or unavailable confirmation's status stays the body's first line.

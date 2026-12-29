@@ -2,6 +2,14 @@ import { writeFile } from "node:fs/promises";
 import { wordSaid } from "@shared/i18n/said";
 import { SECRETS_WORDS } from "@shared/secrets";
 import { describe, expect, it } from "vitest";
+import { freshDatabase } from "../../../tests/helpers/database";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { moveRepositories } from "../dispatcher/repositoryMove";
+import { ProjectStore } from "../storage/projectStore";
+import { TaskService } from "../tasks/taskService";
+import { RepoRegistry } from "../workspace/repoRegistry";
+import { seedProject } from "../workspace/seedProject";
+import { openRecovery } from "./recoveryArchive";
 import { SECRET_REQUEST_LIFETIME_MS } from "./requests";
 import {
   ask,
@@ -141,6 +149,64 @@ describe("For this project", () => {
     delete names.site;
     await f.settings.projectsChanged();
     expect(f.owner().projectYeses()).toEqual([]);
+  });
+
+  // The review of INF-18860: a project is also removed when its last repository
+  // moves to another one, and moving it back brings the same project back.
+  it("ends when a move empties its project, and stays ended when the repository moves back", async () => {
+    const db = freshDatabase();
+    const registry = new RepoRegistry(db, scratchDir("secrets-project-move-"));
+    const store = new ProjectStore(db);
+    const repo = (id: string, key: string) =>
+      seedProject(db, { id, name: id, path: `/fleet/${id}`, key });
+    repo("harbor-site", "HBR");
+    repo("shop", "SHP");
+    const home = store.forRepo("harbor-site")?.id ?? "";
+    const named = (id: string) => {
+      const project = store.get(id);
+      return project && project.archivedAt === null ? project.name : undefined;
+    };
+    const f = fixture({
+      projectOf: () => ({ id: home, name: named(home) ?? "" }),
+      joined: { projectName: named },
+    });
+    registry.onNames(() => void f.settings.projectsChanged());
+    const services = {
+      repos: registry,
+      tasks: new TaskService({ db, strict: true }),
+      scheduler: { followRepository: () => {}, moveProject: () => {} },
+    } as unknown as Parameters<typeof moveRepositories>[0];
+    await f.put("release-key");
+    const w = await scriptFolder();
+    await given(f, w);
+    expect(f.owner().projectYeses()).toMatchObject([{ project: home }]);
+
+    moveRepositories(services, ["harbor-site"], "SHP");
+    expect(named(home)).toBeUndefined();
+    moveRepositories(services, ["harbor-site"], {});
+    expect(store.forRepo("harbor-site")?.id).toBe(home);
+    expect(f.owner().projectYeses()).toEqual([]);
+    const back = await run(f, w, "site-2", "back");
+    expect(await f.state(back.request)).toBe("waiting");
+  });
+
+  // The review of INF-18860: a build that predates the mark refuses an archive holding it.
+  it("leaves its mark on a covered run out of a recovery archive", async () => {
+    const { f } = projects();
+    await f.put("release-key");
+    const w = await scriptFolder();
+    await given(f, w);
+    const covered = await run(f, w, "site-2", "covered");
+    await f.ended(covered.request);
+    const here = (await f.settings.view()).history.find((use) => use.request === covered.request);
+    expect(here?.forProject).toBe(true);
+    let archived: object | undefined;
+    await f.owner().backupRecovery(async ({ archive, key }) => {
+      archived = openRecovery(archive, key)?.history.find((use) => use.request === covered.request);
+      return "saved";
+    });
+    expect(archived).toMatchObject({ request: covered.request, state: "completed" });
+    expect(archived).not.toHaveProperty("forProject");
   });
 
   it("covers a run whose secrets rest on different yeses, and asks when one of them has none", async () => {

@@ -74,14 +74,14 @@ export class HeldYeses {
     const { projects } = this;
     const project = this.host.projectOf(task)?.id;
     const always = this.facts.alwaysAllowed();
+    const needsYes = secrets.filter((one) => !always.includes(one.ref));
     // A secret some other yes covers is not why it asks.
-    const uncovered = secrets.filter(
-      (one) =>
-        !always.includes(one.ref) &&
-        !(project !== undefined && this.host.standing() && projects.find(project, one)),
+    const uncovered = needsYes.filter(
+      (one) => !(project !== undefined && this.host.standing() && projects.find(project, one)),
     );
-    // Each secret has a yes and it still asks, as on a computer whose build runs nothing in place.
-    if (uncovered.length === 0 && !ruled && project !== undefined)
+    // The project's yes covers what no setting does and it still asks, as on a
+    // computer whose build runs nothing in place. The settings alone name no project.
+    if (uncovered.length === 0 && needsYes.length > 0 && !ruled)
       return { reason: "other-request", of: "project" };
     return whySecretAsks({
       task,
