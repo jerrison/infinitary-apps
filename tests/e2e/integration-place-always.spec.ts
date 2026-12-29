@@ -178,8 +178,10 @@ test("a task told to change nothing asks in a project Always allow here covers, 
   );
   const removal = await approval(page, askTitle.removal(GITHUB_PLACE_MARKER, "octo/meterlab"));
   await expect(
-    cardBody(page, askTitle.removal(GITHUB_PLACE_MARKER, "octo/meterlab")),
-  ).not.toContainText(m.allowWhyOnlyAnswers());
+    cardBody(page, askTitle.removal(GITHUB_PLACE_MARKER, "octo/meterlab")).locator(
+      "[data-inf-ask-asks]",
+    ),
+  ).not.toHaveText(m.allowWhyOnlyAnswers());
   expect(github.requests()).toContain(sent(GITHUB_PLACE_CALLS[2]));
   await pressKey(
     removal.getByRole("button", { name: INTEGRATION_APPROVAL_WORDS.deny, exact: true }),

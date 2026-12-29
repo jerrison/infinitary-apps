@@ -119,7 +119,7 @@ export function savedYesLine(
   answer: IntegrationAnswer,
   unknown: true | undefined,
 ): Said | undefined {
-  if (yes === "place-asks" || at.spec.effect === "reads") return undefined;
+  if (yes === "place-asks" || yes === "reader" || at.spec.effect === "reads") return undefined;
   return said("recordNoteSavedYes", {
     yes: saidPart(SAVED_YES[yes]),
     action: at.spec.name,

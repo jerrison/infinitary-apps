@@ -748,7 +748,8 @@ export class IntegrationsService {
         const named = await this.consent.scopeWords(caller, row, spec, parsed);
         if ("refused" in named) return { refused: this.redacted(named.refused) };
         const asked = this.asked(caller, row, view.name, spec, parsed, named.words);
-        const onlyAnswers = covered.onlyAnswers === true || instead.onlyAnswers === true;
+        const onlyAnswers =
+          ("onlyAnswers" in covered && covered.onlyAnswers) || instead.onlyAnswers === true;
         return { call: this.consent.withWhy(asked, { onlyAnswers }) };
       },
     });
