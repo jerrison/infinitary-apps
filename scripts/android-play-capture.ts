@@ -6,6 +6,7 @@
  *
  * The hosted emulator's adb link drops for a moment now and then, and each step reads through a drop as the journeys do
  * (scripts/android-adb-link.ts): the Android CLI gives up its boot wait at a closed link, so the wait is finished here;
+ * no capture starts until the new emulator's first boot has let go of its processors (`firstBootOver`);
  * each language's `PlayListingCapture` runs on the emulator detached from the link; and its pictures arrive as one tar
  * stream that must match the digest the emulator takes of the same stream, read again only when the watch saw a drop.
  *
@@ -29,6 +30,10 @@ const PICTURES = "files/play-listing";
 const MOMENT = "files/play-failure";
 /** The emulator folder one language's capture keeps its state in, cleared before each language. */
 const DEVICE_RUN = "/data/local/tmp/play-capture";
+/** How long a new emulator may take over its first boot's work, which took 140 to 176 s on hosted machines. */
+const FIRST_BOOT_MS = 600_000;
+/** How many readings in a row, four seconds apart, find the processors idle once that work is over. */
+const QUIET_READINGS = 5;
 /** The Android CLI's own boot wait, which the capture finishes when the CLI gave up at a drop. */
 export const BOOT_MS = 240_000;
 
@@ -52,6 +57,40 @@ export async function finishBoot(
     await pause(2000);
   }
   throw new Error(`The emulator did not finish booting within ${limitMs / 1000} s`);
+}
+
+/** The emulator's processor time since it started, in ticks: all of it, and the idle part, which includes waits on its disk. */
+async function processorTime(link: AdbLink): Promise<{ all: number; idle: number }> {
+  const read = (await throughDrop(link, ["shell", "head -n 1 /proc/stat"])).stdout;
+  // `cpu user nice system idle iowait irq softirq steal`, then guest time that user already counts (proc_stat(5)).
+  const ticks = /^cpu +(\d+(?: \d+){7})/.exec(read)?.[1]?.split(" ").map(Number);
+  if (ticks === undefined) throw new Error(`The emulator's processor time was ${JSON.stringify(read)}`);
+  return { all: ticks.reduce((sum, part) => sum + part, 0), idle: (ticks[3] ?? 0) + (ticks[4] ?? 0) };
+}
+
+/**
+ * Waits until a new emulator has done its first boot's work. `sys.boot_completed` comes before it: Play services, the
+ * other system apps and their compiler then hold every processor for about two minutes more. An app started under them
+ * gets too little time to start, and Android ends one that takes too long ("failed to complete startup"), which the
+ * test runner reports as "Process crashed". The work comes in waves, so one idle reading is no end of it: the
+ * processors have to stay half idle or more through `QUIET_READINGS` readings in a row.
+ */
+export async function firstBootOver(
+  link: AdbLink,
+  pause: (ms: number) => Promise<unknown> = sleep,
+  limitMs = FIRST_BOOT_MS,
+): Promise<void> {
+  const began = link.now();
+  let before = await processorTime(link);
+  for (let quiet = 0; quiet < QUIET_READINGS; ) {
+    if (link.now() - began >= limitMs)
+      throw new Error(`The emulator's first boot still held its processors after ${limitMs / 1000} s`);
+    await pause(4000);
+    const now = await processorTime(link);
+    quiet = (now.idle - before.idle) / (now.all - before.all) >= 0.5 ? quiet + 1 : 0;
+    before = now;
+  }
+  console.log(`The emulator's first boot was over ${Math.round((link.now() - began) / 1000)} s after the app was installed`);
 }
 
 /**
@@ -228,6 +267,12 @@ async function main() {
       await shell("settings put global transition_animation_scale 0");
       await shell("settings put global animator_duration_scale 0");
       await shell("settings put system fold_lock_behavior_setting stay_awake_on_fold_key");
+      try {
+        await firstBootOver(link);
+      } catch (error) {
+        await keepFailure(link, join(output, "failure", "first-boot"), "none");
+        throw error;
+      }
       const rotate = (rotation: number) => shell(`wm user-rotation lock ${rotation}`);
       switch (profile) {
         case "medium_phone":

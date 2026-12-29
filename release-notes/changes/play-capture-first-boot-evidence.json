@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "play-capture-first-boot-evidence",
+      "reason": "Only the check that photographs the Android store listing changes: a failed capture keeps the emulator's log, crash trace and pictures, and the two causes of the 4:3 foldable set's failures are fixed in the capture itself. The app is unchanged."
+    }
+  ]
+}

@@ -4,7 +4,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import type { AdbAnswer, AdbLink } from "../scripts/android-adb-link.ts";
-import { capture, finishBoot, readPictures } from "../scripts/android-play-capture.ts";
+import {
+  capture,
+  finishBoot,
+  firstBootOver,
+  readPictures,
+} from "../scripts/android-play-capture.ts";
 
 // The ask (INF-16913's answer, "fix six flakes nobody owns"): the Play listing capture failed twice in run 51301919616
 // at a moment the hosted emulator's adb link closed. The foldable_1_1 job's Android CLI gave up its boot wait at
@@ -113,6 +118,48 @@ describe("the emulator's boot after the Android CLI gave up its wait", () => {
     const { link } = emulator({ "shell getprop sys.boot_completed": [answer("", 1)] }, false);
     await expect(finishBoot(link, async () => {}, 240_000)).rejects.toThrow(
       "The emulator did not finish booting within 240 s",
+    );
+  });
+});
+
+// The ask (INF-22998): the foldable_4_3 capture's first start ended in "Process crashed" in run 52607056632. Run
+// 52614777213 met it again with its records kept: Android ended the app, which "failed to complete startup" on an
+// emulator still busy with its first boot.
+describe("the end of a new emulator's first boot", () => {
+  // `/proc/stat` every four seconds from a hosted foldable_4_3, 91 to 156 s after the installs (run 52621326400). The
+  // processors were half idle at 104 and 108 s, busy again until 132 s, and idle from 136 s on.
+  const readings = [
+    "cpu  8175 8144 24077 8216 2322 0 1163 27594 0 0",
+    "cpu  8608 8258 24528 8287 2394 0 1217 28067 0 0",
+    "cpu  8802 8366 24953 8549 2511 0 1290 28630 0 0",
+    "cpu  8813 8450 25244 9451 2515 0 1349 29047 0 0",
+    "cpu  8998 8701 25500 10262 2533 0 1362 29136 0 0",
+    "cpu  9070 9795 25670 10490 2543 0 1365 29178 0 0",
+    "cpu  9084 10819 25782 10869 2550 0 1366 29272 0 0",
+    "cpu  9169 11697 25995 11271 2567 0 1372 29308 0 0",
+    "cpu  9364 11873 26422 11380 2603 0 1403 29994 0 0",
+    "cpu  9576 12350 26833 11590 2622 0 1427 30281 0 0",
+    "cpu  9874 12605 27109 12178 2658 0 1436 30455 0 0",
+    "cpu  9917 12664 27189 13588 2665 0 1441 30467 0 0",
+    "cpu  9936 12700 27233 15080 2673 0 1443 30483 0 0",
+    "cpu  9973 12761 27287 16515 2678 0 1445 30505 0 0",
+    "cpu  9981 12774 27308 18086 2678 0 1446 30506 0 0",
+    "cpu  9989 12776 27345 19653 2678 0 1447 30507 0 0",
+    "cpu  9999 12778 27358 21244 2678 0 1447 30507 0 0",
+  ].map((line) => answer(`${line}\n`));
+
+  it("is when the processors stay idle, not at a lull between two waves of its work", async () => {
+    const { link, asked } = emulator({ "shell head -n 1 /proc/stat": [...readings] }, false);
+    await firstBootOver(link, async () => {});
+    // The fifth idle reading in a row, 152 s after the installs.
+    expect(asked).toHaveLength(16);
+  });
+
+  it("fails the capture when its work outlasts the limit", async () => {
+    // The stand-in's clock moves a second a reading, so the limit falls inside the busy stretch.
+    const { link } = emulator({ "shell head -n 1 /proc/stat": [...readings] }, false);
+    await expect(firstBootOver(link, async () => {}, 8_000)).rejects.toThrow(
+      "The emulator's first boot still held its processors after 8 s",
     );
   });
 });
