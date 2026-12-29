@@ -7,7 +7,8 @@ a phone call, or another app that takes the phone's sound, ends the call.
 - WebView fetches the audio service from the app before it asks, so `PhoneApp.getSystemService` tells `PageSound`, which knows WebView's classes by their own loader.
 - `PhoneCallSound` takes the sound back when a loss comes within two seconds of such a fetch, and the page plays on more quietly.
   Android refuses the sound while the phone rings, and the call ends.
-- WebView also fetches the service to give its sound up once another app took it. That fetch comes from Android's own word of the loss, and counts for nothing.
+- WebView also fetches the service to give its sound up once another app took it.
+  That fetch comes from Android's own word of the loss, and counts for nothing.
 - `PhoneCallSoundTest` checks every order of up to three takers,
   and the `cards-capture` part checks WebView's own asks and another taker's on the emulator.
 - On the iPhone and iPad a page's capture leaves the call's audio session alone, so `PhoneCallSound.swift` has no such step.
