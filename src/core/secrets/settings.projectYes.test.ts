@@ -183,7 +183,7 @@ describe("For this project", () => {
 
     moveRepositories(services, ["harbor-site"], "SHP");
     expect(named(home)).toBeUndefined();
-    moveRepositories(services, ["harbor-site"], {});
+    moveRepositories(services, ["harbor-site"], { own: true });
     expect(store.forRepo("harbor-site")?.id).toBe(home);
     expect(f.owner().projectYeses()).toEqual([]);
     const back = await run(f, w, "site-2", "back");
