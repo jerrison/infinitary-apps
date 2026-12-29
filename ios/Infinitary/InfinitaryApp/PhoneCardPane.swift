@@ -82,8 +82,8 @@ struct PhoneCardPane: View {
     /// The scroller a voice move scrolls, and where it stood at its last change.
     @State var voicePosition = ScrollPosition()
     @State var voiceScroll = PhoneVoiceScroll()
-    /// Where the card's last version was being read, until this one's body is tall enough to go back there or a finger
-    /// or a call's voice moves the card (`keepPlace`).
+    /// Where the card's last version was being read, until this one's body is tall enough to go back there, a finger or a
+    /// call's voice moves the card, or this one asks for the camera or microphone as it loads (`keepPlace`).
     @State var placeToKeep: PhoneReadPlace?
     /// Where the words under the head begin in the scroller's content, once laid out.
     @State var wordsTop: Double?
