@@ -47,7 +47,8 @@ const openers = (scope: string) => [
 const removeInReader = () =>
   page.getByRole("button", { name: m.uiPictureViewerRemove(), exact: true });
 
-test("a 40-line log's chip opens its whole text in every message box, Esc returns the focus to the chip, and Remove from message takes out that text alone", async () => {
+/** A window on the seeded home, its main message box ready to type in. */
+const openHome = async () => {
   const home = subscribed(await seededHome());
   // The Crewmate tab re-reads its transcript each second, naming the revision it holds; this home
   // answers that re-read with the whole transcript, as one without held answers does (reads.ts).
@@ -68,6 +69,11 @@ test("a 40-line log's chip opens its whole text in every message box, Esc return
   await openSize();
   await openWindow(bridge);
   await expect.poll(() => messageBox()?.disabled).toBe(false);
+  return bridge;
+};
+
+test("a 40-line log's chip opens its whole text in the main message box, Esc returns the focus to the chip, and Remove from message takes out that text alone", async () => {
+  const bridge = await openHome();
   const box = "[data-voice-input-shell]";
   expect(LOG.split("\n")).toHaveLength(40);
   pasteText(messageBox() as HTMLTextAreaElement, LOG);
@@ -136,9 +142,13 @@ test("a 40-line log's chip opens its whole text in every message box, Esc return
   expect(JSON.stringify(bridge.requests("inf:converse")[0])).toContain(
     JSON.stringify(LOG).slice(1, -1),
   );
+  expect([...new Set(bridge.unanswered)]).toEqual([]);
+});
 
-  // Section: a card's reply and the Crewmate tab's box open a long paste the same way; while the
-  // reply leaves, Remove from message is off.
+// A card's reply and the Crewmate tab's box open a long paste the same way; while the reply
+// leaves, Remove from message is off.
+test("a 40-line log's chip opens its whole text in a card's reply and the Crewmate tab, and Remove from message waits while the reply leaves", async () => {
+  const bridge = await openHome();
   const { useShellStore } = await import("../../src/renderer/src/app/store");
   await expect.element(page.getByRole("region", { name: CARD_TITLE, exact: true })).toBeVisible();
   const opensAndReturns = async (scope: string, field: HTMLElement) => {
