@@ -560,11 +560,12 @@ and each app's `CardCapture` (`CardCapture.swift`, `CardCapture.kt`) draws the r
   An answer changed with no press the app heard is held back, and the newest one goes with the next press.
   On the iPhone all but the finger are heard in a world of their own beside the body (`CardPresses`), which tells a person's click and words from those a script makes WebKit send (`CardPressesTests`);
   on Android from the view itself (`PressWebView`), whose input connection brings the on-screen keyboard's words with no key, and from the text menu it opens (`CardBody`).
-- It also ends as the app leaves the screen, the device locks, a phone call arrives (on Android a ring without sound counts once it is answered: `docs/android/card-capture.md`), or a sheet, a full screen or another tab covers the card.
+- It also ends as the app leaves the screen, the device locks, a phone call arrives, or a sheet, a full screen or another tab covers the card.
   The system's own permission question, and a menu over the card such as the row's camera and microphone lists, end nothing.
   Once the sheet or full screen goes, the card can ask again.
   A page that loads its own frame again loses its capture with the document that held it.
-  Android ends it by the phone's sound mode, which tells an app of a ringing call with no permission.
+  Android ends it by the phone's sound mode, which with no permission tells an app of a ring out loud and of an answered call;
+  a ring on silent or vibrate ends nothing until it is answered (`docs/android/card-capture.md`).
   An iPhone stops the devices from native code first (`setCameraCaptureState`, `setMicrophoneCaptureState`), since a page on its way to the background may not run again;
   on Android a page that does not answer the end within two seconds is closed whole.
 - A call with the first mate takes the microphone before its own opens, and the row offers it again after (`PhoneCaptures`).

@@ -265,6 +265,7 @@ Khi không nhìn thấy hàng này, thanh trên cùng hiện thông tin đó, v�
 
 Camera và micro tắt khi bạn chọn **Dừng**, khi bạn đóng thẻ, gác thẻ sang một bên hoặc chuyển sang thẻ khác, khi bạn mở Cài đặt, khi cửa sổ bị ẩn, và khi máy tính của bạn khóa hoặc ngủ.
 Trên iPhone, iPad hoặc điện thoại Android, chúng cũng tắt khi bạn rời ứng dụng, khóa điện thoại hoặc có cuộc gọi điện thoại đến.
+Trên điện thoại Android đang để im lặng hoặc rung, cuộc gọi điện thoại chỉ tắt chúng khi bạn trả lời.
 Chúng không bao giờ tự bật lại: lần sau, thẻ lại hỏi.
 Cuộc gọi với thuyền phó của bạn, hoặc đọc chính tả, lấy micro khỏi thẻ, và sau đó hàng này cho bạn bật lại.
 

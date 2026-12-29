@@ -265,6 +265,7 @@ Quand la ligne n'est pas visible, la barre du haut l'indique, avec un bouton qui
 
 Tout se coupe quand vous choisissez **Arrêter**, quand vous fermez la carte, la mettez de côté ou passez à une autre, quand vous ouvrez les Réglages, quand la fenêtre est masquée, et quand votre ordinateur se verrouille ou se met en veille.
 Sur votre iPhone, iPad ou téléphone Android, tout se coupe aussi quand vous quittez l'app, verrouillez le téléphone ou recevez un appel téléphonique.
+Sur un téléphone Android en mode silencieux ou vibreur, un appel téléphonique ne coupe tout qu'une fois que vous y répondez.
 Rien ne se réactive tout seul : la fois suivante, la carte demande à nouveau.
 Un appel avec votre second, ou la dictée, prend le micro à la carte, et ensuite la ligne propose de le réactiver.
 

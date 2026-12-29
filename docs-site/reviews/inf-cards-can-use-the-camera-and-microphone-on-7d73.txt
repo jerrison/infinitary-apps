@@ -42,3 +42,14 @@ reviewed ru/cards-and-decisions.md #a-card-that-uses-your-camera-or-microphone r
 reviewed vi/cards-and-decisions.md #a-card-that-uses-your-camera-or-microphone read=71addc0f5185be66 lines=30b7992d,b092026a,01d6c2c9,79f2fbdb
 reviewed zh-hans/cards-and-decisions.md #a-card-that-uses-your-camera-or-microphone read=71addc0f5185be66 lines=30b7992d,b092026a,01d6c2c9,79f2fbdb
 reviewed zh-hant/cards-and-decisions.md #a-card-that-uses-your-camera-or-microphone read=71addc0f5185be66 lines=30b7992d,b092026a,01d6c2c9,79f2fbdb
+reviewed ar/cards-and-decisions.md #a-card-that-uses-your-camera-or-microphone read=894e9fda08b5c4a3 lines=30b7992d,cc50ddac,b092026a,01d6c2c9,79f2fbdb
+reviewed de/cards-and-decisions.md #a-card-that-uses-your-camera-or-microphone read=894e9fda08b5c4a3 lines=30b7992d,cc50ddac,b092026a,01d6c2c9,79f2fbdb
+reviewed es/cards-and-decisions.md #a-card-that-uses-your-camera-or-microphone read=894e9fda08b5c4a3 lines=30b7992d,cc50ddac,b092026a,01d6c2c9,79f2fbdb
+reviewed fr/cards-and-decisions.md #a-card-that-uses-your-camera-or-microphone read=894e9fda08b5c4a3 lines=30b7992d,cc50ddac,b092026a,01d6c2c9,79f2fbdb
+reviewed ja/cards-and-decisions.md #a-card-that-uses-your-camera-or-microphone read=894e9fda08b5c4a3 lines=30b7992d,cc50ddac,b092026a,01d6c2c9,79f2fbdb
+reviewed ko/cards-and-decisions.md #a-card-that-uses-your-camera-or-microphone read=894e9fda08b5c4a3 lines=30b7992d,cc50ddac,b092026a,01d6c2c9,79f2fbdb
+reviewed pt-br/cards-and-decisions.md #a-card-that-uses-your-camera-or-microphone read=894e9fda08b5c4a3 lines=30b7992d,cc50ddac,b092026a,01d6c2c9,79f2fbdb
+reviewed ru/cards-and-decisions.md #a-card-that-uses-your-camera-or-microphone read=894e9fda08b5c4a3 lines=30b7992d,cc50ddac,b092026a,01d6c2c9,79f2fbdb
+reviewed vi/cards-and-decisions.md #a-card-that-uses-your-camera-or-microphone read=894e9fda08b5c4a3 lines=30b7992d,cc50ddac,b092026a,01d6c2c9,79f2fbdb
+reviewed zh-hans/cards-and-decisions.md #a-card-that-uses-your-camera-or-microphone read=894e9fda08b5c4a3 lines=30b7992d,cc50ddac,b092026a,01d6c2c9,79f2fbdb
+reviewed zh-hant/cards-and-decisions.md #a-card-that-uses-your-camera-or-microphone read=894e9fda08b5c4a3 lines=30b7992d,cc50ddac,b092026a,01d6c2c9,79f2fbdb

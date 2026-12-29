@@ -1087,7 +1087,12 @@ and every other network path fail under the frame policy.
   and `NotFoundError` where the computer has none,
   so ask for each device apart where the card can do with one.
   An app from before cards could use them has no `navigator.mediaDevices` on an iPhone, so check for it before the call; a web link runs no scripts.
-  On a phone, `facingMode` picks the front or back camera, and leaving the app, locking the phone or a phone call ends the capture.
+  On a phone,
+  `facingMode` picks the front or back camera,
+  and leaving the app,
+  locking the phone or a phone call ends the capture;
+  on an Android phone set to silent or vibrate,
+  the call ends it once it is answered.
   While a device is on, play sounds with Web Audio: on Android an `<audio>` element still waits for a press.
   Listen for `ended`, `mute` and `unmute`: the card leaving the front ends the capture, and a call or dictation mutes the microphone.
   Once a device was allowed, each `inf.action`, copy and draft needs a press of its own, and only links the card came with open, so send what was captured from a button.

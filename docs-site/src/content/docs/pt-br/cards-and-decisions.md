@@ -265,6 +265,7 @@ Quando a linha não está à vista, a barra superior mostra isso, com um botão 
 
 Tudo é desligado quando você escolhe **Parar**, quando fecha o cartão, o deixa de lado ou passa para outro, quando abre os Ajustes, quando a janela fica oculta e quando seu computador é bloqueado ou entra em repouso.
 No seu iPhone, iPad ou celular Android, tudo também é desligado quando você sai do app, bloqueia o celular ou recebe uma ligação telefônica.
+Em um celular Android no modo silencioso ou de vibração, uma ligação telefônica só desliga tudo quando você atende.
 Nada volta a ligar sozinho: na próxima vez, o cartão pede de novo.
 Uma ligação com seu imediato, ou o ditado, tira o microfone do cartão, e depois a linha oferece ligá-lo de novo.
 

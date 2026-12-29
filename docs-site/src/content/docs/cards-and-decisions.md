@@ -265,6 +265,7 @@ When the row is out of sight, the top bar shows it, with a button that stops it.
 
 It turns off when you pick **Stop**, when you close the card, put it aside or move to another one, when you open Settings, when the window is hidden, and when your computer locks or sleeps.
 On your iPhone, iPad or Android phone it also turns off when you leave the app, lock your phone or get a phone call.
+On an Android phone set to silent or vibrate, a phone call turns it off only once you answer.
 It never turns back on by itself: the next time, the card asks again.
 A call with your first mate, or dictation, takes the microphone from the card, and afterwards the row offers to turn it on again.
 

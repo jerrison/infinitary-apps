@@ -185,7 +185,7 @@ class CardsCaptureJourney : CardBodyJourney() {
 
     private val audio get() = instrumentation.targetContext.getSystemService(AudioManager::class.java)
 
-    /** The phone's sound as it stands while a call rings, which the phone's own app sets the same way. */
+    /** The phone's sound as it stands while a call rings out loud, which the phone's own app sets the same way. */
     private fun ring(rings: Boolean) {
         audio.mode = if (rings) AudioManager.MODE_RINGTONE else AudioManager.MODE_NORMAL
     }

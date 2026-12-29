@@ -265,6 +265,7 @@ Cuando la fila no está a la vista, lo muestra la barra superior, con un botón 
 
 Se desactiva cuando eliges **Detener**, cuando cierras la tarjeta, la apartas o pasas a otra, cuando abres Configuración, cuando la ventana se oculta y cuando tu computadora se bloquea o entra en reposo.
 En tu iPhone, iPad o teléfono Android también se desactiva cuando sales de la app, bloqueas el teléfono o recibes una llamada telefónica.
+En un teléfono Android en silencio o en vibración, una llamada telefónica solo lo desactiva cuando la contestas.
 Nunca se vuelve a activar por sí solo: la próxima vez, la tarjeta vuelve a pedirlo.
 Una llamada con tu primer oficial, o el dictado, le quita el micrófono a la tarjeta, y después la fila ofrece activarlo de nuevo.
 
