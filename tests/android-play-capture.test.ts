@@ -126,12 +126,27 @@ describe("what a failed capture keeps", () => {
   });
 
   const crashed = "INSTRUMENTATION_RESULT: shortMsg=Process crashed.\nINSTRUMENTATION_CODE: 0\n";
+  // Read from hosted run 52614777213, which met the same end in its fourth round.
+  const processEnds = [
+    "        ApplicationExitInfo #0:",
+    "          process=com.getinfinitary.app reason=6 (ANR) subreason=0 (UNKNOWN) status=0",
+    "          importance=400 pss=0.00 rss=0.00 description=bg anr: Process ProcessRecord{4653bde 3593:com.getinfinitary.app/u0a217} failed to complete startup state=empty trace=/data/system/procexitstore/anr_2026-12-29-21-41-53-804.gz",
+    "",
+  ].join("\n");
+  const deviceLog =
+    "12-29 21:41:53.697   685  4048 I am_anr  : [0,3593,com.getinfinitary.app,553139782,Process ProcessRecord{4653bde 3593:com.getinfinitary.app/u0a217} failed to complete startup]\n";
+  const crashTrace =
+    "--------- beginning of crash\n12-29 21:40:26.416   233   233 F libc    : Unwind request: crash_dump helper failed to exec, or was killed\n";
+  const crashRecords =
+    "2026-12-29 21:42:00 data_app_anr (compressed text, 11378 bytes)\nSystemUptimeMs: 271137\nProcess: com.getinfinitary.app\nPID: 3593\n";
+  const windows =
+    "  mCurrentFocus=Window{1d43251 u0 Application Not Responding: com.google.android.apps.nexuslauncher}\n";
   const readings: Record<string, string> = {
-    "logcat -d -b all": "DEVICE LOG",
-    "logcat -d -b crash": "CRASH TRACE",
-    "shell dumpsys activity exit-info": "PROCESS ENDS",
-    "shell dumpsys dropbox": "CRASH RECORDS",
-    "shell dumpsys window displays": "WINDOWS",
+    "logcat -d -b all": deviceLog,
+    "logcat -d -b crash": crashTrace,
+    "shell dumpsys activity exit-info": processEnds,
+    "shell dumpsys dropbox": crashRecords,
+    "shell dumpsys window displays": windows,
   };
   const failing = (instrumented: string, over: Record<string, AdbAnswer[]> = {}) =>
     emulator(
@@ -165,11 +180,11 @@ describe("what a failed capture keeps", () => {
 
   it("keeps the log, crash trace, process ends and screen of an app that crashed before its test", async () => {
     const kept = await run(failing(crashed).link);
-    expect(text(kept, "device-log.txt")).toBe("DEVICE LOG");
-    expect(text(kept, "crash-trace.txt")).toBe("CRASH TRACE");
-    expect(text(kept, "process-ends.txt")).toBe("PROCESS ENDS");
-    expect(text(kept, "crash-records.txt")).toBe("CRASH RECORDS");
-    expect(text(kept, "windows.txt")).toBe("WINDOWS");
+    expect(text(kept, "device-log.txt")).toBe(deviceLog);
+    expect(text(kept, "crash-trace.txt")).toBe(crashTrace);
+    expect(text(kept, "process-ends.txt")).toBe(processEnds);
+    expect(text(kept, "crash-records.txt")).toBe(crashRecords);
+    expect(text(kept, "windows.txt")).toBe(windows);
     expect(readFileSync(join(kept, "screen.png"))).toEqual(picture);
     expect(text(kept, "moment.unread.txt")).toContain("left no picture of its failure");
   });
@@ -187,7 +202,7 @@ describe("what a failed capture keeps", () => {
     const { link } = failing(crashed, { "logcat -d -b all": [answer("", 1)] });
     const kept = await run(link);
     expect(text(kept, "device-log.txt.unread.txt")).toContain("exited 1: error: closed");
-    expect(text(kept, "crash-trace.txt")).toBe("CRASH TRACE");
+    expect(text(kept, "crash-trace.txt")).toBe(crashTrace);
     expect(existsSync(join(kept, "screen.png"))).toBe(true);
   });
 });
