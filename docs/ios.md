@@ -628,7 +628,8 @@ such as another row joining an approval card,
 builds its pane again,
 which goes back to where the last version was being read once its body is that tall,
 the words staying put when the head above them grew (`PhoneReadPlace`),
-unless a finger or a call's voice moves it first (`PhoneCardPane.keepPlace`).
+unless a finger or a call's voice moves it first,
+or the revision asks for the camera or microphone as it loads and keeps that ask in view (`PhoneCardPane.keepPlace`).
 In an isolated simulator run the pane also publishes `card-settled` while its scroll phase is idle and the keyboard is between frame changes.
 The keyboard journeys check that signal alongside the field's position and keyboard visibility.
 The marker sits beside the card so it cannot replace `card-frame` or `card-scroll`, takes no touches and stays out of the accessibility tree while VoiceOver runs.
