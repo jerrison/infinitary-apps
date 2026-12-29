@@ -137,7 +137,7 @@ export function CommunityMine({
     return (
       <SettingRow
         key={itemKey(item)}
-        id={rowId(item)}
+        id={`community-mine-${itemKey(item)}`}
         title={item.name}
         onTitle={
           LISTED.has(item.stands)
