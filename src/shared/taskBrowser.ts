@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { CARD_REPLY_MAX_CHARS } from "./cards";
 import { CONNECTION_MAX_FRAME_BYTES } from "./connection";
-import { HERE } from "./deviceNames";
+import { HERE, hereWords } from "./deviceNames";
 import { FACT_GAP } from "./factGap.ts";
 import * as m from "./i18n/messages.generated.ts";
 

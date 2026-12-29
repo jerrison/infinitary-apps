@@ -13,6 +13,7 @@ import {
   typingSlashCommand,
 } from "@shared/composer";
 import { FACT_GAP } from "@shared/factGap";
+import { currentDirection } from "@shared/i18n/current";
 import * as m from "@shared/i18n/messages.generated";
 import { cutText } from "@shared/textCut";
 import type React from "react";

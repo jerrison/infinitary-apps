@@ -8,6 +8,7 @@ import {
   CLAUDE_GATEWAY_LABEL,
 } from "@shared/claudeAccess";
 import { awayWord } from "@shared/devices";
+import { formatDurationShort } from "@shared/durationWords";
 import { FACT_GAP } from "@shared/factGap";
 import { formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";

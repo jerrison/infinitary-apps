@@ -583,6 +583,7 @@
   "settingsDecisionsAnswerUsualPick": "обычный выбор",
   "settingsDecisionsAnswerWith": "Отвечать на решения моделью {model}",
   "settingsDecisionsAuto": "авто, самая дешёвая из ваших моделей на уровнях",
+  "settingsDecisionsAutoHeld": "ни одна модель на ваших уровнях не доступна, до тех пор решения остаются без ответа",
   "settingsDecisionsAutoName": "Авто",
   "settingsDecisionsAutoNote": "Отвечает самая дешёвая из ваших моделей на уровнях",
   "settingsDecisionsCannotAnswer": "не может отвечать на вопросы Infinitary",

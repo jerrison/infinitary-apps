@@ -573,6 +573,7 @@
   "settingsDecisionsAnswerUsualPick": "le choix habituel",
   "settingsDecisionsAnswerWith": "Répondre aux décisions avec {model}",
   "settingsDecisionsAuto": "automatique, votre modèle le moins cher placé dans un niveau",
+  "settingsDecisionsAutoHeld": "aucun modèle de vos niveaux n’est disponible, les décisions restent sans réponse d’ici là",
   "settingsDecisionsAutoName": "Automatique",
   "settingsDecisionsAutoNote": "Votre modèle le moins cher placé dans un niveau répond",
   "settingsDecisionsCannotAnswer": "ne peut pas répondre aux questions d’Infinitary",

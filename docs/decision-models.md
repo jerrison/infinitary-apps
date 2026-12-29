@@ -234,12 +234,12 @@ such as `last answer Reader check on cards: sentences too long and opening say
 never an option id.
 A failed call leaves it as it was (rule 5), and a home that does not send the use (`src/shared/contract-changes/decision-last-use.md`) gets the tokens alone.
 The line names a pinned model only while it is the model answering: the view's `pinned` state comes from the same checks the call makes before it picks an account (`AdaptedDecisionModel.pinState`).
-A pick no signed-in account serves reads `chosen model unavailable · using your cheapest slotted model`, and the walk answers in its place; a named custom connection that cannot answer reads `chosen model unavailable · decisions go unanswered`, because it never moves to another account.
+A pick no signed-in account serves reads `chosen model unavailable, using your cheapest slotted model`, and the walk answers in its place; a named custom connection that cannot answer reads `chosen model unavailable, decisions go unanswered`, because it never moves to another account.
 Neither names the model, since a model that is gone may have only its id left.
 On Auto,
 while the levels hold no available model and nothing stands in for them (`docs/routing.md`,
 "The fallback"),
-`pinned` is `held` and the line reads `no model in your levels is available · decisions go unanswered until one is`;
+`pinned` is `held` and the line reads `no model in your levels is available, decisions go unanswered until one is`;
 a pick that is gone reads held too then.
 With nothing signed in both still read held for a person who changed a level, and neither does for one who never did.
 No work waits on an unanswered question:

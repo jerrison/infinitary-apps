@@ -553,6 +553,7 @@
   "settingsDecisionsAnswerUsualPick": "평소 선택",
   "settingsDecisionsAnswerWith": "{model}(으)로 결정에 답하기",
   "settingsDecisionsAuto": "자동, 수준에 둔 모델 중 가장 저렴한 모델",
+  "settingsDecisionsAutoHeld": "수준에 쓸 수 있는 모델 없음, 생길 때까지 결정에 답하지 않음",
   "settingsDecisionsAutoName": "자동",
   "settingsDecisionsAutoNote": "수준에 둔 모델 중 가장 저렴한 모델이 답해요",
   "settingsDecisionsCannotAnswer": "Infinitary의 질문에 답할 수 없어요",

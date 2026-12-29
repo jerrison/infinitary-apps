@@ -452,7 +452,7 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
     expect(listedBooks?.rows[0]).toEqual({
       id: PHONE_SHARED.recap,
       name: "Evening recap",
-      lines: ["by ana-r · v1.0.0", "Gathers what each task did today into one evening note."],
+      lines: ["by ana-r\u2003v1.0.0", "Gathers what each task did today into one evening note."],
       facts: ["20 adds", "1 skill", "1 card part"],
       open: { id: PHONE_SHARED.recap, kind: "runbook", name: "Evening recap", author: "ana-r" },
       presses: [
@@ -467,17 +467,8 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
     });
     expect(listedBooks?.rows.slice(1, 3)).toMatchObject([
       {
-        label: "Runbooks",
-        items: [
-          {
-            id: PHONE_SHARED.recap,
-            name: "Evening recap",
-            by: "by ana-r\u2003v1.0.0",
-            description: "Gathers what each task did today into one evening note.",
-            add: { label: "Add", name: "Add Evening recap" },
-          },
-          { id: PHONE_ADDED_RUNBOOK, name: "Standup notes", state: "Added" },
-        ],
+        id: PHONE_ADDED_RUNBOOK,
+        presses: [{ kind: "update", name: "Update Standup notes to version 1.1.0" }],
       },
       { id: PHONE_MADE.shared.id, state: "Mine", presses: [] },
     ]);

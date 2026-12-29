@@ -553,6 +553,7 @@
   "settingsDecisionsAnswerUsualPick": "lựa chọn thường dùng",
   "settingsDecisionsAnswerWith": "Trả lời quyết định bằng {model}",
   "settingsDecisionsAuto": "tự động, mô hình rẻ nhất trong các mức của bạn",
+  "settingsDecisionsAutoHeld": "không có mô hình nào ở các mức của bạn đang dùng được, các quyết định chưa được trả lời cho đến khi có",
   "settingsDecisionsAutoName": "Tự động",
   "settingsDecisionsAutoNote": "Mô hình rẻ nhất trong các mức của bạn trả lời",
   "settingsDecisionsCannotAnswer": "không thể trả lời các câu hỏi của Infinitary",

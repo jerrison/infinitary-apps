@@ -44,7 +44,7 @@ describe("Runs in's options", () => {
       "Podman\u2003not installed",
       "Apple container",
       "Tart (Linux)",
-      "Tart (macOS) · needs a Mac with Apple silicon",
+      "Tart (macOS)\u2003needs a Mac with Apple silicon",
     ]);
   });
 

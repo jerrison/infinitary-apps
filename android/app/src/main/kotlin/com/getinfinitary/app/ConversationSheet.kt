@@ -412,8 +412,8 @@ private fun Recorded(session: PhoneSession, round: PhoneConversationRound, worki
     val reply = round.reply
     when {
         answer != null -> Mate(answer.text, problem = false, crewmate = answer.who == "crewmate", working = false)
-        reply != null -> Mate(reply.whole, problem = reply.problem == true, crewmate = false, working = false)
-        working -> Mate(null, problem = false, crewmate = false, working = true)
+        reply != null -> Mate(reply.whole, problem = reply.problem == true, crewmate = false, working = false, tryAgain = round.waitsAsk, session = session)
+        working -> Mate(null, problem = false, crewmate = false, working = true, session = session)
     }
 }
 
@@ -421,20 +421,22 @@ private fun Recorded(session: PhoneSession, round: PhoneConversationRound, worki
 private fun Turn(session: PhoneSession, shown: PhoneShownRound, working: Boolean) {
     val words = shown.words
     val live = shown.live
-    val replies = shown.standing.mapNotNull { it.reply }
+    val answered = shown.standing.filter { it.reply != null }
+    val replies = answered.mapNotNull { it.reply }
     val busy = working || live?.turn?.working == true
     if (words == null || words.text.isNotEmpty() || live?.heard == true) You(
         session, words?.parts?.inked(LocalPalette.current.muted) ?: AnnotatedString(shown.standing.joinToString(" ") { it.cue }),
         shown.round, spoken = true, hearing = words?.text?.isEmpty() == true && live?.turn?.hearing == true,
     )
     replies.forEachIndexed { index, reply ->
-        Mate(reply.whole, problem = reply.problem == true, crewmate = false, working = busy && index == replies.lastIndex)
+        Mate(reply.whole, problem = reply.problem == true, crewmate = false, working = busy && index == replies.lastIndex,
+            tryAgain = answered[index].waitsAsk, session = session)
     }
     if (replies.isNotEmpty()) return
     when (val line = live?.let(PhoneCallTurns::line)) {
         is PhoneTurnLine.Answer -> Mate(line.text, problem = false, crewmate = false, working = working)
         is PhoneTurnLine.Said -> Mate(line.text, problem = false, crewmate = false, working = working)
-        PhoneTurnLine.Working, null -> if (busy) Mate(null, problem = false, crewmate = false, working = true)
+        PhoneTurnLine.Working, null -> if (busy) Mate(null, problem = false, crewmate = false, working = true, session = session)
     }
 }
 

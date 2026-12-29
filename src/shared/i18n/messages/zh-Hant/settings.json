@@ -553,6 +553,7 @@
   "settingsDecisionsAnswerUsualPick": "平常的選擇",
   "settingsDecisionsAnswerWith": "用 {model} 回覆決定",
   "settingsDecisionsAuto": "自動，等級中最便宜的模型",
+  "settingsDecisionsAutoHeld": "你的等級中沒有可用的模型，在有可用模型之前，決定暫時無人回覆",
   "settingsDecisionsAutoName": "自動",
   "settingsDecisionsAutoNote": "由等級中最便宜的模型回答",
   "settingsDecisionsCannotAnswer": "無法回答 Infinitary 的問題",

@@ -583,6 +583,7 @@
   "settingsDecisionsAnswerUsualPick": "obvyklá volba",
   "settingsDecisionsAnswerWith": "Odpovídat na rozhodnutí modelem {model}",
   "settingsDecisionsAuto": "automaticky, váš nejlevnější zařazený model",
+  "settingsDecisionsAutoHeld": "žádný model na vašich úrovních není dostupný, do té doby zůstávají rozhodnutí bez odpovědi",
   "settingsDecisionsAutoName": "Automaticky",
   "settingsDecisionsAutoNote": "Odpovídá váš nejlevnější zařazený model",
   "settingsDecisionsCannotAnswer": "nedokáže odpovídat na otázky aplikace Infinitary",

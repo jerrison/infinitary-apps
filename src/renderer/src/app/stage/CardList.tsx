@@ -1,5 +1,6 @@
 import { CARD_LEAVE, wordedNoteDone } from "@shared/cardLeave";
 import { type Card, cardPresentation, firstmateOwnCard } from "@shared/cards";
+import { endedAsideCornerOf } from "@shared/endedCard";
 import { FACT_GAP } from "@shared/factGap";
 import { formatDate, formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";

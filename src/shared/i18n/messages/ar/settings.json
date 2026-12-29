@@ -603,6 +603,7 @@
   "settingsDecisionsAnswerUsualPick": "الاختيار المعتاد",
   "settingsDecisionsAnswerWith": "الإجابة عن القرارات بـ {model}",
   "settingsDecisionsAuto": "تلقائي، أرخص نموذج وضعته في مستوى",
+  "settingsDecisionsAutoHeld": "لا يتوفر أي نموذج في مستوياتك, تبقى القرارات بلا إجابة حتى يتوفر أحدها",
   "settingsDecisionsAutoName": "تلقائي",
   "settingsDecisionsAutoNote": "يجيب أرخص نموذج وضعته في مستوى",
   "settingsDecisionsCannotAnswer": "لا يستطيع الإجابة عن أسئلة Infinitary",

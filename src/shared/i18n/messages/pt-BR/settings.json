@@ -573,6 +573,7 @@
   "settingsDecisionsAnswerUsualPick": "a escolha de sempre",
   "settingsDecisionsAnswerWith": "Responder decisões com {model}",
   "settingsDecisionsAuto": "automático, seu modelo mais barato com nível",
+  "settingsDecisionsAutoHeld": "nenhum modelo dos seus níveis está disponível, as decisões ficam sem resposta até que um esteja",
   "settingsDecisionsAutoName": "Automático",
   "settingsDecisionsAutoNote": "Seu modelo mais barato com nível responde",
   "settingsDecisionsCannotAnswer": "não consegue responder às perguntas do Infinitary",

@@ -149,7 +149,7 @@ Wenn du **Kontrolle zurückgeben** drückst, fragt dich eine Zeile über der Sei
 Eine Regel gilt für Aufgaben aus allen Projekten auf diesem Computer.
 Ein Browser, der eine angemeldete Website nutzt, öffnet nur diese Website und die Anmeldeseiten, über die er gekommen ist; jede andere Website öffnet sich abgemeldet.
 Eine Aufgabe behält die angemeldeten Websites, die sie nutzen darf, wenn ihr Browser von selbst stoppt oder die App neu startet, bis du **Browser stoppen** drückst oder die Aufgabe geschlossen wird.
-Meldest du dich aus einem anderen Grund an, etwa nachdem du selbst **Steuerung übernehmen** gedrückt hast, hält die Anmeldung meist nur, bis dieser Browser stoppt.
+Meldest du dich aus einem anderen Grund an, etwa nachdem du selbst **Kontrolle übernehmen** gedrückt hast, hält die Anmeldung meist nur, bis dieser Browser stoppt.
 Die Zeile unter der Seite sagt, welcher Fall es ist, etwa „vorübergehend behält, wobei du angemeldet bist, bis er stoppt“.
 
 Jeder Computer behält seine eigenen Anmeldungen, und keine wird auf einen anderen Computer oder in eine Datei kopiert.

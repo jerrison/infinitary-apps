@@ -553,6 +553,7 @@
   "settingsDecisionsAnswerUsualPick": "いつもの選択",
   "settingsDecisionsAnswerWith": "{model} で判断に応答",
   "settingsDecisionsAuto": "自動、レベル内で最も安いモデル",
+  "settingsDecisionsAutoHeld": "レベルに使えるモデルがありません、使えるようになるまで判断に応答がありません",
   "settingsDecisionsAutoName": "自動",
   "settingsDecisionsAutoNote": "レベル内で最も安いモデルが答えます",
   "settingsDecisionsCannotAnswer": "Infinitary の質問に答えられません",

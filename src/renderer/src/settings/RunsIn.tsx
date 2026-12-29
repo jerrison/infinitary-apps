@@ -81,7 +81,7 @@ export function RunsInControl({
   const unknown = chosen !== null && !runsInSchema.safeParse(chosen).success;
   const option = (runtime: ContainerRuntime) => {
     const fact = apps?.find((each) => each.runtime === runtime);
-    const mark = fact ? containerAppMark(fact.state) : "";
+    const mark = fact ? containerAppMark(fact) : "";
     return `${runsInLabel(runtime)}${mark && FACT_GAP + mark}`;
   };
   return (
