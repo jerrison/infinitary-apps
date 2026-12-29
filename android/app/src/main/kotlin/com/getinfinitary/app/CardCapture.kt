@@ -187,7 +187,10 @@ class CardCapture(private val card: String, private val body: CardBody) {
         }
     }
 
-    /** A phone call rings or runs. Android tells an app of the ring by the phone's sound mode alone, with no permission. */
+    /**
+     * A phone call rings aloud or runs. Without the phone permission Android tells an app of a call by the phone's sound
+     * mode alone, and a ring on vibrate or silent leaves that at normal until the call is answered.
+     */
     private fun phoneCalls(): Boolean = when (body.context.getSystemService(AudioManager::class.java)?.mode) {
         null, AudioManager.MODE_NORMAL, AudioManager.MODE_IN_COMMUNICATION -> false
         else -> true

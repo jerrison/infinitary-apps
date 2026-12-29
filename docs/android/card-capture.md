@@ -11,7 +11,10 @@ as on the iPhone (`docs/live-prototype-security.md`,
 - While a card asks or captures, and until what covers it goes,
   `CardCapture.look` reads four times a second whether a sheet or full screen covers it,
   since a dialog's window tells the card under it nothing,
-  and whether a phone call rings.
+  and whether a phone call rings or runs.
+  Android tells an app without the phone permission of a call by the phone's sound mode alone,
+  and a ring on vibrate or silent leaves that mode as it was:
+  such a ring ends nothing until the call is answered, and the answer ends the capture.
 - `PressWebView` counts a press from its input connection too, since the on-screen keyboard sends words there and no key.
   `CardBody` counts one from the text menu it opens, since Paste and Cut write into the page from there.
   An option picked from a page's own list counts for nothing here, since WebView draws that list in a window of its own and tells the app nothing of the pick:
