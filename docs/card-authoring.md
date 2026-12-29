@@ -853,7 +853,10 @@ The frame does, and only the frame (`docs/live-prototype-security.md` is the sec
   Its reference sits inside a `<figure>`, so a card that names it stays prose (Scripting, above).
   A drawing opened as a picture shows its stills, since the live drawing beside it does not travel with the copy (`framePictureScript.ts`).
 - **The host's own actions stay the host's.**
-  A `data-inf-action` button or an `inf.action(id)` call raises one of the card's declared actions - EXCEPT any action carrying an effect (`settle`, `open`, or the app's own `host` op) and a plan's approval that opens the settings menu (`docs/task-graph.md`, "Settings picked at approval").
+  A `data-inf-action` button or an `inf.action(id)` call raises one of the card's declared actions - EXCEPT any action carrying an effect (`settle`,
+  `open`,
+  or the app's own `host` op) and a plan's approval that opens the settings menu (`docs/task-graph.md`,
+  "Settings picked at approval").
   Those are the footer button's alone, which the captain clicks, are never declared to the frame, and are checked again against the current card when dispatched; a body that raises one is refused.
 
 ### The tradeoff chart
@@ -1224,8 +1227,11 @@ Put `data-inf-action="<action-id>"` on an accessible button and declare the same
 A click posts the action to the app; the app forwards only declared ids to the orchestrator.
 Decision footer actions remain canonical; an in-body action is only a visual shortcut to the same declared action.
 
-Two exceptions, and they are hard ones. Any action that carries an EFFECT - a settle, an `open`, or the app's own `host` op - is run by the host, so only the host's own footer button raises it.
-A plan's approval that opens the settings menu is the footer button's alone too, since a press from the body would file the builds without the settings the card shows (`docs/task-graph.md`, "Settings picked at approval").
+Two exceptions, and they are hard ones.
+Any action that carries an EFFECT - a settle, an `open`, or the app's own `host` op - is run by the host, so only the host's own footer button raises it.
+A plan's approval that opens the settings menu is the footer button's alone too,
+since a press from the body would file the builds without the settings the card shows (`docs/task-graph.md`,
+"Settings picked at approval").
 Such an id is never declared to the frame, and a body that raises it (by button or by `inf.action`) is refused with `action_not_declared`.
 A card cannot merge its own PR.
 
