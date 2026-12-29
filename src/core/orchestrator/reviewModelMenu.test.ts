@@ -162,7 +162,7 @@ describe("Critique's model menu", () => {
     expect(h.critiques()[0]?.shape?.override_model_id).toBeUndefined();
   });
 
-  it("starts nothing on a picked model that cannot take the run, and the line says why", async () => {
+  it("starts nothing on a picked model that cannot take the run, and the block says why", async () => {
     const h = await planned();
     await h.press({ model: "fm-mock/spent-1" });
     expect(h.critiques()).toEqual([]);

@@ -528,8 +528,15 @@ the send-away's end and the close are one owner's,
 `src/core/orchestrator/secondReads.ts`,
 which Advise shares;
 each keeps its own record,
-line and verdict.
-Opening the card early, from its task's row or record, command search, a phone, the call's voice or the first mate's `show-card` (`docs/card-threads.md`, "A plan card away for its critique"), brings it back for good with its running line, and its choices answer it as usual.
+block and verdict.
+Opening the card early,
+from its task's row or record,
+command search,
+a phone,
+the call's voice or the first mate's `show-card` (`docs/card-threads.md`,
+"A plan card away for its critique"),
+brings it back for good with its running block,
+and its choices answer it as usual.
 The app critiques no plan on its own: a critique starts only from the press, or from `review_of` naming the planning task (below).
 The critique is a review child of the planner, `kind_source: host:plan-critique` (`IntakeReviews.commissionCritique`, `src/core/orchestrator/intakeReviews.ts`), working in a fresh copy of the default branch, never the planner's.
 Its brief carries the captain's words, the plan card handed over whole as a file on whichever computer the critique runs, the card's thread, the words sent with the press, the planner's report and the planner's task, whose record names its evidence folder, and never the planner's session.

@@ -69,7 +69,7 @@ fakeCrewTimersEachTest();
 // The plan card a critique reads is kept where pasted files are.
 initOverflowDir(scratchDir("plan-critique-overflow-"));
 
-/** The model routing gives the critique; the line names a model without a display name by its id. */
+/** The model routing gives the critique; the block names a model without a display name by its id. */
 const CRITIC_MODEL = "mock-1";
 
 const PLAN = {
@@ -596,7 +596,7 @@ describe("Critique on a ready plan card", () => {
     expect(view().flags.needsYou).toBe(false);
   });
 
-  it("opened early, shows its running line and its default still answers the plan", async () => {
+  it("opened early, shows its running block and its default still answers the plan", async () => {
     const h = await planned();
     h.press();
     await briefed(h.critic);

@@ -40,7 +40,7 @@ const CRITIQUE_VERDICT_WORDS: Record<PlanCritiqueVerdict["verdict"], SaidPart> =
 
 /**
  * The version of a plan card: a digest of what its planner wrote on it -
- * title, words, parts, steps and choices - never the host's own lines, so
+ * title, words, parts, steps and choices - never the host's own blocks, so
  * a host refresh of the Critique block is the same version and a planner's
  * revision is a new one.
  */

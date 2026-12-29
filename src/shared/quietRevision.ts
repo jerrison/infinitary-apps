@@ -5,7 +5,7 @@ import { asksSecondRead } from "./reviewAdvice";
 
 /**
  * A card's buttons as one string to compare two versions by: each one's id, words, default and effect. The
- * host's own Critique and Advise come and go with their lines, never the author's change, so they are left out.
+ * host's own Critique and Advise come and go with their blocks, never the author's change, so they are left out.
  */
 export function actionsKey(actions: readonly CardAction[]): string {
   return JSON.stringify(
