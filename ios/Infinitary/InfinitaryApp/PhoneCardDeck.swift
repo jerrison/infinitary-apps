@@ -43,6 +43,8 @@ struct PhoneCardDeckSlot: Identifiable {
 @MainActor final class PhoneDeckBridge {
     var cardID: String?
     var readState: (() -> PhoneSwipeCardState)?
+    /// The card with the footer it draws now, whose buttons a throw presses (`PhoneCardPane.drawnCard`).
+    var drawnCard: (() -> PhoneCard)?
     var stepToUnanswered: (() -> Void)?
     var prepareSend: ((PhoneSwipeThrowTarget) async -> PhoneSwipePreparedSend?)?
     var runDirectAction: ((PhoneJSON) -> Void)?
@@ -736,6 +738,11 @@ extension PhoneCards {
         return PhoneSwipeCardState(canChange: session.canChange, changing: false, revealed: false)
     }
 
+    /// The shown card as its pane draws its footer, so a throw presses what its buttons say.
+    private func drawnDeckCard(_ card: PhoneCard) -> PhoneCard {
+        deckBridge.cardID == card.id ? deckBridge.drawnCard?() ?? card : card
+    }
+
     /// Drag began in Swipe to decide mode: the deck is held from here until it rests, with the cards underneath drawn now.
     func deckSwipeBegan() {
         guard !deck.inFlight else { return }
@@ -858,7 +865,7 @@ extension PhoneCards {
             return
         }
         let state = currentDeckCardState()
-        let outcome = PhoneSwipeDecision.resolve(card, side: side, state: state)
+        let outcome = PhoneSwipeDecision.resolve(drawnDeckCard(card), side: side, state: state)
         let line = CGFloat(PhoneSwipeDecideMotion.decideDistance(cardWidth: Double(row.width)))
         guard line > 0 else { return }
 
@@ -910,7 +917,7 @@ extension PhoneCards {
             return
         }
         let state = currentDeckCardState()
-        let outcome = PhoneSwipeDecision.resolve(card, side: side, state: state)
+        let outcome = PhoneSwipeDecision.resolve(drawnDeckCard(card), side: side, state: state)
 
         if case .resist(let reason) = outcome {
             glideDeckBack(speed: velocity)

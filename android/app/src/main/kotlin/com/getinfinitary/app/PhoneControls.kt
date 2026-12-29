@@ -108,7 +108,7 @@ fun PhoneButton(
     }
 }
 
-/** A choice's drawn face, which [PhoneButton] and a review button with its model menu ([ReviewModelButton]) share. */
+/** A choice's drawn face, which [PhoneButton] and a button with a menu ([PhoneSplitButton]) share. */
 internal fun Modifier.choiceFace(
     palette: PhonePalette, primary: Boolean, danger: Boolean, muted: Boolean, chosen: Boolean, armed: Boolean, enabled: Boolean,
 ): Modifier {
