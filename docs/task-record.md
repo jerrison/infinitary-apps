@@ -811,7 +811,13 @@ A level's gate that is the level the work asked for is that ask's own wait: a pr
 Its words say it starts by itself once a model at that level has allowance, and that the first mate can start it sooner on another model.
 When no allowance reset can end that wait, the gate carries why (`TaskGate.cause`, set by the hold that routed it): `empty` when no model is placed at the level, and `pictures` when the task carries pictures and every model placed there reads text only (`docs/routing.md`, "Pictures").
 The words then say that, and that it starts once a model is placed there, or one there reads pictures; the record's wait and queue line read the same cause, so none of them names allowance.
-Any other gate on queued work is one first mate set with `start_after`: a level's allowance, a plan's allowance by its provider's name, or a time in this computer's zone.
+Any other gate on queued work is one first mate set with `start_after`:
+a level's allowance,
+a plan's allowance by its provider's name,
+or a time in this computer's zone,
+which the captain may also have picked as they approved its plan (`docs/task-graph.md`,
+"Settings picked at approval"),
+so a time's words name nobody.
 The captain's own gate and live gates on underway work keep the paused box above.
 An allowance gate left over from before the work started does not.
 

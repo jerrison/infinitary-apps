@@ -910,6 +910,7 @@ export class CrewSupervisor {
     });
     const serveability = serveabilityOf(options);
     this.holdRules = new HoldRules({
+      now: this.now,
       tasks: options.tasks,
       sweep: () => void this.watch.sweepGates(this.now()),
       endHold: (taskId, ruleId, events) => this.ladder.endHoldOnEvent(taskId, ruleId, events),
@@ -1281,6 +1282,7 @@ export class CrewSupervisor {
       options: this.options,
       cards: this.cards,
       intake: this.intake,
+      placement: this.placement,
       pendingStarts: {
         has: (taskId) => this.hostOps.captainStartPending(taskId),
         forget: (taskId) => this.hostOps.forgetPendingStart(taskId),

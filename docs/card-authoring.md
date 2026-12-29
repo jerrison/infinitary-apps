@@ -1485,7 +1485,8 @@ INF-924 made that box and the reply row one field, on the captain's Approve and 
 The first mate's computer keeps each open card's unsent draft - the body's picks by question,
 the words in the card's own field,
 its queued notes and the model picked on its review button's menu (`docs/delivery-rigor.md`,
-"Choosing the model that reviews") - for every window that shows the card,
+"Choosing the model that reviews") or the settings picked on a plan's approval (`docs/task-graph.md`,
+"Settings picked at approval") - for every window that shows the card,
 the window on that computer included (INF-5446,
 the captain's ask:
 answers selected on a card show up on other devices too,
@@ -1498,7 +1499,10 @@ Nothing in a draft is sent to anyone until the captain presses a button or sends
   `answer:<name>`,
   `words`,
   `notes`,
-  `review-model` (JSON null once a window takes the button back to Auto) or `allow`, the kind of yes picked on an approval card's Allow menu (JSON null once it is back at its start),
+  `review-model` (JSON null once a window takes the button back to Auto) or `allow`,
+  the kind of yes picked on an approval card's Allow menu (JSON null once it is back at its start),
+  or `build-settings`,
+  the settings picked on a plan's approval (JSON null once they are back to usual),
   each with the draft revision that last changed it.
   The table's triggers delete a card's draft in the same write that resolves or removes the card,
   and a change for a card that is no longer open is refused (`closed`),

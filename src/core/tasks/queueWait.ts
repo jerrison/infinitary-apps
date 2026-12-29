@@ -49,6 +49,22 @@ export function gateAfterEventWait(
 }
 
 /**
+ * What an unstarted row waits on once its outside event's wait lifts: the
+ * start time its plan's approval set, while that is still ahead (`start_after`),
+ * so it starts at the later of the two; else what `gateAfterEventWait` leaves.
+ */
+export function gateAfterStartEvent(
+  record: Pick<TaskRecord, "kind" | "delivery" | "shape"> | undefined,
+  now: number,
+): TaskRecord["gate"] {
+  const until = record?.shape?.start_after;
+  return (
+    gateAfterEventWait(record) ??
+    (until !== undefined && until > now ? { kind: "at-time", until } : null)
+  );
+}
+
+/**
  * A crew filing's state: open, unstarted work on request that a crewmate
  * filed (`TaskService.crewFilingOrigin`), which the
  * captain did not stop, the first mate was not assigned and no merge waits

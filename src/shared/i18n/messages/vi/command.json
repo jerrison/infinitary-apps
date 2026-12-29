@@ -25,6 +25,8 @@
   "commandCallToggleWords": "giọng nói, nói chuyện, điện thoại, nói, cúp máy",
   "commandCancel": "Đóng hoặc quay lại",
   "commandCancelWords": "hủy, escape, esc",
+  "commandCardsBuildSettings": "Mở menu cài đặt trên nút của kế hoạch này",
+  "commandCardsBuildSettingsWords": "cài đặt, duyệt, xây dựng, máy tính, giờ bắt đầu, mô hình, ưu tiên, gộp, menu",
   "commandCardsCaptureAllow": "Cho phép thẻ dùng camera và micro",
   "commandCardsCaptureAllowWords": "thẻ, camera, micro, video, ghi, thu, cho phép, bật",
   "commandCardsCaptureNotNow": "Từ chối cho thẻ dùng camera và micro",

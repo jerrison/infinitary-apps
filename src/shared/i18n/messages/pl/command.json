@@ -25,6 +25,8 @@
   "commandCallToggleWords": "głos, rozmowa, telefon, mów, rozłącz się",
   "commandCancel": "Zamknij lub wróć",
   "commandCancelWords": "anuluj, escape, esc",
+  "commandCardsBuildSettings": "Otwórz menu ustawień przycisku tego planu",
+  "commandCardsBuildSettingsWords": "ustawienia, zatwierdź, zbuduj, komputer, godzina startu, model, priorytet, scalanie, menu",
   "commandCardsCaptureAllow": "Zezwól na kamerę i mikrofon karty",
   "commandCardsCaptureAllowWords": "karta, kamera, mikrofon, wideo, nagrywaj, przechwytywanie, zezwól, włącz",
   "commandCardsCaptureNotNow": "Odmów karcie kamery i mikrofonu",

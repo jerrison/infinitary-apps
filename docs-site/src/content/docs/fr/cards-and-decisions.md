@@ -341,6 +341,23 @@ Il vaut sur cette carte seulement, et tes autres fenêtres le montrent aussi.
 Appuie sur Suppr sur la flèche pour revenir au choix avec lequel la carte est arrivée.
 Dans les apps pour iPhone, iPad et Android, chaque choix a son propre bouton.
 
+## Choisir des réglages en approuvant un plan {#choose-settings-as-you-approve-a-plan}
+
+Quand un plan énumère les tâches que son approbation lancera, son bouton principal a une petite flèche à côté de ses mots qui ouvre un menu de réglages pour ces tâches.
+Il commence sur **Réglages habituels** : appuie sur le bouton sans ouvrir le menu et les tâches démarrent comme toujours.
+
+- **Ordinateur** choisit où elles tournent, quand tu as plus d’un ordinateur pour le projet.
+- **Démarrage** les retient jusqu’à l’heure que tu fixes, la prochaine fois que ton horloge l’affiche. Une tâche qui attend aussi un autre travail démarre au plus tard des deux moments.
+- **Modèle** choisit le modèle sur lequel elles tournent.
+- **Priorité** les place avant ou après tes autres tâches.
+- **Fusion** est **Fusionne seul**, une fois les vérifications d’une tâche passées, ou **Demande d’abord**, même là où une de tes règles permettrait la fusion.
+
+Ce que tu choisis s’affiche sur une ligne au-dessus des boutons et ne lance rien tant que tu n’appuies pas sur le bouton.
+Cela ne vaut que pour cette carte, et tes autres fenêtres l’affichent aussi.
+Ce que tu écris pour une tâche l’emporte pour cette tâche.
+Choisis **Réglages habituels**, ou appuie sur Suppr sur la flèche, pour effacer tous tes choix.
+Dans les apps iPhone, iPad et Android, le bouton n’a pas de flèche et approuve avec les réglages habituels.
+
 ## Faire critiquer un plan {#critique-a-plan}
 
 Une carte de plan prête à approuver a un bouton **Critiquer** à gauche de son bouton principal.

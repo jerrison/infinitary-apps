@@ -25,6 +25,8 @@
   "commandCallToggleWords": "голос, говорить, телефон, разговор, положить трубку",
   "commandCancel": "Закрыть или вернуться",
   "commandCancelWords": "отменить, escape, esc, назад",
+  "commandCardsBuildSettings": "Открыть меню настроек кнопки этого плана",
+  "commandCardsBuildSettingsWords": "настройки, одобрить, построить, компьютер, время запуска, модель, приоритет, слияние, меню",
   "commandCardsCaptureAllow": "Разрешить карточке камеру и микрофон",
   "commandCardsCaptureAllowWords": "карточка, камера, микрофон, видео, запись, захват, разрешить, включить",
   "commandCardsCaptureNotNow": "Отказать карточке в камере и микрофоне",

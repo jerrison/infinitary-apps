@@ -25,6 +25,8 @@
   "commandCallToggleWords": "صوت, تحدث, هاتف, كلام, إنهاء المكالمة",
   "commandCancel": "الإغلاق أو الرجوع",
   "commandCancelWords": "إلغاء, هروب",
+  "commandCardsBuildSettings": "افتح قائمة إعدادات زر هذه الخطة",
+  "commandCardsBuildSettingsWords": "إعدادات، موافقة، بناء، حاسوب، وقت البدء، نموذج، أولوية، دمج، قائمة",
   "commandCardsCaptureAllow": "السماح للبطاقة بالكاميرا والميكروفون",
   "commandCardsCaptureAllowWords": "بطاقة، كاميرا، ميكروفون، فيديو، تسجيل، التقاط، سماح، تشغيل",
   "commandCardsCaptureNotNow": "رفض الكاميرا والميكروفون للبطاقة",

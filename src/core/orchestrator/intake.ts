@@ -646,6 +646,8 @@ export class TaskIntake {
       blockedBy?: string[];
       /** A start wait of its own, as start_plan files a part that waits for an outside event. */
       gate?: TaskGate;
+      /** The start time of a part whose gate holds its outside event (`WorkShape.start_after`). */
+      startAfter?: number;
       startPolicy?: TaskStartPolicy;
       priority?: number;
       shape?: WorkShapeAsk;
@@ -739,6 +741,7 @@ export class TaskIntake {
       ...(moment ? { side_effect_moment: moment } : {}),
       ...(momentTag ? { side_effect_tag: momentTag } : {}),
       ...(program ? { program } : {}),
+      ...(input.startAfter === undefined ? {} : { start_after: input.startAfter }),
     };
     let shape: WorkShape;
     try {

@@ -202,14 +202,28 @@ export function withPlanCritique<C extends { body: string; actions: EmittedActio
 ): C {
   const version = readyVersion(tasks, taskId, declared);
   // A planner's own choice named like the Critique keeps its place, and the card offers none.
-  if (version === undefined || card.actions.some((action) => action.id === PLAN_CRITIQUE_ACTION))
-    return card;
+  if (version === undefined) return card;
+  if (card.actions.some((action) => action.id === PLAN_CRITIQUE_ACTION))
+    return { ...card, actions: withBuildSettings(declared, card.actions) };
   const run = planCritiqueOf(tasks.get(taskId))?.run;
   return {
     ...card,
-    actions: withCritiqueAction(card.actions, critiqueActionFor(run, version)),
+    actions: withCritiqueAction(
+      withBuildSettings(declared, card.actions),
+      critiqueActionFor(run, version),
+    ),
     body: withCritiqueLine(card.body, critiqueLine(run, version)),
   };
+}
+
+/**
+ * The approval of a plan that declares parts, marked so its arrow opens the
+ * settings its builds start with (docs/task-graph.md, "Settings picked at
+ * approval"). A plan of steps alone files no build.
+ */
+function withBuildSettings(declared: PlanCardInput, actions: EmittedAction[]): EmittedAction[] {
+  if (!declared.planParts?.length) return actions;
+  return actions.map((action) => (action.default ? { ...action, builds: true as const } : action));
 }
 
 /**

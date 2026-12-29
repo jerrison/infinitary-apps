@@ -25,6 +25,8 @@
   "commandCallToggleWords": "音声, 話す, 電話, しゃべる, 切る",
   "commandCancel": "閉じる、または戻る",
   "commandCancelWords": "キャンセル, エスケープ",
+  "commandCardsBuildSettings": "この計画のボタンの設定メニューを開く",
+  "commandCardsBuildSettingsWords": "設定, 承認, ビルド, コンピューター, 開始時刻, モデル, 優先度, マージ, メニュー",
   "commandCardsCaptureAllow": "カードのカメラとマイクを許可",
   "commandCardsCaptureAllowWords": "カード, カメラ, マイク, ビデオ, 録画, 録音, 許可, オン",
   "commandCardsCaptureNotNow": "カードのカメラとマイクを許可しない",

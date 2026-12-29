@@ -341,6 +341,23 @@ Sie gilt nur auf dieser Karte, und deine anderen Fenster zeigen sie auch.
 Drück Entf auf dem Pfeil, um zu der Wahl zurückzukehren, mit der die Karte kam.
 In den Apps für iPhone, iPad und Android ist jede Möglichkeit ein eigener Knopf.
 
+## Einstellungen beim Freigeben eines Plans wählen {#choose-settings-as-you-approve-a-plan}
+
+Wenn ein Plan die Aufgaben nennt, die seine Freigabe startet, hat sein Hauptknopf neben den Worten einen kleinen Pfeil, der ein Menü mit Einstellungen für diese Aufgaben öffnet.
+Es beginnt bei **Übliche Einstellungen**: Drück den Knopf, ohne das Menü zu öffnen, und die Aufgaben starten wie immer.
+
+- **Computer** wählt, wo sie laufen, wenn du mehr als einen Computer für das Projekt hast.
+- **Start** hält sie bis zu einer Uhrzeit zurück, die du festlegst, dem nächsten Mal, wenn deine Uhr sie zeigt. Eine Aufgabe, die auch auf andere Arbeit wartet, startet zum späteren der beiden Zeitpunkte.
+- **Modell** wählt das Modell, auf dem sie laufen.
+- **Priorität** stellt sie vor oder hinter deine anderen Aufgaben.
+- **Zusammenführen** ist **Führt selbst zusammen**, sobald die Prüfungen einer Aufgabe bestanden sind, oder **Fragt vorher**, auch wo eine deiner Regeln das Zusammenführen erlauben würde.
+
+Was du wählst, steht in einer Zeile über den Knöpfen und startet nichts, bis du den Knopf drückst.
+Es gilt nur für diese Karte, und deine anderen Fenster zeigen es auch.
+Was du für eine Aufgabe schreibst, hat für diese Aufgabe Vorrang.
+Wähl **Übliche Einstellungen** oder drück Entf auf dem Pfeil, um alles zu löschen, was du gewählt hast.
+In den Apps für iPhone, iPad und Android hat der Knopf keinen Pfeil und gibt mit den üblichen Einstellungen frei.
+
 ## Einen Plan kritisieren lassen {#critique-a-plan}
 
 Eine Plankarte, die bereit zur Freigabe ist, hat links neben ihrem Hauptknopf einen Knopf **Kritik**.

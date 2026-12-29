@@ -341,6 +341,23 @@ Lựa chọn chỉ có hiệu lực trên thẻ đó, và các cửa sổ khác 
 Nhấn Delete trên mũi tên để quay lại lựa chọn mà thẻ có lúc đến.
 Trong các ứng dụng cho iPhone, iPad và Android, mỗi lựa chọn là một nút riêng.
 
+## Chọn cài đặt khi duyệt một kế hoạch {#choose-settings-as-you-approve-a-plan}
+
+Khi kế hoạch liệt kê các tác vụ sẽ bắt đầu lúc được duyệt, nút chính của nó có một mũi tên nhỏ bên cạnh chữ, mở ra menu cài đặt cho các tác vụ đó.
+Menu bắt đầu ở **Cài đặt thường dùng**: nhấn nút mà không mở menu thì các tác vụ bắt đầu như mọi khi.
+
+- **Máy tính** chọn nơi chúng chạy, khi bạn có nhiều hơn một máy tính cho dự án.
+- **Bắt đầu** giữ chúng đến giờ bạn đặt, lần tới đồng hồ của bạn chỉ giờ đó. Tác vụ còn cần việc khác xong trước sẽ bắt đầu vào thời điểm muộn hơn trong hai.
+- **Mô hình** chọn mô hình chúng chạy.
+- **Mức ưu tiên** đặt chúng trước hoặc sau các tác vụ khác của bạn.
+- **Gộp** là **Tự động gộp**, khi các kiểm tra của tác vụ đạt, hoặc **Hỏi trước**, kể cả khi một quy tắc của bạn cho phép gộp.
+
+Những gì bạn chọn hiện trên một dòng phía trên các nút và không bắt đầu gì cho đến khi bạn nhấn nút.
+Lựa chọn chỉ áp dụng cho thẻ đó, và các cửa sổ khác của bạn cũng hiện nó.
+Những gì bạn viết cho một tác vụ được ưu tiên cho tác vụ đó.
+Chọn **Cài đặt thường dùng**, hoặc nhấn Delete trên mũi tên, để xóa mọi lựa chọn.
+Trong ứng dụng iPhone, iPad và Android, nút không có mũi tên và duyệt với cài đặt thường dùng.
+
 ## Phản biện một kế hoạch {#critique-a-plan}
 
 Thẻ kế hoạch đã sẵn sàng để duyệt có nút **Phản biện** bên trái nút chính.
