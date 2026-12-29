@@ -807,6 +807,7 @@
   "recordNoteReviewRepairAssessmentStarted": "버전 {head}의 수정을 독립적으로 평가하기 시작했어요: {title}.",
   "recordNoteReviewReturnWaitsForComputer": "검토 담당에게 보낼 수정을 읽는 동안 {computer}에 연락이 닿지 않게 됐어요. {computer}에 다시 연락이 닿으면 검토 담당에게 보내요",
   "recordNoteReviewSameChange": "버전 {reviewed}의 검토가 버전 {head}에도 적용돼요: 같은 변경이에요",
+  "recordNoteSavedYes": "저장된 허용 “{yes}”에 {connection}의 {action}({words})이(가) 포함돼요. {ended}",
   "recordNoteSendHeldBack": "{place}의 {call}이(가) 아무것도 보내지 않았어요: {why}",
   "recordNoteTaskBacklogFirstmate": "일등항해사가 시작된 이 작업을 백로그로 되돌렸어요. 작업 내용은 유지되고, 선장님의 말을 기다려요.",
   "recordNoteTaskBacklogFirstmateWhy": "일등항해사가 시작된 이 작업을 백로그로 되돌렸어요. 작업 내용은 유지되고, 선장님의 말을 기다려요. {why}",
@@ -908,6 +909,7 @@
   "recordNoteTaskWorkingCopyRemoved": "작업 사본을 제거했어요",
   "recordNoteTaskYesGiven": "선장님이 허용했어요: \"{words}\". 적용 범위: \"{covers}\"",
   "recordNoteTaskYesTakenBack": "선장님이 허용을 거둬들였어요: \"{words}\"",
+  "recordNoteYesSettings": "설정의 항상 허용",
   "recordOpenKeptEvidence": "보관된 증거 열기",
   "recordOpenedPullRequest": "끌어오기 요청 {change}을(를) 열었어요.",
   "recordPartsClosedFold": {

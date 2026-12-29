@@ -885,6 +885,7 @@
   "recordNoteReviewRepairAssessmentStarted": "Začalo nezávislé posouzení opravy na verzi {head}: {title}.",
   "recordNoteReviewReturnWaitsForComputer": "Počítač {computer} se dostal mimo dosah, zatímco se oprava četla pro posuzovatele; k posuzovateli se dostane, jakmile bude {computer} zpět",
   "recordNoteReviewSameChange": "posouzení verze {reviewed} pokrývá verzi {head}: stejná změna",
+  "recordNoteSavedYes": "Váš uložený souhlas „{yes}“ pokryl akci {action} v {connection} ({words}); {ended}",
   "recordNoteSendHeldBack": "{call} v {place} nic neodeslalo: {why}",
   "recordNoteTaskBacklogFirstmate": "Váš první důstojník přesunul tento spuštěný úkol zpět do backlogu. Jeho práce zůstává zachována a úkol čeká na vaše slovo.",
   "recordNoteTaskBacklogFirstmateWhy": "Váš první důstojník přesunul tento spuštěný úkol zpět do backlogu. Jeho práce zůstává zachována a úkol čeká na vaše slovo. {why}",
@@ -998,6 +999,7 @@
   "recordNoteTaskWorkingCopyRemoved": "pracovní kopie odstraněna",
   "recordNoteTaskYesGiven": "Váš souhlas: „{words}“. Pokrývá: „{covers}“",
   "recordNoteTaskYesTakenBack": "Váš souhlas byl vzat zpět: „{words}“",
+  "recordNoteYesSettings": "Vždy povoleno v Nastavení",
   "recordOpenKeptEvidence": "Otevřít uložené důkazy",
   "recordOpenedPullRequest": "Otevřen pull request {change}.",
   "recordPartsClosedFold": {

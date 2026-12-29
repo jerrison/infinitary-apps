@@ -937,6 +937,7 @@
   "recordNoteReviewRepairAssessmentStarted": "بدأ تقييم مستقل للإصلاح على النسخة {head}: {title}.",
   "recordNoteReviewReturnWaitsForComputer": "صار {computer} خارج المتناول أثناء قراءة التصحيح من أجل مراجِعه؛ ويذهب إلى المراجِع حين يعود {computer}",
   "recordNoteReviewSameChange": "المراجعة عند {reviewed} تشمل {head}: التغيير نفسه",
+  "recordNoteSavedYes": "شملت موافقتك المحفوظة «{yes}» الإجراء {action} على {connection} ({words})؛ {ended}",
   "recordNoteSendHeldBack": "لم يرسل {call} في {place} شيئًا: {why}",
   "recordNoteTaskBacklogFirstmate": "أعاد نائب القبطان هذه المهمة التي بدأت إلى المهام المؤجلة. عملها محفوظ، وهي تنتظر كلمتك.",
   "recordNoteTaskBacklogFirstmateWhy": "أعاد نائب القبطان هذه المهمة التي بدأت إلى المهام المؤجلة. عملها محفوظ، وهي تنتظر كلمتك. {why}",
@@ -1058,6 +1059,7 @@
   "recordNoteTaskWorkingCopyRemoved": "أُزيلت نسخة العمل",
   "recordNoteTaskYesGiven": "منحتَ موافقتك: «{words}». وهي تشمل: «{covers}»",
   "recordNoteTaskYesTakenBack": "سحبتَ موافقتك: «{words}»",
+  "recordNoteYesSettings": "مسموح دائمًا في الإعدادات",
   "recordOpenKeptEvidence": "فتح الدليل المحفوظ",
   "recordOpenedPullRequest": "فُتح طلب السحب {change}.",
   "recordPartsClosedFold": {

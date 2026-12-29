@@ -1017,7 +1017,10 @@ Use this connection for the crewmate's own GitHub work.
 When the captain's own words ask a crewmate to run a program, or name an effect whose steps it then takes without asking again, that rule is in the crewmate prompt.
 Two entries of the runtime-neutral tool spec, both Pi and Claude, served by `GithubGatewayService` (`src/core/orchestrator/githubGateway.ts`) over the optional `Forge.api` (`src/core/forge/api.ts`): each host's raw call, its own policy (`route`) and its next page (`nextPath`).
 On a GitLab project the same two tools reach GitLab's API (below); they keep their names, because GitLab's paths are not GitHub's and a crewmate names the one where its project lives either way, and a renamed tool would break every crewmate session that already holds them.
-`github_read` (GET/HEAD) and `github_write` (POST/PATCH/PUT/DELETE) go to any non-personal task; a task that only answers starts or reruns a run on its own project at once, and every other write it makes asks the captain (below).
+`github_read` (GET/HEAD) and `github_write` (POST/PATCH/PUT/DELETE) go to any non-personal task;
+a task that only answers starts or reruns a run on its own project at once,
+and every other write it makes asks the captain,
+whatever lasting yes is saved (below).
 
 - **Reads reach what the sign-in may read; writes go at once only to the task's project.**
   `path` is a relative path checked by `parseApiRequest`; the caller never names a host, token or header.
@@ -1038,7 +1041,7 @@ On a GitLab project the same two tools reach GitLab's API (below); they keep the
   A write to `/repos/{owner}/{repo}/...` of the task's registered project, from a task that ships a change, is sent at once; the policy routes it as `own`.
   From a task that only answers, only a start or rerun of a run on its own project is sent at once: a workflow dispatch or a run or job rerun on GitHub, a pipeline start, a pipeline or job retry or a manual job's play on GitLab (INF-729, the captain's way D, so a nightly check starts with no click).
   Such a start may be a release workflow, as a building task's already may.
-  Every other write is kept for the captain's click, or for a yes of theirs that still stands ("A write that asks", below).
+  Every other write is kept for the captain's click, or, from a task meant to change things, for a yes of theirs that still stands ("A write that asks", below).
   A task with no project, or whose project lives where the app has no JSON API - kept on this computer, or on a plain Git host - reads and asks through the github.com sign-in (`accountForge`).
   No GraphQL (`/graphql` is refused for reads and writes alike, and never becomes an ask).
   A release file is not this JSON body: it goes through `github_write`'s `file` field ("Release files", below).
@@ -1295,7 +1298,19 @@ The merge guard runs first: a merge or default-branch move on the task's own pro
 
 **One tool rule and one approval card.**
 INF-8232's plan, part 3: where a connection on Integrations calls through the sign-in that would send the write - the project's, or the named host's (`sendingSignIn`) - and has a `write` action, found by the sign-in store's key it declares (`IntegrationConnection.forgeSignIn`, `forgeSignInKey`, `IntegrationsService.connectionSending`) rather than by a kind or an id, a plain kept write - a JSON call with no release file and no validation effect, by a task that is no unsafe data reader - becomes a request to that connection's `write` (`cover`'s `through`, `askThrough` in `keptWriteThrough.ts`).
-The integrations service answers it as it answers the same call through the integrations command (`docs/integrations.md`, "The rules"): the Settings rule, Always allow here, Allow for this task and, when it is on, the model screen let it run with no card; otherwise it joins that connection's approval card, or raises one, with the crewmate's `reason`, which `github_write` then requires and refuses unsent without.
+The integrations service answers it as it answers the same call through the integrations command (`docs/integrations.md`,
+"The rules"):
+the Settings rule,
+Always allow here,
+Allow for this task and,
+when it is on,
+the model screen let it run with no card,
+of which only Allow for this task counts on a task that only answers ("A task told to change nothing",
+below);
+otherwise it joins that connection's approval card,
+or raises one,
+with the crewmate's `reason`,
+which `github_write` then requires and refuses unsent without.
 The card offers Not now and one Allow button whose menu holds Only this time,
 For this task and,
 where the place allows it,
@@ -1346,8 +1361,35 @@ a share keeps the words it is finished under (`docs/listing-share.md`).
 A task's close drops its asks that were never sent.
 A crewmate on another computer asks the same way: its write and its card reach the home, which keeps the ask and sends it (protocol 5.0, `docs/contract.md`).
 
+**A task told to change nothing.**
+A task that only answers,
+and was not filed to do something outside (`onlyAnswers`,
+`src/core/yeses/outsideYeses.ts`),
+asks before each write it makes but a run start or rerun on its own project,
+whatever lasting yes is saved (the captain's words:
+"Always ask,
+whatever lasting yes is saved").
+Always allowed in Settings,
+Always allow here,
+a place that asks the captain itself,
+the model screen and every yes in words let none of its writes go;
+Allow for this task,
+pressed on that task's own card,
+does.
+Its card offers no lasting yes.
+Where the same write from a task meant to change things would have gone,
+the card says it asks only because this task was not originally allowed to change anything,
+and never otherwise (`AnswersField`;
+`docs/integrations.md`,
+"Why it asks");
+a crewmate's own card says it in the strip that draws the call (`ForgeWriteAsk.onlyAnswers`).
+
 **A yes that still stands.**
-A write kept on the task's own project, or through the github.com sign-in, by a task that is no unsafe data reader is the soft hold `kept-write` (`docs/delivery-rigor.md`, "The holds"), the captain's pick on INF-6987.
+A write kept on the task's own project,
+or through the github.com sign-in,
+by a task that is no unsafe data reader and does not only answer is the soft hold `kept-write` (`docs/delivery-rigor.md`,
+"The holds"),
+the captain's pick on INF-6987.
 Besides the captain's click, a yes of theirs whose words cover the write passes it when the crewmate names it as `github_write`'s `allowance`: a direction of the task's project or everywhere heard from the captain by its `d:` id, a card on the task's Already allowed list, or `standing` for the standing override.
 A named yes is read before the connection's typed yeses, and a yes in words is `github_write`'s own: the integrations command takes no `allowance`.
 A yes the action gate kept on the Already allowed list lets only its own call run, once, and passes no write named with it (`gateYesWords`).
@@ -1355,7 +1397,13 @@ The host checks only that the yes still stands, through the list a check request
 A yes that stands sends the write once with no card: the host keeps it as an ask naming the yes (`ForgeWriteAsk.yes`) and takes it before it is sent, through the same `sendTaken` a click uses, so an outcome that is unknown is never sent again (`sent-once`).
 The crewmate hears the host's answer in the tool's answer, and the task's timeline keeps one line quoting the captain's words it rested on, in the captain's language.
 A named yes that does not stand keeps and sends nothing, and its refusal ends with the hold's sentence.
-An unsafe data reader's write and a write to another project by a task whose own project has an API where it lives are kept for the click whatever allowance they name (a write through the github.com sign-in is soft whichever repository it names, since the sign-in route keeps every write alike), and the answer says the allowance passed nothing; the GitHub integration's actions keep their Settings rule and the captain's click (`docs/integrations.md`, "The rules").
+An unsafe data reader's write,
+every write a task that only answers keeps,
+and a write to another project by a task whose own project has an API where it lives are kept for the click whatever allowance they name (a write through the github.com sign-in is soft whichever repository it names,
+since the sign-in route keeps every write alike),
+and the answer says the allowance passed nothing;
+the GitHub integration's actions keep their Settings rule and the captain's click (`docs/integrations.md`,
+"The rules").
 A crewmate on another computer names the yes the same way; the home checks it.
 Where its write asks on a request_write card, a crewmate whose card asks to send one write kept on its own project may offer to make that yes standing, with `emit_card`'s `standing` and the direction's words in `covers`, when the task record, the rule's notes or its Already allowed list show the captain approved the same kind of write before.
 The host then adds Yes, and make it standing beside the send, the same send with the words on its effect (`RequestWriteEffect.standing`), and draws the words under the body; it refuses `standing` for an integration's ask, a page read, an offer row, a `/feedback` draft, a write through the github.com sign-in or to another repository than the task's own (`ForgeWriteAsk.own`, the route's own reading of the path), a task with no project, an unsafe data reader, a card with more than its send and one other action, a declared action taking the host's button's id (`STANDING_YES_ACTION_ID`), and words the direction writer would refuse or change, such as past its length or with space around them; a crewmate's own send never carries the words.

@@ -369,6 +369,9 @@ Les choix qui autorisent partagent un seul bouton **Autoriser**, dont la flèche
 
 Votre réglage **Actions de l’équipage** passe en premier. En **Demander d’abord**, chaque ajout, modification ou envoi qu’un équipier demande vous attend, même là où vous aviez choisi **Toujours autoriser**, et sa carte ne propose que **Seulement cette fois** et **Pas maintenant** ; ses lectures s’exécutent comme avant. En **Revue automatique**, le relecteur vérifie d’abord chaque ajout, modification ou envoi, et celui qu’il arrête vous attend sur la carte.
 Une lecture ou une modification d’un équipier sur GitHub, GitLab ou Bitbucket ne demande que lorsque sa propre commande le ferait aussi : ce que cette commande fait sans demander, comme lancer les vérifications de son propre projet, n’affiche aucune carte, quel que soit le mode.
+Une tâche à qui vous n’avez demandé qu’une réponse n’était pas autorisée à modifier quoi que ce soit : chaque modification ou envoi de sa part vous demande donc votre accord, même là où vous aviez choisi **Toujours autoriser**.
+Sa carte indique que c’est la seule raison de la demande, et propose **Seulement cette fois** et **Autoriser pour cette tâche**.
+Quand un accord enregistré laisse une modification ou un envoi d’un équipier s’exécuter sans carte, l’historique de la tâche nomme cet accord.
 
 Quand votre second, un équipier ou un panneau demande plusieurs fois sur une même connexion, ses demandes partagent une seule carte, une ligne chacune avec une case **Autoriser** cochée.
 Une seule pression exécute toutes les lignes cochées, la plus ancienne d’abord.

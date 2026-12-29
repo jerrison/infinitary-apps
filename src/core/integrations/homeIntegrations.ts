@@ -325,6 +325,7 @@ export function startHomeIntegrations(options: {
     },
     // Use on reads a task's project (docs/integrations.md, "Use on").
     projectOf: (taskId) => tasks.get(taskId)?.projectId ?? null,
+    shapeOf: (taskId) => tasks.get(taskId)?.shape,
     // An unsafe data reader's calls follow its own rule (docs/agents-reach.md).
     readers: {
       is: (taskId) => tasks.get(taskId)?.shape?.unsafe_data_reader === true,

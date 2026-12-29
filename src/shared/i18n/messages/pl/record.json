@@ -885,6 +885,7 @@
   "recordNoteReviewRepairAssessmentStarted": "Rozpoczęła się niezależna ocena naprawy w wersji {head}: {title}.",
   "recordNoteReviewReturnWaitsForComputer": "{computer} – poza zasięgiem podczas odczytywania poprawki dla recenzenta; poprawka trafi do recenzenta, gdy {computer} wróci",
   "recordNoteReviewSameChange": "recenzja wersji {reviewed} obejmuje wersję {head}: to ta sama zmiana",
+  "recordNoteSavedYes": "Twoja zapisana zgoda „{yes}” objęła {action} w {connection} ({words}); {ended}",
   "recordNoteSendHeldBack": "Wywołanie {call} w {place} niczego nie wysłało: {why}",
   "recordNoteTaskBacklogFirstmate": "Twój pierwszy oficer przeniósł to uruchomione zadanie z powrotem do backlogu. Jego praca jest zachowana, a zadanie czeka na twoje polecenie.",
   "recordNoteTaskBacklogFirstmateWhy": "Twój pierwszy oficer przeniósł to uruchomione zadanie z powrotem do backlogu. Jego praca jest zachowana, a zadanie czeka na twoje polecenie. {why}",
@@ -998,6 +999,7 @@
   "recordNoteTaskWorkingCopyRemoved": "usunięto kopię roboczą",
   "recordNoteTaskYesGiven": "Twoja zgoda: „{words}”. Obejmuje: „{covers}”",
   "recordNoteTaskYesTakenBack": "Wycofano twoją zgodę: „{words}”",
+  "recordNoteYesSettings": "Zawsze dozwolone w Ustawieniach",
   "recordOpenKeptEvidence": "Otwórz zachowane dowody",
   "recordOpenedPullRequest": "Otwarto pull request {change}.",
   "recordPartsClosedFold": {

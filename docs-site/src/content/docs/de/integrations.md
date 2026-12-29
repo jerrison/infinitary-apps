@@ -369,6 +369,9 @@ Die Erlaubnisse teilen sich einen Knopf zum **Erlauben**, dessen Pfeil sie öffn
 
 Deine Einstellung **Crew-Aktionen** kommt zuerst. Bei **Vorher fragen** wartet jedes Hinzufügen, Ändern oder Senden, um das ein Crewmitglied bittet, auf dich, auch wo du vorher **Immer erlauben** gewählt hast, und seine Karte bietet nur **Nur dieses Mal** und **Nicht jetzt** an; seine Leseaktionen laufen wie bisher. Bei **Automatisches Review** prüft der Prüfer jedes Hinzufügen, Ändern oder Senden zuerst, und was er stoppt, wartet auf der Karte auf dich.
 Lesen oder Ändern auf GitHub, GitLab oder Bitbucket fragt nur nach, wenn auch der eigene Befehl des Crewmitglieds dort fragen würde: Was dieser Befehl ohne Nachfrage tut, etwa die Prüfungen des eigenen Projekts starten, bringt in keinem Modus eine Karte.
+Eine Aufgabe, von der du nur eine Antwort wolltest, durfte nichts ändern, daher fragt jede Änderung und jedes Senden dich, auch dort, wo du zuvor **Immer erlauben** gewählt hast.
+Ihre Karte sagt, dass das der einzige Grund für die Frage ist, und bietet **Nur dieses Mal** und **Für diese Aufgabe erlauben** an.
+Wenn eine gespeicherte Zustimmung eine Änderung oder ein Senden eines Crewmitglieds ohne Karte ausführen lässt, nennt das Protokoll der Aufgabe diese Zustimmung.
 
 Wenn dein erster Offizier, ein Crewmitglied oder ein Panel mehrmals auf einer Verbindung fragt, teilen sich die Bitten eine Karte, mit einer Zeile je Bitte und einem angekreuzten Kästchen **Erlauben**.
 Ein Klick führt alle angehakten Zeilen aus, die älteste zuerst.

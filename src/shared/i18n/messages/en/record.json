@@ -833,6 +833,7 @@
   "recordNoteReviewRepairAssessmentStarted": "An independent assessment of the repair to {head} started: {title}.",
   "recordNoteReviewReturnWaitsForComputer": "{computer} went out of reach while the fix was read for its reviewer; it goes to the reviewer once {computer} is back",
   "recordNoteReviewSameChange": "review at {reviewed} covers {head}: the same change",
+  "recordNoteSavedYes": "Your saved yes “{yes}” covered {action} on {connection} ({words}); {ended}",
   "recordNoteSendHeldBack": "{place}'s {call} sent nothing: {why}",
   "recordNoteTaskBacklogFirstmate": "Your first mate moved this started task back to the backlog. Its work is kept, and it waits for your word.",
   "recordNoteTaskBacklogFirstmateWhy": "Your first mate moved this started task back to the backlog. Its work is kept, and it waits for your word. {why}",
@@ -938,6 +939,7 @@
   "recordNoteTaskWorkingCopyRemoved": "working copy removed",
   "recordNoteTaskYesGiven": "You said yes: \"{words}\". It covers: \"{covers}\"",
   "recordNoteTaskYesTakenBack": "You took back your yes: \"{words}\"",
+  "recordNoteYesSettings": "Always allowed in Settings",
   "recordOpenKeptEvidence": "Open kept evidence",
   "recordOpenedPullRequest": "Opened pull request {change}.",
   "recordPartsClosedFold": {

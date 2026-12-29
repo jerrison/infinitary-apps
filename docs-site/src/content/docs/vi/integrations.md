@@ -369,6 +369,9 @@ Các lựa chọn cho phép nằm chung trong một nút **Cho phép**, mũi tê
 
 Cài đặt **Thao tác của thủy thủ đoàn** của bạn được áp dụng trước. Ở **Hỏi trước**, mọi thao tác thêm, thay đổi hoặc gửi mà một thủy thủ yêu cầu đều chờ bạn, kể cả ở nơi trước đó bạn đã chọn **Luôn cho phép**, và thẻ của nó chỉ có **Chỉ lần này** và **Để sau**; các thao tác đọc vẫn chạy như trước. Ở **Rà soát tự động**, người rà soát kiểm tra trước từng thao tác thêm, thay đổi hoặc gửi, và thao tác nào bị chặn sẽ chờ bạn trên thẻ.
 Một thao tác đọc hoặc thay đổi của thủy thủ trên GitHub, GitLab hoặc Bitbucket chỉ hỏi bạn khi lệnh riêng của thủy thủ ở đó cũng sẽ hỏi: việc mà lệnh đó làm không cần hỏi, chẳng hạn khởi chạy các kiểm tra của chính dự án của mình, không hiện thẻ ở bất kỳ chế độ nào.
+Tác vụ mà bạn chỉ nhờ trả lời thì không được phép thay đổi gì, nên mỗi thay đổi hoặc lần gửi của nó đều hỏi bạn, kể cả nơi trước đây bạn đã chọn **Luôn cho phép**.
+Thẻ của nó nói rõ đó là lý do duy nhất để hỏi, và đưa ra **Chỉ lần này** cùng **Cho phép trong tác vụ này**.
+Khi một sự đồng ý đã lưu cho phép thay đổi hoặc lần gửi của thủy thủ chạy mà không cần thẻ, bản ghi của tác vụ nêu tên sự đồng ý đó.
 
 Khi thuyền phó, một thủy thủ hoặc một bảng hỏi nhiều lần trên cùng một kết nối, các yêu cầu đó dùng chung một thẻ, mỗi yêu cầu một hàng với ô **Cho phép** đã được đánh dấu.
 Một lần nhấn sẽ chạy mọi hàng được đánh dấu, hàng cũ nhất trước.

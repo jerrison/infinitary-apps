@@ -859,6 +859,7 @@
   "recordNoteReviewRepairAssessmentStarted": "Une évaluation indépendante de la réparation à {head} a démarré : {title}.",
   "recordNoteReviewReturnWaitsForComputer": "{computer} est passé hors de portée pendant la lecture du correctif destiné à son relecteur ; il parviendra au relecteur dès que {computer} sera de retour",
   "recordNoteReviewSameChange": "la revue à {reviewed} couvre {head} : la même modification",
+  "recordNoteSavedYes": "Votre accord enregistré « {yes} » couvrait {action} sur {connection} ({words}) ; {ended}",
   "recordNoteSendHeldBack": "{call} sur {place} n’a rien envoyé : {why}",
   "recordNoteTaskBacklogFirstmate": "Votre second a remis cette tâche démarrée dans la réserve. Son travail est conservé, et elle attend votre feu vert.",
   "recordNoteTaskBacklogFirstmateWhy": "Votre second a remis cette tâche démarrée dans la réserve. Son travail est conservé, et elle attend votre feu vert. {why}",
@@ -968,6 +969,7 @@
   "recordNoteTaskWorkingCopyRemoved": "copie de travail supprimée",
   "recordNoteTaskYesGiven": "Vous avez donné votre accord : « {words} ». Il couvre : « {covers} »",
   "recordNoteTaskYesTakenBack": "Vous avez retiré votre accord : « {words} »",
+  "recordNoteYesSettings": "Toujours autorisée dans les Réglages",
   "recordOpenKeptEvidence": "Ouvrir la preuve conservée",
   "recordOpenedPullRequest": "Demande de tirage {change} ouverte.",
   "recordPartsClosedFold": {

@@ -807,6 +807,7 @@
   "recordNoteReviewRepairAssessmentStarted": "Một lượt đánh giá độc lập cho bản sửa ở {head} đã bắt đầu: {title}.",
   "recordNoteReviewReturnWaitsForComputer": "{computer} đã ra ngoài tầm với trong lúc bản sửa đang được đọc cho người rà soát; bản sửa sẽ đến người rà soát khi {computer} quay lại",
   "recordNoteReviewSameChange": "lượt rà soát ở {reviewed} áp dụng cho cả {head}: cùng một thay đổi",
+  "recordNoteSavedYes": "Sự đồng ý đã lưu “{yes}” của bạn bao gồm {action} trên {connection} ({words}); {ended}",
   "recordNoteSendHeldBack": "{call} trên {place} không gửi gì: {why}",
   "recordNoteTaskBacklogFirstmate": "Thuyền phó của bạn đã chuyển tác vụ đã bắt đầu này về Kho chờ. Công việc của nó được giữ lại, và tác vụ chờ lệnh của bạn.",
   "recordNoteTaskBacklogFirstmateWhy": "Thuyền phó của bạn đã chuyển tác vụ đã bắt đầu này về Kho chờ. Công việc của nó được giữ lại, và tác vụ chờ lệnh của bạn. {why}",
@@ -908,6 +909,7 @@
   "recordNoteTaskWorkingCopyRemoved": "đã gỡ bỏ bản sao làm việc",
   "recordNoteTaskYesGiven": "Bạn đã đồng ý: “{words}”. Sự đồng ý này áp dụng cho: “{covers}”",
   "recordNoteTaskYesTakenBack": "Bạn đã rút lại sự đồng ý: “{words}”",
+  "recordNoteYesSettings": "Luôn cho phép trong Cài đặt",
   "recordOpenKeptEvidence": "Mở bằng chứng đã lưu",
   "recordOpenedPullRequest": "Đã mở pull request {change}.",
   "recordPartsClosedFold": {

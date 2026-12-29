@@ -217,6 +217,16 @@ The choice runs the call and keeps an `IntegrationAllowance` on the task (`deliv
 The crewmate's later call that one covers runs at once, after the Off, input and key checks, and every ask of that task already waiting inside it on a card that is up, the card that comes up after the click included, runs on the same click, leaving its card; an ask on a card still waiting its turn waits for that card.
 A crewmate's call that no yes covers may still run once when the person turned on Screen approval requests ("Inside a job you allowed").
 The task's timeline keeps one line naming the allowance, and `write-answered` tells the crewmate what it covers.
+Each later change or send a crewmate's saved yes lets run adds a line of its own to that task's timeline,
+naming the yes - Always allowed in Settings,
+Always allow here or Allow for this task - with the action,
+its place and how it ended (`savedYesLine`,
+`src/core/integrations/screenCall.ts`);
+a read adds none.
+A task that only answers asks before each change or send whatever lasting yes is saved,
+Allow for this task aside,
+and its card offers no lasting yes (`docs/forge.md`,
+"A task told to change nothing").
 The allowances carry to the same work (`sameWorkAllowances`, `src/core/tasks/alreadyAllowed.ts`): a task that takes over this one's work or retries it, along `sameWorkLineage`, runs inside them too, while a follow-up does not, and a task's own calls lose them once it closes; the record keeps them after the close so the work that carries it on still reads them.
 Turning the action off, changing its rule, replacing the connection or changing the action ends them.
 A `github_write` the app keeps asks through the same rules and joins the same card as the connection's `write` (`docs/forge.md`,
@@ -439,6 +449,8 @@ The check that kept the call gives the reason (`src/core/integrations/whyAsks.ts
 In order:
 the crew's mode is Ask first;
 Automatic review sent it to the captain;
+the task only answers,
+and the same call from a task meant to change things would have gone;
 this task has a yes for this action, in another place,
 or one that does not cover this request, such as a removal in the project whose changes it covers;
 its yes ended,
@@ -463,7 +475,7 @@ The order is the rules, then the model, then the person: the question is asked o
 - The task holds a live Allow for this task on the same connection and action typed as adds and changes in one container (`PlaceFacts` size `changes`), with the reason of the card it was given on, no longer than the question reads whole (`jobYeses`).
   An older yes with no place facts or no reason is never screened against.
 - The captain has not said Not now to, or left unticked, an ask of the same connection and action on this task (`integrationDeclines` on the task's delivery facts, kept until it closes and written in the same transaction that resolves the card, so neither a stop before the answer runs nor the capped list dropping the answered row loses it).
-- The caller is a crewmate's task that is not an unsafe data reader; the first mate's and a panel's calls never reach it.
+- The caller is a crewmate's task that is not an unsafe data reader and does not only answer; the first mate's and a panel's calls never reach it.
 
 Each qualifying yes is read on its own, in turn: its lines (adds and changes in octo/meterlab), its reason, and the new call's method, project and path; the question never reads the new call's reason, which the person has not seen, and never joins two yeses into one job.
 It answers `inside`, `outside` or `unsure`, and one screening, every yes and any fallback model together, ends after 15 seconds (`INSIDE_JOB_DEADLINE_MS`); a later answer is ignored.

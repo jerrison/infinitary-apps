@@ -369,6 +369,9 @@ As opções que permitem ficam em um único botão **Permitir**, cuja seta as ab
 
 Seu ajuste **Ações da tripulação** vem primeiro. Em **Perguntar antes**, cada adição, alteração ou envio que um tripulante pede espera por você, mesmo onde você escolheu **Sempre permitir** antes, e o cartão oferece só **Só desta vez** e **Agora não**; as leituras rodam como antes. Em **Revisão automática**, o revisor confere primeiro cada adição, alteração ou envio, e o que ele barrar espera por você no cartão.
 Uma leitura ou alteração de um tripulante no GitHub, GitLab ou Bitbucket só pergunta quando o próprio comando dele ali também perguntaria: o que esse comando faz sem perguntar, como iniciar as verificações do próprio projeto, não mostra cartão em nenhum modo.
+Uma tarefa à qual você pediu só uma resposta não tinha permissão para alterar nada, então cada alteração ou envio dela pergunta a você, mesmo onde você já escolheu **Sempre permitir**.
+O cartão diz que esse é o único motivo da pergunta e oferece **Só desta vez** e **Permitir nesta tarefa**.
+Quando uma permissão salva deixa uma alteração ou um envio de um tripulante rodar sem cartão, o registro da tarefa diz qual foi essa permissão.
 
 Quando seu imediato, um tripulante ou um painel pergunta várias vezes sobre uma mesma conexão, os pedidos dividem um único cartão, com uma linha para cada um e uma caixa **Permitir** marcada.
 Um único clique executa todas as linhas marcadas, da mais antiga para a mais nova.

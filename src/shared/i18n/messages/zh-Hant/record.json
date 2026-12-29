@@ -807,6 +807,7 @@
   "recordNoteReviewRepairAssessmentStarted": "針對 {head} 修復的獨立評估已開始：{title}。",
   "recordNoteReviewReturnWaitsForComputer": "為審查者讀取修正時連絡不上 {computer}；{computer} 恢復連線後就會交給審查者",
   "recordNoteReviewSameChange": "在 {reviewed} 的審查涵蓋 {head}：同一項變更",
+  "recordNoteSavedYes": "你已儲存的許可「{yes}」涵蓋了 {connection} 上的 {action}（{words}）；{ended}",
   "recordNoteSendHeldBack": "{place} 的 {call} 沒有送出任何內容：{why}",
   "recordNoteTaskBacklogFirstmate": "你的大副把這項已開始的任務移回待辦清單。它的工作會保留，等你決定。",
   "recordNoteTaskBacklogFirstmateWhy": "你的大副把這項已開始的任務移回待辦清單。它的工作會保留，等你決定。{why}",
@@ -908,6 +909,7 @@
   "recordNoteTaskWorkingCopyRemoved": "已移除工作副本",
   "recordNoteTaskYesGiven": "你已同意：「{words}」。它涵蓋：「{covers}」",
   "recordNoteTaskYesTakenBack": "你收回了你的同意：「{words}」",
+  "recordNoteYesSettings": "設定中的一律允許",
   "recordOpenKeptEvidence": "開啟保存的證據",
   "recordOpenedPullRequest": "已開啟 pull request {change}。",
   "recordPartsClosedFold": {

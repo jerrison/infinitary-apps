@@ -896,11 +896,18 @@ asking the first mate for a one-item read with a `For the first mate: read N for
 KEY its own key,
 when a digest lacks something asked about ("The read").
 
-The picks task only answers, so the host keeps every write it makes other than a run start or rerun until a click or a named yes sends it (`docs/forge.md`, "A yes that still stands").
+The picks task only answers,
+so every write it makes other than a run start or rerun asks on the app's approval card,
+whatever yes is saved or named,
+and Allow for this task on that card covers its later replies in the repository (`docs/forge.md`,
+"A task told to change nothing").
 Its card's send action, the one the maintainer clicks to send their picks, carries `emit_card`'s `allows`, so that click is kept as a yes on the task's Already allowed list, whether the maintainer answers on the card itself or on the run's card (`docs/automation.md`, "A run's card").
 Its `covers` names exactly the writes the card drew word for word, and only those named by the selected choices: each selected non-plain reply and each `declined` or `pr-welcome` reply drawn under a selected offer choice.
 Its `when` names, for each question, the choices that send one of those writes, so a click that holds or skips every one keeps no yes.
-The host checks only that such a choice was picked and that the yes still stands; which writes it covers is the picks task's judgment, read from the card's own picks ("After the click").
+The host checks only that such a choice was picked;
+the kept yes tells the picks task which writes to ask for and sends none itself,
+and which writes it covers is the picks task's judgment,
+read from the card's own picks ("After the click").
 For a flagged item use only its card’s kept yes; for an unflagged recommendation use the heard intake direction.
 Never use one for the other ("After the click").
 Once every card it raised is answered and every write it sent or kept is settled, it reports to the first mate and closes; asks filed meanwhile wait for the next picks task.
@@ -1810,7 +1817,8 @@ The picks task acts once on each checked unflagged recommendation under the dire
   so the first mate acts on it and files the waiting task ("For the first mate",
   "When the work ends");
 - it sends the selected reply once and lets its mark close the item only where that mark calls for closure.
-  Use the intake direction's id as `allowance` for the unflagged recommendation and the card's id for the exact flagged reply the maintainer picked;
+  Name the intake direction's id in its `reason` for an unflagged recommendation and the card's id for the exact flagged reply the maintainer picked,
+  since an `allowance` passes no write of a task that only answers;
 - before sending or filing a follow-up, repeat the checks that depend on the item's current facts ("The send task").
   When a change makes the decision stale, leave it for a later round.
   An unchecked or stale reply never goes out on either yes;

@@ -369,6 +369,9 @@ Las opciones que permiten comparten un único botón **Permitir**, cuya flecha l
 
 Tu ajuste **Acciones de la tripulación** va primero. Con **Preguntar antes**, cada añadido, cambio o envío que pide un tripulante te espera, aunque antes hayas elegido **Permitir siempre**, y su tarjeta solo ofrece **Solo esta vez** y **Ahora no**; sus lecturas se ejecutan como antes. Con **Revisión automática**, el revisor comprueba primero cada añadido, cambio o envío, y el que detiene te espera en la tarjeta.
 Una lectura o un cambio de un tripulante en GitHub, GitLab o Bitbucket solo pregunta cuando también lo haría su propio comando allí: lo que ese comando hace sin preguntar, como iniciar las comprobaciones de su propio proyecto, no muestra ninguna tarjeta en ningún modo.
+Una tarea a la que solo pediste una respuesta no tenía permiso para cambiar nada, así que cada cambio o envío que hace te pregunta, incluso donde antes elegiste **Permitir siempre**.
+Su tarjeta dice que ese es el único motivo por el que pregunta, y ofrece **Solo esta vez** y **Permitir para esta tarea**.
+Cuando un permiso que guardaste deja que un cambio o un envío de un tripulante se ejecute sin tarjeta, el registro de la tarea nombra ese permiso.
 
 Cuando tu primer oficial, un tripulante o un panel pregunta varias veces en una misma conexión, sus peticiones comparten una tarjeta, con una fila para cada una y una casilla **Permitir** marcada.
 Una sola pulsación ejecuta todas las filas marcadas, primero la más antigua.

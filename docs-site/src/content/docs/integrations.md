@@ -369,6 +369,9 @@ The choices that allow share one **Allow** button, whose arrow opens them ([Choo
 
 Your **Crew actions** setting comes first. Under **Ask first**, each add, change or send a crewmate asks for waits for you, even where you chose **Always allow** before, and its card offers only **Only this time** and **Not now**; its reads run as before. Under **Automatic review**, the reviewer checks each add, change or send first, and one it stops waits for you on the card.
 A crewmate's read or change on GitHub, GitLab or Bitbucket asks only when its own command there would: what that command does without asking, such as starting its own project's checks, brings up no card in any mode.
+A task you asked only for an answer was not allowed to change anything, so each change or send it makes asks you, even where you chose **Always allow** before.
+Its card says that is the only reason it asks, and offers **Only this time** and **Allow for this task**.
+When a yes you saved lets a crewmate's change or send run without a card, the task's record names that yes.
 
 When your first mate, a crewmate or a panel asks several times on one connection, its asks share one card, a row each with a ticked **Allow** box.
 One press runs every ticked row, oldest first.

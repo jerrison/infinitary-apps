@@ -859,6 +859,7 @@
   "recordNoteReviewRepairAssessmentStarted": "Se inició una evaluación independiente de la reparación en {head}: {title}.",
   "recordNoteReviewReturnWaitsForComputer": "{computer} quedó fuera de alcance mientras se leía la corrección para su revisor; llega al revisor cuando {computer} vuelva",
   "recordNoteReviewSameChange": "la revisión en {reviewed} cubre {head}: el mismo cambio",
+  "recordNoteSavedYes": "Tu permiso guardado «{yes}» cubría {action} en {connection} ({words}); {ended}",
   "recordNoteSendHeldBack": "{call} en {place} no envió nada: {why}",
   "recordNoteTaskBacklogFirstmate": "Tu primer oficial devolvió esta tarea iniciada a Pendientes. Su trabajo se conserva y espera tu respuesta.",
   "recordNoteTaskBacklogFirstmateWhy": "Tu primer oficial devolvió esta tarea iniciada a Pendientes. Su trabajo se conserva y espera tu respuesta. {why}",
@@ -968,6 +969,7 @@
   "recordNoteTaskWorkingCopyRemoved": "copia de trabajo eliminada",
   "recordNoteTaskYesGiven": "Diste tu permiso: «{words}». Cubre: «{covers}»",
   "recordNoteTaskYesTakenBack": "Retiraste tu permiso: «{words}»",
+  "recordNoteYesSettings": "Siempre permitida en Configuración",
   "recordOpenKeptEvidence": "Abrir la evidencia guardada",
   "recordOpenedPullRequest": "Solicitud de incorporación de cambios {change} abierta.",
   "recordPartsClosedFold": {
