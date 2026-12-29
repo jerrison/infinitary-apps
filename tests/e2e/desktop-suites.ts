@@ -381,6 +381,7 @@ export const DESKTOP_SUITES = [
   "type-at-launch.spec.ts",
   "typed-words-block.spec.ts",
   "unsafe-data-reader-alone.spec.ts",
+  "update-dictation.spec.ts",
   "usage-connection-grpc.spec.ts",
   "usage-connection.spec.ts",
   "validation-checklist.spec.ts",

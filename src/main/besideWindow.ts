@@ -225,6 +225,8 @@ export class BesideWindow {
   private inFront = false;
   /** Whether someone is at this computer, as this program last read it; said again at each welcome. */
   private someoneHere: boolean | null = null;
+  /** Whether a window here holds words not yet sent, as it last said; said again at each welcome. */
+  private holdsWords = false;
   /** The command this window joined, as its note names it; null when it opened between two. */
   private joined: JoinedRun | null;
   /** When the window first saw that no command runs, for an end whose record names no time. */
@@ -546,6 +548,24 @@ export class BesideWindow {
   /** A first mate from before this request refuses it, and holds the phone only on the front. */
   private sayHere(someoneHere: boolean): void {
     void this.window.dispatch("inf:window:someone-here", [someoneHere]).catch(() => {});
+  }
+
+  /**
+   * Whether a window here holds words not yet sent changed: an update of the
+   * first mate's program ends or replaces this window too, so it waits for
+   * them (docs/alpha.md, "Words not yet sent"). A first mate that forgot it as
+   * the connection dropped hears it again at the next welcome.
+   */
+  unsent(holds: boolean): void {
+    if (this.holdsWords === holds) return;
+    this.holdsWords = holds;
+    if (this.held || !this.window.inReach()) return;
+    this.sayUnsent(holds);
+  }
+
+  /** A first mate from before this request refuses it, and its update waits for no words. */
+  private sayUnsent(holds: boolean): void {
+    void this.window.dispatch("inf:own-window:unsent-words", [holds]).catch(() => {});
   }
 
   /** A step can advance between the last poll and a press that would end the run. */
@@ -1399,6 +1419,7 @@ export class BesideWindow {
       await ask("inf:own-window:here");
       if (this.inFront) this.sayFront(true);
       if (this.someoneHere !== null) this.sayHere(this.someoneHere);
+      if (this.holdsWords) this.sayUnsent(true);
       const [look, keys, presence, dictation] = await Promise.all([
         ask("inf:shell:preferences"),
         ask("inf:settings:keys:get"),

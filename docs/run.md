@@ -404,8 +404,12 @@ The first mate stores each setting once and tells the window, the window applies
   and with no window open the capture says no window was found (`docs/personal-panels.md`,
   "Placed on the rail").
   The window tells the first mate when it comes to the front, which refreshes a stale reading of the plan's allowance (`inf:own-window:focused`), and when dictation's first-use microphone step is done (`inf:voice:primed`).
+  It says whether it holds words not yet sent,
+  at each change and again at each welcome (`inf:own-window:unsent-words`),
+  since the first mate's update ends this window too and waits for them (`docs/alpha.md`,
+  "Words not yet sent").
   It also says when it comes to the front and when it leaves it (`inf:window:front`), and whether someone is at this computer (`inf:window:someone-here`), at each change and again at each welcome: the first mate's program has no window of its own, so this is how its phone sender knows the captain is here and holds a card's push until they leave (`docs/phone-push.md`, "When the computer sends").
-  The first mate forgets both when the window's connection drops, and tells the window when the captain acted on a phone (`inf:window:captain-on-phone`).
+  The first mate forgets all of these when the window's connection drops, and tells the window when the captain acted on a phone (`inf:window:captain-on-phone`).
   On the first mate's own computer a runbook's folder opens here: the window asks the first mate which folder (`inf:runbooks:folder`) and opens it itself.
   The first mate makes a built-in's read-only copy in its own program's temporary folder (`HostCapabilities.temporaryDir`).
 - **Who may ask.**

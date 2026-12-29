@@ -427,6 +427,26 @@ describe("the window beside a command's first mate", () => {
       .toEqual([[true], [false], [true], [true]]);
   });
 
+  // Intent (#3530): an update never ends a window while a dictation records or its words are
+  // not yet safe. The first mate here runs in another program, whose update ends this window
+  // too, so the window says when it holds words, and again to a first mate that forgot it.
+  it("tells the first mate when the window holds words not yet sent, and again after a drop", async () => {
+    const command = commandRun();
+    await command.open().settled();
+    const at = besideShell(command.doorDir);
+    await at.start();
+    const said = () => command.asked("inf:own-window:unsent-words");
+    at.shell.windowUnsent(1, true);
+    await expect.poll(said).toEqual([[true]]);
+    at.shell.windowUnsent(1, false);
+    await expect.poll(said).toEqual([[true], [false]]);
+    at.shell.windowUnsent(1, true);
+    await expect.poll(said).toEqual([[true], [false], [true]]);
+    await command.stop();
+    await command.open().settled();
+    await expect.poll(said, { timeout: 5_000 }).toEqual([[true], [false], [true], [true]]);
+  });
+
   // INF-7038's approved plan, Part 2, with the captain's answers: the phone stays quiet while
   // someone is at a computer showing the first mate, and acting on the phone counts as having
   // left it. This window's program reads its own computer and says so at each welcome and

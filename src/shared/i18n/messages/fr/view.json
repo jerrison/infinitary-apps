@@ -31,6 +31,7 @@
   "viewHomeUpdateSaving": "Enregistrement du travail sur {name}.",
   "viewHomeUpdateStarting": "Démarrage de la mise à jour sur {name}.",
   "viewHomeUpdateTryAgain": "Réessayer",
+  "viewHomeUpdateWaitingWords": "La mise à jour sur {name} attend que le message ou la réponse en cours de saisie ou de dictée là-bas soit envoyé ou effacé.",
   "viewLineControlOff": "ne peut pas être contrôlé d’ici",
   "viewModelCheckUpdateThere": "Mettez à jour Infinitary sur {mac} avant de rechercher de nouveaux modèles ici.",
   "viewOwnListOutOfReach": "{mac} est hors de portée. Réessayez une fois qu’il est de retour.",

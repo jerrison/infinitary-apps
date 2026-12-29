@@ -949,6 +949,9 @@ describe("a first mate started by a command, controlled from another computer", 
     await expect(core.dispatch("inf:update:hold", ["status"])).rejects.toThrow(
       "Only this computer's own window",
     );
+    await expect(core.dispatch("inf:own-window:unsent-words", [true])).rejects.toThrow(
+      "Only this computer's own window",
+    );
     // Outside issue #873: a Copy value's value goes to the window asked to write it, alone.
     await expect(core.dispatch("inf:own-window:secret-copy", ["token-1"])).rejects.toThrow(
       "Only this computer's own window",
@@ -974,6 +977,27 @@ describe("a first mate started by a command, controlled from another computer", 
     await expect(view.invoke("inf:own-window:secret-copy", ["token-1"])).rejects.toThrow(
       "answered only on the computer where your first mate lives",
     );
+    await expect(view.invoke("inf:own-window:unsent-words", [true])).rejects.toThrow(
+      "answered only on the computer where your first mate lives",
+    );
+  });
+
+  // Intent (#3530): the update of a first mate that runs in another program
+  // ends its window too, so it waits for the words that window holds; a
+  // window that is gone holds none.
+  it("keeps the words its own window holds for an update to wait on, until they are sent or it is gone", async () => {
+    const gone: (() => void)[] = [];
+    const viewer: BrowserViewer = { show: () => {}, onGone: (listener) => gone.push(listener) };
+    const say = (holds: boolean) =>
+      core.dispatch("inf:own-window:unsent-words", [holds], { kind: "captain" }, viewer);
+    const { unsentWords } = core.services;
+    await say(true);
+    expect(unsentWords.left()).toBe(true);
+    await say(false);
+    expect(unsentWords.left()).toBe(false);
+    await say(true);
+    for (const listener of gone) listener();
+    expect(unsentWords.left()).toBe(false);
   });
 
   // The captain's answers look_here=follow and extras=same-piece: the first

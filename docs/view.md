@@ -677,7 +677,12 @@ an unconfirmed copy reads no version at all,
 and its row still says its own words,
 never that it is up to date (`homeUpdateOf`,
 `src/shared/homeUpdate.ts`).
-Update runs the home's own update unchanged, so the crew's work is saved first, Update later lets it go, and each stopped turn carries on after the restart (`docs/alpha.md`, "Saving work before an update").
+Update runs the home's own update unchanged,
+so it waits for words typed or dictated at that computer and not yet sent,
+the crew's work is saved first,
+Update later lets it go,
+and each stopped turn carries on after the restart (`docs/alpha.md`,
+"Words not yet sent" and "Saving work before an update").
 A first mate a command started has no window of its own, so it opens the window beside it and asks it to install (`inf:own-window:ask`'s `update` kind); a window that does not open in time says so, and nothing starts.
 That window installs from its own reading of the releases and the channel, so while it is open a check and a channel change go to it too; with a window from before them, the first mate checks by itself and changes no channel from afar.
 The home's update notice opens on its own when a view starts the update and names who asked (`inf:update:asked`, `askedFrom`), so someone at that computer can still choose Update later.
@@ -700,7 +705,11 @@ The app menu's Check for Updates… and the `updates.check` command check that c
 Update reads that computer's release source again first, then asks, naming the version it installs, how many running tasks finish what they are running before the restart, for up to the save's limit, how many background jobs stop, the computers that follow by themselves after, never one that waits for a person, and that nobody can undo it from here if the new version does not start.
 Those lines carry counts however much runs there; a closed What stops list under them names each running task on a row of its own, then each task whose background jobs stop with how many, never their commands (the status's `stops.jobsBy`), in a box that scrolls past a bounded height, and Not now and Update sit under it.
 A home without `jobsBy` names no jobs, only their count, and while the work is saved the line counts the tasks it waits for, which the same closed list names.
-While the work is saved the row says when the save's limit stops what still runs; an update an older home let go at its limit reads as an ordinary offer, with Update.
+While the update waits for words not yet sent at that computer the row says so,
+and those words are sent or cleared there alone;
+while the work is saved the row says when the save's limit stops what still runs;
+an update an older home let go at its limit reads as an ordinary offer,
+with Update.
 While it moves the row reads again every few seconds; a computer that does not answer once it began restarting reads "Restarting", and one still silent after a few minutes says someone needs to check it at the computer.
 The command `updates.home` (`docs/keyboard.md`) opens the row on Update, or on Check for updates while nothing is offered; the phone's own controls are in `docs/ios.md`, "Updating the computer".
 A development or end-to-end run stands in a direct Mac copy's update with `INFINITARY_MAC_UPDATE_STAND_IN`,
@@ -716,7 +725,18 @@ It stands in the window's opening beside a command's first mate with `INFINITARY
 An app open on another computer follows the version its home runs, so a computer left on an older app catches up with nobody at it (`AppFollowsHome`, `src/core/update/appFollowsHome.ts`; the `app-follows-home` contract change).
 At each connection it reads the home's version from `inf:home-update:status`; while that is newer than its own, it gets that exact version through its own updater in the background, even when its own update channel is Stable and the home runs an alpha.
 A direct Mac copy reads the home's version's own release manifest (`feeds/versions/<version>.json`, `versionManifestUrl`) and downloads it as its own update would, with no new feed; a version the release source never published answers `unpublished`.
-Once it has the version, it starts again on it as soon as nobody uses it here: no window of it is in front and none holds words not yet sent, the message box's words, pictures and pastes or a reply under a card with its words, notes, pastes and pictures typed in that window (`holdsUnsentWords`, `inf:update:unsent`).
+Once it has the version,
+it starts again on it as soon as nobody uses it here:
+no window of it is in front and none holds words not yet sent,
+whether a dictation still recording or becoming words,
+the message box's words,
+pictures and pastes,
+or a reply under a card with its words,
+notes,
+pastes and pictures typed in that window (`holdsUnsentWords`,
+`inf:update:unsent`;
+`docs/alpha.md`,
+"Words not yet sent").
 A card's words and notes another window typed, which follow the captain into this one, hold nothing here: the first mate's computer keeps them, and changing them here makes them this window's own (`src/renderer/src/app/takenDrafts.ts`); what a card answered or withdrawn elsewhere left here holds nothing either, since no field shows it once the card leaves the stack.
 The restart runs the app's own install of that version alone (`installFollowed`), so a running first mate's save and Update later still apply, and a channel change or a newer home version since it got ready refuses it rather than install another.
 The install asks again whether nobody uses the app once the work is saved, just before the update is staged and once it is staged, before the app shuts down; someone back at it by then keeps it running, and it waits for the next moment nobody uses it, as an install that answers `later` does.

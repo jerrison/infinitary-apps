@@ -31,6 +31,7 @@
   "viewHomeUpdateSaving": "Сохранение работы на компьютере {name}.",
   "viewHomeUpdateStarting": "Запуск обновления на компьютере {name}.",
   "viewHomeUpdateTryAgain": "Попробовать снова",
+  "viewHomeUpdateWaitingWords": "Обновление на компьютере {name} ждёт, пока сообщение или ответ, который там набирают или диктуют, не будет отправлен или стёрт.",
   "viewLineControlOff": "отсюда управлять нельзя",
   "viewModelCheckUpdateThere": "Обновите Infinitary на компьютере {mac}, чтобы проверять новые модели отсюда.",
   "viewOwnListOutOfReach": "Компьютер {mac} вне досягаемости. Попробуйте снова, когда он вернётся.",

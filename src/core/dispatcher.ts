@@ -182,6 +182,8 @@ export const VIEWER_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvok
   // open, and holds the crew's saved work while it installs an update.
   "inf:own-window:here",
   "inf:update:hold",
+  // It says whether it holds words not yet sent, on that same connection.
+  "inf:own-window:unsent-words",
   // A Copy value's value goes to the window that was asked to write it, alone.
   "inf:own-window:secret-copy",
   // A window in a program of its own, named by its connection, says whether it is in front
@@ -1011,8 +1013,9 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       request.kind === "personal"
         ? services.runbooks.personalFolder()
         : services.runbooks.view(request.id, host.temporaryDir?.() ?? tmpdir()),
-    // Both name the window that asks, which only its own connection does (`answerViewer`).
+    // Each names the window that asks, which only its own connection does (`answerViewer`).
     "inf:own-window:here": refuse(OWN_WINDOW_ONLY),
+    "inf:own-window:unsent-words": refuse(OWN_WINDOW_ONLY),
     "inf:update:hold": refuse(OWN_WINDOW_ONLY),
     "inf:own-window:secret-copy": refuse(OWN_WINDOW_ONLY),
     "inf:window:front": refuse(WINDOW_ONLY),
@@ -1576,6 +1579,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
           () => {},
         );
       }
+      return { ok: true };
+    }
+    if (channel === "inf:own-window:unsent-words") {
+      const [holds] = parseInvokeRequest("inf:own-window:unsent-words", rawArgs);
+      services.unsentWords.hear(viewer, holds);
       return { ok: true };
     }
     if (channel === "inf:own-window:secret-copy") {

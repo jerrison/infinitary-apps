@@ -581,6 +581,11 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "window",
     "This computer's window saying it is open beside a first mate a command started; nothing is set",
   ],
+  "inf:own-window:unsent-words": [
+    "window",
+    // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
+    "This computer's window saying whether it holds words not yet sent, which holds an update of the first mate's program; nothing is set",
+  ],
   "inf:own-window:answer": [
     "window",
     "This computer's window answering what its first mate asked of it; nothing is set",

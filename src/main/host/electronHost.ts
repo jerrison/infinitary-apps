@@ -3,6 +3,7 @@ import type { HostCapabilities } from "@core/host";
 import { hostEnv } from "@core/hostEnv";
 import { macGraphics } from "@core/placed/macGraphics";
 import type { SecretClipboard } from "@core/secrets/clipboard";
+import { UnsentWords } from "@core/update/unsentWords";
 import * as m from "@shared/i18n/messages.generated";
 import { type BuildFlavor, userDataFolderFor } from "@shared/userDataFolders";
 import {
@@ -283,6 +284,7 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
     })(),
     ...(options.openOwnWindow ? { openOwnWindow: options.openOwnWindow } : {}),
     ...(options.resetForController ? { resetForController: options.resetForController } : {}),
+    unsentWords: new UnsentWords(),
     needsLinger: () => needsLinger(app.getPath("userData")),
     ...(options.installedKeys ? { installedKeys: options.installedKeys } : {}),
     // An isolated run is started from outside, which starts it again; only a

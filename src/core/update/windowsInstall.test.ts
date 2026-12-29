@@ -239,6 +239,26 @@ describe("the in-app Windows update", () => {
     expect(existsSync(updatesIn(f.dataRoot))).toBe(false);
   });
 
+  // Intent (#3530): an update never ends the app while a dictation records or
+  // its words are not yet safe. PowerShell takes seconds to start, so the
+  // installer asks once more after it handed over and before it ends.
+  it("asks once more after the hand-over, and keeps running when it may not end", async () => {
+    const f = installer();
+    const beforeEnd = vi.fn(async () => {
+      f.order.push("asked");
+    });
+    await f.install(f.plan, f.saved, beforeEnd);
+    expect(f.order).toEqual(["saved", "spawn", INSTALLER, "asked", "end"]);
+
+    const kept = installer();
+    await expect(
+      kept.install(kept.plan, kept.saved, async () => {
+        throw new Error("Update later");
+      }),
+    ).rejects.toThrow("Update later");
+    expect(kept.end).not.toHaveBeenCalled();
+  });
+
   it("hands nothing over when the new channel cannot be recorded", async () => {
     const f = installer();
     // A folder where the marker goes: the marker can be neither read nor written.

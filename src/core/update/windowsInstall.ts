@@ -363,14 +363,28 @@ export type WindowsInstallerOptions = {
   spawnImpl?: typeof spawn;
 };
 
+/** Installs one build, asking its update twice on the way whether to go on. */
+export type WindowsInstaller = (
+  plan: WindowsInstallPlan,
+  /**
+   * Runs once the download is checked and before anything is replaced or
+   * handed over (docs/alpha.md, "Saving work before an update"); a throw
+   * there replaces nothing.
+   */
+  beforeReplace?: () => Promise<void>,
+  /**
+   * Runs once the copy is replaced or handed over, right before this program
+   * ends (docs/alpha.md, "Words not yet sent"); a throw there leaves it running.
+   */
+  beforeEnd?: () => Promise<void>,
+) => Promise<void>;
+
 /**
  * The installer an update notice runs. It answers once the installer was
  * handed over and this program is ending; it throws, having replaced
  * nothing, when the download or the hand-over failed.
  */
-export function createWindowsInstaller(
-  options: WindowsInstallerOptions,
-): (plan: WindowsInstallPlan, beforeReplace?: () => Promise<void>) => Promise<void> {
+export function createWindowsInstaller(options: WindowsInstallerOptions): WindowsInstaller {
   const spawnImpl = options.spawnImpl ?? spawn;
   const folder = join(options.dataRoot, WINDOWS_UPDATES_FOLDER);
   // The installer an earlier update ran is still there, held while it
@@ -419,10 +433,7 @@ export function createWindowsInstaller(
     });
   }
 
-  // `beforeReplace` runs once the download is checked and before the
-  // installer is handed over (docs/alpha.md, "Saving work before an
-  // update"); a throw there hands nothing over.
-  return async (plan, beforeReplace) => {
+  return async (plan, beforeReplace, beforeEnd) => {
     await leftover;
     await rm(folder, { recursive: true, force: true });
     await mkdir(folder, { recursive: true });
@@ -456,6 +467,9 @@ export function createWindowsInstaller(
       }
       throw caught;
     }
+    // The hand-over installs nothing while this program runs, and gives up after
+    // `WINDOWS_SHUTDOWN_WAIT_SECONDS`, so a wait here loses at most the update.
+    await beforeEnd?.();
     options.end();
   };
 }

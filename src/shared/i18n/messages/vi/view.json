@@ -31,6 +31,7 @@
   "viewHomeUpdateSaving": "Đang lưu công việc trên {name}.",
   "viewHomeUpdateStarting": "Đang bắt đầu cập nhật trên {name}.",
   "viewHomeUpdateTryAgain": "Thử lại",
+  "viewHomeUpdateWaitingWords": "Bản cập nhật trên {name} chờ đến khi tin nhắn hoặc câu trả lời đang được gõ hoặc đọc chính tả ở đó được gửi hoặc xóa.",
   "viewLineControlOff": "không điều khiển được từ đây",
   "viewModelCheckUpdateThere": "Cập nhật Infinitary trên {mac} trước khi kiểm tra mô hình mới ở đây.",
   "viewOwnListOutOfReach": "{mac} đang ngoài tầm với. Hãy thử lại khi máy trở lại.",
