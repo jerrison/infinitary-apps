@@ -201,7 +201,17 @@ test("a task told to change nothing asks in a project Always allow here covers, 
   await showRecordTab(page, "activity");
   const activity = recordFrame(page).locator('[data-record-section="timeline"]');
   await pressKey(activity.locator("[data-record-earlier] > summary"), "Enter");
-  await expect(activity).toContainText(INTEGRATION_ASK_WORDS.alwaysHere, { useInnerText: true });
+  // The click on Always allow here has a line of its own, so the words around the yes are read too.
+  const [savedYes = ""] = m
+    .recordNoteSavedYes({
+      yes: INTEGRATION_ASK_WORDS.alwaysHere,
+      action: "write",
+      connection: "GitHub",
+      words: "|",
+      ended: "",
+    })
+    .split("|");
+  await expect(activity).toContainText(savedYes, { useInnerText: true });
   await expectRecordSized(page);
   if (evidenceDir) await regionShot(activity, join(evidenceDir, "timeline-after.png"));
 
