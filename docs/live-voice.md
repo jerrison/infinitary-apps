@@ -625,11 +625,7 @@ While muted the phone sends one second of silence, so the voice answers what was
 Nothing said while muted leaves the phone.
 
 **What ends it.**
-End, a lost connection, another app or a phone call taking the sound, and leaving the app each end the call and close the microphone.
-A card's page is no other app: one that starts to capture, or plays its own sound after a press, leaves the call on.
-Android's WebView takes the whole phone's sound for such a page and Android names no taker, so `PageSound` hears WebView fetch the audio service from the app first, and the call takes the sound back while the page plays on more quietly (`PhoneCallSound.kt`).
-Android refuses that while the phone rings, and the call ends.
-`PhoneCallSoundTest` checks every order of up to three takers, and the `cards-capture` part checks WebView's own asks and another taker's on the emulator.
+End, a lost connection, another app or a phone call taking the sound, though never a card (`docs/live-voice/a-card-during-a-call.md`), and leaving the app each end the call and close the microphone.
 Neither app holds a call in the background or behind the lock screen; while a call is on, the screen stays awake.
 Showing another computer ends the call too.
 A call that ended without End, or could not start, leaves one line under the message box with what to do: Call again, Try again or Open Settings, and an × named Dismiss that takes the line away.

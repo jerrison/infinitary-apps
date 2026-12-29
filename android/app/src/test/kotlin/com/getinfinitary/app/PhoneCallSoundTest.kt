@@ -41,7 +41,7 @@ import java.util.concurrent.TimeUnit
  * plan's rule that the microphone is open only while a call is on, the release note's that a call starts listening only
  * once its sound plays, and the captain's ask (INF-17105) that the audio "can actually be heard", in a headset too. How
  * long the sound waits is `PhoneCallOpeningTest`'s. Once it is open, the plan's rule for cards (INF-17658) that a call
- * "takes the microphone and leaves the camera", so a card's page never ends one ("What ends it").
+ * "takes the microphone and leaves the camera", so a card's page never ends one (docs/live-voice/a-card-during-a-call.md).
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class, sdk = [35], shadows = [PhoneCallSoundTest.Output::class, PhoneCallSoundTest.Devices::class])
