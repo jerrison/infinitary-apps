@@ -134,7 +134,7 @@ export function startSecrets(options: {
   tasks: Pick<TaskService, "get" | "onChange" | "listedTasks" | "closedSince"> & {
     projects: Pick<TaskService["projects"], "get">;
   };
-  /** Hears each project renamed or removed (`RepoRegistry.onNames`). */
+  /** Hears each project renamed, removed or changed by a move (`RepoRegistry.onNames`). */
   onProjects?: (listener: () => void) => void;
   emit: CoreEventSink;
   /** This computer's name, which a refusal sent to another window names. */

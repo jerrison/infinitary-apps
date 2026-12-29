@@ -1279,7 +1279,7 @@ export class SecretsSettings {
     );
   }
 
-  /** A project was removed or renamed: a removed one's yeses end, and Settings names the rest as they are now. */
+  /** A project was removed, renamed or emptied by a move: a removed or emptied one's yeses end, and Settings names the rest as they are now. */
   async projectsChanged(): Promise<void> {
     const owner = this.owner;
     if (!owner) return;

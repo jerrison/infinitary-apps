@@ -51,7 +51,10 @@ export class PastYeses {
     for (const ref of refs) this.held.delete(key({ task }, ref));
   }
 
-  /** What became of the holder's yes to all of these alike, and which note is the older of any two. */
+  /**
+   * How the holder's yes to these secrets ended, where it ended the same way
+   * for each; `at` orders it against another holder's note, the later being newer.
+   */
   last(holder: Holder, refs: readonly string[]): Note | undefined {
     const notes = refs.map((ref) => this.held.get(key(holder, ref)));
     const [first] = notes;

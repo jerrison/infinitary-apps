@@ -224,7 +224,7 @@ export class RepoRegistry {
   private readonly arrivals = new FolderArrivals();
   /** Who hears a project's Runs on change (`onRunsOn`). */
   private readonly runsOnListeners = new Set<(repo: RepoView) => void>();
-  /** Who hears a project renamed or removed (`onNames`). */
+  /** Who hears a project renamed, removed or changed by a move (`onNames`). */
   private readonly nameListeners = new Set<() => void>();
   private readonly addressListeners = new Set<(former: RepoView, origin: string | null) => void>();
   /** Who hears a project's line of approved changes or its open batch change (`onBatch`). */
@@ -1286,7 +1286,7 @@ export class RepoRegistry {
     };
   }
 
-  /** Hears a project renamed or removed, after it is written; answers its own unsubscribe. */
+  /** Hears a project renamed, removed or changed by a move, after it is written; answers its own unsubscribe. */
   onNames(listener: () => void): () => void {
     this.nameListeners.add(listener);
     return () => {
