@@ -11,7 +11,7 @@ import { resizeWindow } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { heroShot, regionShot } from "./pictures";
 import { promptInput } from "./prompt";
-import { expandDock, openRecord, recordFrame, showRecordTab } from "./rails";
+import { expandDock, expectRecordSized, openRecord, recordFrame, showRecordTab } from "./rails";
 import {
   GITHUB_ALWAYS_CALLS,
   GITHUB_ALWAYS_MARKER,
@@ -200,7 +200,9 @@ test("a task told to change nothing asks in a project Always allow here covers, 
   await openRecord(page, changer.key, changer.id);
   await showRecordTab(page, "activity");
   const activity = recordFrame(page).locator('[data-record-section="timeline"]');
-  await expect(activity).toContainText(INTEGRATION_ASK_WORDS.alwaysHere);
+  await pressKey(activity.locator("[data-record-earlier] > summary"), "Enter");
+  await expect(activity).toContainText(INTEGRATION_ASK_WORDS.alwaysHere, { useInnerText: true });
+  await expectRecordSized(page);
   if (evidenceDir) await regionShot(activity, join(evidenceDir, "timeline-after.png"));
 
   // The task told to change nothing asks for the same place, and says that is why.
