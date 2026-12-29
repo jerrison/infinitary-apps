@@ -2,6 +2,7 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { ForgeCheckState } from "../src/shared/checkSnapshot.ts";
 import type { NamedLine } from "../src/shared/namedList.ts";
+import { FACT_GAP } from "../src/shared/factGap.ts";
 import type { TaskFactsInput } from "../src/shared/taskFacts.ts";
 import { taskPriorityMarkOf } from "../src/shared/taskPriority.ts";
 import type { TaskPlanItem } from "../src/shared/taskPlan.ts";
@@ -803,7 +804,7 @@ try {
             if (line.kind === "done") return { fold: line.count, open: line.open, keys: line.keys };
             const status = taskStatusOf(line.task as never, now);
             return { key: line.task.key, mark: status.mark, priority: taskPriorityMarkOf(line.task) ?? undefined, folded: line.folded,
-              note: [taskStatusLabel(status), line.release].filter(Boolean).join(" · ") };
+              note: [taskStatusLabel(status), line.release].filter(Boolean).join(FACT_GAP) };
           }) })),
     });
     return { now, board: { seq: 1, ...board }, asks, readings: [
