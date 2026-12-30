@@ -1,5 +1,4 @@
 import { appDeclineOf, withAppDecline } from "@shared/cardDecline";
-import { withFollows } from "@shared/cardFollows";
 import { ANSWER_DONE_LABEL, cardCornerOf, heldAnswerDone, noteDoneOf } from "@shared/cardLeave";
 import {
   type Card,
@@ -79,7 +78,7 @@ export class CardStageView {
         // Corner words and Done belong to the public view, not graph-free task flags;
         // Decline and the app's button lines join after the change marks, which
         // compare the author's versions.
-        ...withFollows(withAppDecline(this.evidence.withChanges(this.onTheStage(staged)))),
+        ...withAppDecline(this.evidence.withChanges(this.onTheStage(staged))),
         ...this.evidence.updateState(staged),
         seen: staged.lifecycleId
           ? this.host.cardStore.lastSeenOffer(staged.id, staged.lifecycleId) !== undefined
