@@ -1,6 +1,8 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
+import { SettingsStore } from "../../src/core/storage/settingsStore";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import * as m from "../../src/shared/i18n/messages.generated";
@@ -48,8 +50,8 @@ import { focusOn } from "./windowKeys";
  * in HERO_DIR.
  */
 
-const SHOTS = process.env.SHOT_DIR;
-const HERO = process.env.HERO_DIR;
+let SHOTS = "";
+let HERO = "";
 /** Where the settings button opens, which its label already named before the lines. */
 const PLACE = "Settings › Integrations › Infinitary command";
 const DECLINE_LINE = m.cardFollowsDecline();
@@ -68,6 +70,7 @@ const button = (page: Page, name: string): Locator =>
   shownEntry(page).getByRole("button", { name, exact: true });
 
 /** The button's label says `line`, from the pointer and then from the keyboard, and a screen reader hears it. */
+const HEARD: string[] = [];
 async function expectLine(page: Page, name: string, line: string): Promise<void> {
   const label = restLabel(page);
   const target = button(page, name);
@@ -80,12 +83,15 @@ async function expectLine(page: Page, name: string, line: string): Promise<void>
   await expect(label).toBeVisible();
   await expect(label).toContainText(line);
   await expect(target).toHaveAccessibleDescription(line);
+  HEARD.push(`${name} | keyboard label: ${await label.innerText()} | description: ${await target.getAttribute("aria-description")}`);
   await focusOn(cardReply(page).field);
   await expect(label).toBeHidden();
 }
 
 test("each button of a card says what follows its press, on the pointer, the keyboard and to a screen reader, and a missing line is refused by name", async () => {
   test.setTimeout(120_000);
+  SHOTS = test.info().outputPath("evidence");
+  HERO = SHOTS;
   const userDataDir = scratchDir("infinitary-button-lines-");
   const repo = seedRepo(userDataDir);
   const db = openDatabase(userDataDir);
@@ -195,6 +201,8 @@ test("each button of a card says what follows its press, on the pointer, the key
       await expectLine(page, LATER.label, m.cardFollowsUntilWord());
       await expect(page.getByText(PROMISED.later)).toHaveCount(0);
     });
+    mkdirSync(SHOTS, { recursive: true });
+    writeFileSync(`${SHOTS}/desktop-lines.txt`, HEARD.join("\n"));
   } finally {
     await launched.close();
   }
@@ -241,6 +249,48 @@ test("a card saved before its buttons had lines still shows, says none, and take
         ),
       )
       .toBe(true);
+  } finally {
+    await launched.close();
+  }
+});
+
+test("proof: a window in German says the app's own lines in German", async () => {
+  test.setTimeout(120_000);
+  const dir = test.info().outputPath("evidence");
+  mkdirSync(dir, { recursive: true });
+  const userDataDir = scratchDir("infinitary-button-lines-german-");
+  const db = openDatabase(userDataDir);
+  new SettingsStore(db).setAppearance({ theme: "dark", language: "de" });
+  seedTask(new TaskService({ db, strict: true }), { id: OLDER.taskId, title: "Add the export button", status: "running" });
+  new CardStore(db).upsert({
+    id: "card-german", taskId: OLDER.taskId, author: "crewmate", priority: 30, title: OLDER.title, meta: "crewmate 1",
+    body: "<p>Orders is the list people export most.</p>", status: "ready", createdAt: Date.now(),
+    actions: [
+      { id: "orders", label: OLDER.orders, follows: "Orders gets its button first.", default: true },
+      { id: "later", label: "Later", follows: "This promise must not show.", until: { kind: "word" } },
+    ],
+  });
+  db.close();
+  const launched = await launchApp({ withMockProvider: true, userDataDir });
+  try {
+    const { app, page } = launched;
+    await resizeWindow(app, page, { width: 1200, height: 900 });
+    await expect(shownCard(page, OLDER.title)).toBeVisible();
+    const heard: string[] = [];
+    for (const [name, line] of [
+      ["Ablehnen", "Sagt Nein zu jeder Auswahl und schließt diese Karte. Nichts davon beginnt; was du dazuschreibst, sagt warum."],
+      ["Later", "Stellt diese Karte zurück und behält deine Auswahl. Sie kommt wieder, wenn du danach fragst."],
+      [OLDER.orders, "Orders gets its button first."],
+    ] as const) {
+      await button(page, name).hover();
+      await expect(restLabel(page)).toContainText(line);
+      await expect(button(page, name)).toHaveAccessibleDescription(line);
+      await atRest(restLabel(page));
+      heard.push(`${name} | label: ${await restLabel(page).innerText()}`);
+      if (name === "Ablehnen") await windowShot(page, `${dir}/german-decline.png`);
+    }
+    await expect(page.getByText("This promise must not show.")).toHaveCount(0);
+    writeFileSync(`${dir}/german-lines.txt`, heard.join("\n"));
   } finally {
     await launched.close();
   }
