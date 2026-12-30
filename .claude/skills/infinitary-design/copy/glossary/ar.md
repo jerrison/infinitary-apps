@@ -345,6 +345,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | waiting on others (sub-line under Working) | بانتظار الآخرين | |
 | Waiting on you (board lane) | بانتظارك | |
 | watch (on a crewmate's change while its checks run) | المراقبة | "يُراقَب تغيير فرد الطاقم"; "تنتهي المراقبة". |
+| web address (where a browser opens the first mate) | عنوان ويب | Control from a web browser's panel; its words never say certificate, HTTPS or DNS. |
 | web search (Settings > Intelligence list) | البحث على الويب | Exa Free keeps its own name. |
 | where the project lives | حيث يُستضاف المشروع | "مستضيف المشروع" for "the project's host". |
 | workflow run (GitHub Actions) | تشغيل سير عمل | "يفشل تشغيل سير عمل"; the workflow itself is "سير العمل". |

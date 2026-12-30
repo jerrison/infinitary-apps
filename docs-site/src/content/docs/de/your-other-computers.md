@@ -114,18 +114,23 @@ Ein Computer, der deinen ersten Offizier nur steuert, braucht einen neuen Link, 
 Ein Browser, den du koppelst, zeigt dasselbe Fenster wie Infinitary, mit deinen Karten, Aufgaben und deiner Unterhaltung.
 Er steuert deinen ersten Offizier wie ein anderer Computer.
 
-1. Öffne auf dem Computer, auf dem dein erster Offizier lebt, die Einstellungen → **Geräte**.
+1. Öffne in Infinitary die Einstellungen → **Geräte**.
 2. Drück unter **Browser** auf **Über einen Webbrowser steuern**.
-3. Drück auf diesem Computer **Öffnen**, oder kopier den Link dort in ein aktuelles Chrome, Edge, Firefox oder Safari.
-   Scann auf einem anderen Gerät in deinem Tailscale-Netzwerk den Code oder öffne den zweiten Link.
+3. Wenn du danach gefragt wirst, drück **Bei Tailscale anmelden** und melde dich auf der Seite an, die sich öffnet, oder erstell dort ein Konto.
+   Tailscale gibt dem Computer, auf dem dein erster Offizier lebt, eine Webadresse, die nur deine eigenen Geräte öffnen können.
+4. Wenn du danach gefragt wirst, drück **Tailscale öffnen** und erlaub dort sichere Webadressen.
+   Das machst du nur einmal.
+5. Sobald deine Adresse erscheint, scann ihren Code mit deinem Handy oder öffne sie in einem aktuellen Chrome, Edge, Firefox oder Safari auf einem deiner Geräte.
 
-Jeder Link funktioniert einmal, zehn Minuten lang.
-Der Browser behält einen Schlüssel, der ihn nie verlässt, und braucht deshalb keinen Link mehr.
+Läuft auf diesem Computer schon die Tailscale-App, drück **Meine Adresse holen**, statt dich anzumelden.
+Ein Handy oder Computer, der die Adresse nicht öffnen kann, braucht ebenfalls die Tailscale-App, angemeldet mit demselben Konto.
 
-Um ihn von einem anderen Gerät aus zu öffnen, schalte **Integriertes Tailscale** unter Einstellungen → **Geräte** auf dem Computer ein, auf dem dein erster Offizier lebt, oder starte dort die Tailscale-App, und schalte MagicDNS und HTTPS in den DNS-Einstellungen von Tailscale ein.
-Drück dann **Zertifikat abrufen**.
-Das Zertifikat von Tailscale schreibt den Namen dieses Computers in öffentliche Zertifikatsprotokolle, die jeder lesen kann.
-Solange integriertes Tailscale eingeschaltet ist, verwendet der zweite Link dessen eigenen Namen, der mit `infinitary-` beginnt.
+Um einen Browser auf dem Computer zu nutzen, auf dem dein erster Offizier lebt, drück dort unten im selben Bereich **Öffnen**.
+Dafür brauchst du kein Tailscale.
+
+Jede Adresse funktioniert einmal, zehn Minuten lang.
+Der Browser behält einen Schlüssel, der ihn nie verlässt, und braucht deshalb keine neue Adresse.
+Den Namen in deiner Adresse kann jeder in öffentlichen Listen finden, aber ohne einen Link von dir öffnet er nichts.
 
 Auf einem Handy oder in jedem Browserfenster, das schmaler als 960 Pixel ist, bekommst du die Bildschirme von Infinitary auf dem iPhone: **Übersicht**, **Aufgaben**, **Aktivität** und **Panels**, mit den Einstellungen oben.
 Wisch über eine Karte, um die nächste zu sehen.

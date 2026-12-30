@@ -362,6 +362,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Waiting on you (board lane) | Ждёт вас | |
 | warm working copy | заранее подготовленная рабочая копия |  |
 | watch (on a crewmate's change while its checks run) | отслеживание, отслеживать | «Отслеживание заканчивается». |
+| web address (where a browser opens the first mate) | веб-адрес | Control from a web browser's panel; its words never say certificate, HTTPS or DNS. |
 | web search (Settings > Intelligence list) | веб-поиск | Exa Free keeps its own name. |
 | Website sign-ins | Входы на сайты | |
 | where the project lives | где размещён проект | "там, где размещён проект". |

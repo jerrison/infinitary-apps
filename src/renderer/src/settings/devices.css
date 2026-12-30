@@ -221,6 +221,10 @@
   border-top: 1px solid var(--line-1);
 }
 
+.fm-devices-foot:first-child {
+  border-top: 0;
+}
+
 .fm-devices-foot-label {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
@@ -945,6 +949,34 @@ select.fm-runs-on {
 
 .fm-devices-panel-line + .fm-devices-panel-say {
   margin-top: 12px;
+}
+
+/*
+ * Control from a web browser's panel (WebAddressPanel): it takes focus itself
+ * on a step with nothing to press, so a screen reader stays in it, and shows no
+ * ring there, since no key does anything on it.
+ */
+.fm-devices-panel[data-browser-panel]:focus {
+  outline: none;
+}
+
+.fm-devices-panel[data-browser-panel] .fm-devices-panel-say[data-tone="warn"] {
+  color: var(--warn);
+}
+
+.fm-devices-panel .fm-browser-here {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-1);
+}
+
+.fm-devices-panel .fm-browser-here .fm-devices-panel-say {
+  flex: 1 1 240px;
+  margin: 0;
 }
 
 .fm-devices-box > .fm-browser-tailscale {

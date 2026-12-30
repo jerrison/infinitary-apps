@@ -114,18 +114,23 @@ Một máy tính chỉ dùng để điều khiển thuyền phó cần một li�
 Một trình duyệt bạn ghép nối hiển thị cùng cửa sổ như Infinitary, với các thẻ, tác vụ và cuộc trò chuyện của bạn.
 Nó điều khiển thuyền phó của bạn như một máy tính khác.
 
-1. Trên máy tính nơi thuyền phó của bạn sống, mở Cài đặt → **Thiết bị**.
+1. Trong Infinitary, mở Cài đặt → **Thiết bị**.
 2. Trong **Trình duyệt**, nhấn **Điều khiển từ trình duyệt web**.
-3. Trên máy tính đó, nhấn **Mở**, hoặc sao chép liên kết vào một bản Chrome, Edge, Firefox hoặc Safari mới ở đó.
-   Trên một thiết bị khác trong mạng Tailscale của bạn, quét mã hoặc mở liên kết thứ hai.
+3. Nếu được yêu cầu, nhấn **Đăng nhập Tailscale**, rồi đăng nhập hoặc tạo tài khoản trên trang vừa mở.
+   Tailscale cho máy tính nơi thuyền phó của bạn sống một địa chỉ web mà chỉ thiết bị của bạn mới mở được.
+4. Nếu được yêu cầu, nhấn **Mở Tailscale** và cho phép địa chỉ web an toàn ở đó.
+   Bạn chỉ làm việc này một lần.
+5. Khi địa chỉ của bạn hiện ra, quét mã của nó bằng điện thoại, hoặc mở nó trong một bản Chrome, Edge, Firefox hoặc Safari mới trên bất kỳ thiết bị nào của bạn.
 
-Mỗi liên kết chỉ dùng được một lần, trong mười phút.
-Trình duyệt giữ một khóa không bao giờ rời khỏi nó, nên không cần liên kết nữa.
+Nếu ứng dụng Tailscale đã chạy trên máy tính đó, hãy nhấn **Nhận địa chỉ của tôi** thay vì đăng nhập.
+Điện thoại hoặc máy tính không mở được địa chỉ cũng cần ứng dụng Tailscale, đăng nhập bằng cùng tài khoản.
 
-Để mở nó từ một thiết bị khác, bật **Tailscale tích hợp** trong Cài đặt → **Thiết bị** trên máy tính nơi thuyền phó của bạn sống, hoặc chạy ứng dụng Tailscale trên đó, và bật MagicDNS và HTTPS trong cài đặt DNS của Tailscale.
-Sau đó nhấn **Lấy chứng chỉ**.
-Chứng chỉ của Tailscale đưa tên máy tính đó vào nhật ký chứng chỉ công khai, mà ai cũng đọc được.
-Khi Tailscale tích hợp đang bật, liên kết thứ hai dùng tên riêng của nó, bắt đầu bằng `infinitary-`.
+Để dùng trình duyệt trên máy tính nơi thuyền phó của bạn sống, nhấn **Mở** ở cuối chính bảng đó trên máy ấy.
+Cách này không cần Tailscale.
+
+Mỗi địa chỉ chỉ dùng được một lần, trong mười phút.
+Trình duyệt giữ một khóa không bao giờ rời khỏi nó, nên không cần địa chỉ mới.
+Ai cũng tìm được tên trong địa chỉ của bạn trong các danh sách công khai, nhưng không có liên kết của bạn thì không mở được gì.
 
 Trên điện thoại, hoặc trong bất kỳ cửa sổ trình duyệt nào hẹp hơn 960 pixel, bạn thấy các màn hình của Infinitary trên iPhone: **Trang chủ**, **Tác vụ**, **Hoạt động** và **Bảng**, với Cài đặt ở trên cùng.
 Vuốt một thẻ để xem thẻ tiếp theo.

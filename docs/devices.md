@@ -2663,7 +2663,7 @@ A profile keeps devices out while it is on and blocks every incoming connection,
 Windows asks its person when this app first listens and writes a rule from their answer, so the warning names the profiles the answer left closed.
 Settings -> Devices then says "To let them in, run this once in PowerShell as an administrator:" over one line that lets the profile's rules apply where it blocked every incoming connection, removes the rule that blocks this app where one does, and adds one that allows this app's program at the port on those profiles (`windowsFirewallWay`, `src/shared/homeAddresses.ts`).
 It stands in the open link or command panel while one for another computer is open, and otherwise under the ways box; the command for another user on this computer never takes it, since that user dials loopback.
-What it says of browsers stands in the panel of Control from a web browser while its link at the Tailscale app's name is open, and otherwise under the ways box, so the tab names each port once.
+What it says of browsers stands in the panel of Control from a web browser while it shows an address at the Tailscale app's name, and otherwise under the ways box, so the tab names each port once.
 A link at the built-in device's name carries no such line, since it names no port here.
 A server with no window says it from `<app> link`: under a link it prints the same two lines and the way, read the same way on Linux and Windows (`docs/run.md`, "A link by command").
 A Mac never looks: macOS asks its person before its firewall keeps Infinitary out.
@@ -3305,7 +3305,9 @@ naming those facts in its first reply even when a crewmate checks the rest.
 
 The computer app can join the person's Tailscale network as its own device (`infinitary-<computer>`) via a bundled Go helper (`tailscale-helper/`, `tsnet`, BSD-3-Clause) shipped outside `app.asar` beside bundled git (`Contents/Resources/tailscale/`) and started through `hostEnv()`.
 It is off by default, keeps private state and its shared `enabled.json` on/off store under `userData/tailscale` (mode `0700`), and compiles out Tailscale log upload (`ts_omit_logtail`).
-Turning it on in Settings → Devices (or through the first mate's `device-tailscale` consent card) opens sign-in on Tailscale's own page, never with a typed key.
+Turning it on in Settings → Devices (also with Sign in to Tailscale in Control from a web browser,
+or through the first mate's `device-tailscale` consent card) opens sign-in on Tailscale's own page,
+never with a typed key.
 Until Tailscale gives the page's link, its row reads "Waiting for Tailscale's sign-in page…": Tailscale reaches its control service first, and keeps trying on its own when it cannot.
 Once a try fails, Tailscale raises its login-state health warning with the error, which the helper carries on its status line (`loginError`, read from the IPN bus's health state) and the status as `error`, a field a computer on an older version already reads; the row then reads "This computer could not reach Tailscale's sign-in service.", shows Tailscale's own words under What Tailscale said, and offers Try again, which turns it on again so the helper starts over and tries at once.
 A link or Running drops the error, since Tailscale keeps its last one after a later try brings a link; a control service that takes the connection and never answers raises no error, so its row keeps waiting.
@@ -3328,6 +3330,7 @@ pairing links,
 `TailscaleService.getCertificate()` fetches the device's HTTPS certificate when HTTPS certificates are enabled on the tailnet (the browser door serves it at the device's port 443,
 [the browser door](browser-door.md),
 "At the built-in Tailscale device"),
+`TailscaleService.permissionPage()` names Tailscale's page that enables them where they are not,
 and Settings → Devices shows the account,
 device name,
 key expiry date,

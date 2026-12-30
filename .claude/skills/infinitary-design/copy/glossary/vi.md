@@ -353,6 +353,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | waiting on others (sub-line under Working) | đang chờ người khác | |
 | warm working copy | bản sao làm việc đã chuẩn bị sẵn |  |
 | watch (on a crewmate's change while its checks run) | theo dõi | "Việc theo dõi kết thúc". |
+| web address (where a browser opens the first mate) | địa chỉ web | Control from a web browser's panel; its words never say certificate, HTTPS or DNS. |
 | web search (Settings > Intelligence list) | tìm kiếm trên web | Exa Free keeps its own name. |
 | where the project lives | nơi lưu trữ dự án | |
 | widget (Home Screen) | tiện ích | iOS's own word; Home Screen is "Màn hình chính". |

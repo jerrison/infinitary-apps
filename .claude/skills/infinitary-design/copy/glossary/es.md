@@ -329,6 +329,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | waiting on others (sub-line under Working) | esperando a otros | |
 | warm working copy | copia de trabajo ya preparada |  |
 | watch (on a crewmate's change while its checks run) | vigilancia, vigilar | "El cambio se vigila", "la vigilancia termina". |
+| web address (where a browser opens the first mate) | dirección web | Control from a web browser's panel; its words never say certificate, HTTPS or DNS. |
 | web search (Settings > Intelligence list) | búsqueda web | Exa Free keeps its own name. |
 | where the project lives | donde se aloja el proyecto | |
 | window wash | velo de la ventana | The theme color laid over the blurred background. |

@@ -114,18 +114,23 @@ Un ordinateur qui ne fait que piloter votre second a besoin d’un nouveau lien 
 Un navigateur que vous associez affiche la même fenêtre qu’Infinitary, avec vos cartes, vos tâches et votre conversation.
 Il pilote votre second comme le fait un autre ordinateur.
 
-1. Sur l’ordinateur où vit votre second, ouvrez Réglages → **Appareils**.
+1. Dans Infinitary, ouvrez Réglages → **Appareils**.
 2. Sous **Navigateurs**, appuyez sur **Contrôler depuis un navigateur web**.
-3. Sur cet ordinateur, appuyez sur **Ouvrir**, ou copiez le lien dans une version récente de Chrome, Edge, Firefox ou Safari qui s’y trouve.
-   Sur un autre appareil de votre réseau Tailscale, scannez le code ou ouvrez le deuxième lien.
+3. Si on vous le demande, appuyez sur **Se connecter à Tailscale**, puis connectez-vous ou créez un compte sur la page qui s’ouvre.
+   Tailscale donne à l’ordinateur où vit votre second une adresse web que seuls vos propres appareils peuvent ouvrir.
+4. Si on vous le demande, appuyez sur **Ouvrir Tailscale** et autorisez-y les adresses web sécurisées.
+   Vous ne le faites qu’une fois.
+5. Quand votre adresse apparaît, scannez son code avec votre téléphone, ou ouvrez-la dans une version récente de Chrome, Edge, Firefox ou Safari sur l’un de vos appareils.
 
-Chaque lien fonctionne une fois, pendant dix minutes.
-Le navigateur garde une clé qui ne le quitte jamais, il n’a donc plus besoin de lien.
+Si l’app Tailscale est déjà ouverte sur cet ordinateur, appuyez sur **Obtenir mon adresse** au lieu de vous connecter.
+Un téléphone ou un ordinateur qui ne peut pas ouvrir l’adresse a lui aussi besoin de l’app Tailscale, connectée au même compte.
 
-Pour l’ouvrir depuis un autre appareil, activez **Tailscale intégré** dans Réglages → **Appareils** sur l’ordinateur où vit votre second, ou lancez-y l’app Tailscale, et activez MagicDNS et HTTPS dans les réglages DNS de Tailscale.
-Appuyez ensuite sur **Obtenir le certificat**.
-Le certificat de Tailscale inscrit le nom de cet ordinateur dans des journaux publics de certificats, que tout le monde peut lire.
-Tant que Tailscale intégré est activé, le second lien utilise son propre nom, qui commence par `infinitary-`.
+Pour utiliser un navigateur sur l’ordinateur où vit votre second, appuyez là-bas sur **Ouvrir**, en bas du même panneau.
+Tailscale n’est pas nécessaire pour cela.
+
+Chaque adresse fonctionne une fois, pendant dix minutes.
+Le navigateur garde une clé qui ne le quitte jamais, il n’a donc pas besoin d’une nouvelle adresse.
+Tout le monde peut trouver le nom de votre adresse dans des listes publiques, mais il n’ouvre rien sans un lien de votre part.
 
 Sur un téléphone, ou dans toute fenêtre de navigateur de moins de 960 pixels de large, vous retrouvez les écrans d’Infinitary sur iPhone : **Accueil**, **Tâches**, **Activité** et **Panneaux**, avec Réglages en haut.
 Balayez une carte pour voir la suivante.

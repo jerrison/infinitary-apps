@@ -339,6 +339,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | waiting on others (sub-line under Working) | 等待他人 | |
 | warm working copy | 预先准备好的工作副本 |  |
 | watch (on a crewmate's change while its checks run) | 关注 | “结束关注”. |
+| web address (where a browser opens the first mate) | 网址 | Control from a web browser's panel; its words never say certificate, HTTPS or DNS. |
 | web search (Settings > Intelligence list) | 网页搜索 | Exa Free keeps its own name. |
 | where the project lives | 项目托管处 | Used instead of remote, origin or upstream. |
 | workflow run (GitHub Actions) | 工作流运行 | 「工作流运行失败」; the workflow itself is 工作流. |

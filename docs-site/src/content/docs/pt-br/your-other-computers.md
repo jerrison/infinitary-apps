@@ -114,18 +114,23 @@ Um computador que só controla seu imediato precisa de um novo link para voltar.
 Um navegador que você pareia mostra a mesma janela que o Infinitary, com seus cartões, tarefas e conversa.
 Ele controla seu imediato como outro computador faz.
 
-1. No computador onde seu imediato mora, abra Ajustes → **Dispositivos**.
+1. No Infinitary, abra Ajustes → **Dispositivos**.
 2. Em **Navegadores**, pressione **Controlar por um navegador web**.
-3. Nesse computador, pressione **Abrir**, ou copie o link para uma versão atual do Chrome, Edge, Firefox ou Safari nele.
-   Em outro dispositivo da sua rede Tailscale, leia o código ou abra o segundo link.
+3. Se for pedido, pressione **Entrar no Tailscale** e entre ou crie uma conta na página que abrir.
+   O Tailscale dá ao computador onde seu imediato mora um endereço web que só os seus próprios dispositivos conseguem abrir.
+4. Se for pedido, pressione **Abrir o Tailscale** e permita endereços web seguros lá.
+   Isso é feito uma vez só.
+5. Quando seu endereço aparecer, escaneie o código com seu celular ou abra-o em uma versão atual do Chrome, Edge, Firefox ou Safari em qualquer um dos seus dispositivos.
 
-Cada link funciona uma vez, por dez minutos.
-O navegador guarda uma chave que nunca sai dele, então não precisa de link de novo.
+Se o app do Tailscale já estiver aberto nesse computador, pressione **Receber meu endereço** em vez de entrar.
+Um celular ou computador que não consiga abrir o endereço também precisa do app do Tailscale, com a mesma conta.
 
-Para abrir de outro dispositivo, ative o **Tailscale integrado** em Ajustes → **Dispositivos** no computador onde seu imediato mora, ou rode o app do Tailscale nele, e ative MagicDNS e HTTPS nos ajustes de DNS do Tailscale.
-Depois pressione **Obter o certificado**.
-O certificado do Tailscale coloca o nome desse computador em registros públicos de certificados, que qualquer pessoa pode ler.
-Enquanto o Tailscale integrado está ativado, o segundo link usa o nome próprio dele, que começa com `infinitary-`.
+Para usar um navegador no computador onde seu imediato mora, pressione **Abrir** nele, no fim do mesmo painel.
+Isso não precisa do Tailscale.
+
+Cada endereço funciona uma vez, por dez minutos.
+O navegador guarda uma chave que nunca sai dele, então não precisa de um endereço novo.
+Qualquer pessoa pode encontrar o nome do seu endereço em listas públicas, mas ele não abre nada sem um link seu.
 
 Em um celular, ou em qualquer janela de navegador com menos de 960 pixels de largura, você vê as telas do Infinitary no iPhone: **Início**, **Tarefas**, **Atividade** e **Painéis**, com Ajustes no topo.
 Deslize um cartão para ver o próximo.

@@ -141,6 +141,12 @@ export const browsersViewSchema = z.strictObject({
 });
 export type BrowsersView = z.infer<typeof browsersViewSchema>;
 
+/** Where a person allows HTTPS certificates on their Tailscale network: a page of Tailscale's own. */
+export const browserTailscalePermissionSchema = z.strictObject({
+  page: z.string().url().max(2048),
+});
+export type BrowserTailscalePermission = z.infer<typeof browserTailscalePermissionSchema>;
+
 /** A browser's one-use link: one code, at each origin the door serves now. */
 export const browserInviteSchema = z.strictObject({
   handle: z.string().uuid(),
@@ -206,8 +212,10 @@ export interface PairedBrowsersApi {
     stop: (handle: string) => Promise<{ ok: true }>;
     /** Removes a browser; its tabs are cut at once. */
     remove: (browserId: string) => Promise<{ ok: true }>;
-    /** Get the certificate: asks the Tailscale app here for the computer's HTTPS certificate. */
+    /** Get my address: asks Tailscale here for the computer's HTTPS certificate. */
     tailscaleCertificate: () => Promise<BrowsersView>;
+    /** Open Tailscale: the page that allows this computer's network such a certificate. */
+    tailscalePermission: () => Promise<BrowserTailscalePermission>;
     onBrowsers: (listener: (view: BrowsersView) => void) => () => void;
     /** Whether cards notify the browser this window runs in (docs/browser-door.md, "Notifications"). */
     notificationsHere: () => Promise<NotificationsHere>;

@@ -378,6 +378,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | Waiting on you (board lane) | Čeká na vás | |
 | warm working copy | připravená pracovní kopie | |
 | watch (on a crewmate's change while its checks run) | sledování, sledovat | "Sledování končí". |
+| web address (where a browser opens the first mate) | webová adresa | Control from a web browser's panel; its words never say certificate, HTTPS or DNS. |
 | web search (Settings > Intelligence list) | vyhledávání na webu | Exa Free keeps its own name. |
 | welcome screen | uvítací obrazovka | |
 | where the project lives | kde projekt sídlí | |

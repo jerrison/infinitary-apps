@@ -42399,6 +42399,28 @@
         ]
       }
     },
+    "inf:browsers:tailscale-permission": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "string",
+            "maxLength": 2048,
+            "format": "uri"
+          }
+        },
+        "required": [
+          "page"
+        ]
+      }
+    },
     "inf:browsers:frame-mount": {
       "effect": "change",
       "reach": "views",

@@ -114,18 +114,23 @@ A computer that only controls your first mate needs a new link to come back.
 A browser you pair shows the same window as Infinitary does, with your cards, tasks and conversation.
 It controls your first mate as another computer does.
 
-1. On the computer where your first mate lives, open Settings → **Devices**.
+1. In Infinitary, open Settings → **Devices**.
 2. Under **Browsers**, press **Control from a web browser**.
-3. On that computer, press **Open**, or copy the link into a current Chrome, Edge, Firefox or Safari there.
-   On another device in your Tailscale network, scan the code or open the second link.
+3. If it asks you to, press **Sign in to Tailscale**, then sign in or create an account on the page that opens.
+   Tailscale gives the computer where your first mate lives a web address that only your own devices can open.
+4. If it asks you to, press **Open Tailscale** and allow secure web addresses there.
+   You do this once.
+5. When your address appears, scan its code with your phone, or open it in a current Chrome, Edge, Firefox or Safari on any of your devices.
 
-Each link works once, for ten minutes.
-The browser keeps a key that never leaves it, so it needs no link again.
+Where the Tailscale app already runs on that computer, press **Get my address** instead of signing in.
+A phone or computer that cannot open the address needs the Tailscale app too, signed in with the same account.
 
-To open it from another device, turn on **Built-in Tailscale** in Settings → **Devices** on the computer where your first mate lives, or run the Tailscale app there, and turn on MagicDNS and HTTPS in Tailscale's DNS settings.
-Then press **Get the certificate**.
-Tailscale's certificate puts that computer's name in public certificate logs, which anyone can read.
-While built-in Tailscale is on, the second link uses its own name, which starts with `infinitary-`.
+To use a browser on the computer where your first mate lives, press **Open** at the bottom of the same panel there.
+That needs no Tailscale.
+
+Each address works once, for ten minutes.
+The browser keeps a key that never leaves it, so it needs no new address.
+Anyone can find the name in your address in public lists, but it opens nothing without a link from you.
 
 On a phone, or in any browser window narrower than 960 pixels, you get the screens of Infinitary on iPhone: **Home**, **Tasks**, **Activity** and **Panels**, with Settings at the top.
 Swipe a card to see the next one.
