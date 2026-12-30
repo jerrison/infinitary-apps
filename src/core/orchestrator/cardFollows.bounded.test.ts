@@ -3,9 +3,8 @@ import type { Card } from "@shared/cards";
 import { describe, expect, it } from "vitest";
 import { setup } from "../../../tests/helpers/cardServiceHarness";
 import { EMIT_CARD_TOOL } from "../pi/cardTool";
-import { type BoundTool, bindTool, type DeclaredCard } from "../session/tools";
+import { type BoundTool, bindTool, type EmittedCardInput } from "../session/tools";
 import { seedTask } from "../tasks/seedTask";
-import type { EmittedCardInput } from "./cardStackTypes";
 
 /**
  * The rule, from the approved plan of INF-22223 ("one line per button in its
@@ -77,11 +76,14 @@ const declared = (card: readonly Button[], lines = true) => ({
 
 function crewmate() {
   const { tasks, make } = setup();
-  const taskId = seedTask(tasks, { key: "WEB-1" }).id;
+  const taskId = seedTask(tasks, {
+    id: "release",
+    title: "Release the site",
+    status: "running",
+  }).id;
   const service = make();
   const tool = bindTool(EMIT_CARD_TOOL, {
-    onCard: (card: DeclaredCard) =>
-      service.emitCrewmateCard(taskId, card as unknown as EmittedCardInput, "crewmate"),
+    onCard: (card: EmittedCardInput) => service.emitCrewmateCard(taskId, card, "crewmate"),
   } as never) as unknown as BoundTool;
   const shown = (): Card => service.snapshot().find((card) => card.taskId === taskId) as Card;
   return { emit: (args: unknown) => tool.run(args as never), shown };

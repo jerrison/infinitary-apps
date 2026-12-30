@@ -58,6 +58,7 @@ import {
   THREAD_REVISE_ANSWER,
   THREAD_REVISE_REPLY,
 } from "./e2e/crewScripts";
+import { MOCK_RISK } from "./e2e/mockCardFields";
 import { MOCK_MODEL_ID } from "./e2e/mockModels";
 import {
   ANSWER_PROMPT_MARKER,
@@ -84,7 +85,6 @@ import {
   MOCK_FM_DONE_TEXT,
   MOCK_FM_NOD_TEXT,
   MOCK_FOLLOWUP_TITLE,
-  MOCK_RISK,
   type MockProviderServer,
   REACT_PROMPT_MARKER,
   RETRIEVAL_TASK_GOAL,
