@@ -12,6 +12,7 @@
 import { hasBuildMenu } from "@shared/buildMenu";
 import type { BuildSettings } from "@shared/buildSettings";
 import { PLAN_CRITIQUE_ACTION } from "@shared/planCritique";
+import { signInPlace } from "@shared/signIns";
 import { describe, expect, it } from "vitest";
 import {
   fakeCrewTimersEachTest,
@@ -37,6 +38,7 @@ const machines = {
   computers: () => (paired ? [MINI] : []),
   ready: () => true,
   nameOf: () => "Mac mini",
+  placeOf: () => signInPlace({ name: "Mac mini", user: "builder", onThisMac: true }),
   signInWait: () => undefined,
   signInsOf: async () => undefined,
   served: async () => ({ available: [] }),
@@ -116,7 +118,8 @@ describe("the settings menu on a plan's approval", () => {
       ok: true,
       computers: [
         { id: "this-mac", name: HOME },
-        { id: MINI, name: "Mac mini" },
+        // Another user on the home computer, as the filed task's Runs on names it.
+        { id: MINI, name: "Running as Builder" },
       ],
       models: [{ ...models[0], miss: "spent" }, models[1], models[2]],
       merging: true,

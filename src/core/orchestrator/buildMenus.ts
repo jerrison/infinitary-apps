@@ -5,6 +5,7 @@ import type { SwitchMiss } from "@shared/modelSwitch";
 import { AUTOMATIC_COMPUTER } from "@shared/placement";
 import type { PlanPart } from "@shared/planParts";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
+import { wordedPlace } from "@shared/signIns";
 import type { TaskRecord } from "../storage/taskRecords";
 import { partPolicies, partRepoId } from "../tasks/planChain";
 import { TaskService } from "../tasks/taskService";
@@ -41,13 +42,19 @@ export class BuildMenus {
       ok: true,
       computers: computers.map((id) => ({
         id,
-        name: id === RUNS_ON_THIS_MAC ? home : (this.core.options.machines?.nameOf(id) ?? id),
+        name: id === RUNS_ON_THIS_MAC ? home : this.nameOf(id),
       })),
       models: await this.models(plan, places),
       merging: parts.some(
         (part) => partPolicies(this.core.options.repos, part, plan.repoId ?? undefined) !== null,
       ),
     };
+  }
+
+  /** As the filed task's Runs on names it: another user on the home computer by that user. */
+  private nameOf(id: string): string {
+    const place = this.core.options.machines?.placeOf(id);
+    return place ? wordedPlace(place).label : id;
   }
 
   private reposOf(plan: TaskRecord, parts: readonly PlanPart[]): (string | null)[] {
