@@ -30,6 +30,7 @@ import {
   toolFingerprints,
   toolsFingerprint,
 } from "../pi/piResources";
+import { builderCommandsNote } from "../prompts/builderText";
 import { captainCompletionHeadings, captainLanguageFact } from "../prompts/captainLanguage";
 import type { SelfSourceFacts } from "../selfSource/resolve";
 import { sourceContext, sourceIdentity } from "../selfSource/resolve";
@@ -78,6 +79,8 @@ export type CrewmateSpec = CrewmateToolDelegate & {
   /** Told each file its own write or edit tools write in the working copy (`SessionSpec.edits`). */
   edits?: (path: string) => void;
   source?: SelfSourceFacts;
+  /** Leaves the app's source facts out: a builder whose project is not the app. */
+  withoutSource?: true;
   taskId: string;
   /** The machine it runs on (D-11): "local", or the computer that runs work its task names. */
   machineId: string;
@@ -600,7 +603,7 @@ export function crewmateSessionSpec(
         ? [held]
         : [];
   const tools = [...split.kept, ...carried];
-  const commandsNote = appCommandsNote(
+  const commandsNote = (spec.procedure?.builder ? builderCommandsNote : appCommandsNote)(
     split.commands,
     held ? { kind: "tool", name: toolName, files: !spec.fenced } : { kind: "shell" },
   );
@@ -648,16 +651,19 @@ export function crewmateSessionSpec(
       spec.noRepositorySkills,
       spec.fenced ? undefined : spec.approvalMode,
       held ? toolName : undefined,
-      spec.guides === true,
+      spec.guides !== undefined,
     ) +
     (commandsNote ? `\n\n${commandsNote}` : "") +
     (spec.images && spec.onGenerateImage ? `\n\n${CREWMATE_PICTURES_LINE}` : "") +
     (spec.videos && spec.onGenerateVideo ? `\n\n${CREWMATE_VIDEOS_LINE}` : "") +
-    (spec.machineId === LOCAL_MACHINE_ID
-      ? `\n${sourceContext(spec.source, spec.source && sourceIdentity(spec.source))}`
-      : "\nThe executing computer supplies its own Infinitary source facts separately. If absent, its source is unknown; never reuse a path from another computer.");
+    (spec.withoutSource
+      ? ""
+      : spec.machineId === LOCAL_MACHINE_ID
+        ? `\n${sourceContext(spec.source, spec.source && sourceIdentity(spec.source))}`
+        : "\nThe executing computer supplies its own Infinitary source facts separately. If absent, its source is unknown; never reuse a path from another computer.");
   return {
     ...(spec.source ? { homeSource: sourceIdentity(spec.source) } : {}),
+    ...(spec.withoutSource ? { withoutSource: true as const } : {}),
     machine: spec.machineId,
     owner: spec.taskId,
     cwd: spec.cwd,

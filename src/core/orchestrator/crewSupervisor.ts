@@ -780,6 +780,7 @@ export class CrewSupervisor {
         this.sessions.deliverHandover(taskId, path, name, sha256),
       knowledgeFor: (taskId) => this.toolHooks.knowledgeFor(taskId),
       backendOf: (taskId) => this.tasks.get(taskId)?.backend,
+      builderText: (taskId) => this.tasks.get(taskId)?.builderText !== undefined,
       workspaceRetired: (taskId) => this.settling.closing.workspaceRetired(taskId),
       ruleNotesSection: (taskId) =>
         this.ruleNotes?.briefSection(taskId) ?? Promise.resolve(undefined),

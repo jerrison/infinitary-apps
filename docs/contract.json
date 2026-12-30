@@ -235543,6 +235543,14 @@
                     "appCommandTool": {
                       "type": "boolean"
                     },
+                    "builderText": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "withoutSource": {
+                      "type": "boolean",
+                      "const": true
+                    },
                     "fenced": {
                       "type": "boolean",
                       "const": true

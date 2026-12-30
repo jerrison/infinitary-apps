@@ -332,6 +332,15 @@ export const placedSpecSchema = z.object({
    */
   appCommandTool: z.boolean().optional(),
   /**
+   * The instructions are a builder's short text, so this computer's `guide`
+   * command answers with the rules that text leaves to the guides
+   * (docs/orchestrator-contract.md, "What a builder is served"). The home
+   * sends it, and `withoutSource`, only to a computer that lists `builder-text`.
+   */
+  builderText: z.literal(true).optional(),
+  /** The computer adds no Infinitary source facts to the instructions: the project is not the app. */
+  withoutSource: z.literal(true).optional(),
+  /**
    * An unsafe data reader's fence (`SessionSpec.fenced`, docs/agents-reach.md):
    * only the coding set's reads, each confined to the working copy, and no
    * shell, file change, web or subagent. The home sends it only to a computer

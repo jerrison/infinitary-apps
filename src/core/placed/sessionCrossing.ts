@@ -92,6 +92,7 @@ type OrderField = "task";
 // i18n-exempt: reasons for the build and its readers, never shown to a person
 export const PLACED_SPEC_FIELDS = {
   homeSource: { carries: ["homeSource"] },
+  withoutSource: { carries: ["withoutSource"] },
   machine: { home: "names the computer the order goes to" },
   owner: { carries: ["task"] },
   cwd: {
@@ -176,6 +177,7 @@ export const PLACED_SPEC_FIELDS = {
       "secretUses",
       "secretAsks",
       "secretBrings",
+      "builderText",
       "tools",
     ],
   },

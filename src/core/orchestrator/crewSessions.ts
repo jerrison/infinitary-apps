@@ -30,6 +30,7 @@ import { NeedsNewConversation, NothingOpenedThere } from "../placed/crewMachines
 import { parseAccountKey } from "../placed/placedAccounts";
 import { PERSISTENT_REASONING, sameModel } from "../placed/placedSpecs";
 import { runbooksUnder, sessionPolicy } from "../policy/sessionPolicy";
+import { holdsRadarGuide } from "../prompts/crewGuides";
 import { crewRunbookText, crewServing } from "../runbooks/runbooks";
 import { compactionNow, SESSION_COMPACTION, summaryCompaction } from "../session/compaction";
 import {
@@ -94,6 +95,8 @@ const STORY_SECTIONS = contractChange("story-sections");
 
 /** The one form of a story, which a computer before it refuses (`story-base-measured.md`). */
 const ONE_STORY_FORM = contractChange("story-base-measured");
+/** A computer that answers a builder's guides and leaves the app's source facts out when asked. */
+const BUILDER_TEXT = contractChange("builder-text");
 
 /** A Codex crewmate's `web_search`, added by the Pi factory of the computer it runs on (`codex-web-search.md`). */
 const CODEX_WEB_SEARCH = contractChange("codex-web-search");
@@ -231,13 +234,26 @@ export class CrewSessions {
     const lists = (change: ContractChangeName) =>
       crewmate.machineId === LOCAL_MACHINE_ID ||
       this.core.options.machines?.listsChange?.(crewmate.machineId, change) === true;
+    const record = this.core.options.tasks.get(task.id);
+    const policies = crewmateProcedureFor(this.core.options.tasks.policiesOf(record));
+    const builder =
+      crewmate.guides !== undefined &&
+      lists(BUILDER_TEXT) &&
+      this.core.briefs.isBuilder(task.id, policies);
+    task.builderText = builder ? { radar: false } : undefined;
     const briefed = {
       ...crewmate,
+      ...(builder
+        ? {
+            guides: "builder" as const,
+            ...(this.core.briefs.ownProject(task.id) ? {} : { withoutSource: true as const }),
+          }
+        : {}),
       ...(this.core.options.source ? { source: await this.core.options.source() } : {}),
       procedure: {
-        ...crewmateProcedureFor(
-          this.core.options.tasks.policiesOf(this.core.options.tasks.get(task.id)),
-        ),
+        ...policies,
+        ...(builder ? { builder: true as const } : {}),
+        ...(record?.shape?.program_part ? { programPart: true as const } : {}),
         ...(lists(ONE_STORY_FORM) ? {} : { olderStory: true as const }),
       },
       // Every crewmate is told the captain's computers and which one it runs on (INF-992).
@@ -268,9 +284,9 @@ export class CrewSessions {
         crewServing(policy, this.core.options.computerPolicyOf?.(task.id)),
       );
       servedRunbooks = runbooksUnder(served.served, policy);
-      Object.assign(briefed, {
-        runbookText: crewRunbookText(served),
-      });
+      const runbookText = crewRunbookText(served);
+      Object.assign(briefed, { runbookText });
+      if (task.builderText) task.builderText = { radar: holdsRadarGuide(runbookText) };
       runbookSkills = served.skills;
       // The host's wakes follow what this conversation was told (docs/forge.md,
       // "Comments on a pull request"); a task never told of one keeps no fact.

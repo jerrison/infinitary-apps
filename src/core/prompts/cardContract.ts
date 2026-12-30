@@ -1,6 +1,7 @@
 import { PANEL_READ_NAMES } from "@shared/personal/panelReadNames";
 import { RISK_DIMENSIONS, RISK_WHY_MAX, RISK_WORDS } from "@shared/risk";
 import { appTool } from "../axi/appToolWords";
+import { NOTHING_ELSE_GRANTS_A_MERGE } from "./protectedWords";
 
 /** The acknowledgement clause shared by the report fields and card guidance. */
 export const ORDINARY_NOTE_READ_ACK =
@@ -469,7 +470,7 @@ const HANDOFF_PARTS: readonly InstructionPart[] = [
     ["plans", "answer"],
     "A click needs nothing more; answer a reply with one thread line naming who is next, card unchanged, marked settles when it decides the card's question. Revise the same card once, naming the started builder as next owner, only when the captain expects information. Closing the planning card never starts, cancels or merges its successor.",
   ),
-  "Implementation approval, plan closure, saved answers and passing validation never grant merge permission. With autonomy off (read the task’s current fact), merging needs the captain’s merge card click or explicit merge words; checks are verification, never consent.",
+  `${NOTHING_ELSE_GRANTS_A_MERGE} With autonomy off (read the task’s current fact), merging needs the captain’s merge card click or explicit merge words; checks are verification, never consent.`,
 ];
 
 export const HANDOFF = renderInstructions(HANDOFF_PARTS);

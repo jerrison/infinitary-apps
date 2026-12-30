@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { AttachmentRef } from "@shared/attachments";
+import { isBuilder } from "@shared/builder";
 import { alreadyAllowedWords } from "@shared/captainAllowances";
 import { cardPictureFiles } from "@shared/cardPictures";
 import type { TurnImage } from "@shared/cards";
@@ -9,6 +10,7 @@ import { inheritedOverrideWords } from "@shared/holds";
 import { NO_POLICY } from "@shared/managedPolicy";
 import { ridingAndMore } from "@shared/pictureSets";
 import { isHostAssessment } from "@shared/planCritique";
+import { STAR_PAGE_URL } from "@shared/releaseTracking";
 import { deliveryForRecord, opensPullRequest } from "@shared/repos";
 import { isReviewAdvice } from "@shared/reviewAdvice";
 import type { Rigor } from "@shared/rigor";
@@ -32,6 +34,7 @@ import { sha256OfFile } from "../tasks/handoverFiles";
 import { TaskGraph } from "../tasks/taskGraph";
 import { TaskService } from "../tasks/taskService";
 import { isAncestor, resolveCommit } from "../workspace/changeReading";
+import { sameProject } from "../workspace/repoFolders";
 import { giveToClone } from "../workspace/taskClone";
 import { checkedOutRefFor, keptRefFor } from "../workspace/workspaceService";
 import { decisionCardsBriefLine } from "./automaticChoice";
@@ -177,6 +180,8 @@ export type CrewBriefHost = {
   /** This Mac's knowledge for a task, when the computer it runs on reads it. */
   knowledgeFor(taskId: string): KnowledgeService | undefined;
   backendOf(taskId: string): string | undefined;
+  /** Whether its open conversation was served a builder's short text (`builderText.ts`). */
+  builderText(taskId: string): boolean;
   /** The notes section of a crewmate an automation's run started (docs/automation.md, "A rule's notes"). */
   ruleNotesSection?(taskId: string): Promise<string | undefined>;
   /** Resolves once the retire under way for a closed task has settled (`TaskClosing.workspaceRetired`). */
@@ -1072,7 +1077,7 @@ export class CrewBrief {
    * The closed facts the runbook selectors read for a task (docs/runbooks.md,
    * "Typed crew reach"): its kind, place, delivery, care, backend, project,
    * that project's file names once read (`readProjectFiles`), and whether it
-   * is a side-effect task or an unsafe data reader.
+   * is a side-effect task, an unsafe data reader or served a builder's text.
    */
   runbookFacts(taskId: string, procedure: CrewmateProcedureFacts, backend: string): RunbookFacts {
     const record = this.options.tasks.get(taskId);
@@ -1088,6 +1093,35 @@ export class CrewBrief {
       ...(projectFiles ? { projectFiles } : {}),
       sideEffect: record?.shape?.side_effect === true,
       reader: record?.shape?.unsafe_data_reader === true,
+      builder: procedure.builder === true,
+    };
+  }
+
+  /** Whether a task's crewmate is a builder (`isBuilder`), by what its record says of it now. */
+  isBuilder(taskId: string, { delivery }: CrewmateProcedureFacts): boolean {
+    const record = this.options.tasks.get(taskId);
+    const repo = record?.repoId ? this.options.repos.get(record.repoId) : undefined;
+    return isBuilder({
+      kind: record?.shape?.kind,
+      place: repo?.kind === "personal" ? "personal" : "project",
+      delivery,
+      sideEffect: record?.shape?.side_effect === true,
+      reader: record?.shape?.unsafe_data_reader === true,
+    });
+  }
+
+  /** Whether the task's project is this app's own, whose crewmate reads the app's source facts. */
+  ownProject(taskId: string): boolean {
+    const repoId = this.options.tasks.get(taskId)?.repoId;
+    const origin = repoId ? this.options.repos.get(repoId)?.origin : undefined;
+    return origin ? sameProject(origin, STAR_PAGE_URL, []) : false;
+  }
+
+  /** A policy reading as the open conversation's own instructions were served it. */
+  private servedProcedure(taskId: string, policies: EffectiveTaskPolicies): CrewmateProcedureFacts {
+    return {
+      ...crewmateProcedureFor(policies),
+      ...(this.host.builderText(taskId) ? { builder: true as const } : {}),
     };
   }
 
@@ -1160,13 +1194,13 @@ export class CrewBrief {
     const backend = this.host.backendOf(taskId) ?? "";
     const serving = this.runbookServing(taskId);
     const now = this.options.runbooks.crewSections(
-      this.runbookFacts(taskId, crewmateProcedureFor(policies), backend),
+      this.runbookFacts(taskId, this.servedProcedure(taskId, policies), backend),
       serving,
     );
     const earlier = new Set(
       before
         ? this.options.runbooks.crewSections(
-            this.runbookFacts(taskId, crewmateProcedureFor(before), backend),
+            this.runbookFacts(taskId, this.servedProcedure(taskId, before), backend),
             serving,
           )
         : now,
@@ -1191,7 +1225,7 @@ export class CrewBrief {
     const serving = this.runbookServing(taskId);
     const wakesFor = (chosen: EffectiveTaskPolicies) =>
       this.options.runbooks?.crew(
-        this.runbookFacts(taskId, crewmateProcedureFor(chosen), backend),
+        this.runbookFacts(taskId, this.servedProcedure(taskId, chosen), backend),
         serving,
       ).wakes ?? [];
     const earlier = new Set(wakesFor(before));

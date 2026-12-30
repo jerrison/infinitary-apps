@@ -231,6 +231,11 @@ export type TaskRuntime = {
   crewmate: string;
   /** The backend serving the open conversation, a fact the runbook selectors read. */
   backend?: string;
+  /**
+   * The open conversation was served a builder's short text (`builderText.ts`), and whether its
+   * runbooks hold the bundled risk radar section, whose guide its directions then name.
+   */
+  builderText?: { radar: boolean };
   workspace?: TaskWorkspace;
   session?: ModelSession;
   /** Why the current conversation opened, including ids minted on its first turn. */
