@@ -45,8 +45,8 @@ import { focusOn } from "./windowKeys";
  * in HERO_DIR.
  */
 
-const SHOTS = process.env.SHOT_DIR;
-const HERO = process.env.HERO_DIR;
+let SHOTS = "";
+let HERO = "";
 /** Where the settings button opens, which its label already named before the lines. */
 const PLACE = "Settings › Integrations › Infinitary command";
 const DECLINE_LINE = m.cardFollowsDecline();
@@ -83,6 +83,8 @@ async function expectLine(page: Page, name: string, line: string): Promise<void>
 
 test("each button of a card says what follows its press, on the pointer, the keyboard and to a screen reader, and a missing line is refused by name", async () => {
   test.setTimeout(120_000);
+  SHOTS = test.info().outputPath("evidence");
+  HERO = SHOTS;
   const userDataDir = scratchDir("infinitary-button-lines-");
   const repo = seedRepo(userDataDir);
   const db = openDatabase(userDataDir);
