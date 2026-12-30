@@ -14,7 +14,7 @@ What the first mate and every crewmate are now told:
 A card that leaves a `follows` out is refused naming the button (`refuseMissingFollows`, `src/core/pi/cardTool.ts`); no code judges the words.
 The app words the line of a press it carries out itself (`src/shared/cardFollows.ts`).
 
-Token cost: about 8 tokens more in the first mate's fixed context and in each crewmate's prompt, and none in the tool lists, since the trims below pay for the new words.
+Token cost: about 13 tokens more in the first mate's fixed context and in each crewmate's prompt, and none in the tool lists, since the trims below pay for the new words.
 
 Served sentences altered beside the four above (`node scripts/served-sentences.ts`), each with its mark:
 
@@ -37,7 +37,7 @@ Served sentences altered beside the four above (`node scripts/served-sentences.t
    After: "never this computer or here, since other windows and phones show it too;"
    Mark: kept.
 7. Before: "A runbook's card voice, length, layout, opening and button names override core author guidance; fixed card shape, consent and host effects always hold.", before the captain's own ask.
-   After: "So do a runbook's card voice, length, layout, opening and button names, within the fixed card shape.", after "The captain's ask for a card's look, layout, motion or interaction overrides core authoring guidance; consent, host effects, footer buttons and frame limits hold."
+   After: "A runbook's card voice, length, layout, opening and button names override core guidance too, within the fixed card shape.", after "The captain's ask for a card's look, layout, motion or interaction overrides core authoring guidance; consent, host effects, footer buttons and frame limits hold."
    Mark: kept - consent and host effects are said once, in the sentence before it.
 8. Before: "section and item with target settings open one Settings row with its control ringed, such as integrations and inbox for the Infinitary command switch"
    After: "section and item with target settings open one Settings row with its control ringed, such as integrations and inbox"

@@ -32,13 +32,23 @@ function appFollowsOf(action: CardAction): SaidPart | undefined {
   return saidPart(effect.folder ? "cardFollowsChooseFolder" : "cardFollowsOpenSettings");
 }
 
+/** A press the app carries out whose card says what it does, so its button takes no line. */
+const tellsOnItsCard = (action: CardAction): boolean =>
+  mergeEffectOf(action) !== undefined || action.effect?.kind === "request_write";
+
+/** The author's line where a button shows it; undefined where the app words the press or its card does. */
+export function authorFollowsOf(action: CardAction): string | undefined {
+  return appFollowsOf(action) || tellsOnItsCard(action) ? undefined : action.follows;
+}
+
 /**
  * The card as shown, each button of a first mate's or crewmate's card with
  * its one line on what follows the press: the app's where the app carries the
- * press out, else its author's. The core adds the app's to the card it shows,
- * as it adds Decline, so the window and the phones read one line; the saved
- * card holds only its author's words. A card written before the line keeps
- * its author's buttons without one.
+ * press out, else its author's. A merge and a kept write show none, whatever
+ * their author wrote (`tellsOnItsCard`). The core adds the app's to the card
+ * it shows, as it adds Decline, so the window and the phones read one line;
+ * the saved card holds only its author's words. A card written before the
+ * line keeps its author's buttons without one.
  */
 export function withFollows<C extends Pick<Card, "author" | "actions">>(card: C): C {
   if (card.author === "host" || card.actions.length === 0) return card;
@@ -52,6 +62,7 @@ export function withFollows<C extends Pick<Card, "author" | "actions">>(card: C)
         (merges && action.id === MERGE_NOT_NOW_ID && !action.follows
           ? saidPart("cardFollowsMergeNotNow")
           : undefined);
+      if (tellsOnItsCard(action)) return { ...action, follows: undefined };
       if (!said) return action;
       return { ...action, follows: englishOf(said), followsSaid: said };
     }),

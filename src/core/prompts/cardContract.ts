@@ -234,7 +234,7 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
   // INF-16652's plan, part cards-take-asked-form: the captain's words, "I can ask
   // for whatever I want, without us resorting to a few prescribed primitives".
   "The captain's ask for a card's look, layout, motion or interaction overrides core authoring guidance; consent, host effects, footer buttons and frame limits hold.",
-  "So do a runbook's card voice, length, layout, opening and button names, within the fixed card shape.",
+  "A runbook's card voice, length, layout, opening and button names override core guidance too, within the fixed card shape.",
   // INF-21687's approved plan: a code comment's "number" for GitHub's repository id was copied
   // into a goal, a title, a commit and a card, by crewmates who never opened the card guide.
   writing(

@@ -12,11 +12,15 @@ import { seedTask } from "../tasks/seedTask";
  * button a crewmate's card shows has exactly one line on what follows its
  * press, its own, after any revision; the line is the author's where the press
  * returns to the author and the app's where the app carries it out; and a card
- * whose author left a line out is refused naming each such button.
+ * whose author left a line out is refused naming each such button. A merge
+ * and a kept write show none, since their card says what the press does.
  *
  * A bounded check: every ordered card of two or three buttons over the kinds
  * below, revised three ways, from the real emit_card call to the card the
- * core shows, with each expected line typed here.
+ * core shows, with each expected line typed here and an author's line on
+ * every button, the app's own presses too. A crewmate can declare neither a
+ * merge without a change of its own nor a write without a kept one, so those
+ * two are read from saved first mate cards.
  */
 
 /** Each kind of button a crewmate may declare, and the app's line where the app owns one. */
@@ -69,7 +73,7 @@ const declared = (card: readonly Button[], lines = true) => ({
     id: b.id,
     label: `Choice ${b.id}`,
     ...(at === 0 ? { default: true } : {}),
-    ...(lines && !APP_LINES[b.kind] ? { follows: b.line } : {}),
+    ...(lines ? { follows: b.line } : {}),
     ...KINDS[b.kind],
   })),
 });
@@ -112,6 +116,48 @@ describe("each button a card shows has one line, its own", () => {
         }
       }
     });
+
+  it("holds on a saved first mate card with a merge or a kept write, which show no line", () => {
+    const { cardStore, make } = setup();
+    const service = make();
+    const saved = {
+      reply: {},
+      no: { declines: true },
+      merge: { effect: { kind: "merge", after: "close" } },
+      write: { effect: { kind: "request_write", ask: "ask-1" } },
+    } as const;
+    const names = Object.keys(saved) as (keyof typeof saved)[];
+    const pairs = names.flatMap((a) => names.map((b) => [a, b]));
+    for (const card of [...pairs, ...pairs.flatMap((pair) => names.map((c) => [...pair, c]))]) {
+      const line = (at: number) => `Starts step ${at}.`;
+      cardStore.upsert({
+        id: "card-release",
+        author: "firstmate",
+        priority: 30,
+        title: "Choose how the release goes out",
+        meta: "",
+        body: "<p>The release is built.</p>",
+        status: "ready",
+        createdAt: 1,
+        actions: card.map((kind, at) => ({
+          id: `b${at}`,
+          label: `Choice b${at}`,
+          follows: line(at),
+          ...saved[kind],
+        })),
+      });
+      const shown = service.snapshot().find(({ id }) => id === "card-release") as Card;
+      const lines = shown.actions.map((action) => [action.id, followsWords(action)]);
+      const own = card.map((kind, at) => [
+        `b${at}`,
+        kind === "merge" || kind === "write" ? undefined : line(at),
+      ]);
+      const declines = card.includes("no") || card.includes("merge");
+      expect(lines, card.join(", ")).toEqual(
+        declines ? own : [...own, ["app-decline", DECLINE_LINE]],
+      );
+    }
+  });
 
   it("refuses a card that leaves a line out, naming each button that owes one", async () => {
     const { emit, shown } = crewmate();

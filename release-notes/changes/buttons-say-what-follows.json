@@ -9,7 +9,7 @@
       "picture": {
         "dark": "buttons-say-what-follows-dark.webp",
         "light": "buttons-say-what-follows-light.webp",
-        "alt": "A decision card with the pointer resting on one button and a line above it saying what that button starts and what waits"
+        "alt": "A decision card with the pointer resting on one button and a line below it saying what that button starts and what waits"
       },
       "docsSite": ["cards-and-decisions"],
       "provenance": { "origin": "change" }

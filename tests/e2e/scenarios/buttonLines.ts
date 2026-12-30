@@ -7,8 +7,8 @@ import { answering, sinceLastUser } from "../providerRequest";
  * mate turn carrying `BUTTON_LINES_MARKER` spawns a planning task; its mock
  * planner first emits the card with one button's line left empty, which the
  * real emit_card refuses, then emits it with every line. The captain's reply
- * `BUTTON_LINES_REPLY` gets the same card back with other lines and a third
- * button that opens Settings.
+ * `BUTTON_LINES_REPLY` gets the same card back with other lines and two more
+ * buttons the app carries out: one opens Settings, one puts the card off.
  */
 export const BUTTON_LINES_MARKER = "plan the export page:";
 export const BUTTON_LINES_TITLE = "Plan: one export button for both lists";
@@ -17,6 +17,7 @@ export const BUTTON_LINES_ANSWER = "Yes, the docs part now waits for the next re
 
 export const BUILD = { id: "build", label: "Build the export button" };
 export const KEEP = { id: "keep", label: "Keep the two buttons" };
+export const LATER = { id: "later", label: "Ask me again when I say so" };
 export const SETTINGS = { id: "inbox", label: "Turn on build notes first" };
 
 export const FIRST_LINES = {
@@ -27,8 +28,11 @@ export const REVISED_LINES = {
   build: "The button starts now. The docs part waits for the next release.",
   keep: "Nothing is built, and the docs stay as they are.",
 };
-/** An author's line on a button whose press the app carries out, which no person ever sees. */
-export const PROMISED = "Build notes are on once you press this.";
+/** Its author's lines on the buttons whose press the app carries out, which no person ever sees. */
+export const PROMISED = {
+  settings: "Build notes are on once you press this.",
+  later: "The plan starts by itself next week.",
+};
 
 const BODY =
   "<p>The orders page and the customers page each have an export button of their own, so a fix to one misses the other.</p>" +
@@ -62,10 +66,11 @@ const card = (lines: { build: string; keep: string }): CrewmateCardArgs => ({
   ],
 });
 
-/** Only the revision has it: a plan card with a button the app carries out offers no Critique. */
+/** Only the revision has these: a plan card with a button the app carries out offers no Critique. */
+const PUTS_OFF = { ...LATER, follows: PROMISED.later, until: { kind: "word" } } as const;
 const OPENS_SETTINGS = {
   ...SETTINGS,
-  follows: PROMISED,
+  follows: PROMISED.settings,
   effect: { kind: "open", target: "settings", section: "integrations", item: "inbox" },
 } as const;
 
@@ -98,7 +103,7 @@ export const buttonLines: Scenario = () => {
             name: "emit_card",
             args: {
               ...revised,
-              actions: [...(revised.actions ?? []), OPENS_SETTINGS],
+              actions: [...(revised.actions ?? []), PUTS_OFF, OPENS_SETTINGS],
               reply: BUTTON_LINES_ANSWER,
               ...answering(latestUserTail),
             },
