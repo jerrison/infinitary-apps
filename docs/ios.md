@@ -1434,8 +1434,7 @@ so no label breaks and every value starts at one edge (INF-17253):
 at least the desktop's 66 points,
 and at most a third of the row,
 where a longer label ends in an ellipsis (`PhoneFactRow`).
-Progress keeps its count
-and the plan's age whole and gives the step's name the rest of its line while the name keeps at least its first four letters and an ellipsis there,
+Progress keeps its count and the plan's age whole and gives the step's name the rest of its line while the name keeps at least its first four letters and an ellipsis there,
 or the whole of a shorter name;
 where it cannot,
 as at the largest text sizes,
