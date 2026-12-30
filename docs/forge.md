@@ -2308,8 +2308,9 @@ A batch forms when the line holds a change,
 no batch of this home's is open and the project's batch gap has passed (`forms`,
 "The batch gap"),
 and takes the changes in line that fit,
-in the order they joined the waiting batch's tip ("The waiting batch's tip");
-one not tried yet waits for the next batch.
+in the order they joined the waiting batch's tip ("The waiting batch's tip").
+One that forms by itself waits until each of them is tried;
+one started by hand leaves those not tried yet to the next batch.
 They are tried in approval order, each rebuilt change behind every one that waited when it came back ("A change rebuilt while it waits").
 The order is the approvals' own: each change stands in line at the time its kept approval was given (`MergeGuard.approvedAt`), never at the time its merge run reached the line.
 Each change in line also keeps when its version joined the line (`BatchChange.admitted`), timed inside the line's one writer, so a version repaired under its kept approval that joins hours after that approval, after a batch formed, reads as joined after that batch (INF-16005).
@@ -3125,7 +3126,7 @@ combined with nothing again (`BatchPractice.form`),
 so a due time or Start now takes a fetch,
 a push and the pull request,
 and most of what those send went up before ("Sent ahead of a start" below).
-Pressed while a change is tried or the tip is built again, it takes what the tip holds then, and the rest wait for the next batch.
+Start now, pressed while a change is tried or the tip is built again, takes what the tip holds then, and the rest wait for the next batch.
 After the default branch moved it takes the changes up to the first that no longer goes along.
 A change its last try left out for a reason other than a clash,
 such as a branch that moved,
@@ -3134,7 +3135,28 @@ is read again as the batch forms,
 and the batch says why it stays out,
 as the plain combine does.
 Only while the tip holds nothing are the waiting changes tried as the batch forms, up to 30 seconds once one fits (`FIRST_TRIES_MS`).
+Start now then takes those that fit, and a batch that forms by itself keeps them as the tip and waits for the rest.
 A batch with a declared fix, one combined again, and Try again on a paused project keep the plain combine ("Batches of your own").
+
+A batch that forms by itself leaves no change behind only because its try had not come (`form`'s `byItself`):
+nobody waits for it,
+and the next one may be a whole gap away.
+When it comes due with a change in line still to be tried,
+as after a move that emptied the tip,
+after Stop put a batch's changes back,
+or after Resume,
+the pass forms nothing and the tries go on outside the project's turn.
+It forms once each change that was in line when it came due was tried;
+one approved later is taken if it fits by then and never waited for.
+The end of the tries asks for the pass that forms it (`PracticeOwner.tried`),
+and the next minute's pass asks as well.
+Start now forms it meanwhile with what fits by then,
+Pause and Stop answer as ever,
+and a wait that Pause ended starts anew on Resume.
+Two limits end the wait with what fits by then,
+so no try keeps a batch from forming:
+five minutes with no try ending (`TRIES_STALL_MS`) and an hour in all (`TRIES_MOST_MS`).
+The wait is kept in memory alone, so a restart starts it anew.
 
 The clone keeps the tip under `refs/infinitary/practice/tip` with its commits under `refs/infinitary/practice/head`,
 so a restart tries nothing again ([saved-data note](saved-data/waiting-batch-tip.md)).
@@ -3151,13 +3173,18 @@ and only versions that stand are told;
 the same with one change that fits and one that clashes whose own checks still run,
 in every order of those checks ending,
 the approval ending,
-the tip moving and a batch forming),
+the tip moving and a batch forming;
+and a batch that forms by itself, with one other move at every step:
+it leaves behind no change that was in line when it came due and fits,
+and forms once nothing moves),
 `tip.test.ts` (real git:
 a tip read back after a restart,
 the changes behind one that left carried over with none tried again,
 a batch that says why a change that cannot go stays out,
 a batch started from it while another change is tried,
 one started after the default branch moved,
+one that forms by itself with every change that fits after a repaired batch merged as new commits and after Stop,
+Start now, Pause and a try that never ends during its wait,
 and an approval, a withdrawal and Pause saved while a change is tried),
 the journey `tests/e2e/batch-start-from-fit.spec.ts` (two clashing changes told together and Start now opening a batch at the waiting batch's own commit),
 `tests/e2e/batch-fit-before-checks.spec.ts` (a clash told while the change's own checks run,
@@ -3704,7 +3731,9 @@ Settings offers at most every 1, 2, 3, 4 or 6 hours (`BATCH_GAP_CHOICES`); the f
 The gap is the project's `batchGap` in minutes (`RepoView`, the `batch_gap_minutes` column), and `RepoRegistry` is its only writer.
 
 The gap counts from when the project's last batch formed from the line, kept as the record's `formed` (`BatchRecord`, set by `combined`).
-A batch takes every change in line that fits by then, so those approved during the gap go up in the next batch together, and one not tried yet waits for the batch after it ("The waiting batch's tip").
+A batch takes every change in line that fits by then,
+so those approved during the gap go up in the next batch together,
+and one that forms by itself waits for the tries of those in line ("The waiting batch's tip").
 The pass on the tick forms it on its first run once the gap has passed (`forms`, `nextBatchAt`), and the first change after a quiet stretch longer than the gap forms one at once.
 A held batch's repair never waits for the gap: a declared fix, Try again and a send-back each combine the open batch again with its held changes and approved fixes alone, which forms no new batch and moves no `formed`.
 A held batch leaves every change waiting in line there, however it merges, and they form the next batch once the gap has passed since the held batch formed ("A held batch").
