@@ -171,7 +171,7 @@ test("a standard-tier crewmate's completion card renders the completion outline 
     const books = new Runbooks(join(process.cwd(), "resources/runbooks"), new SettingsStore(db));
     const builder = isBuilder({
       kind: task.shape?.kind,
-      place: repo?.kind === "personal" ? "personal" : "project",
+      place: !repo ? "none" : repo.kind === "personal" ? "personal" : "project",
       delivery: procedure.delivery,
       sideEffect: task.shape?.side_effect === true,
       reader: task.shape?.unsafe_data_reader === true,

@@ -202,6 +202,13 @@ it("leads a builder from its short prompt to every guide and the rules only thos
   read(prompt);
   // Its directions alone bring the radar, so they name its guide and the prompt says nothing of it.
   expect([...opened].sort()).toEqual(["cards", "consent", "demos", "evidence", "keychain"]);
+  // Their work comes with no card to write or consent to ask, so the prompt itself names these.
+  for (const words of [
+    "infinitary-task-axi guide keychain`",
+    "infinitary-task-axi guide evidence`",
+    "never the whole disk or your home folder",
+  ])
+    expect(prompt).toContain(words);
   expect(prompt).toContain("# A runbook\n\nEnd.");
   expect(holdsRadarGuide(runbooks)).toBe(true);
   expect(withRadarMoment("DIRECTIONS")).toContain("`infinitary-task-axi guide risk-radar`");

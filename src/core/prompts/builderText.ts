@@ -1,7 +1,7 @@
 import { type AppToolCommandDef, appCommandForTool } from "../axi/appToolRegistry";
 import { appTool } from "../axi/appToolWords";
 import type { AppCommandsCarrier, HeldAppTool } from "../axi/servedAppCommands";
-import { crewPassage } from "./crewGuides";
+import { crewGuideCommand, crewPassage } from "./crewGuides";
 import {
   ASK_COVERS_STEPS,
   CARD_ONLY_WHEN,
@@ -21,9 +21,10 @@ import {
 /**
  * The short text a builder is served in place of the full crewmate instructions
  * (docs/orchestrator-contract.md, "What a builder is served"): the protected sentences and how a
- * change ends word for word, and few words on the rest. Everything it leaves out is in a guide it
- * can open (`crewGuides.ts`), a command's own help or the message that needs it. The words a
- * runbook owns stay in that runbook, so its switch and a person's own copy keep working.
+ * change ends word for word, and few words on the rest. Most of what it leaves out is in a guide it
+ * can open (`crewGuides.ts`), a command's own help or the message that needs it; the rest was
+ * dropped, each rule named in `contract-revisions/builder-short-text.md`. The words a runbook owns
+ * stay in that runbook, so its switch and a person's own copy keep working.
  */
 export type BuilderFacts = {
   /** The full instructions' own first line, which differs by client. */
@@ -62,7 +63,7 @@ export function builderCore(facts: BuilderFacts): string[] {
         ]),
     ...(facts.pullRequest ? [DELIVERY_FACTS] : []),
     `Limits. ${SENSITIVE_ASKS_FIRST} ${NAMED_SIGN_IN} ${KEYCHAIN_ASKS_FIRST} ${ASK_COVERS_STEPS} ${THE_CAPTAIN_SIGNS_IN} ${facts.noPushTo}${ONLY_THE_MERGE_CARD}. ${NOTHING_ELSE_GRANTS_A_MERGE} Bring a branch up to date with ${facts.rebaseOnto ?? "git rebase"}; ${NEVER_UNDO_NEWER_WORK} ${SECRETS_STAY_HIDDEN}`,
-    `The user sees cards and their threads, never a chat of your own. ${CARD_ONLY_WHEN} ${LEFT_TO_THE_CAPTAIN} ${NO_MECHANICAL_STEP} ${crewPassage("cards", "builder")} ${crewPassage("consent", "builder")} When the captain replies on a card, do the work first, then answer once in its thread with \`${appTool("reply")}\`.`,
+    `The user sees cards and their threads, never a chat of your own. ${CARD_ONLY_WHEN} ${LEFT_TO_THE_CAPTAIN} ${NO_MECHANICAL_STEP} ${crewPassage("cards", "builder")} ${crewPassage("consent", "builder")} ${crewPassage("keychain", "builder")} When the captain replies on a card, do the work first, then answer once in its thread with \`${appTool("reply")}\`.`,
     `Commits, pull requests and stories are public: write them for a stranger to this app. ${NAMES_LEFT_OUT} Leave out folder paths, task keys, the captain's words to you, and this app's words such as captain, crewmate and card, unless the project's own documents use them.`,
   ];
 }
@@ -75,9 +76,10 @@ export const DELIVERY_FACTS =
 export const BUILDER_WRITING =
   "Say they for any person whose pronouns are not stated. Write cards, replies and reports in the captain's language, and commits, pull requests, stories, code and documents in the project's own.";
 
-/** Its folders, which its messages name; the guides hold what each keeps and for how long. */
-export const BUILDER_FOLDERS =
-  "Keep throwaway files in your task's temporary folder and proof in its evidence folder, never in your working copy or a commit.";
+/** Its folders, which its messages name; the guide holds what each keeps and for how long. */
+export function builderFolders(): string {
+  return `Keep throwaway files in your task's temporary folder and proof in its evidence folder, never in your working copy or a commit. Search only folders you can name, never the whole disk or your home folder. Before you download files, copy a database, delete kept files or hand over a deliverable, run \`${crewGuideCommand("evidence")}\`.`;
+}
 
 /** The calls a builder makes without reading help, each where the session holds its tool. */
 const BUILDER_CALLS: readonly { tool: string; line: () => string }[] = [

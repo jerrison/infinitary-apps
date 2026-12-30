@@ -22,9 +22,9 @@ import { CLAUDE_TASK_COMMAND_DESCRIPTION_LINE } from "../axi/servedAppCommands";
 import { BROWSER_COMMAND } from "../browser/commandWords";
 import { CREWMATE_INTEGRATIONS_LINE, INFINITARY_COMMAND } from "../integrations";
 import {
-  BUILDER_FOLDERS,
   BUILDER_WRITING,
   builderCore,
+  builderFolders,
   DELIVERY_FACTS,
 } from "../prompts/builderText";
 import {
@@ -523,11 +523,12 @@ function crewmateOpening(backend: CrewmateBackend | undefined): string {
 }
 
 /**
- * One passage of the core is a ceiling (docs/principles.md, "Build the
+ * Two passages of the core are a ceiling (docs/principles.md, "Build the
  * agent's reach, never its verdicts"), kept until no model the crew is
- * served needs it: "Never combine your commits into one yourself", after
- * a crewmate's `git reset --soft` undid newer work on main (PR #913,
- * docs/delivery-rigor.md). `PICTURE_INSPECTION` in the cards guide is another.
+ * served needs them, after a crewmate's `git reset --soft` undid newer work
+ * on main (PR #913, docs/delivery-rigor.md): `NEVER_UNDO_NEWER_WORK`, in
+ * either text, and "Never combine your commits", which a builder's short
+ * text leaves out. `PICTURE_INSPECTION` in the cards guide is another.
  *
  * It names no fact of one task, such as a folder or a key, so every task of
  * one setup is served the same bytes and the next reads them from the
@@ -599,7 +600,7 @@ export function buildCrewmateSystemPrompt(
     ...(folders
       ? [
           procedure?.builder
-            ? BUILDER_FOLDERS
+            ? builderFolders()
             : crewmateKeepingNote(guides, computers?.cardFiles !== false),
         ]
       : []),

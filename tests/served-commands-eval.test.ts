@@ -95,20 +95,40 @@ describe("what an evaluated seat is served", () => {
   });
 
   it("lists in the commands note only the verbs whose tools the case serves", async () => {
-    const host = await servedHost();
+    // Research keeps the full note, one call template per served verb (INF-13056, part
+    // `call-templates`).
+    const tasks = { ...builderCase.tasks };
+    tasks.BUILD = { ...tasks.BUILD!, kind: "research" };
+    const host = await servedHost({ ...builderCase, tasks });
     try {
       const note = host.spec.instructions.base.slice(
         host.spec.instructions.base.indexOf(COMMANDS_NOTE),
       );
-      // A builder's short note gives a line to each call it makes without reading help.
       const verbs = note
         .split("\n")
-        .filter((line) => line.startsWith("- `infinitary-task-axi "))
-        .map((line) => line.split(" ")[2]);
+        .filter((line) => line.startsWith("  - `infinitary-task-axi "))
+        .map((line) => line.split(" ")[4]);
       expect(verbs).toContain("report");
       expect(verbs).toContain("progress");
       expect(verbs).not.toContain("followup");
       expect(host.spec.instructions.base.split(COMMANDS_NOTE)).toHaveLength(2);
+    } finally {
+      await host.close();
+    }
+  });
+
+  // Intent: the captain's approved short text for builders, whose evaluations must read its own
+  // commands note and never the full one beside it.
+  it("lists a builder's own short commands note once", async () => {
+    const host = await servedHost();
+    try {
+      const { base } = host.spec.instructions;
+      const note = base.slice(base.indexOf(COMMANDS_NOTE));
+      expect(base.split(COMMANDS_NOTE)).toHaveLength(2);
+      expect(note).toContain("- `infinitary-task-axi report --text");
+      expect(note).toContain("- `infinitary-task-axi progress --text");
+      expect(note).not.toContain("  - `infinitary-task-axi ");
+      expect(note).not.toContain("followup");
     } finally {
       await host.close();
     }

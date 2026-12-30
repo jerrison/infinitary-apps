@@ -1103,7 +1103,7 @@ export class CrewBrief {
     const repo = record?.repoId ? this.options.repos.get(record.repoId) : undefined;
     return isBuilder({
       kind: record?.shape?.kind,
-      place: repo?.kind === "personal" ? "personal" : "project",
+      place: !repo ? "none" : repo.kind === "personal" ? "personal" : "project",
       delivery,
       sideEffect: record?.shape?.side_effect === true,
       reader: record?.shape?.unsafe_data_reader === true,

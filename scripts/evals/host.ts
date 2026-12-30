@@ -215,8 +215,9 @@ export async function approvalHost(
   const workspace = committed
     ? new WorkspaceService(paths, { pool: false })
     : isolatedWorkspace(paths);
+  // A builder's change is filed on a project, without which the app serves it the full text.
   const project =
-    committed || test.project
+    committed || test.project || test.role === "builder"
       ? (await repos.setup({ kind: "init", name: test.projectName ?? "meter" })).repo
     : undefined;
   if (project) aliases[project.id] = "PROJECT";

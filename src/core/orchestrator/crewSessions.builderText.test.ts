@@ -28,6 +28,7 @@ const FULL = "Your task's structured intent gives goal, verbatim user words";
 async function opened(
   kind: Exclude<WorkKind, "review">,
   origin = "https://github.com/octo/meterlab.git",
+  repoId: string | undefined = "meterlab",
 ) {
   const crewmate = fakeCrewmate();
   const h = setup(crewmate, { runbooks: bundledRunbooks() });
@@ -41,7 +42,7 @@ async function opened(
   const { taskId } = await h.supervisor.intake.commission({
     title: "Load saved readings whole",
     intent: intentOf("a saved meter reading loses its unit"),
-    repoId: "meterlab",
+    ...(repoId ? { repoId } : {}),
     shape: { kind },
   });
   await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1));
@@ -76,6 +77,13 @@ it("leaves the app's own source facts out of a builder's text unless its project
   const own = await opened("implement", "https://github.com/infinitary-labs/infinitary-apps.git");
   expect(own.spec.withoutSource).toBeUndefined();
   expect((await opened("research")).spec.withoutSource).toBeUndefined();
+});
+
+it("keeps the full text and the app's source facts for work with no project, such as a feedback report", async () => {
+  const { spec } = await opened("chore", undefined, "");
+  expect(spec.instructions.base).toContain(FULL);
+  expect(spec.instructions.base).not.toContain(SHORT);
+  expect(spec.withoutSource).toBeUndefined();
 });
 
 /** The spec a builder's conversation reopens with on another computer that lists `changes`. */

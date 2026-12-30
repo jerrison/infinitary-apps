@@ -28,7 +28,7 @@ it("takes a crewmate that changes a project for a builder, and no other", () => 
   const builders: string[] = [];
   let cases = 0;
   for (const kind of [undefined, ...workKindSchema.options])
-    for (const place of ["project", "personal"] as const)
+    for (const place of ["project", "personal", "none"] as const)
       for (const delivery of DELIVERIES)
         for (const sideEffect of EITHER)
           for (const reader of EITHER) {
@@ -51,8 +51,8 @@ it("takes a crewmate that changes a project for a builder, and no other", () => 
     "chore project queue-pr",
     "chore project local-only",
   ]);
-  // 10 kinds, one of them unrecorded, 2 places, 4 deliveries, and 2 each of outside work and reading.
-  expect(cases).toBe(10 * 2 * 4 * 2 * 2);
+  // 10 kinds, one of them unrecorded, 3 places, 4 deliveries, and 2 each of outside work and reading.
+  expect(cases).toBe(10 * 3 * 4 * 2 * 2);
 });
 
 const root = join(__dirname, "../../../resources/runbooks");

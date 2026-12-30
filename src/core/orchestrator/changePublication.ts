@@ -1694,10 +1694,13 @@ function sameDescription(held: string | undefined, body: string): boolean {
  * (INF-2142's approved plan): the crewmate is told the audience it writes for.
  */
 function storyAudience(destination: PresentationDestination): string {
-  if (hostedPresentation(destination))
-    return destination.visibility === "public"
-      ? `${destination.fullName} is public: anyone can read this story, so it names nothing personal or local.`
-      : `${destination.fullName} is ${destination.visibility}: everyone with access can read this story, and the project can turn public, so it names nothing personal or local.`;
+  if (hostedPresentation(destination)) {
+    const readers =
+      destination.visibility === "public"
+        ? "public: anyone can read this story"
+        : `${destination.visibility}: everyone with access can read this story, and the project can turn public`;
+    return `${destination.fullName} is ${readers}, so it names nothing personal or local: no address, clock time, time zone, other project or record of this app. Name a person who must act by their handle there, such as @name, which notifies them.`;
+  }
   return destination.kind === "branch"
     ? "Everyone who can reach the branch where the project lives can read its commits; write them for a stranger."
     : "";

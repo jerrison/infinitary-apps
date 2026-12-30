@@ -153,7 +153,8 @@ It never combines its commits itself,
 since the merge does it where a project squashes:
 a `git reset --soft` onto a default branch another working copy has moved keeps the older files,
 and merging it undoes the newer work (PR #913);
-the prompt's core says so at every care.
+the prompt says at every care never to `git reset --soft` onto the default branch,
+and the full instructions also say never to combine commits, which a builder's short text leaves out (`docs/orchestrator-contract.md`, "What a builder is served").
 A picture the repository's own instructions keep with the change - this project's release-note hero pair (`docs/release-notes.md` "Hero pictures") - is part of the change, not evidence, and is committed where they say.
 Bulk working material goes in the task's temporary folder beside the evidence folder, which the app removes when the task closes; evidence keeps its week (`docs/task-retention.md`).
 The section then has the crewmate report under the evidence contract below.
