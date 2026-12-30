@@ -47,7 +47,7 @@ import { approvalCode, type ChallengeNonce, type RemoteDecision } from "./approv
 import { type HiddenEntryInput, SecretAppServices } from "./appServices";
 import type { SecretAskAnswer, SecretAskEnded, SecretAskInput } from "./asks";
 import { SecretAsks } from "./askToKeep";
-import { namedSecrets } from "./authority";
+import { namedSecrets, type StandbyLockEntry } from "./authority";
 import { SecretAuthorityChanges } from "./authorityChanges";
 import type { BrokeredUse, SecretBroker } from "./brokers";
 import { copyView, type SecretClipboard } from "./clipboard";
@@ -1117,8 +1117,16 @@ export class SecretsSettings {
     return this.recovery.sealedState();
   }
 
-  sealForStandbys<T>(seal: (files: RecoveryFiles, home: string) => T) {
+  sealForStandbys<T>(seal: (files: RecoveryFiles, home: string, locks: StandbyLockEntry[]) => T) {
     return this.recovery.sealForStandbys(seal);
+  }
+
+  standbyLocks(): Promise<StandbyLockEntry[] | "unset" | undefined> {
+    return this.recovery.standbyLocks();
+  }
+
+  saveStandbyLocks(locks: readonly StandbyLockEntry[]): Promise<boolean> {
+    return this.recovery.saveStandbyLocks(locks);
   }
 
   moveOwner(): Promise<import("./protected").MoveOwner | undefined> {

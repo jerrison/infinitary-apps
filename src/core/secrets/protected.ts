@@ -16,6 +16,7 @@ import {
   type AuthorityChange,
   type Evaluation,
   ProtectedAuthority,
+  type StandbyLockEntry,
 } from "./authority";
 import type { SourceOutput } from "./bringOutput";
 import { BrokeredUses, type BrokerUseDescription } from "./brokeredUses";
@@ -1441,8 +1442,18 @@ export class ProtectedSecrets implements SecretsBackend {
     return this.sealing.sealedState();
   }
 
-  sealForStandbys<T>(seal: (files: RecoveryFiles, home: string) => T): Promise<T | "unavailable"> {
+  sealForStandbys<T>(
+    seal: (files: RecoveryFiles, home: string, locks: StandbyLockEntry[]) => T,
+  ): Promise<T | "unavailable"> {
     return this.sealing.sealForStandbys(seal);
+  }
+
+  standbyLocks(): StandbyLockEntry[] | "unset" | undefined {
+    return this.sealing.standbyLocks();
+  }
+
+  saveStandbyLocks(locks: readonly StandbyLockEntry[]): Promise<boolean> {
+    return this.sealing.saveStandbyLocks(locks);
   }
 
   confirmMove(

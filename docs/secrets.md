@@ -316,10 +316,20 @@ This binds an edit or use to its record; it does not turn the value files into a
 
 ## Protected rules
 
-The authority record (`<userData>/secrets/authority.json`) holds the rules, the enrolled approval devices and the home they bind to, under a revision number.
+The authority record (`<userData>/secrets/authority.json`) holds the rules,
+the enrolled approval devices,
+the locks of the computers that keep a copy (`docs/devices.md`,
+"Secrets on a computer that keeps a copy") and the home they bind to,
+under a revision number.
 Its check is keyed by the root, and its head (revision and digest) lives in custody, so an agent-written, edited or older valid record is refused.
 A refused record makes the rules `tampered`, and every use answers unavailable until the captain restores a recovery backup or starts over ("Starting over"), each under fresh authentication.
-Saving needs a fresh local confirmation of that exact revision; it writes the next record, moves the head in custody, then renames, so an interruption leaves one record that matches the head.
+Saving needs a fresh local confirmation of that exact revision,
+except a change of the copies' locks alone,
+each confirmed on its own computer;
+it writes the next record,
+moves the head in custody,
+then renames,
+so an interruption leaves one record that matches the head.
 A rejected native write keeps its pending record and retires the live owner; reopening reconciles a matching head without repeating the write.
 Since no unlock reconciles that write, the owner says so (`needsRestart`), the Secrets view carries `restart`, and Settings names only restarting Infinitary, with no Unlock or check again; an Unlock sent anyway, such as from an older window, opens no prompt and answers with the same words.
 An old or absent head beside a pending record remains unavailable while the process that attempted its native write is still running, even after reopening the owner.
@@ -1766,9 +1776,20 @@ Mutable working buffers are cleared, but immutable JavaScript strings remain sub
 ### Sealed for each computer that keeps a copy
 
 The same archive also travels with the first mate's copy on another computer, but only sealed to that computer's own lock, which it made once the captain confirmed there (`docs/devices.md`, "Secrets on a computer that keeps a copy").
-`ProtectedSecrets.sealForStandbys` makes the archive under a fresh key and hands it, with the home's id, to a callback that seals the key to each lock and keeps only what it returns; it asks no confirmation of its own and clears the archive, the key and the contents once the callback returns.
+`ProtectedSecrets.sealForStandbys` makes the archive under a fresh key and hands it,
+with the home's id and the confirmed locks the authority record holds (`standbyLocks`),
+to a callback that seals the key to each of those locks and keeps only what it returns;
+it asks no confirmation of its own and clears the archive,
+the key and the contents once the callback returns.
+No caller names a lock:
+`saveStandbyLocks` replaces the list,
+asking nothing,
+since each lock was confirmed on its own computer,
+and an authority from before the list existed seals nothing until the copies' sealing has saved it once.
+Saving the list is a new revision of the authority, so a use or a remote approval pending on the revision before it asks again.
 `ProtectedSecrets.sealedState` says what the values are now without opening one, each record's opaque revision, so the copy is sealed again only when one changed.
 `ProtectedSecrets.adoptStandby` is restore's path: the same authentication of the archive, the same pause and the same one native activation of a fresh generation, with no saved decisions and no approving devices.
+Its fresh generation starts with the confirmed locks its sealed file carried beside the archive (`carriedLocks.ts`), and a restore's or a start over's with the locks the home held before.
 A move's sealed file may also hold the approving devices, sealed apart from the archive under a key derived from its key and naming the move's lock (`carriedApprovers.ts`); `adoptStandby` stages the fresh generation with them only when the lock that opened the archive is that one, so a copy's takeover and a restore stay empty.
 Where Secrets on that computer hold no value of their own it asks no confirmation of its own, since that computer's lock already holds the captain's confirmation.
 The Settings controller replaces values a computer already keeps only when the captain chose the copy's on that computer's card, and then `adoptStandby` asks a fresh confirmation there first, as a restore does; a refusal keeps both sets as they are.
