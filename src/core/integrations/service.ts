@@ -58,9 +58,9 @@ import {
   type IntegrationKeyGiven,
   type IntegrationLook,
   IntegrationOutcomeUnknown,
+  listedAction,
   type PanelCaller,
   PlaceError,
-  requiredInputs,
 } from "./binding";
 import { BrowserSignInWait } from "./browserSignInWait";
 import {
@@ -152,12 +152,6 @@ type Placed = PlacedCall & { row: Row; view: IntegrationView; spec: IntegrationA
 // i18n-exempt: words served to the crew, which stay English
 export const NOT_NOW_WHY = "The captain chose Not now. Nothing ran.";
 
-/** One action as a list names it: its rule, and the inputs it requires when it has any. */
-function listedAction(spec: IntegrationActionSpec, rule: string): Record<string, unknown> {
-  const required = requiredInputs(spec);
-  return { name: spec.name, rule, ...(required.length > 0 ? { required } : {}) };
-}
-
 export class IntegrationsService {
   private readonly browserSignIn = new BrowserSignInWait(() => this.changed());
   private readonly yeses: IntegrationYeses;
@@ -178,12 +172,7 @@ export class IntegrationsService {
     this.standing = new StandingRefs(options.store);
     this.yeses = new IntegrationYeses(options.store, options.asks, options.now ?? Date.now);
     this.keeps = new IntegrationPlaceKeeps(options.store, options.now ?? Date.now);
-    this.placeNames = new KeptPlaceNames(
-      options.store,
-      this.yeses,
-      () => this.rows(),
-      () => this.changed(),
-    );
+    this.placeNames = new KeptPlaceNames(this.yeses, () => this.changed());
     this.consent = new CallConsent(this.yeses, options);
     this.names = new IntegrationConnectionNames(options.bindings, options.store, () => this.rows());
     this.useOn = new ConnectionUseOnGate({
@@ -1212,11 +1201,7 @@ Do not repeat this call; read ${name} to check what happened first.`
    * It answers at once; a place whose name is read meanwhile tells Settings to list again.
    */
   places(): IntegrationPlacesView {
-    this.placeNames
-      .read()
-      .catch((error: unknown) =>
-        console.warn("[integrations] could not name the kept places", error),
-      );
+    this.placeNames.look(this.rows());
     const directions = this.options.directionYeses?.() ?? [];
     const view = this.yeses.view(this.rows().map(yesRow), this.options.openAllowances?.() ?? []);
     return directions.length ? { ...view, directions } : view;

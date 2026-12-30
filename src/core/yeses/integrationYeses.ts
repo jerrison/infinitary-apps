@@ -291,6 +291,11 @@ export class IntegrationYeses {
     return true;
   }
 
+  /** Every kept place, by connection reference and action. */
+  kept(): Record<string, Record<string, readonly IntegrationPlaceGrant[]>> {
+    return this.store.places();
+  }
+
   /**
    * Give a kept place other words, leaving what it covers as it is; false,
    * changing nothing, when it was removed or kept again since it was read.

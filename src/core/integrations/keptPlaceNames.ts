@@ -1,6 +1,5 @@
 import type { IntegrationYeses } from "../yeses/integrationYeses";
 import type { IntegrationBinding } from "./binding";
-import type { IntegrationSettingsStore } from "./store";
 
 type NamedRow = { ref: string; connection: { id: string }; binding: IntegrationBinding };
 
@@ -13,20 +12,24 @@ export class KeptPlaceNames {
   private reading = false;
 
   constructor(
-    private readonly store: Pick<IntegrationSettingsStore, "places">,
-    private readonly yeses: Pick<IntegrationYeses, "reword">,
-    private readonly rows: () => readonly NamedRow[],
+    private readonly yeses: Pick<IntegrationYeses, "kept" | "reword">,
     /** Told only when a name was kept: Settings lists again on it, so telling a failure would loop. */
     private readonly named: () => void,
   ) {}
 
-  async read(): Promise<void> {
+  look(rows: readonly NamedRow[]): void {
+    this.read(rows).catch((error: unknown) =>
+      console.warn("[integrations] could not name the kept places", error),
+    );
+  }
+
+  private async read(rows: readonly NamedRow[]): Promise<void> {
     if (this.reading) return;
     this.reading = true;
     try {
-      const all = this.store.places();
+      const all = this.yeses.kept();
       let kept = false;
-      for (const { ref, connection, binding } of this.rows()) {
+      for (const { ref, connection, binding } of rows) {
         if (!binding.keptScopeWords) continue;
         for (const [action, grants] of Object.entries(all[ref] ?? {}))
           for (const { scope, words } of grants) {
