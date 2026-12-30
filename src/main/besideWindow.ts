@@ -269,6 +269,8 @@ export class BesideWindow {
   private recoveringNotice: CommandNotice = { state: "waiting", ending: "not-answering" };
   /** The app was to start again on its own while a recovery could still act: it does once that settled. */
   private relaunchDeferred = false;
+  /** The command came back on a replaced program: this window starts again on it (`followNewCopy`). */
+  private followsNewCopy = false;
   /** Reads the records again while they say nothing of whose run a silent one is (`notAnswering`). */
   private ownerTimer: ReturnType<typeof setInterval> | null = null;
   /** When this window last started the command, until that one welcomes it. */
@@ -559,7 +561,8 @@ export class BesideWindow {
   unsent(holds: boolean): void {
     if (this.holdsWords === holds) return;
     this.holdsWords = holds;
-    if (this.held || !this.window.inReach()) return;
+    // Out of reach, the next welcome reads the program and the words again.
+    if (!this.window.inReach() || this.followNewCopy() || this.held) return;
     this.sayUnsent(holds);
   }
 
@@ -1304,12 +1307,11 @@ export class BesideWindow {
   }
 
   /**
-   * Starts the app again on its own - a door that no longer takes the key,
-   * the command back on a replaced program - but never while a recovery
-   * this window sent can still act: the stop would outlive the window that
-   * waits on it, and on Windows the start it defers to the run's end would
-   * be lost. It starts again once that recovery settled
-   * (`relaunchAfterRecovery`). True when it started again now.
+   * Starts the app again on its own - a door that no longer takes the key -
+   * but never while a recovery this window sent can still act: the stop
+   * would outlive the window that waits on it, and on Windows the start it
+   * defers to the run's end would be lost. It starts again once that
+   * recovery settled (`relaunchAfterRecovery`). True when it started again now.
    */
   private relaunchOnItsOwn(): boolean {
     if (this.closed) return false;
@@ -1321,9 +1323,23 @@ export class BesideWindow {
     return true;
   }
 
-  /** The start again `relaunchOnItsOwn` put off, once no recovery can act any more. True when it started again. */
+  /**
+   * Starts the app again on the new copy its command came back on, once no
+   * recovery can act and no window here holds words not yet sent, which a
+   * start again would lose (docs/alpha.md, "Words not yet sent"). True when
+   * it started again now.
+   */
+  private followNewCopy(): boolean {
+    if (!this.followsNewCopy || this.holdsWords || this.closed || this.recoveryPending())
+      return false;
+    this.options.relaunch();
+    return true;
+  }
+
+  /** The start again a recovery put off, once none can act any more. True when it started again. */
   private relaunchAfterRecovery(): boolean {
-    if (!this.relaunchDeferred || this.closed || this.recoveryPending()) return false;
+    if (!this.relaunchDeferred) return this.followNewCopy();
+    if (this.closed || this.recoveryPending()) return false;
     this.relaunchDeferred = false;
     this.options.relaunch();
     return true;
@@ -1374,11 +1390,10 @@ export class BesideWindow {
     const under = this.shown !== null || this.startsOver;
     this.startsOver = false;
     this.show(null);
-    // The command came back on a new copy of the program: this window follows it, once a recovery
-    // it sent can no longer act.
-    if (this.options.beside.programReplaced() && this.relaunchOnItsOwn()) return;
+    this.followsNewCopy = this.options.beside.programReplaced();
+    if (this.followNewCopy()) return;
     // A window that stood under the notice starts over, on the command that came back.
-    if (under) this.options.restartWindows();
+    if (under) this.startWindowsOver();
     this.joined = joinedRun(this.options.beside.status()) ?? this.joined;
     const reading = this.readTheirs().then((answered) => {
       // Only a first mate that answered is back; asks refused as its link dropped say nothing.
@@ -1395,13 +1410,18 @@ export class BesideWindow {
       if (under && this.window.inReach()) {
         this.stopReading();
         this.show(null);
-        this.options.restartWindows();
+        this.startWindowsOver();
       }
       return answered;
     });
     this.reading = reading;
     // What the window asks next is answered from the copy kept here once the wait is over.
     this.answering = this.firstAnswers(reading);
+  }
+
+  /** A page started over loses its words too, so one that waits to follow a new copy keeps its page. */
+  private startWindowsOver(): void {
+    if (!(this.followsNewCopy && this.holdsWords)) this.options.restartWindows();
   }
 
   /**
