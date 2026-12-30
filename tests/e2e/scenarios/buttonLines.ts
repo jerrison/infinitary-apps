@@ -57,10 +57,6 @@ const card = (_lines: { build: string; keep: string }) => ({
   actions: [
     { ...BUILD, default: true },
     { ...KEEP },
-    {
-      ...SETTINGS,
-      effect: { kind: "open", target: "settings", section: "integrations", item: "inbox" },
-    },
   ],
 });
 
