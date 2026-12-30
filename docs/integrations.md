@@ -689,7 +689,7 @@ the group rules and each task's Allow for this task) and puts the new one in its
 When the server refuses it or a list fails,
 or the person cancels,
 it is undone instead:
-its keys are revoked and leave Secrets,
+every key it was given is revoked and leaves Secrets,
 the earlier sign-in and its yeses stay as they were,
 and Settings says why.
 A call checked before that step and not yet sent refuses after it, so a yes never lets a call run under another sign-in than its own.

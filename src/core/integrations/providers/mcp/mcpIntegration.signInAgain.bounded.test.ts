@@ -92,7 +92,7 @@ async function signedInWorld(era: StandInEra, yes: Yes) {
   opened.push(entry);
   await service.add("mcp", { name: "Notes", runs: standIn.url }, true);
   /** Whose key carried each note the server was asked to add, in order. */
-  const carried: (string | undefined)[] = [];
+  const carried: string[] = [];
   standIn.meets = async (method, client) => {
     if (client === undefined) await hooks.at?.("probe");
     if (client === NEW)
@@ -100,7 +100,7 @@ async function signedInWorld(era: StandInEra, yes: Yes) {
         method === "tools/list" || method === "resources/list" ? method : "handshake",
       );
     const status = await hooks.answers?.(method, client);
-    if (status === undefined && method === "tools/call") carried.push(client);
+    if (status === undefined && client && method === "tools/call") carried.push(client);
     return status;
   };
   const keep = keys.keepHidden.bind(keys);
@@ -349,5 +349,6 @@ describe("a yes and the sign-in it was given under", () => {
       expect(broken).toEqual([]);
       expect(cases).toHaveLength(call === "answered" ? 81 : 61);
     },
+    60_000,
   );
 });

@@ -930,7 +930,7 @@ export function mcpIntegration(
           if (pendingSignIns.has(id)) signIn?.signal.throwIfAborted();
           // The sign-in first: one left without its server is forgotten at the next start.
           const made = pendingSignIns.get(id);
-          if (made) saveSignIns([...signIns().filter((entry) => entry.id !== id), made]);
+          if (made) saveSignIns([...signIns().filter((entry) => entry.id !== id), made.record]);
           pendingSignIns.delete(id);
           save([
             ...servers,
@@ -1056,7 +1056,7 @@ export function mcpIntegration(
         challenges.delete(trying);
       }
       // The sign-in this one replaced: the server forgets it, and so does Secrets.
-      if (replaced) await forgetSignIn(replaced.signIn, network, replaced.token);
+      if (replaced) await forgetSignIn(replaced.signIn, network, replaced.tokens);
     },
 
     check: async (id) => {
@@ -1081,9 +1081,14 @@ export function mcpIntegration(
       const signIn = signIns().find((entry) => entry.id === id);
       if (signIn) {
         saveSignIns(signIns().filter((entry) => entry.id !== id));
-        const token = access.get(id)?.token;
+        const held = access.get(id);
         access.delete(id);
-        await forgetSignIn(signIn, removed?.network ?? "public", token, removed?.name);
+        await forgetSignIn(
+          signIn,
+          removed?.network ?? "public",
+          held ? [held.token] : [],
+          removed?.name,
+        );
       }
       // Its keys go with it, unless another line names them.
       const keys = options.keys;

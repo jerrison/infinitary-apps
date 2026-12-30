@@ -33,8 +33,8 @@ const SIGN_IN_BROKER = "mcp-sign-in";
 /** An access key this close to running out is renewed before a request. */
 const RENEW_EARLY_MS = 30_000;
 
-/** One attempt's sign-in, made in the browser and not saved yet, with its access key. */
-export type PendingSignIn = { record: McpSavedSignIn; token: string };
+/** One attempt's sign-in, made in the browser and not saved yet, with every access key it was given. */
+export type PendingSignIn = { record: McpSavedSignIn; tokens: Set<string> };
 
 export function isAddress(line: string): boolean {
   try {
@@ -74,7 +74,7 @@ export function mcpSignIns(
   let leftUnreadable = false;
   const givenApps = new McpGivenApps(options.root, () => options.keys);
   /** A sign-in just made, before its server is saved or it replaces the one before it. */
-  const pendingSignIns = new Map<string, McpSavedSignIn>();
+  const pendingSignIns = new Map<string, PendingSignIn>();
   /** Each signed-in server's access key, in the app's memory only. */
   const access = new Map<string, { token: string; expiresAt?: number }>();
   const renewing = new Map<string, Promise<void>>();
@@ -115,7 +115,7 @@ export function mcpSignIns(
     }
   };
   const signInOf = (id: string): McpSavedSignIn | undefined =>
-    pendingSignIns.get(id) ?? signIns.find((entry) => entry.id === id);
+    pendingSignIns.get(id)?.record ?? signIns.find((entry) => entry.id === id);
 
   /**
    * The sign-in ended, or a web server never signed in to asked for one:
@@ -342,6 +342,7 @@ export function mcpSignIns(
       }
       const expiresAt = expiryOf(body.expires_in, now());
       access.set(id, { token, ...(expiresAt !== undefined ? { expiresAt } : {}) });
+      pendingSignIns.get(id)?.tokens.add(token);
       // A new lasting key replaces the old one in place, under its reference.
       if (typeof body.refresh_token === "string" && body.refresh_token)
         await keys.keepHidden({
@@ -386,18 +387,18 @@ export function mcpSignIns(
 
   /**
    * Tell the server's sign-in to forget a sign-in, as far as it offers and
-   * can be reached, then forget its keys here either way. An access key
+   * can be reached, then forget its keys here either way. Each access key
    * still in memory is revoked by itself; the lasting key through Secrets.
    */
   const forgetSignIn = async (
     signIn: McpSavedSignIn,
     network: NonNullable<McpSavedServer["network"]>,
-    token: string | undefined,
+    tokens: Iterable<string>,
     name = nameOf(signIn.id),
   ) => {
     const keys = options.keys;
     if (signIn.revoke) {
-      if (token && signIn.clientAuth === "none")
+      for (const token of signIn.clientAuth === "none" ? tokens : [])
         await guardedSignInFetch(
           network,
           options.resolve,
@@ -439,7 +440,7 @@ export function mcpSignIns(
    */
   const stillNamed = (ref: string) =>
     givenApps.names(ref) ||
-    [...signIns, ...pendingSignIns.values()].some(
+    [...signIns, ...[...pendingSignIns.values()].map(({ record }) => record)].some(
       (entry) => entry.key === ref || entry.clientKey === ref,
     );
 
@@ -449,7 +450,7 @@ export function mcpSignIns(
     if (!pending || !isXAddress(url)) return;
     const account = await xAccountOf(link.client);
     // In place: the attempt that made this record knows it by identity once it is saved (`dropPending`).
-    if (account && pendingSignIns.get(id) === pending) pending.account = account;
+    if (account && pendingSignIns.get(id) === pending) pending.record.account = account;
   };
 
   /** Another row's kept app, which only a server at the same address may use again. */
@@ -556,26 +557,25 @@ export function mcpSignIns(
     };
     if ((issued.refreshToken && !key) || (issued.clientSecret && !clientKey)) {
       for (const ref of kept) await keys.forgetHidden(ref).catch(() => false);
-      await forgetSignIn(
-        { ...record, key: undefined, clientKey: undefined },
-        network,
+      await forgetSignIn({ ...record, key: undefined, clientKey: undefined }, network, [
         issued.accessToken,
-      );
+      ]);
       throw new McpConnectError(
         "Infinitary keeps a server's sign-in in Secrets, which is locked, not set up or cannot open now. Unlock or set it up in Settings → Secrets.",
       );
     }
     // An attempt whose wait ended while it kept its keys keeps none of them.
     if (handle.signal.aborted) {
-      await forgetSignIn(record, network, issued.accessToken);
+      await forgetSignIn(record, network, [issued.accessToken]);
       handle.signal.throwIfAborted();
     }
-    pendingSignIns.set(as, record);
+    const made = { record, tokens: new Set([issued.accessToken]) };
+    pendingSignIns.set(as, made);
     access.set(as, {
       token: issued.accessToken,
       ...(issued.expiresAt !== undefined ? { expiresAt: issued.expiresAt } : {}),
     });
-    return { record, token: issued.accessToken };
+    return made;
   };
 
   /**
@@ -586,7 +586,7 @@ export function mcpSignIns(
   const takePlace = (as: string, made: McpSavedSignIn) => {
     const { id } = made;
     const signIn = signIns.find((entry) => entry.id === id);
-    const token = access.get(id)?.token;
+    const earlier = access.get(id);
     saveSignIns([...signIns.filter((entry) => entry.id !== id), made]);
     turns.set(id, (turns.get(id) ?? 0) + 1);
     const key = access.get(as);
@@ -594,13 +594,14 @@ export function mcpSignIns(
     else access.delete(id);
     pendingSignIns.delete(as);
     access.delete(as);
-    return signIn && { signIn, token };
+    return signIn && { signIn, tokens: earlier ? [earlier.token] : [] };
   };
 
   /**
    * An attempt's sign-in, held as pending under `as`, that did not lead to a
-   * working server: the server forgets it too, with the access key a renewal
-   * may have given it since.
+   * working server: the server forgets it too, with every access key it gave
+   * it - one a list refused may still work elsewhere. A renewal still running
+   * ends first, for it would keep a key here after this forgot them.
    */
   const dropPending = async (
     as: string,
@@ -608,10 +609,10 @@ export function mcpSignIns(
     mine: PendingSignIn | undefined,
   ) => {
     if (!mine || signIns.includes(mine.record)) return;
-    const token = access.get(as)?.token ?? mine.token;
+    await renewing.get(as)?.catch(() => undefined);
     pendingSignIns.delete(as);
     access.delete(as);
-    await forgetSignIn(mine.record, network, token);
+    await forgetSignIn(mine.record, network, mine.tokens);
   };
 
   return {

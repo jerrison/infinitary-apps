@@ -111,9 +111,9 @@ export type SignInStandIn<Server extends SignedInServer = NotesHttpServer> = {
   hold?: (bearer: string | undefined, reply: ServerResponse) => boolean;
   /**
    * Sees each request's method before the server's own answer, with the
-   * client its access key was issued to if any; a status answers it there, a
-   * 401 as the sign-in's own does, as a server that takes a sign-in and then
-   * fails its lists.
+   * client its access key was issued to, or none when the server takes no
+   * key it carries; a status answers it there, a 401 as the sign-in's own
+   * does, as a server that takes a sign-in and then fails its lists.
    */
   meets?: (
     method: string | undefined,
@@ -397,16 +397,21 @@ export async function serveSignIn<Server extends SignedInServer>(
       }
       const bearer = /^Bearer (.+)$/.exec(request.headers.authorization ?? "")?.[1];
       if (standIn.hold?.(bearer, reply)) return true;
-      if (keyed(bearer) || options.gate) return false;
+      // One with a body goes on to where its method is read.
+      if (keyed(bearer) || options.gate || (standIn.meets && request.method === "POST"))
+        return false;
       refuse(reply);
       return true;
     },
     async (reply, body, bearer) => {
       const method =
         body && typeof body === "object" && "method" in body ? String(body.method) : undefined;
-      const status = await standIn.meets?.(method, issuedTo.get(bearer ?? ""));
-      if (status === undefined && (!options.gate || method !== options.gate || keyed(bearer)))
-        return false;
+      const status = await standIn.meets?.(
+        method,
+        bearer !== undefined && keyed(bearer) ? issuedTo.get(bearer) : undefined,
+      );
+      const passes = keyed(bearer) || (options.gate !== undefined && method !== options.gate);
+      if (status === undefined && passes) return false;
       if (status === undefined || status === 401) refuse(reply);
       else reply.writeHead(status).end();
       return true;
