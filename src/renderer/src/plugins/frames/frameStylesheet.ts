@@ -63,7 +63,7 @@ export const FRAME_BASE_STYLE = `
   p, ul, ol, pre, blockquote, figure, dl, table, details { margin: 0 0 var(--space-2); }
   figcaption { font-size: var(--text-sm); color: var(--fg-3); margin-top: var(--space-1); }
   /* A quote reads as the captain's words do in the task record: a hairline at its start. */
-  blockquote { padding-inline-start: var(--space-3); border-inline-start: 1px solid var(--line-1); overflow-wrap: anywhere; }
+  blockquote { padding-inline-start: var(--space-3); border-inline-start: 1px solid var(--line-1); }
   blockquote > :last-child { margin-bottom: 0; }
   /* The lit quote: the one passage a card asks the reader to notice, such as the captain's own
      message on the app's unanswered-message notice, with an optional micro label above it. */
@@ -655,7 +655,7 @@ export const FRAME_BASE_STYLE = `
      pieces a column of its own. A quote and an option hold words a click may accept, and
      the card never scrolls sideways, so a run with no break in it, such as a long name, wraps. */
   label:has(> input:is([type="radio"], [type="checkbox"])) {
-    display: flow-root; padding-inline-start: calc(13px + var(--space-2)); cursor: pointer; overflow-wrap: anywhere;
+    display: flow-root; padding-inline-start: calc(13px + var(--space-2)); cursor: pointer;
   }
   label:has(> input:is([type="radio"], [type="checkbox"])) > input:is([type="radio"], [type="checkbox"]) {
     float: inline-start; margin-block-start: calc((1lh - 13px) / 2);
