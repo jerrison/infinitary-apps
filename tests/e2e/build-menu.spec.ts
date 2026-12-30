@@ -235,7 +235,11 @@ test("keys open the approval's menu on Usual settings, picks stand in every wind
     const { first, docs } = await builds(page);
     for (const build of [first, docs]) {
       expect(build.priority).toBe(1);
-      expect((await detail(page, build.id)).policies?.autonomy.value).toBe(true);
+      // Work filed in no project merges on its own unpicked, so the source shows the pick was filed.
+      expect((await detail(page, build.id)).policies?.autonomy).toMatchObject({
+        value: true,
+        source: "task",
+      });
     }
     await expect
       .poll(async () => (await detail(page, first.id)).modelLabel, { timeout: 60_000 })
@@ -282,8 +286,7 @@ test("with nothing picked, an approval files its builds as it always has", async
   for (const build of [first, docs]) {
     expect(build.priority).toBe(2);
     const record = await detail(page, build.id);
-    expect(record.policies?.autonomy).toMatchObject({ value: false });
-    expect(record.policies?.autonomy.source).not.toBe("task");
+    expect(record.policies?.autonomy.source).toBe("project");
     expect(record.hold).toBeUndefined();
   }
   await expect
