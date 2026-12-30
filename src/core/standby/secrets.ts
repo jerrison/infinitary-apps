@@ -433,7 +433,7 @@ export class StandbySecrets {
     const key = openKeyWith(held, sealed, half);
     if (!key) return;
     const archive = Buffer.from(sealed.archive, "base64");
-    const carriedLocks = sealed.locks && openLocks({ archive, key }, sealed.locks);
+    const carriedLocks = sealed.locks ? openLocks({ archive, key }, sealed.locks) : undefined;
     let result: string;
     this.adopting = true;
     try {
