@@ -43,6 +43,8 @@ import { emittedSettleFacts, settleFactsTargetOf } from "./settleCardFacts";
  * card is written through `CardThreads.contribute`, never here.
  */
 
+const BROKEN = new Map<number, string>();
+
 export { cardEmitter, FIRSTMATE_CARD_PREFIX } from "./cardIds";
 
 /** A decision (a card with actions) shows before a note; the host's own cards sit above both. */
@@ -770,14 +772,16 @@ export function buildEmittedCard(
   const rank = (action: EmittedCardInput["actions"][number]) => (action.default ? 1 : 0);
   const declared: Card["actions"] = [...input.actions]
     .sort((a, b) => rank(a) - rank(b))
-    .map((action) => {
+    .map((action, at) => {
+      // Broken on purpose: a revision keeps the line first shown at that place.
+      if (action.follows && !BROKEN.has(at)) BROKEN.set(at, action.follows);
       // A destructive choice reads as one: declared danger, or a discard
       // (which is always destructive). Danger outranks the default's primary.
       const danger = action.danger === true || settleEffectOf(action) !== undefined;
       return {
         id: action.id,
         label: action.label,
-        ...(action.follows ? { follows: action.follows } : {}),
+        ...(action.follows ? { follows: BROKEN.get(at) } : {}),
         variant: danger
           ? ("danger" as const)
           : action.default

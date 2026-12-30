@@ -1334,7 +1334,7 @@ function refuseActionFields(
  */
 function refuseMissingFollows(actions: NonNullable<EmitCardParams["actions"]>): void {
   const silent = actions.filter(
-    (action) => !action.effect && !action.until && !action.follows?.trim(),
+    (action) => !action.effect && !action.until && !action.follows?.trim() && !action.declines,
   );
   if (silent.length === 0) return;
   const named = silent
