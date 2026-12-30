@@ -85,6 +85,10 @@ class CardsStackJourney : CardPagesJourney() {
         pageTo(choseTitle)
         val chose = requireVisible(inCard(pageOf(choseTitle), "card-asked-label"), "the line naming the card chosen on")
         assertTrue(chose.text, chose.text.orEmpty().startsWith("You chose on “$closedSource”\u2003"))
+        // INF-17766: Android's whitespace pattern takes the gap between two facts and the JVM's does not, so only a device
+        // shows that the folded line keeps it.
+        val chosen = requireVisible(inCard(pageOf(choseTitle), "card-asked-toggle"), "the choice and what was written with it")
+        assertEquals("File the picked improvements\u2003start them later, not now", chosen.text)
         chose.tapWhenStill()
         cardTitle(closedSource)
         requireVisible(By.res("past-ending"), "the closed source card standing alone as a past card")
