@@ -334,6 +334,15 @@ async function buildServices(
     now: ticker.now,
     readFacts: (read) => readTaskFacts(read),
   });
+  // A project's batch branch name takes no name one of its tasks' branches has.
+  repos.knowTaskBranches((repoId) =>
+    tasks
+      .listLive()
+      .filter((task) => task.repoId === repoId)
+      .flatMap(
+        (task) => [task.branch, task.shape?.branch].filter((branch) => !!branch) as string[],
+      ),
+  );
   attachHomeProjectGit(gitRoute, tasks, repos);
   // Before the crew below can open any Antigravity program.
   await clearHomeSignIns(paths, tasks);

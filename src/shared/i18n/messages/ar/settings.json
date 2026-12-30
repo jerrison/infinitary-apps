@@ -2355,6 +2355,15 @@
   "settingsProjectsBatchAnswerNote": "أيّ من الإجابتين ينهي التعليق الآن، ويعيد الإصلاح قراءة الدفعة.",
   "settingsProjectsBatchAnswerRuleNote": "لا تفي أيّ من الإجابتين بالقاعدة. كل منهما تغيّر ما تحمله الدفعة.",
   "settingsProjectsBatchAnswerYourself": "تولَّ الأمر بنفسك",
+  "settingsProjectsBatchBranch": "اسم فرع الدفعة",
+  "settingsProjectsBatchBranchBlocked": "في مشروعك فرع باسم {branch}، ولا يحتفظ Git بأي فرع آخر تحته. اختر اسمًا آخر.",
+  "settingsProjectsBatchBranchChecks": "الفحوصات التي لا تبدأ إلا على فروع باسم {before} تحتاج إلى إضافة {name} إلى قاعدتها.",
+  "settingsProjectsBatchBranchInvalid": "لا يقبل Git فرعًا يبدأ بـ {name}. استخدم حروفًا لاتينية وأرقامًا وواصلات وشرطات مائلة مفردة، مثل acme/batch-.",
+  "settingsProjectsBatchBranchNote": "يبدأ فرع كل دفعة جديدة بهذا الاسم، ويضيف التطبيق رمزًا يجعله فريدًا. الدفعة المفتوحة بالفعل تحتفظ بفرعها.",
+  "settingsProjectsBatchBranchPreview": "تحصل الدفعة التالية على فرع مثل {branch}.",
+  "settingsProjectsBatchBranchShared": "في مشروعك فرع باسم {branch} يبدأ بالطريقة نفسها وليس فرع دفعة. اختر اسمًا لا يبدأ به أي فرع آخر.",
+  "settingsProjectsBatchBranchTasks": "الفروع التي تبدأ بـ {start} مخصّصة لعمل طاقمك. اختر اسمًا آخر.",
+  "settingsProjectsBatchBranchUnread": "تعذّرت قراءة فروع مشروعك، لذلك لم يُحفظ الاسم. حاول مجددًا عندما يصبح الوصول إلى المشروع ممكنًا.",
   "settingsProjectsBatchChanges": "التغييرات المراد إرجاعها",
   "settingsProjectsBatchCheckingFix": "تعمل فحوصاتها الآن مع التصحيح من {key}، قبل أن توافق على ذلك التصحيح. إذا نجحت، فإن الموافقة عليه تدمج الدفعة كما هي.",
   "settingsProjectsBatchCheckingFixFailed": "فشل بعض الفحوصات مع الإصلاح من {key}، قبل أن تعتمد ذلك الإصلاح.",
@@ -2411,6 +2420,7 @@
     "many": "معلّقة منذ {since}: تعذّر تضمين أحد التغييرات، لذا ينتظر {count} تغييرًا موافقًا عليه. التغييرات التي توافق عليها في هذه الأثناء تنتظر في الصف خلفها.",
     "other": "معلّقة منذ {since}: تعذّر تضمين أحد التغييرات، لذا ينتظر {count} تغيير موافق عليه. التغييرات التي توافق عليها في هذه الأثناء تنتظر في الصف خلفها."
   },
+  "settingsProjectsBatchHeldNotStarted": "معلّقة منذ {since}: لم يبدأ {workflows} على فرع هذه الدفعة، {branch}. كان فرع الدفعة السابقة يبدأ بـ {before}، فقد تكون هناك قاعدة ما زالت تذكره. أضف الاسم الجديد إلى القاعدة، ثم حاول مجددًا.",
   "settingsProjectsBatchHeldRefused": "معلّقة منذ {since}: رُفض الدمج حيث يُستضاف المشروع: {detail}",
   "settingsProjectsBatchHeldRules": "معلّقة منذ {since}: نجحت فحوصاتها، لكن قاعدة حيث يُستضاف المشروع تُبقيها معلّقة، مثل مراجعة مطلوبة. تُدمج تلقائيًا حالما تسمح تلك القاعدة.",
   "settingsProjectsBatchHeldSince": {

@@ -2140,6 +2140,15 @@
   "settingsProjectsBatchAnswerNote": "どちらの回答でもすぐに保留が解け、修復は一括プルリクエストを読み直します。",
   "settingsProjectsBatchAnswerRuleNote": "どちらの回答もルールを満たしません。どちらも一括プルリクエストの中身を変えます。",
   "settingsProjectsBatchAnswerYourself": "自分で対応する",
+  "settingsProjectsBatchBranch": "一括プルリクエストのブランチ名",
+  "settingsProjectsBatchBranchBlocked": "プロジェクトに {branch} というブランチがあり、Git ではその下に別のブランチを作れません。別の名前を選んでください。",
+  "settingsProjectsBatchBranchChecks": "{before} という名前のブランチでだけ始まるチェックには、ルールに {name} を追加する必要があります。",
+  "settingsProjectsBatchBranchInvalid": "{name} で始まるブランチは Git で使えません。acme/batch- のように、英数字、ハイフン、1つずつのスラッシュを使ってください。",
+  "settingsProjectsBatchBranchNote": "新しい一括プルリクエストのブランチはこの名前で始まり、重複しないようにアプリがコードを付け加えます。すでに開いている一括プルリクエストのブランチは変わりません。",
+  "settingsProjectsBatchBranchPreview": "次の一括プルリクエストのブランチは {branch} のようになります。",
+  "settingsProjectsBatchBranchShared": "プロジェクトに {branch} というブランチがあり、同じ文字で始まりますが、一括プルリクエストのものではありません。ほかのブランチと始まりが重ならない名前を選んでください。",
+  "settingsProjectsBatchBranchTasks": "{start} で始まるブランチは乗組員の作業用です。別の名前を選んでください。",
+  "settingsProjectsBatchBranchUnread": "プロジェクトのブランチを読み取れなかったため、名前は保存されませんでした。プロジェクトに接続できるようになったら、もう一度お試しください。",
   "settingsProjectsBatchChanges": "差し戻す変更",
   "settingsProjectsBatchCheckingFix": "{key} の修正を承認する前に、その修正を含めてチェックを実行しています。合格すれば、修正を承認するとこの一括プルリクエストがそのままマージされます。",
   "settingsProjectsBatchCheckingFixFailed": "{key} の修正を承認する前に、その修正を含めたチェックの一部が失敗しました。",
@@ -2171,6 +2180,7 @@
     "plural": "count",
     "other": "{since} から保留中：変更を取り込めなかったため、承認済みの変更{count}件が待機しています。その間に承認した変更は、その後ろに並びます。"
   },
+  "settingsProjectsBatchHeldNotStarted": "{since} から保留中：この一括プルリクエストのブランチ {branch} で {workflows} が開始されませんでした。前回のブランチは {before} で始まっていたため、その名前を指定したルールが残っている可能性があります。ルールに新しい名前を追加してから、もう一度お試しください。",
   "settingsProjectsBatchHeldRefused": "{since} から保留中：プロジェクトの保管先でマージが拒否されました：{detail}",
   "settingsProjectsBatchHeldRules": "{since} から保留中：チェックには合格しましたが、プロジェクトの保管先のルール（必須のレビューなど）により保留されています。そのルールが許可すると、自動でマージされます。",
   "settingsProjectsBatchHeldSince": {

@@ -2140,6 +2140,15 @@
   "settingsProjectsBatchAnswerNote": "任一回答都会立即解除暂缓，修复会重新读取这批改动。",
   "settingsProjectsBatchAnswerRuleNote": "两个回答都不满足这条规则。每个都会改变这批改动包含的内容。",
   "settingsProjectsBatchAnswerYourself": "亲自介入",
+  "settingsProjectsBatchBranch": "批量拉取请求的分支名",
+  "settingsProjectsBatchBranchBlocked": "你的项目有一个名为 {branch} 的分支，Git 无法在它下面再保留其他分支。请换一个名字。",
+  "settingsProjectsBatchBranchChecks": "如果检查只在名为 {before} 的分支上启动，需要把 {name} 也加进它们的规则。",
+  "settingsProjectsBatchBranchInvalid": "Git 不接受以 {name} 开头的分支。请使用字母、数字、连字符和单个斜杠，例如 acme/batch-。",
+  "settingsProjectsBatchBranchNote": "每个新的批量拉取请求，其分支都以此开头，应用会再加上一段代码，使它不会重名。已打开的批量拉取请求保留原来的分支。",
+  "settingsProjectsBatchBranchPreview": "下一个批量拉取请求的分支会类似 {branch}。",
+  "settingsProjectsBatchBranchShared": "你的项目有一个名为 {branch} 的分支，开头相同，但不属于批量拉取请求。请选一个没有其他分支以它开头的名字。",
+  "settingsProjectsBatchBranchTasks": "以 {start} 开头的分支留给船员们的工作。请换一个名字。",
+  "settingsProjectsBatchBranchUnread": "无法读取你项目的分支，所以没有保存这个名字。等项目可以访问后再试。",
   "settingsProjectsBatchChanges": "要退回的改动",
   "settingsProjectsBatchCheckingFix": "在你批准 {key} 的修正之前，检查正在带上这个修正运行。若检查通过，批准该修正即会按原样合并这批改动。",
   "settingsProjectsBatchCheckingFixFailed": "在你批准 {key} 的修复之前，带着该修复运行的部分检查失败了。",
@@ -2171,6 +2180,7 @@
     "plural": "count",
     "other": "自 {since} 起暂缓：有改动无法纳入，因此有 {count} 个已批准的改动在等待。这期间你批准的改动会排在它后面。"
   },
+  "settingsProjectsBatchHeldNotStarted": "自 {since} 起暂缓：{workflows} 没有在这个批量拉取请求的分支 {branch} 上启动。上一个批量拉取请求的分支以 {before} 开头，可能还有规则写着那个名字。请把新名字加进规则，然后重试。",
   "settingsProjectsBatchHeldRefused": "自 {since} 起暂缓：合并在项目托管处被拒绝：{detail}",
   "settingsProjectsBatchHeldRules": "自 {since} 起暂缓：检查已通过，但项目托管处的一条规则暂缓了它，例如必需的审查。等这条规则放行后，它会自行合并。",
   "settingsProjectsBatchHeldSince": {

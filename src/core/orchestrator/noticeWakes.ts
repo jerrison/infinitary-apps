@@ -8,7 +8,7 @@
  * kind's words, are in `wakes.ts`.
  */
 
-import { BATCH_CHECK } from "@shared/batches";
+import { BATCH_CHECK, type BatchHold } from "@shared/batches";
 import {
   type AlreadyAllowed,
   allowanceTakenBackWords,
@@ -33,6 +33,7 @@ import type { FseventsdReading } from "@shared/resources";
 import type { AdvisedQuestion } from "@shared/reviewAdvice";
 import type { EffectiveTaskPolicies } from "@shared/taskPolicies";
 import { appTool, seatTool } from "../axi/appToolWords";
+import { notStartedCause } from "../batches/words";
 import type { StayingCopy } from "../computers/copyClose";
 import type { CorrectionInput, CorrectionReview } from "../decisions/correctionTypes";
 import type { ForgeReadiness } from "../forge";
@@ -307,6 +308,8 @@ export type NoticeFacts =
       head: string;
       /** The failed checks' names. */
       checks: string[];
+      /** The workflows that never started on its newly named branch (`BatchHold.notStarted`). */
+      notStarted?: NonNullable<BatchHold["notStarted"]>;
       /**
        * The changes the batch carries, in its order, each with its earlier
        * send-backs from batches, oldest first (INF-5097 piece 1).
@@ -920,8 +923,9 @@ function renderBatchHeld(facts: Extract<WakeFacts, { kind: "batch-held" }>): str
   const earlier = history.length
     ? ` Earlier send-backs from batches: ${history.join(". ")}. Put them in the repair's brief, with the checks that never ran there.`
     : "";
+  const unstarted = facts.notStarted ? ` ${notStartedCause(facts.notStarted)}` : "";
   // i18n-exempt: a wake served to the first mate, never shown to a person
-  return `${BATCH_HELD_OPENING} "${facts.project.name}" (repo_id ${facts.project.id}): ${facts.change}${facts.url ? ` (${facts.url})` : ""} at ${facts.head} failed ${facts.checks.length ? facts.checks.join(", ") : "its checks"}. It carries, in order: ${members}.${earlier} Changes approved meanwhile wait in line behind it. ${facts.repair ? `${facts.repair} is recorded as this batch's repair and is still open: steer it with this pull request and version, and start no other task.` : `Start one task in that project now, with no card first and repairs_batch true in its shape, whose brief names the batch-repair skill, that pull request and that version: it accounts for every failed test against every change in the batch, then sends back the change or changes at fault, each with its reason, or fixes forward with a change it declares the batch's fix, or does both in one declaration, or runs the failed checks again when it judges a flake, which still gets an owner. While the merge decision use is on and a standing direction heard from the captain lets a held batch's fix merge on its own, spawn it with autonomy_ask true, passing direction with that direction's id and direction_item with its item; when none does, pass leave_merging_to_project true. If a task is already repairing this batch, start nothing.`} Put up no card about the hold: the Batches panel and Settings show who is repairing it, and Settings keeps Try again and Send back with a reason.`;
+  return `${BATCH_HELD_OPENING} "${facts.project.name}" (repo_id ${facts.project.id}): ${facts.change}${facts.url ? ` (${facts.url})` : ""} at ${facts.head} failed ${facts.checks.length ? facts.checks.join(", ") : "its checks"}.${unstarted} It carries, in order: ${members}.${earlier} Changes approved meanwhile wait in line behind it. ${facts.repair ? `${facts.repair} is recorded as this batch's repair and is still open: steer it with this pull request and version, and start no other task.` : `Start one task in that project now, with no card first and repairs_batch true in its shape, whose brief names the batch-repair skill, that pull request and that version: it accounts for every failed test against every change in the batch, then sends back the change or changes at fault, each with its reason, or fixes forward with a change it declares the batch's fix, or does both in one declaration, or runs the failed checks again when it judges a flake, which still gets an owner. While the merge decision use is on and a standing direction heard from the captain lets a held batch's fix merge on its own, spawn it with autonomy_ask true, passing direction with that direction's id and direction_item with its item; when none does, pass leave_merging_to_project true. If a task is already repairing this batch, start nothing.`} Put up no card about the hold: the Batches panel and Settings show who is repairing it, and Settings keeps Try again and Send back with a reason.`;
 }
 
 export const BATCH_STALLED_OPENING =

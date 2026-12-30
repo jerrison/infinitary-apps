@@ -2140,6 +2140,15 @@
   "settingsProjectsBatchAnswerNote": "任一回答都會立即解除暫緩，修復會重新讀取批次。",
   "settingsProjectsBatchAnswerRuleNote": "兩個回答都不符合這條規則。每個都會改變批次包含的內容。",
   "settingsProjectsBatchAnswerYourself": "親自介入",
+  "settingsProjectsBatchBranch": "批次的分支名稱",
+  "settingsProjectsBatchBranchBlocked": "你的專案有一個名為 {branch} 的分支，Git 無法在它底下再保留其他分支。請選擇其他名稱。",
+  "settingsProjectsBatchBranchChecks": "如果檢查只在名為 {before} 的分支上啟動，需要把 {name} 也加進它們的規則。",
+  "settingsProjectsBatchBranchInvalid": "Git 不接受以 {name} 開頭的分支。請使用字母、數字、連字號和單個斜線，例如 acme/batch-。",
+  "settingsProjectsBatchBranchNote": "每個新批次的分支都以此開頭，應用程式會再加上一段代碼，讓它不會重複。已開啟的批次會保留原來的分支。",
+  "settingsProjectsBatchBranchPreview": "下一個批次的分支會類似 {branch}。",
+  "settingsProjectsBatchBranchShared": "你的專案有一個名為 {branch} 的分支，開頭相同，但不屬於任何批次。請選擇沒有其他分支以它開頭的名稱。",
+  "settingsProjectsBatchBranchTasks": "以 {start} 開頭的分支保留給船員的工作。請選擇其他名稱。",
+  "settingsProjectsBatchBranchUnread": "無法讀取你專案的分支，所以沒有儲存這個名稱。等專案可以連線後再試一次。",
   "settingsProjectsBatchChanges": "要退回的變更",
   "settingsProjectsBatchCheckingFix": "在你核准 {key} 的修正之前，檢查正帶上這個修正執行。若檢查通過，核准該修正就會照原樣合併這個批次。",
   "settingsProjectsBatchCheckingFixFailed": "在你核准 {key} 的修正之前，帶著該修正執行的部分檢查失敗了。",
@@ -2171,6 +2180,7 @@
     "plural": "count",
     "other": "從 {since} 起暫緩：有變更無法納入，所以有 {count} 項已核准的變更在等待。這段期間你核准的變更會排在它後面。"
   },
+  "settingsProjectsBatchHeldNotStarted": "從 {since} 起暫緩：{workflows} 沒有在這個批次的分支 {branch} 上啟動。上一個批次的分支以 {before} 開頭，可能還有規則寫著那個名稱。請把新名稱加進規則，然後再試一次。",
   "settingsProjectsBatchHeldRefused": "從 {since} 起暫緩：合併在專案所在處遭到拒絕：{detail}",
   "settingsProjectsBatchHeldRules": "從 {since} 起暫緩：檢查已通過，但專案所在處有一條規則擋下它，例如必要的審查。等這條規則放行後，它就會自行合併。",
   "settingsProjectsBatchHeldSince": {

@@ -1,0 +1,49 @@
+import { BATCH_CODE_EXAMPLE, batchNameOfBranch } from "@shared/batchBranchName";
+import * as m from "@shared/i18n/messages.generated";
+import { branchesWhereProjectLives } from "./branchWhereProjectLives";
+import { gitRefusal, TASK_BRANCH_PREFIX, TITLE_BRANCH_PREFIX } from "./taskBranches";
+
+/**
+ * Why a project cannot take a batch branch name (docs/forge.md, "A project's batch branch
+ * name"), in the words Settings shows beside the field and the first mate's change answers.
+ */
+
+/** Why Git or the app's own task branches leave no branch for a batch under `name`. */
+export function batchBranchNameRefusal(name: string): string | undefined {
+  if (gitRefusal(`${name}${BATCH_CODE_EXAMPLE}`))
+    return m.settingsProjectsBatchBranchInvalid({ name });
+  const tasks = [TITLE_BRANCH_PREFIX, TASK_BRANCH_PREFIX].find((own) => name.startsWith(own));
+  return tasks && m.settingsProjectsBatchBranchTasks({ start: tasks });
+}
+
+/**
+ * Why `name` clashes with one of `branches`: Git keeps no branch under one that exists, and a
+ * name others' branches already start with would leave nobody able to tell a batch's branch from
+ * theirs. A branch that itself reads as a batch's under that name clashes with nothing: this
+ * project's from before, or another person's who batches here under the same name.
+ */
+export function batchBranchClash(name: string, branches: Iterable<string>): string | undefined {
+  for (const branch of branches) {
+    if (name.startsWith(`${branch}/`)) return m.settingsProjectsBatchBranchBlocked({ branch });
+    if (branch.startsWith(name) && batchNameOfBranch(branch) !== name)
+      return m.settingsProjectsBatchBranchShared({ name, branch });
+  }
+  return undefined;
+}
+
+/**
+ * `batchBranchClash` against the branches where the project lives and `taskBranches`, those of
+ * its tasks, which may not be there yet. Branches that cannot be read refuse the name, since
+ * nothing then says it is free.
+ */
+export async function batchBranchRefusal(input: {
+  name: string;
+  path: string;
+  taskBranches: readonly string[];
+}): Promise<string | undefined> {
+  const refused = batchBranchNameRefusal(input.name);
+  if (refused) return refused;
+  const there = await branchesWhereProjectLives(input.path).catch(() => undefined);
+  if (!there) return m.settingsProjectsBatchBranchUnread();
+  return batchBranchClash(input.name, [...there, ...input.taskBranches]);
+}

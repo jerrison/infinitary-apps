@@ -143,6 +143,10 @@ type CheckReads = {
   firstRead?: (version: string, now: number) => Promise<number>;
 };
 
+/** Whether the change is a batch the app formed, by the one asking or by the app's own branch name. */
+const ofBatch = (change: ForgeChange) =>
+  change.batch === true || change.branch.startsWith(BATCH_BRANCH_PREFIX);
+
 export class GitHubChecks {
   constructor(private readonly options: CheckReads) {}
 
@@ -152,7 +156,7 @@ export class GitHubChecks {
     const sha = encodeURIComponent(head);
     // A batch's own pull request waits by its batch's record instead (`Batches.follow`).
     const firstRead =
-      change.number !== undefined && !change.branch.startsWith(BATCH_BRANCH_PREFIX)
+      change.number !== undefined && !ofBatch(change)
         ? await this.options.firstRead?.(`${change.number} ${head}`, Date.now())
         : undefined;
     const runs = known
@@ -213,7 +217,7 @@ export class GitHubChecks {
       return false;
     });
     const recovered =
-      change.branch.startsWith(BATCH_BRANCH_PREFIX) && change.number !== undefined
+      ofBatch(change) && change.number !== undefined
         ? await this.readAllocationRecovery(jobs, scoped)
         : new Map<number, ForgeCheckState>();
     let rules: Promise<BranchCheckRules> | undefined;
@@ -436,7 +440,7 @@ export class GitHubChecks {
     const { source } = this.options;
     const sameSource = (repo: string | undefined) => repo?.toLowerCase() === source.toLowerCase();
     const [owner] = source.split("/");
-    const batch = change.branch.startsWith(BATCH_BRANCH_PREFIX);
+    const batch = ofBatch(change);
     const matched: SuiteRunJson[] = [];
     const unlinked: SuiteRunJson[] = [];
     let ambiguous = false;

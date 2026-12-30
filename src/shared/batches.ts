@@ -4,6 +4,7 @@ import { formatTime, servedDateTime } from "./i18n/format.ts";
 import * as m from "./i18n/messages.generated.ts";
 import { type Said, said, saidSchema } from "./i18n/said.ts";
 
+export { BATCH_BRANCH_PREFIX } from "./batchBranchName.ts";
 export {
   type BatchHoldFacts,
   type BatchHoldOpen,
@@ -26,9 +27,6 @@ export { creditable } from "./creditable.ts";
  * These are the shapes of the local record `Batches` keeps on the project's
  * row; nothing here is written where the project lives.
  */
-
-/** Every batch branch the app pushes starts with this, so a person and a rule can name them. */
-export const BATCH_BRANCH_PREFIX = "infinitary-batch/";
 
 /** An approved change, as the line holds it: a pushed branch at the approved version. */
 export const batchChangeSchema = z.object({
@@ -205,8 +203,25 @@ export const batchHoldSchema = z.object({
    * not known, none failed, or the host does not say which was first.
    */
   firstFailed: z.string().optional(),
+  /**
+   * Workflows the last finished batch ran that never started on this one, the first under another
+   * batch branch name (docs/forge.md, "A project's batch branch name"): `branch` is the held
+   * batch's, and `before` the name the last one's was made from. Their rows are among `checks`,
+   * so the hold is answered as any other. An older app shows only those rows.
+   */
+  notStarted: z
+    .object({ workflows: z.array(z.string()), branch: z.string(), before: z.string() })
+    .optional(),
 });
 export type BatchHold = z.infer<typeof batchHoldSchema>;
+
+/** The workflows a hold is for, where their not starting on its branch is all that holds it. */
+export function onlyNotStarted(
+  hold: Pick<BatchHold, "checks" | "notStarted"> | undefined,
+): BatchHold["notStarted"] {
+  const missing = hold?.notStarted;
+  return missing && new Set(hold.checks).size === missing.workflows.length ? missing : undefined;
+}
 
 /**
  * A held batch's early run with its declared fix (docs/forge.md, "A held batch"):
@@ -832,6 +847,21 @@ const batchRecordShape = z.object({
    */
   workflows: z
     .array(z.object({ workflow: z.number(), event: z.string(), name: z.string() }))
+    .optional(),
+  /**
+   * The batch branch name that reading's batch was made from, absent for the app's own: a batch
+   * under another name holds on a workflow that never starts, since a rule on the old name may be
+   * all that kept it from starting. An older app drops it, and then waits and reads on without it.
+   */
+  workflowsOn: z.string().optional(),
+  /**
+   * Each batch branch this home was about to push under a name of the project's own, saved
+   * before its push until the host was read without it: a teammate may use the same words, so
+   * only a branch named here is a batch's, and the leftover look removes no other. `origin` is
+   * the address it went to. An older app drops the list, and then removes none of them.
+   */
+  ownBranches: z
+    .array(z.object({ branch: z.string(), origin: z.string().nullable(), at: z.number() }))
     .optional(),
   /**
    * The refs, outside the project's branches, where the app published a

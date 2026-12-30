@@ -70,6 +70,11 @@ export type ForgeChange = {
   /** Where the person can open it; null where the host has no page for it. */
   url: string | null;
   branch: string;
+  /**
+   * The app's own batch, whose record names its branch: a project may name batch branches as it
+   * likes, so `branch` alone need not tell.
+   */
+  batch?: true;
   headSha: string;
   /** Source repository when the host reports it, including when the source is a fork. */
   headRepo?: string;

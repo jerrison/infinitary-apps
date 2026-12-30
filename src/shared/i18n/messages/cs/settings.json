@@ -2269,6 +2269,15 @@
   "settingsProjectsBatchAnswerNote": "Kterákoli odpověď zadržení hned ukončí a oprava si dávku přečte znovu.",
   "settingsProjectsBatchAnswerRuleNote": "Ani jedna odpověď pravidlu nevyhovuje. Každá mění obsah dávky.",
   "settingsProjectsBatchAnswerYourself": "Zasáhnout sami",
+  "settingsProjectsBatchBranch": "Název větve dávky",
+  "settingsProjectsBatchBranchBlocked": "Váš projekt má větev {branch} a Git pod ní žádnou další větev neuchová. Zvolte jiný název.",
+  "settingsProjectsBatchBranchChecks": "Kontroly, které se spouštějí jen na větvích s názvem {before}, potřebují mít v pravidle přidané i {name}.",
+  "settingsProjectsBatchBranchInvalid": "Git nepřijme větev, která začíná na {name}. Použijte písmena, číslice, spojovníky a jednotlivá lomítka, například acme/batch-.",
+  "settingsProjectsBatchBranchNote": "Tímto začíná větev každé nové dávky a aplikace přidá kód, díky kterému je jedinečná. Už otevřená dávka si svou větev ponechá.",
+  "settingsProjectsBatchBranchPreview": "Další dávka dostane větev jako {branch}.",
+  "settingsProjectsBatchBranchShared": "Váš projekt má větev {branch}, která začíná stejně a nepatří žádné dávce. Zvolte název, kterým žádná jiná větev nezačíná.",
+  "settingsProjectsBatchBranchTasks": "Větve, které začínají na {start}, patří práci vaší posádky. Zvolte jiný název.",
+  "settingsProjectsBatchBranchUnread": "Větve vašeho projektu se nepodařilo načíst, takže se název neuložil. Zkuste to znovu, až bude projekt dostupný.",
   "settingsProjectsBatchChanges": "Změny k vrácení",
   "settingsProjectsBatchCheckingFix": "Její kontroly teď běží s úpravou z úkolu {key}, ještě než tu úpravu schválíte. Pokud projdou, jejím schválením se dávka sloučí tak, jak je.",
   "settingsProjectsBatchCheckingFixFailed": "Některé její kontroly s úpravou z úkolu {key} selhaly, ještě než tu úpravu schválíte.",
@@ -2315,6 +2324,7 @@
     "many": "Zadržena od {since}: změnu se nepodařilo přenést do dávky, takže čeká {count} schválené změny. Změny, které mezitím schválíte, čekají v řadě za ní.",
     "other": "Zadržena od {since}: změnu se nepodařilo přenést do dávky, takže čeká {count} schválených změn. Změny, které mezitím schválíte, čekají v řadě za ní."
   },
+  "settingsProjectsBatchHeldNotStarted": "Zadržena od {since}: {workflows} se na větvi této dávky, {branch}, nespustilo. Větev poslední dávky začínala na {before}, takže to může mít některé pravidlo stále uvedené. Přidejte do pravidla nový název a zkuste to znovu.",
   "settingsProjectsBatchHeldRefused": "Zadržena od {since}: sloučení bylo odmítnuto tam, kde projekt sídlí: {detail}",
   "settingsProjectsBatchHeldRules": "Zadržena od {since}: její kontroly prošly, ale zadržuje ji pravidlo tam, kde projekt sídlí, například povinné posouzení. Sloučí se sama, jakmile ji to pravidlo pustí.",
   "settingsProjectsBatchHeldSince": {

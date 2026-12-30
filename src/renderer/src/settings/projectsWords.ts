@@ -1,4 +1,4 @@
-import type { BatchHold, BatchHoldState } from "@shared/batches";
+import { type BatchHold, type BatchHoldState, onlyNotStarted } from "@shared/batches";
 import { shortCommit } from "@shared/buildIdentity";
 import { type RedChecks, redChecks } from "@shared/checkNames";
 import { formatDate, formatList } from "@shared/i18n/format";
@@ -160,6 +160,14 @@ export const BATCH_HOLD_WORDS = {
    */
   summary: (hold: BatchHold, since: string, changes: number): string => {
     if (hold.reason === "checks") {
+      const missing = onlyNotStarted(hold);
+      if (missing)
+        return m.settingsProjectsBatchHeldNotStarted({
+          since,
+          workflows: formatList(missing.workflows),
+          branch: missing.branch,
+          before: missing.before,
+        });
       if (hold.checks.length === 0 && hold.detail)
         return BATCH_HOLD_WORDS.notCarried(since, changes);
       return heldChecksList(hold)

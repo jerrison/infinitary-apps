@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { access } from "node:fs/promises";
 import { isDeepStrictEqual } from "node:util";
 import { ACTIONS, type ActionActor, type ActionName, isProjectChange } from "@shared/actions";
+import { batchBranchName } from "@shared/batchBranchName";
 import { BATCH_GAP_WORDS } from "@shared/batches";
 import { type Card, FIRSTMATE_CARD_META } from "@shared/cards";
 import { DEFAULT_CONTRIBUTOR_DISCLOSURE } from "@shared/contributorDisclosure";
@@ -431,6 +432,7 @@ function changeRows(offer: Offer, devices: readonly DeviceView[]): string {
     requireChecks: "Require pull request checks",
     reviewGate: m.settingsProjectsReviewGate(),
     batchGap: BATCH_GAP_WORDS.title,
+    batchBranch: m.settingsProjectsBatchBranch(),
     contributorDisclosure: m.settingsProjectsDisclosure(),
     workingBranch: m.settingsProjectsWorkingBranch(),
   };
@@ -460,6 +462,8 @@ function changeRows(offer: Offer, devices: readonly DeviceView[]): string {
       return value ? "On" : "Off";
     if (key === "runsIn") return runsInLabel(value as string | null | undefined);
     if (key === "batchGap") return BATCH_GAP_WORDS.label(value as number | null | undefined);
+    if (key === "batchBranch")
+      return batchBranchName({ batchBranch: (value as string | null | undefined) ?? undefined });
     if (key === "contributorDisclosure")
       return value == null
         ? DEFAULT_CONTRIBUTOR_DISCLOSURE

@@ -2226,6 +2226,15 @@
   "settingsProjectsBatchAnswerNote": "Cualquiera de las dos respuestas termina la retención ahora, y la reparación vuelve a leer el lote.",
   "settingsProjectsBatchAnswerRuleNote": "Ninguna respuesta cumple la regla. Cada una cambia lo que contiene el lote.",
   "settingsProjectsBatchAnswerYourself": "Intervenir tú mismo",
+  "settingsProjectsBatchBranch": "Nombre de la rama de los lotes",
+  "settingsProjectsBatchBranchBlocked": "Tu proyecto tiene una rama llamada {branch}, y Git no guarda ninguna otra rama debajo de ella. Elige otro nombre.",
+  "settingsProjectsBatchBranchChecks": "Las comprobaciones que solo se inician en ramas llamadas {before} necesitan que se agregue {name} a su regla.",
+  "settingsProjectsBatchBranchInvalid": "Git no acepta ninguna rama que empiece por {name}. Usa letras, números, guiones y barras sueltas, como acme/batch-.",
+  "settingsProjectsBatchBranchNote": "La rama de cada lote nuevo empieza por esto, y la aplicación agrega un código que la hace única. Un lote ya abierto conserva su rama.",
+  "settingsProjectsBatchBranchPreview": "El próximo lote recibe una rama como {branch}.",
+  "settingsProjectsBatchBranchShared": "Tu proyecto tiene una rama llamada {branch}, que empieza igual y no es de un lote. Elige un nombre por el que no empiece ninguna otra rama.",
+  "settingsProjectsBatchBranchTasks": "Las ramas que empiezan por {start} son para el trabajo de tu tripulación. Elige otro nombre.",
+  "settingsProjectsBatchBranchUnread": "No se pudieron leer las ramas de tu proyecto, así que el nombre no se guardó. Vuelve a intentarlo cuando se pueda acceder al proyecto.",
   "settingsProjectsBatchChanges": "Cambios para devolver",
   "settingsProjectsBatchCheckingFix": "Sus comprobaciones se están ejecutando ahora con la corrección de {key}, antes de que la apruebes. Si se superan, al aprobarla el lote se fusiona tal como está.",
   "settingsProjectsBatchCheckingFixFailed": "Algunas de sus comprobaciones fallaron con la corrección de {key}, antes de que apruebes esa corrección.",
@@ -2267,6 +2276,7 @@
     "many": "Retenido desde las {since}: no se pudo incluir un cambio, así que {count} de cambios aprobados esperan. Los cambios que apruebes mientras tanto esperan en fila detrás de él.",
     "other": "Retenido desde las {since}: no se pudo incluir un cambio, así que {count} cambios aprobados esperan. Los cambios que apruebes mientras tanto esperan en fila detrás de él."
   },
+  "settingsProjectsBatchHeldNotStarted": "Retenido desde las {since}: {workflows} no se inició en la rama de este lote, {branch}. La rama del lote anterior empezaba por {before}, así que puede que una regla aún la nombre así. Agrega el nombre nuevo a la regla y vuelve a intentarlo.",
   "settingsProjectsBatchHeldRefused": "Retenido desde las {since}: la fusión se rechazó donde se aloja el proyecto: {detail}",
   "settingsProjectsBatchHeldRules": "Retenido desde las {since}: sus comprobaciones se superaron, pero lo retiene una regla donde se aloja el proyecto, como una revisión obligatoria. Se fusiona solo en cuanto esa regla lo permita.",
   "settingsProjectsBatchHeldSince": {
