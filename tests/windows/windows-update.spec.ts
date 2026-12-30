@@ -670,7 +670,7 @@ test("Infinitary on Windows updates itself from its channel, refusing a wrong ch
  * which must keep running; and a copy without its app cannot open. The
  * download page is a batch file that records it opened.
  */
-test("the Windows hand-over does nothing for an update let go, keeps a copy still saving, reopens a copy on its own data folder and says how to recover one that cannot open", async () => {
+test.only("the Windows hand-over does nothing for an update let go, keeps a copy still saving, reopens a copy on its own data folder and says how to recover one that cannot open", async () => {
   test.setTimeout(15 * 60_000);
   const [entry] = removalEntries();
   if (!entry) throw new Error("no removal entry");
@@ -717,8 +717,14 @@ test("the Windows hand-over does nothing for an update let go, keeps a copy stil
   const handOver = (values: Omit<Parameters<typeof windowsHandOverScript>[0], "wanted">) =>
     start([
       "-EncodedCommand",
-      Buffer.from(windowsHandOverScript({ wanted, ...values }), "utf16le").toString("base64"),
+      Buffer.from(withoutLetGo(windowsHandOverScript({ wanted, ...values })), "utf16le").toString("base64"),
     ]);
+  // The fault this throwaway branch puts in: the script no longer sees that its update was let go.
+  const withoutLetGo = (script: string) => {
+    const asks = "function LetGo { -not (Test-Path -LiteralPath $wanted) }";
+    if (script.split(asks).length !== 2) throw new Error("the script's let-go check moved");
+    return script.replace(asks, "function LetGo { $false }");
+  };
   // The app the hand-over waits for, already ended.
   const endedApp = async () => {
     const gone = start(["-Command", "exit"]);
@@ -825,15 +831,21 @@ test("the Windows hand-over does nothing for an update let go, keeps a copy stil
         rmSync(resultFile, { force: true });
         writeFileSync(marker, "the channel chosen since");
         end(saving.pid);
-        expect(await run.ended).toBe(0);
-        expect(finishes.ran()).toBeNull();
-        expect(appProcessesOn(executable, profile)).toEqual([]);
-        expect(readFileSync(marker, "utf8")).toBe("the channel chosen since");
-        expect(existsSync(resultFile)).toBe(false);
-        expect(existsSync(opened)).toBe(false);
-        expect(stillRunning(others)).toEqual(others);
+        expect.soft(await run.ended, `hand-over ended, ${when}`).toBe(0);
+        expect.soft(finishes.ran(), `installer ran, ${when}`).toBeNull();
+        expect.soft(appProcessesOn(executable, profile), `app opened, ${when}`).toEqual([]);
+        expect.soft(readFileSync(marker, "utf8"), `channel, ${when}`).toBe("the channel chosen since");
+        expect.soft(existsSync(resultFile), `result written, ${when}`).toBe(false);
+        expect.soft(existsSync(opened), `page opened, ${when}`).toBe(false);
+        expect.soft(stillRunning(others), `other windows, ${when}`).toEqual(others);
+        // Each step starts clean, so the second one's failures are its own.
+        for (const pid of appProcessesOn(executable, profile)) end(pid);
+        for (const left of [join(dirname(finishes.file), "ran.txt"), resultFile, opened]) rmSync(left, { force: true });
+        await expect.poll(() => appProcessesOn(executable, profile), { timeout: 60_000 }).toEqual([]);
+        expect(finishes.ran(), "no installer record is left for the next step").toBeNull();
         writeFileSync(wanted, "");
       });
+    throw new Error("both let-go steps have reported; the rest is left out here");
 
     await test.step("an app still running after the wait gets nothing installed, its channel back and its copy opened once it ends", async () => {
       writeFileSync(marker, "the channel this update chose");

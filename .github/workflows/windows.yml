@@ -1052,7 +1052,7 @@ jobs:
       max-parallel: ${{ needs.build.outputs.rounds != '[1]' && 1 || 2 }}
       matrix:
         round: ${{ fromJSON(needs.build.outputs.rounds) }}
-        channel: [alpha, stable]
+        channel: [alpha]
     # The check job's label, by the same queue and priority.
     runs-on: ${{ vars.WINDOWS_CLEAN_RUNNER || (inputs.queue == 'release' && 'shell-pc-win11-release') || (inputs.queue == 'batch' && 'shell-pc-win11-batch') || fromJSON(vars.MAC_QUEUES || '{}')[format('windows_11_{0}', inputs.priority)] || 'shell-pc-win11' }}
     timeout-minutes: 100
