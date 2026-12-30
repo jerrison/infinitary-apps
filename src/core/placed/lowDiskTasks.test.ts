@@ -1,4 +1,5 @@
 import type { DiskTaskSpace } from "@shared/diskResources";
+import { PROTOCOL_VERSION } from "@shared/ipc";
 import type { LoadRun } from "@shared/load";
 import { type ComputerResourcesView, DISK_TASKS_ORDER, resourceOrders } from "@shared/resources";
 import { expect, it, vi } from "vitest";
@@ -50,7 +51,7 @@ function home(changes: string[] = ["disk-tasks"]) {
     work: {
       ask,
       inReach: () => true,
-      version: () => ({ contract: "9.0", changes }) as never,
+      version: () => ({ contract: PROTOCOL_VERSION, changes }) as never,
       onWorkDevice: () => () => {},
     },
   });
