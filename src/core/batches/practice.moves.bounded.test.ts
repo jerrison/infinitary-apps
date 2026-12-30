@@ -444,6 +444,11 @@ async function practiced(
     }
   };
   const repo = { id: "repo-meter", path: world.at.home, origin: null } as unknown as RepoView;
+  /** Whether one rebuilt on a waiting change stands without that one's version among `others`. */
+  const lacks = ({ onBatch }: BatchChange, others: readonly { head: string }[]) =>
+    !!onBatch?.members.some(
+      (on) => on.taskId === "task-rows" && !others.some(({ head }) => head === on.head),
+    );
   /** What waited in line when the batch that forms by itself came due, and whether one formed since. */
   let inLine: BatchChange[] | undefined;
   let formed = false;
@@ -462,7 +467,8 @@ async function practiced(
       if (!made) return;
       formed ||= made.members.length > 0;
       const inBatch = new Set(made.members.map(({ taskId }) => taskId));
-      for (const { taskId, head, onBatch } of (byItself && inLine) || []) {
+      for (const change of (byItself && inLine) || []) {
+        const { taskId, head } = change;
         if (inBatch.has(taskId) || !standing.some((one) => one.head === head)) continue;
         // Every version writes one file whole, so it fits where nothing else beneath it wrote that
         // file, and one rebuilt on another waiting change goes only with that one's version.
@@ -470,10 +476,7 @@ async function practiced(
         const clashes =
           made.members.some((one) => world.writes.get(one.head)?.path === path) ||
           world.textAt(made.base, path) !== world.textAt(world.main, path);
-        const lacks = onBatch?.members.some(
-          (on) => on.taskId === "task-rows" && !standing.some((one) => one.head === on.head),
-        );
-        if (!clashes && !lacks)
+        if (!clashes && !lacks(change, standing))
           wrong.push(`the batch formed by itself without ${taskId}, which fits`);
       }
       for (const { taskId, head } of made.members)
@@ -560,8 +563,11 @@ async function practiced(
 
   // `keepTip` above wrote it since this run cleared it, which the compiler cannot see.
   const tip = steps.kept as WaitingTip | undefined;
-  // One that formed by itself with every approved change leaves none to bring the tip up for.
-  const all = inLine !== undefined && !record.line.some((one) => approved(one.taskId, one.head));
+  // One that formed by itself with every change that can go leaves none to bring the tip up for.
+  const going = record.line.filter(({ taskId, head }) => approved(taskId, head));
+  const landed = [...merged.values()].map((head) => ({ head }));
+  const beneath = [...going, ...(record.open?.members ?? []), ...landed];
+  const all = inLine !== undefined && going.every((one) => lacks(one, beneath));
   if (tip && !record.open?.stale && !all) {
     const head = tip.members.at(-1)?.member.commit ?? tip.onto;
     const onTip = tip.members.map(({ member }) => member);
