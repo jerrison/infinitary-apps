@@ -1,0 +1,45 @@
+import type { IntegrationYeses } from "../yeses/integrationYeses";
+import type { IntegrationBinding } from "./binding";
+import type { IntegrationSettingsStore } from "./store";
+
+type NamedRow = { ref: string; connection: { id: string }; binding: IntegrationBinding };
+
+/**
+ * Names for the places Always allow here kept with only a number
+ * (docs/integrations.md, "Discord"), read as Settings lists them so its
+ * Remove says what it removes. Only the words change, never what a yes covers.
+ */
+export class KeptPlaceNames {
+  private reading = false;
+
+  constructor(
+    private readonly store: Pick<IntegrationSettingsStore, "places">,
+    private readonly yeses: Pick<IntegrationYeses, "reword">,
+    private readonly rows: () => readonly NamedRow[],
+    /** Told only when a name was kept: Settings lists again on it, so telling a failure would loop. */
+    private readonly named: () => void,
+  ) {}
+
+  async read(): Promise<void> {
+    if (this.reading) return;
+    this.reading = true;
+    try {
+      const all = this.store.places();
+      let kept = false;
+      for (const { ref, connection, binding } of this.rows()) {
+        if (!binding.keptScopeWords) continue;
+        for (const [action, grants] of Object.entries(all[ref] ?? {}))
+          for (const { scope, words } of grants) {
+            const named = await binding
+              .keptScopeWords(connection.id, { scope, words })
+              .catch(() => undefined);
+            if (named !== undefined && this.yeses.reword(ref, action, { scope, words }, named))
+              kept = true;
+          }
+      }
+      if (kept) this.named();
+    } finally {
+      this.reading = false;
+    }
+  }
+}

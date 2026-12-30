@@ -291,6 +291,26 @@ export class IntegrationYeses {
     return true;
   }
 
+  /**
+   * Give a kept place other words, leaving what it covers as it is; false,
+   * changing nothing, when it was removed or kept again since it was read.
+   */
+  reword(
+    ref: string,
+    action: string,
+    kept: Pick<IntegrationPlaceGrant, "scope" | "words">,
+    words: string,
+  ): boolean {
+    const all = this.store.places();
+    const grant = all[ref]?.[action]?.find(
+      (each) => each.scope === kept.scope && each.words === kept.words,
+    );
+    if (!grant || !this.store.placeFits({ ...grant, words })) return false;
+    grant.words = words;
+    this.store.writePlaces(all);
+    return true;
+  }
+
   /** The captain's Remove in Settings: forget one place; true when one was kept. */
   forget(ref: string, action: string, scope: string): boolean {
     const all = this.store.places();

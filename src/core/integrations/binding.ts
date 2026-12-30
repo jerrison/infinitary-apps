@@ -672,6 +672,15 @@ export type IntegrationBinding = {
     action: string,
     input: unknown,
   ) => Promise<{ words: string } | { refused: IntegrationAnswer } | undefined>;
+  /**
+   * Better words for a place Always allow here kept, by its scope's key and
+   * the words it has, where the place itself must be asked for the name
+   * (`KeptPlaceNames`). Answering nothing, the kept words stand.
+   */
+  keptScopeWords?: (
+    id: string,
+    kept: { scope: string; words: string },
+  ) => Promise<string | undefined>;
   /** Look for one event since the cursor (null: start from now). */
   look?: (
     id: string,
