@@ -5,10 +5,9 @@ import {
   type AskingTask,
   allowWhySaid,
 } from "@shared/allowMenu";
+import { FACT_GAP } from "@shared/factGap";
 import * as m from "@shared/i18n/messages.generated";
 import { wordSaid } from "@shared/i18n/said";
-import { SECRET_INSIDE_WORDS } from "@shared/secretInsideWords";
-import { FACT_GAP } from "@shared/factGap";
 import { SECRET_INSIDE_WORDS } from "@shared/secretInsideWords";
 import { secretName } from "@shared/secretNames";
 import {
@@ -528,7 +527,10 @@ export function secretRowsBody(
       "</div>",
       `<ul class="secret-row-secrets" aria-label="${text(card.listSecrets)}">${secrets}</ul>`,
       `<p class="inf-ask-why">“${text(use.reason)}”</p>`,
-      `<p class="secret-row-task">${text(ask.task ? words.askedBy(ask.task) : card.askedApp)}${run.kind === "program" && run.computer ? `${FACT_GAP}${text(words.on(run.computer))}` : ""}</p>`,
+      `<p class="secret-row-task">${text(ask.asker ? words.askedBy(askerWords(ask.asker)) : ask.task ? words.askedBy(ask.task) : card.askedApp)}${run.kind === "program" && run.computer ? `${FACT_GAP}${text(words.on(run.computer))}` : ""}</p>`,
+      ask.why
+        ? `<p class="secret-row-task">${text(m.allowLabelWhy())}: ${text(wordSaid(allowWhySaid(ask.why)) ?? "")}</p>`
+        : "",
       run.kind === "program" && run.inside
         ? `<p class="secret-row-task"><b>${text(SECRET_INSIDE_WORDS.label)}</b> ${text(SECRET_INSIDE_WORDS.of(run.inside, use.secrets.length > 1))}</p>`
         : "",
