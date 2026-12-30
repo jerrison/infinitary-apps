@@ -40,7 +40,7 @@ export class LowDiskTasks {
 
   async read(
     computerId: string | null,
-    { epoch, volumes }: DiskTasksRequest,
+    { epoch, volumes }: { epoch: string; volumes: readonly number[] },
   ): Promise<Map<number, LargestTasks>> {
     if (!volumes.length || !this.options.warned(computerId)) return new Map();
     const measured = await this.options.measure(computerId, {

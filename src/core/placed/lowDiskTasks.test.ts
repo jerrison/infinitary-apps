@@ -32,9 +32,9 @@ function home(changes: string[] = ["disk-tasks"]) {
   const tasks = new TaskService({ db, strict: true });
   const inbox = new InboxStore(db);
   for (const [id, status] of [
-    ["479823ee", "active"],
+    ["479823ee", "running"],
     ["54246eef", "queued"],
-    ["0b1c2d3e", "done"],
+    ["0b1c2d3e", "cancelled"],
   ] as const)
     seedTask(tasks, { id, title: `Task ${id}`, status });
   let answer = deferred<DiskTaskSpace[] | null>();
@@ -206,6 +206,7 @@ it("names the tasks on a heavy run's disk wait and on the first mate's own ask w
       id: "6f1c2b7e-1f0a-4c55-9d3e-2b8a4f6c9e10",
       taskId: "479823ee",
       state: "waiting",
+      ahead: 0,
       demand: { cpu: 6, memoryBytes: 12 * GIB },
       ageMs: 31 * 60_000,
       diskFreeBytes: 7 * GIB,
