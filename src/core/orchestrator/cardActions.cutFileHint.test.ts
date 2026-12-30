@@ -67,7 +67,7 @@ function firstmateCard(h: ReturnType<typeof setup>): string {
   return id;
 }
 
-type Action = { id: string; label: string; default?: boolean; effect?: unknown };
+type Action = { id: string; label: string; follows?: string; default?: boolean; effect?: unknown };
 
 const LOOK_OR_SKIP: Action[] = [
   { id: "look", label: "Look into it", follows: "Its author takes it from here.", default: true },
