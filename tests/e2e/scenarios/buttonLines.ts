@@ -1,4 +1,4 @@
-import type { ScriptedArgs } from "../../helpers/scriptedCalls";
+import type { CrewmateCardArgs } from "../../helpers/scriptedCalls";
 import type { Scenario } from "../mockProvider";
 import { answering, sinceLastUser } from "../providerRequest";
 
@@ -51,7 +51,7 @@ const PARTS = [
   },
 ];
 
-const card = (lines: { build: string; keep: string }): ScriptedArgs<"emit_card"> => ({
+const card = (lines: { build: string; keep: string }): CrewmateCardArgs => ({
   id: "plan-export-button",
   title: BUTTON_LINES_TITLE,
   body: BODY,

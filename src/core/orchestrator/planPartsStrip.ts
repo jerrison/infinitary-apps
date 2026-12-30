@@ -728,7 +728,7 @@ function carefulTick(part: PlanPart, number: string): string {
   // The title is the pointer's; the keyboard's focus shows the same words on a line under the
   // tick, which describes it to a screen reader while hidden too.
   // i18n-exempt: element attributes; the words come from the catalog
-  const rest = saidSentence(follows, "span", `class="inf-plan-careful-rest" id="${restId}"`);
+  const rest = saidSentence(follows, "span", `class="inf-plan-careful-rest" id="${restId}" hidden`);
   return `<label class="inf-plan-careful"${saidTitle(follows)}><input type="checkbox" name="${CAREFUL_TICKS_NAME}" value="${escapeCardText(part.id)}"${recommended} aria-describedby="${restId}"> ${saidMark(said("planPartCareful", { part: number }))}</label>${rest}${why}`;
 }
 
