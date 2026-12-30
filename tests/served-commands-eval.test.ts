@@ -100,11 +100,11 @@ describe("what an evaluated seat is served", () => {
       const note = host.spec.instructions.base.slice(
         host.spec.instructions.base.indexOf(COMMANDS_NOTE),
       );
-      // One call template per served verb (INF-13056, part `call-templates`).
+      // A builder's short note gives a line to each call it makes without reading help.
       const verbs = note
         .split("\n")
-        .filter((line) => line.startsWith("  - `infinitary-task-axi "))
-        .map((line) => line.split(" ")[4]);
+        .filter((line) => line.startsWith("- `infinitary-task-axi "))
+        .map((line) => line.split(" ")[2]);
       expect(verbs).toContain("report");
       expect(verbs).toContain("progress");
       expect(verbs).not.toContain("followup");

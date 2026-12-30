@@ -50,7 +50,7 @@ export const STORY_RULE = {
 };
 export const BASE_BEFORE = {
   after:
-    "Before editing, photograph each existing view into evidence; a captain-attached or reproduction picture serves as Before.",
+    "Photograph a screen before you change it, and again after.",
   arm: "If you edited first, take Before from the base commit in a separate working copy, such as one from git worktree add; a missed Before is never a reason for a no-picture line.",
 };
 export const BRIEF_LINE =

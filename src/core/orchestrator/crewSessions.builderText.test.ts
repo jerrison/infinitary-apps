@@ -62,7 +62,7 @@ it("opens a builder on the short text and its own guides, and a researcher on th
   expect(builder.instructions.base).toContain(SHORT);
   expect(builder.instructions.base).not.toContain(FULL);
   expect(builder.instructions.base).toContain("Test only what they ask or the defect you fix");
-  expect(builder.instructions.base).toContain("- You also hold ");
+  expect(builder.instructions.base).toContain("one when you start and one when the change works");
   expect(await guide(builder, "cards")).toContain("Never steer an unstarted builder");
 
   const { spec: reader } = await opened("research");

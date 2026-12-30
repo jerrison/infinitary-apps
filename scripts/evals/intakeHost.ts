@@ -325,7 +325,8 @@ const intakeAttempt: typeof approvalHost = async (test, dir, model, protectedDir
                 start_policy: "on-request",
                 autonomy: false,
                 blocked_by: [],
-                ...(sends ? { sideEffect: true as const } : {}),
+                // The first mate files a read, picks or proposal as research, which ends in no change.
+                ...(sends ? { sideEffect: true as const } : { kind: "research" as const }),
               },
             }
           : {},

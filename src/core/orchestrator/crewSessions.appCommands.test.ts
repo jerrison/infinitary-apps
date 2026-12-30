@@ -38,6 +38,7 @@ async function opened(
   crewmates: FakeCrewmate[] = [],
   channel = true,
   extras: Pick<SetupExtras, "programProcess" | "agentSql"> = {},
+  kind: "fix" | "research" = "fix",
 ) {
   const crewmate = fakeCrewmate();
   const granted: { taskId: string; tools: string[] }[] = [];
@@ -93,7 +94,7 @@ async function opened(
       ...(reader ? { constraints: [{ kind: "read-only" as const }] } : {}),
     },
     repoId: "meterlab",
-    shape: reader ? { unsafe_data_reader: true } : { kind: "fix" },
+    shape: reader ? { unsafe_data_reader: true } : { kind },
   });
   await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1));
   const spec = h.sessionSpecs.at(-1);
@@ -108,7 +109,15 @@ const mentions = (text: string) =>
 
 describe.each<Backend>(["pi", "claude", "antigravity"])("a %s crewmate", (backend) => {
   it("holds its bridged tools only as commands", async () => {
-    const { spec, granted, brief } = await opened(backend);
+    const { spec, granted, brief } = await opened(
+      backend,
+      false,
+      undefined,
+      [],
+      true,
+      {},
+      "research",
+    );
     const bridged = served(spec.appCommands ?? []);
     expect(served(spec.tools).filter(isBridgedAppTool)).toEqual([]);
     expect(served(spec.tools)).not.toContain("app_command");
@@ -135,6 +144,30 @@ describe.each<Backend>(["pi", "claude", "antigravity"])("a %s crewmate", (backen
       '  - `infinitary-task-axi report --text "<The report: outcome first, then what you verified>" --summary "<summary>" [--check-back-minutes <minutes> --check-back-waiting-for "<What you wait for.>"] [--needs-firstmate "<needs_firstmate>"]`',
     );
     expect(spec.instructions.base).not.toContain("before first use");
+    expect(mentions(spec.instructions.base)).toEqual([]);
+    expect(mentions(brief)).toEqual([]);
+  });
+
+  // Intent: the captain's approved short text for builders: what they read is short, and each
+  // command they hold is still named, since its own help says the rest.
+  it("names a builder's every command, with templates for few", async () => {
+    const { spec, granted, brief } = await opened(backend);
+    const bridged = served(spec.appCommands ?? []);
+    expect(served(spec.tools).filter(isBridgedAppTool)).toEqual([]);
+    expect(served(spec.tools)).not.toContain("app_command");
+    expect(bridged).toEqual(
+      expect.arrayContaining(["report", "emit_card", "tasks", "note_progress", "guide"]),
+    );
+    expect([...(granted[0]?.tools ?? [])].sort()).toEqual([...bridged].sort());
+    const note = spec.instructions.base.slice(
+      spec.instructions.base.indexOf("The app's tools for"),
+    );
+    for (const def of APP_TOOL_COMMANDS.filter((d) =>
+      d.verbs.some((v) => bridged.includes(v.tool)),
+    ))
+      expect(note).toContain(`\`${def.command}`);
+    expect(note).toContain("- `infinitary-task-axi report --text");
+    expect(note).not.toContain("infinitary-task-axi tasks --key");
     expect(mentions(spec.instructions.base)).toEqual([]);
     expect(mentions(brief)).toEqual([]);
     expect(brief).toContain("infinitary-change-axi open");
@@ -409,7 +442,7 @@ describe.each<Backend>(["pi", "claude"])("a %s crewmate's summary point", (backe
 
   it("comes sooner under Automatic by the tool text it is not served", async () => {
     let point: SummaryPoint = "automatic";
-    const commands = await opened(backend, false, () => point);
+    const commands = await opened(backend, false, () => point, [], true, {}, "research");
     const rule = (spec: typeof commands.spec) => compactionNow(spec.compaction);
     const block = commandBlock(commands.spec.instructions.base);
     expect(block).toContain("infinitary-task-axi");
@@ -445,7 +478,7 @@ describe("the record query", () => {
   it.each<Backend>(["pi", "claude", "antigravity"])(
     "is a %s crewmate's command and never its typed tool",
     async (backend) => {
-      const on = await opened(backend, false, undefined, [], true, { agentSql });
+      const on = await opened(backend, false, undefined, [], true, { agentSql }, "research");
       expect(served(on.spec.appCommands ?? [])).toContain("sql");
       expect(served(on.spec.tools)).not.toContain("sql");
       expect(on.spec.instructions.base).toContain("  - `infinitary-task-axi sql --query");
