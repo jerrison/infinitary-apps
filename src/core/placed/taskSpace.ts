@@ -10,7 +10,7 @@ export type OwnSpaceStart = (
   exited: () => void,
 ) => () => void;
 
-/** A working copy of 75,000 files takes one to four seconds on a busy Mac, four of them at once. */
+/** On a busy Mac a working copy of 85,000 files takes 1 to 5 seconds, or 14 when its folders were not read lately. */
 export const TASK_SPACE_LIMIT_MS = 60_000;
 const NAMED_TASKS = 5;
 /** A smaller task frees too little to ask its crewmate for. */
