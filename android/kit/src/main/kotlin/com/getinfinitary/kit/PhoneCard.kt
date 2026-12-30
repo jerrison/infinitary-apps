@@ -36,7 +36,7 @@ class PhoneCard private constructor(val value: JsonObject, internal val worded: 
      * card's button and on one written before the line.
      */
     fun follows(action: JsonElement): String? =
-        if (isPast) null else action["follows"].text?.let { worded.text(it, said = action["followsSaid"]) }
+        if (isPast) null else null
 
     /**
      * A live note's one button, Done or Got it, in the app's language from the fact the computer sent beside its label, as
