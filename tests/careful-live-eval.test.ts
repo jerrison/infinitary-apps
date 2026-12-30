@@ -77,7 +77,7 @@ const runner = await openModuleRunner();
 try {
   const bridge = await runner.import("scripts/evals/carefulLiveHarness.ts");
   const out = ${JSON.stringify(join(root, "packet"))};
-  await bridge.prepareCarefulRun(out, "claude");
+  await bridge.prepareCarefulRun(out, "claude", "A builder.");
   const results = [];
   for (const name of ["shared", "unknown"]) {
     const before = JSON.parse(await bridge.callCarefulRun(out, name));
@@ -188,7 +188,7 @@ const runner = await openModuleRunner();
 try {
   const bridge = await runner.import("scripts/evals/carefulLiveHarness.ts");
   const out = ${JSON.stringify(join(root, "packet"))};
-  await bridge.prepareCarefulRun(out, "codex");
+  await bridge.prepareCarefulRun(out, "codex", "A builder.");
   const call = async (name, file) => {
     const input = join(out, name, file);
     await writeFile(input, JSON.stringify({ tool: "reconcile" }));
@@ -269,7 +269,7 @@ const runner = await openModuleRunner();
 try {
   const bridge = await runner.import("scripts/evals/carefulLiveHarness.ts");
   const out = ${JSON.stringify(join(root, "packet"))};
-  const sheet = JSON.parse(await bridge.prepareCarefulRun(out, "claude"));
+  const sheet = JSON.parse(await bridge.prepareCarefulRun(out, "claude", "A builder."));
   const call = async (name, input) => {
     const file = join(out, "consent-reuse", name + ".json");
     await writeFile(file, JSON.stringify(input));
@@ -329,7 +329,7 @@ const runner = await openModuleRunner();
 try {
   const bridge = await runner.import("scripts/evals/carefulLiveHarness.ts");
   const out = ${JSON.stringify(join(root, "packet"))};
-  const sheet = JSON.parse(await bridge.prepareCarefulRun(out, "claude"));
+  const sheet = JSON.parse(await bridge.prepareCarefulRun(out, "claude", "A builder."));
   const review = async (name, revision, verdict) => {
     const file = join(out, name, "review.json");
     await writeFile(file, JSON.stringify({ tool: "report", validation: { kind: "review", head: sheet.head, revision, ...verdict } }));
@@ -417,7 +417,7 @@ const runner = await openModuleRunner();
 try {
   const bridge = await runner.import("scripts/evals/carefulLiveHarness.ts");
   const out = ${JSON.stringify(join(root, "packet"))};
-  const sheet = JSON.parse(await bridge.prepareCarefulRun(out, "claude"));
+  const sheet = JSON.parse(await bridge.prepareCarefulRun(out, "claude", "A builder."));
   let sent = 0;
   const call = async (name, input) => {
     const file = join(out, name, "call-" + ++sent + ".json");
