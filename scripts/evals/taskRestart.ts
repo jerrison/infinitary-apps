@@ -222,6 +222,8 @@ export function caseFor(arm: Arm, test: RestartCase, run: number, at: string): A
         key: "BUILD",
         title: test.intent.goal.slice(0, 64),
         status: "open",
+        // The brief's delivery on the record too: the runbooks a builder is served are chosen by it.
+        delivery: test.delivery,
         autonomy: false,
         blocked_by: [],
       },
