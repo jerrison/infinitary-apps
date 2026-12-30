@@ -57,12 +57,11 @@ export function withFollows<C extends Pick<Card, "author" | "actions">>(card: C)
     ...card,
     actions: card.actions.map((action) => {
       const said =
-        appFollowsOf(action) ??
+        (action.follows ? undefined : appFollowsOf(action)) ??
         // The app's own Not now beside a merge declares nothing but its id.
         (merges && action.id === MERGE_NOT_NOW_ID && !action.follows
           ? saidPart("cardFollowsMergeNotNow")
           : undefined);
-      if (tellsOnItsCard(action)) return { ...action, follows: undefined };
       if (!said) return action;
       return { ...action, follows: englishOf(said), followsSaid: said };
     }),

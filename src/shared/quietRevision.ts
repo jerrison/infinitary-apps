@@ -15,7 +15,6 @@ export function actionsKey(actions: readonly CardAction[]): string {
       .map((action) => [
         action.id,
         action.label,
-        authorFollowsOf(action),
         action.default ?? false,
         action.effect,
       ]),

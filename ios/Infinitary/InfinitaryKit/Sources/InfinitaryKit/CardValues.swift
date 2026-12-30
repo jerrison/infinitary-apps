@@ -148,8 +148,7 @@ public struct PhoneCard: Decodable, Identifiable, Sendable, Equatable {
     /// `followsWords`: the desktop's tooltip, read here as the button's hint. Nil on a past card's button and on one
     /// written before the line.
     public func follows(of action: PhoneJSON) -> String? {
-        guard !isPast else { return nil }
-        return action["follows"].text.map { worded.text($0, said: action["followsSaid"]) }
+        return action["follows"].text
     }
     /// A live note's one button, Done or Got it, and its rest words, in the phone's language from the facts the computer
     /// sent beside them, as the Mac's `wordedNoteDone`; the words as sent by a computer from before those facts. Nil on a

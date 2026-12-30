@@ -61,7 +61,7 @@ struct PhoneReviewSplit: View {
         .overlay {
             HStack(spacing: 0) {
                 PhoneMenuPress(label: spoken, value: armed ? PhoneMessages.uiCallArmed() : sending ? PhoneMessages.phoneCommonSending() : nil,
-                               hint: follows, identifier: "card-action-\(id)", menu: menu, press: press) { pressed = $0 }
+                               identifier: "card-action-\(id)", menu: menu, press: press) { pressed = $0 }
                 PhoneMenuPress(label: PhoneMessages.cardReviewModelChevron(button: label), value: pick?.shown ?? PhoneMessages.recordModelMenuAuto(),
                                identifier: "review-model-\(id)", menu: menu, handle: chevron) { _ in }
                     .frame(width: 44)
