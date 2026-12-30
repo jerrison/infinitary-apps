@@ -119,7 +119,6 @@ describe("each button a card shows has one line, its own", () => {
 
   it("holds on a saved first mate card with a merge or a kept write, which show no line", () => {
     const { cardStore, make } = setup();
-    const service = make();
     const saved = {
       reply: {},
       no: { declines: true },
@@ -146,7 +145,10 @@ describe("each button a card shows has one line, its own", () => {
           ...saved[kind],
         })),
       });
-      const shown = service.snapshot().find(({ id }) => id === "card-release") as Card;
+      // A service reads saved cards only as it starts.
+      const shown = make()
+        .snapshot()
+        .find(({ id }) => id === "card-release") as Card;
       const lines = shown.actions.map((action) => [action.id, followsWords(action)]);
       const own = card.map((kind, at) => [
         `b${at}`,
