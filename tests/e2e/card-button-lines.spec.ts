@@ -8,7 +8,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { seedRepo } from "./githubStub";
 import { launchApp } from "./launch";
-import { resizeWindow } from "./layout";
+import { atRest, resizeWindow } from "./layout";
 import { heroShot, windowShot } from "./pictures";
 import { seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
@@ -146,6 +146,8 @@ test("each button of a card says what follows its press, on the pointer, the key
         });
       await button(page, KEEP.label).hover();
       await expect(restLabel(page)).toContainText(FIRST_LINES.keep);
+      // The label glides over from the last button, so the picture waits until it rests.
+      await atRest(restLabel(page));
       if (SHOTS) await windowShot(page, `${SHOTS}/after-button-keep.png`);
       await cardReply(page).field.hover();
       await expect(restLabel(page)).toBeHidden();
