@@ -1933,6 +1933,7 @@ so a first mate that takes the values over saves exactly those locks with them, 
 a file sealed by a version from before carries none,
 and its taker seals to no other copy until the captain presses Keep Secrets there again for each.
 That list is only as trusted as the file: a program that writes the data folder can seal a file of its own to this computer's public lock, and a first mate that starts here with no values of its own takes it as a copy's, its values and its locks together.
+Such a file replaces every value, so none of the earlier home's Secrets reach that program; only Secrets added here afterwards are sealed to its lock.
 The taken file (`standby-secrets-taken.json`) only keeps a decided file from asking again; it never adds a lock.
 The sealed file is a recovery archive of every value (`sealRecovery`, `docs/secrets.md`, "Recovery boundary"), under a fresh key each time, and that key sealed again to each lock: a one-time X25519 key, HKDF-SHA256 and AES-256-GCM, bound to that exact archive (`StandbySecrets`, `src/core/standby/secrets.ts`).
 The home makes it again when a value, the Secrets home or the list of locks changed, and only while its Secrets are open; it asks no confirmation of its own, since the captain confirmed each lock where it lives.
@@ -1955,9 +1956,11 @@ Use the copy's Secrets takes them as above,
 replacing this computer's own once the person confirms there again,
 as a restore asks,
 and Keep this computer's Secrets seals its own for the other copies in their place,
-to the locks the copy's file carried (`whichTitle`,
-`src/core/standby/words.ts`).
-A lock store still locked when the captain answers finishes the answer at the next change of Secrets there, with no restart; the choice is held in memory, so after a restart the copy's locks no longer join, and each computer needs Keep Secrets there again.
+only to the locks this computer's own Secrets hold (`whichTitle`,
+`src/core/standby/words.ts`):
+the copy's file, which anyone who knows this computer's public lock can make, adds none,
+so a computer only the earlier home confirmed keeps no Secrets until Keep Secrets there is pressed for it again.
+A lock store still locked when the captain answers finishes the answer at the next change of Secrets there, with no restart.
 Until the captain answers, this computer uses its own and nothing is sealed over the copy's.
 It keeps which exact sealed file it took beside the record, never in it (`standby-secrets-taken.json`, by the file's home, what it was made from and when), so a start after one that took the values but stopped before sealing again knows that file as taken and seals them for the other copies, while a later file from the same home is never mistaken for one it took.
 

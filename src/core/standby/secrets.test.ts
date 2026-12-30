@@ -351,15 +351,16 @@ describe("Secrets on a computer that keeps a copy", () => {
     taken.dispose();
   });
 
-  it("keeping this computer's Secrets seals them for the other copies, and a later start does not ask again", async () => {
+  it("keeping this computer's Secrets seals them only to the locks its own Secrets hold, and a later start does not ask again", async () => {
     const { mini, laptop, newHome, record, sealed, taken } = await startedWithOwn();
     await newHome.choose(STANDBY_WORDS.whichOwn);
     await taken.seal();
     await newHome.use("own-value");
     expect(newHome.sent).toEqual([`Bearer ${CHANGED}`]);
-    const now = readSealedSecrets(record);
-    expect(now?.source).not.toBe(sealed?.source);
-    expect(now?.keys.map((each) => each.device)).toEqual(["laptop"]);
+    // Only the earlier home confirmed the laptop: it keeps no Secrets until Keep Secrets there again.
+    expect(await newHome.settings.standbyLocks()).toEqual([]);
+    expect(readSealedSecrets(record)).toBeUndefined();
+    expect(taken.state("laptop")).toBe("none");
     taken.dispose();
 
     // The app stopped before that sealing reached the copy: the next start knows the choice.
@@ -368,11 +369,11 @@ describe("Secrets on a computer that keeps a copy", () => {
     const next = standbySecrets(record, newHome.settings, [laptop], mini.lockCustody);
     await next.adopt();
     expect(newHome.cards.length).toBe(asked);
-    expect(readSealedSecrets(record)?.source).not.toBe(sealed?.source);
+    expect(readSealedSecrets(record)).toBeUndefined();
     next.dispose();
   });
 
-  it("keeping this computer's Secrets while its lock's store is locked seals them at the next change once it opens", async () => {
+  it("keeping this computer's Secrets while its lock's store is locked finishes at the next change once it opens", async () => {
     const { mini, newHome, record, sealed, taken } = await startedWithOwn();
     mini.lockCustody.state = "locked";
     await newHome.choose(STANDBY_WORDS.whichOwn);
@@ -380,8 +381,8 @@ describe("Secrets on a computer that keeps a copy", () => {
     expect(readSealedSecrets(record)).toEqual(sealed);
     mini.lockCustody.state = "open";
     await taken.seal();
-    expect(readSealedSecrets(record)?.source).not.toBe(sealed?.source);
-    expect(readSealedSecrets(record)?.keys.map((each) => each.device)).toEqual(["laptop"]);
+    expect(readSealedSecrets(record)).toBeUndefined();
+    expect(await newHome.settings.standbyLocks()).toEqual([]);
     await newHome.use("own-value");
     expect(newHome.sent).toEqual([`Bearer ${CHANGED}`]);
     taken.dispose();
@@ -904,6 +905,11 @@ describe("which locks the copies' Secrets are sealed to", () => {
     await newHome.choose(STANDBY_WORDS.whichOwn);
     await taken.seal();
     taken.dispose();
+    // This computer's own Secrets confirm the laptop themselves.
+    const again = standbySecrets(record, newHome.settings, [laptop], mini.lockCustody);
+    await again.keep("laptop");
+    await kept(again, "laptop");
+    again.dispose();
     const confirmed = await newHome.settings.standbyLocks();
     expect(Array.isArray(confirmed) && confirmed.map((each) => each.device)).toEqual(["laptop"]);
 
@@ -918,7 +924,7 @@ describe("which locks the copies' Secrets are sealed to", () => {
       (files, source): SealedSecrets => ({
         format: 1,
         source,
-        made: "forged",
+        made: "f".repeat(64),
         at: 1,
         archive: files.archive.toString("base64"),
         keys: [sealKeyTo({ device: "mini", key: own.publicKey }, files.archive, files.key)],
