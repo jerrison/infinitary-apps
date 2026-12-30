@@ -2737,7 +2737,15 @@ Evidence: `src/core/batches/combine.outside.test.ts` (real git with a pull reque
 
 A host can register a batch version's workflow runs at different moments: GitHub starts a pull request's `pull_request_target` runs at once, but its `pull_request` runs only once it has computed the pull request's test merge, which took 92 seconds for a batch of 27 changes.
 A reading of the fast runs alone, all passed, would otherwise read green and merge the batch before its own checks ran.
-So the project's batch record keeps the workflows its last finished batch reading ran, each by the host's id for it and the event that started it (`BatchRecord.workflows`, `workflowsRan` in `src/core/batches/workflows.ts`): a reading counts as finished when it is complete, readable and has nothing pending, and only a host whose checks name their workflows, GitHub's, keeps any.
+So the project's batch record keeps the workflows its last finished batch reading ran,
+each by the host's id for it and the event that started it (`BatchRecord.workflows`,
+`workflowsRan` in `src/core/batches/workflows.ts`):
+a reading counts as finished when it is complete,
+readable and has nothing pending while its pull request does not conflict,
+since GitHub starts no workflow on one that does,
+and only a host whose checks name their workflows,
+GitHub's,
+keeps any.
 A later batch version whose reading lacks a run of one of them reads a pending row named `<workflow> (not started)` for it (`awaitingWorkflows` in `src/core/forge/awaitedWorkflows.ts`),
 as does a held batch's early run,
 until that workflow's run is on the version or `WORKFLOWS_WAIT_MS`,
@@ -3761,7 +3769,7 @@ A batch's checks, comments and cleanup go by the record, never by the name's pat
 It is refused when:
 
 - Git takes no branch that starts with it;
-- it starts with `inf/` or `fm/task-`, which the crew's own branches take;
+- it starts with `inf/` or `fm/task-`, which the crew's own branches take, or is itself the start of one, as `inf` is;
 - a branch where the project lives, or one of a task still open there, is a parent of it, since Git keeps no branch under another;
 - such a branch starts with it,
   unless it reads as a batch's under that same name or this home's record names it as a batch's (`isBatchBranch`),

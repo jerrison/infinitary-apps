@@ -58,7 +58,9 @@ describe("a batch branch name", () => {
     );
     for (const [name, start] of [
       ["inf/batch-", "inf/"],
+      ["inf", "inf/"],
       ["fm/task-batch-", "fm/task-"],
+      ["fm/", "fm/task-"],
     ] as const)
       expect(batchBranchNameRefusal(name)).toBe(
         `Branches that start with ${start} are for your crew's own work. Choose another name.`,

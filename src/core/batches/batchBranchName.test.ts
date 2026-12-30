@@ -211,6 +211,31 @@ describe("a workflow that does not start on the first batch under another branch
     });
   });
 
+  it("holds the version combined again after a conflict too, while the workflow still does not start", async () => {
+    const home = await secondBatch(1);
+    home.host.report(REVIEW_ONLY);
+    home.advance(WORKFLOWS_WAIT_MS);
+    await home.pass();
+    const { hold, head } = home.open();
+    expect(hold).toBeDefined();
+    home.host.branches.set("main", "2b4d6f8a0c1e3a5c7e9b1d3f5a7c9e1b3d5f7a9c");
+    home.host.ready("conflict");
+    await home.pass();
+    expect(home.open().head).not.toBe(head);
+
+    home.host.ready("clean");
+    home.host.report(REVIEW_ONLY);
+    await home.pass();
+    expect(home.host.merges).toHaveLength(1);
+    home.advance(WORKFLOWS_WAIT_MS);
+    await home.pass();
+    expect(home.host.merges).toHaveLength(1);
+    expect(home.open().hold?.notStarted).toMatchObject({
+      workflows: ["CI"],
+      before: "infinitary-batch/",
+    });
+  });
+
   it("ends the hold once the workflow runs and passes, and the batch merges", async () => {
     const home = await secondBatch(1);
     home.host.report(REVIEW_ONLY);

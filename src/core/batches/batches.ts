@@ -1274,14 +1274,17 @@ export class Batches {
     // (`batchRunsNoChecks`). The failed checks the repair judged passed on a rerun are
     // answered at this version; any other check, one that fails later included, still
     // counts.
+    const conflicts = pull.readiness === "conflict";
     const items = batchItems(checks, record, {
       branch: open.branch,
       head: open.head,
       pushed: open.pushed ?? open.since,
       now: this.options.now(),
-      conflicts: pull.readiness === "conflict",
+      conflicts,
     });
-    const finished = workflowsRan(checks, items);
+    // GitHub starts no workflow while the pull request conflicts, so one missing from such a
+    // reading is still expected of the version combined next.
+    const finished = conflicts ? undefined : workflowsRan(checks, items);
     const workflows = finished && withWorkflows(record, open.branch, finished);
     if (workflows && workflows !== record) record = this.save(repo.id, workflows);
     const summary = checkSnapshotSummary({
