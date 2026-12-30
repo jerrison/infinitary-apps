@@ -75,8 +75,11 @@ import type { ShellGet, ShellSet } from "./store";
 
 /** What the captain does on a card: its actions, its answers, its close, and its thread with the replies under it. */
 export type CardSlice = {
-  /** Set before invoking IPC: footer and embedded actions share one guard. */
-  pendingCardActions: Record<string, { actionId: string }>;
+  /**
+   * Set before invoking IPC: footer and embedded actions share one guard.
+   * `carries` while the press holds what it took from the card's field.
+   */
+  pendingCardActions: Record<string, { actionId: string; carries?: true }>;
   cardActionErrors: Record<string, string>;
   /**
    * The latest reading of each card body's own form (inline decisions,
@@ -479,15 +482,16 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
       // back below; one whose browser is gone answers the card, and it goes with that answer.
       let held = source === "chrome" && collect ? heldIn(cardId) : undefined;
       if (held && !heldCanGo(cardId, held)) return;
-      const request = { actionId };
+      if (held && !homeCarries()) held = undefined;
+      const request = { actionId, ...(held ? { carries: true as const } : {}) };
       const submission = submissionFor(mounted, input);
       set((s) => ({
         pendingCardActions: { ...s.pendingCardActions, [cardId]: request },
         cardActionErrors: withoutKey(s.cardActionErrors, cardId),
       }));
-      if (held && !homeCarries()) held = undefined;
       const marked = held ? markedPictures(cardId, held.notes) : undefined;
       if (held) takeHeld(cardId);
+      const putBack = held && restoreHeld.bind(null, cardId, held);
       let sentHeld = false;
       /** The press took its card off the stage, so only the card itself can say it was refused. */
       let left = false;
@@ -557,9 +561,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
         }
         const sending = sendPress(
           () => window.infinitary.cards.act(cardId, actionId, source, sent, submission),
-          () => {
-            if (held) restoreHeld(cardId, held);
-          },
+          putBack,
         );
         left = !get().cards.some((card) => card.id === cardId);
         const pressed = await sending;
@@ -724,12 +726,15 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
       // What else waits in the field goes too, as the reply under the note, to a home that takes it.
       let held = heldIn(cardId);
       if (held && !heldCanGo(cardId, held)) return;
-      const request = { actionId: NOTE_DONE_ACTION_ID };
+      if (held && !homeCarries()) held = undefined;
+      const request = {
+        actionId: NOTE_DONE_ACTION_ID,
+        ...(held ? { carries: true as const } : {}),
+      };
       set((s) => ({
         pendingCardActions: { ...s.pendingCardActions, [cardId]: request },
         cardActionErrors: withoutKey(s.cardActionErrors, cardId),
       }));
-      if (held && !homeCarries()) held = undefined;
       const marked = held ? markedPictures(cardId, held.notes) : undefined;
       if (held) takeHeld(cardId);
       try {
@@ -743,9 +748,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
         const words = answers.length > 0 || carried ? { answers, ...carried } : undefined;
         const pressed = await sendPress(
           () => window.infinitary.cards.noteDone(cardId, submissionFor(mounted, input), words),
-          () => {
-            if (held) restoreHeld(cardId, held);
-          },
+          held && restoreHeld.bind(null, cardId, held),
         );
         if ("lost" in pressed) return;
         if (held) forgetMarked(cardId, []);

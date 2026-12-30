@@ -145,6 +145,13 @@ export async function sendPress<T>(
   }
 }
 
+/** Whether a press whose answer was lost may still put back what it took from its field. */
+export function lostPressCarries({ presses }: Pick<ShellState, "presses">): boolean {
+  return presses.some(
+    (press) => press.state === "lost" && sentRequests.get(press.id)?.unconfirmed !== undefined,
+  );
+}
+
 const cardPressIds = (presses: readonly Press[]): string =>
   presses.flatMap(({ id, intent }) => (intent.kind === "reply" ? [] : [id])).join();
 
