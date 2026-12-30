@@ -78,7 +78,7 @@ describe("a batch branch name", () => {
       "acme/batch-": ["acme", "acme/batch-", "acme/batch-spring"],
       "acme/batch/": ["acme", "acme/batch"],
       batch: ["batch", "batch-9", "batches/old"],
-      release: ["release", "release-notes", "release/next"],
+      release: ["release", "release-notes", "release/next", `release/${CODE}`],
       "release/": ["release", "release/next"],
     };
     const branches = [
