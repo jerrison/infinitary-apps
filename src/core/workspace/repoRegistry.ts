@@ -1124,7 +1124,7 @@ export class RepoRegistry {
     const name = keptBatchBranchName(changes.batchBranch ?? "");
     if (name && name !== repo.batchBranch) {
       const taskBranches = this.taskBranches(id);
-      const refused = await batchBranchRefusal({ name, path, taskBranches });
+      const refused = await batchBranchRefusal({ name, path, taskBranches, record: repo.batch });
       if (refused) throw new Error(refused);
     }
   }

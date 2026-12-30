@@ -1,5 +1,7 @@
 import { BATCH_CODE_EXAMPLE, batchNameOfBranch } from "@shared/batchBranchName";
+import type { BatchRecord } from "@shared/batches";
 import * as m from "@shared/i18n/messages.generated";
+import { isBatchBranch } from "../batches/leftovers";
 import { branchesWhereProjectLives } from "./branchWhereProjectLives";
 import { gitRefusal, TASK_BRANCH_PREFIX, TITLE_BRANCH_PREFIX } from "./taskBranches";
 
@@ -19,14 +21,19 @@ export function batchBranchNameRefusal(name: string): string | undefined {
 /**
  * Why `name` clashes with one of `branches`: Git keeps no branch under one that exists, and a
  * name others' branches already start with would leave nobody able to tell a batch's branch from
- * theirs. A branch that itself reads as a batch's under that name clashes with nothing: this
- * project's from before, or another person's who batches here under the same name.
+ * theirs. A branch that itself reads as a batch's under that name does not clash, since another
+ * person may batch here under the same one, nor does a batch's branch that `record` names, so a
+ * project can shorten `acme/batch-` to `acme/`.
  */
-export function batchBranchClash(name: string, branches: Iterable<string>): string | undefined {
+export function batchBranchClash(
+  name: string,
+  branches: Iterable<string>,
+  record?: BatchRecord,
+): string | undefined {
   for (const branch of branches) {
     if (name.startsWith(`${branch}/`)) return m.settingsProjectsBatchBranchBlocked({ branch });
-    if (branch.startsWith(name) && batchNameOfBranch(branch) !== name)
-      return m.settingsProjectsBatchBranchShared({ branch });
+    const batches = batchNameOfBranch(branch) === name || isBatchBranch(branch, record);
+    if (branch.startsWith(name) && !batches) return m.settingsProjectsBatchBranchShared({ branch });
   }
   return undefined;
 }
@@ -40,10 +47,12 @@ export async function batchBranchRefusal(input: {
   name: string;
   path: string;
   taskBranches: readonly string[];
+  /** The project's own batch record, whose branches are its batches'. */
+  record: BatchRecord | undefined;
 }): Promise<string | undefined> {
   const refused = batchBranchNameRefusal(input.name);
   if (refused) return refused;
   const there = await branchesWhereProjectLives(input.path).catch(() => undefined);
   if (!there) return m.settingsProjectsBatchBranchUnread();
-  return batchBranchClash(input.name, [...there, ...input.taskBranches]);
+  return batchBranchClash(input.name, [...there, ...input.taskBranches], input.record);
 }

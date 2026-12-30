@@ -40,7 +40,7 @@ describe("a batch branch name", () => {
       "sh",
       [
         "-c",
-        `while IFS= read -r name; do git check-ref-format --branch "$name${CODE}" >/dev/null 2>&1 && echo taken || echo refused; done`,
+        `while IFS= read -r name; do git check-ref-format --branch "\${name}${CODE}" >/dev/null 2>&1 && echo taken || echo refused; done`,
       ],
       { input: `${names.join("\n")}\n`, encoding: "utf8" },
     );
@@ -71,7 +71,10 @@ describe("a batch branch name", () => {
   it("clashes with each branch Git keeps none beside, and each other branch that starts the same way", () => {
     /** Each name, and the branches below that clash with it. */
     const clashes: Record<string, string[]> = {
-      "acme/": ["acme", "acme/batch", "acme/batch-", "acme/batch-spring", `acme/${CODE}/x`],
+      "acme/": [
+        ...["acme", "acme/batch", "acme/batch-", "acme/batch-spring"],
+        ...[`acme/${CODE}/x`, `acme/batch-${CODE}`],
+      ],
       "acme/batch-": ["acme", "acme/batch-", "acme/batch-spring"],
       "acme/batch/": ["acme", "acme/batch"],
       batch: ["batch", "batch-9", "batches/old"],
@@ -142,7 +145,7 @@ describe("saving a project's batch branch name", () => {
       await repos.checkDetails("meter", { batchBranch });
       repos.configure("meter", { batchBranch });
     };
-    return { at, save, saved: () => repos.get("meter")?.batchBranch };
+    return { at, repos, save, saved: () => repos.get("meter")?.batchBranch };
   }
 
   it("keeps the name as text, and the app's own or an empty one as none", async () => {
@@ -172,13 +175,21 @@ describe("saving a project's batch branch name", () => {
     expect(saved()).toBe("acme/batch-");
   });
 
-  it("saves a name again whose earlier batches are still there, and nothing while the branches cannot be read", async () => {
-    const { at, save, saved } = project();
-    run(at.work, "push", "--quiet", "origin", `HEAD:refs/heads/acme/batch-${CODE}`);
+  it("saves a name again, or the start of one, whose earlier batches are still there, and nothing while the branches cannot be read", async () => {
+    const { at, repos, save, saved } = project();
+    const branch = `acme/batch-${CODE}`;
+    run(at.work, "push", "--quiet", "origin", `HEAD:refs/heads/${branch}`);
     await save("acme/batch-");
     expect(saved()).toBe("acme/batch-");
+    // The start of the earlier name: only the project's record tells its batch from a teammate's
+    // branch.
+    await expect(save("acme/")).rejects.toThrow(`Your project has a branch named ${branch}`);
+    const ownBranches = [{ branch, origin: at.bare, at: 1 }];
+    repos.recordBatch("meter", { line: [], receipts: [], leftOut: [], ownBranches });
+    await save("acme/");
+    expect(saved()).toBe("acme/");
     run(at.home, "remote", "set-url", "origin", join(at.home, "gone.git"));
     await expect(save("train/")).rejects.toThrow("so the name was not saved");
-    expect(saved()).toBe("acme/batch-");
+    expect(saved()).toBe("acme/");
   });
 });

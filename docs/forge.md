@@ -3763,7 +3763,9 @@ It is refused when:
 - Git takes no branch that starts with it;
 - it starts with `inf/` or `fm/task-`, which the crew's own branches take;
 - a branch where the project lives, or one of a task still open there, is a parent of it, since Git keeps no branch under another;
-- such a branch starts with it and does not read as a batch's under that same name;
+- such a branch starts with it,
+  unless it reads as a batch's under that same name or this home's record names it as a batch's (`isBatchBranch`),
+  so `acme/batch-` can become `acme/` while a batch is open;
 - the branches where the project lives cannot be read.
 
 The other way round, a task's written branch is refused when it starts with the project's batch branch name or is a parent of it (`branchNameRefusal`).
