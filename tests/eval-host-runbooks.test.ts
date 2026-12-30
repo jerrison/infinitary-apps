@@ -51,6 +51,8 @@ describe("evaluation host guidance", () => {
         care: procedure.rigor,
         backend: "pi",
         builder: true,
+        // The host files a builder's work on a new project, which holds no file yet.
+        projectFiles: [],
       });
       expect(host.spec.instructions.base).toContain(withoutRadarGuide(crewRunbookText(served)));
       expect(host.spec.runbookSkills).toEqual(served.skills);
