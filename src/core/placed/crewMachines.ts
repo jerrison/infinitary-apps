@@ -9,6 +9,7 @@ import type { StayingCopy } from "../computers/copyClose";
 import { type ContractChangeName, contractChange } from "../connection/contractChanges";
 import type { JobExit } from "../jobs/jobManager";
 import type { SaveThere } from "../orchestrator/crewUpdates";
+import type { StandingCutOff } from "../orchestrator/idleAccountHolds";
 import type { ServedPool } from "../routing/computerPool";
 import type { PersonalVersion } from "../session/personalSet";
 import type { ModelSession, SessionFactories } from "../session/session";
@@ -649,7 +650,7 @@ export type CrewMachines = {
    * keyed (docs/helper.md, "Its own sign-ins"); undefined for none, and for
    * a key of this Mac's own.
    */
-  cutOffOf(account: string): { class: CutOffClass; since: number; resetsAt?: number } | undefined;
+  cutOffOf(account: string): StandingCutOff | undefined;
   /**
    * The hold that computer last said stands on one model of an account
    * `accountOf` keyed (docs/quota.md, "A hold on one model"), until its

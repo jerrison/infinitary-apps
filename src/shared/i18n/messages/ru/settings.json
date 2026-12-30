@@ -3031,6 +3031,8 @@
   "settingsSubscriptionsFirstmateAccountLabel": "Аккаунт старпома",
   "settingsSubscriptionsFirstmateAccountTag": "старпом",
   "settingsSubscriptionsFirstmateAccountTagTitle": "Ваш старпом работает на этом аккаунте",
+  "settingsSubscriptionsGatewayHoldLabel": "адрес отклоняет",
+  "settingsSubscriptionsGatewayHoldText": "Работа на паузе. {refusal} {way}",
   "settingsSubscriptionsHeading": "Подписки на ИИ",
   "settingsSubscriptionsKindSubscription": "подписка",
   "settingsSubscriptionsMenuCheckModels": "Проверить новые модели",

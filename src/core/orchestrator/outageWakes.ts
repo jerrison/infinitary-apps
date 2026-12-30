@@ -8,6 +8,7 @@
  */
 
 import type { CutOffClass } from "@shared/authFailure";
+import type { GatewayRefusal } from "@shared/claudeAccess";
 import type { ReplyRefused } from "@shared/customReplyRules";
 import { formatDurationShort } from "@shared/durationWords";
 import type { Slot } from "@shared/modelSlots";
@@ -143,6 +144,8 @@ export type OutageFacts =
        * account's others (docs/quota.md, "A hold on one model").
        */
       model?: string;
+      /** The address Claude Code's settings name that the refusal came back from. */
+      gateway?: GatewayRefusal;
       /**
        * The model group whose own spent limit holds `model`, as the provider
        * names it, when that and not usage credits is what is spent.
@@ -428,7 +431,7 @@ export function heldModelOf(key: string): { accountId: string; model: string } |
 
 export function providerCutOffWake(
   account: { id: string; provider: string; model?: string; limit?: string },
-  cutOff: { class: CutOffClass; since: number; resetsAt?: number },
+  cutOff: { class: CutOffClass; since: number; resetsAt?: number; gateway?: GatewayRefusal },
   tasks: readonly WakeTask[],
   options: {
     /** Whether a task moves by itself to another account: named as moving, not waiting. */
@@ -452,6 +455,7 @@ export function providerCutOffWake(
             ...(now !== undefined ? { waitMs: Math.max(0, cutOff.resetsAt - now) } : {}),
           }
         : {}),
+      ...(cutOff.gateway ? { gateway: cutOff.gateway } : {}),
       ...(account.model ? { model: account.model } : {}),
       ...(account.model && account.limit !== undefined ? { limit: account.limit } : {}),
       tasks: tasks
@@ -539,7 +543,7 @@ function pausedWays(cutOff: CutOffClass): string {
 type CutOffFacts = Extract<WakeFacts, { kind: "provider-cut-off" }>;
 
 export function cutOffOpening(
-  facts: Pick<CutOffFacts, "class" | "provider" | "model" | "limit">,
+  facts: Pick<CutOffFacts, "class" | "provider" | "model" | "limit" | "gateway">,
 ): string {
   if (facts.model && facts.limit !== undefined)
     // i18n-exempt: served to the first mate, never shown to a person
@@ -562,11 +566,14 @@ function backAgain(provider: string, model: string): string {
   return `${provider} serves ${model} again`;
 }
 
-function cutOffCause(facts: Pick<CutOffFacts, "class" | "provider">): string {
+function cutOffCause(facts: Pick<CutOffFacts, "class" | "provider" | "gateway">): string {
   switch (facts.class) {
     case "refused":
       return `${facts.provider} is refusing this sign-in`;
     case "signed_out":
+      if (facts.gateway)
+        // i18n-exempt: served to the first mate, never shown to a person
+        return `the address ${facts.gateway.source === "organization" ? "the captain's organization set" : "in the captain's Claude Code settings"} for Claude refused the request, or Anthropic refused the captain's sign-in through it (${JSON.stringify(facts.gateway.said)})`;
       return `${facts.provider} needs the captain to sign in again`;
     case "no_headroom":
       return `${facts.provider} has used up this plan's allowance`;
@@ -592,7 +599,10 @@ function cutOffWayBack(facts: CutOffFacts, timeZone?: string): string {
     case "refused":
       return `until a different ${facts.provider} account is signed in, its app is updated, or the captain asks to try again`;
     case "signed_out":
-      return "until the captain signs in again";
+      return facts.gateway
+        ? // i18n-exempt: served to the first mate, never shown to a person
+          "until those settings change, such as the address's own key added there, or the captain presses Try again"
+        : "until the captain signs in again";
     case "no_headroom":
       if (facts.model)
         // i18n-exempt: served to the first mate, never shown to a person

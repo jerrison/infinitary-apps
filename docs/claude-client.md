@@ -36,7 +36,11 @@ When the app cannot be told within the program's wait, the command still runs.
 The command's shell runs the person's start-up files first, which may set another search path (nix-darwin's `/etc/zshenv` does), and the client's command sets its own again from the client's shell snapshot.
 The client stops writing that snapshot after 10 s, before its search path line, when start-up files run slowly, as when many sessions start at once after the app restarts.
 So on a Mac or Linux the session also hands its client its search path in `INFINITARY_CREW_SHELL_PATH`, which start-up files leave alone, and the program sets it ahead of the command, after which a whole snapshot sets its own.
-The program also takes the person's token command out of the command's environment, since only the client needs it ("Access a company set up"); with a prefix of the person's own, it stays in.
+The program also takes the person's token command and a gateway's own key (`ANTHROPIC_AUTH_TOKEN`,
+`ANTHROPIC_API_KEY`) out of the command's environment,
+since only the client needs them ("Access a company set up");
+with a prefix of the person's own,
+they stay in.
 The program gives a shell command an empty input:
 when a command holds a heredoc,
 the client leaves the shell's input open and never writes to it,
@@ -63,7 +67,7 @@ refused after the shell ended,
 and `claudeCrewShell.integration.test.ts` a command started the client's way with a cut snapshot,
 in a zsh or bash whose start-up file sets the system's folders,
 running on the client's search path,
-one running without the person's token command,
+one running without the person's token command or a gateway's own key,
 and the input each kind of start gets,
 a hook's,
 a tool server's and `--exec`'s kept,
@@ -851,7 +855,9 @@ The journey `claude-bypass-policy.spec.ts` seats the first mate on that client i
 
 ## Access a company set up
 
-A Claude account also connects through access set up for Claude Code rather than a Claude subscription: a token command (Claude Code's `apiKeyHelper`) and the address it is sent to (`env.ANTHROPIC_BASE_URL`), as a company's gateway hands them out.
+A Claude account also connects through access set up for Claude Code rather than a Claude subscription, as a company's gateway hands it out:
+a token command (Claude Code's `apiKeyHelper`) and the address it is sent to (`env.ANTHROPIC_BASE_URL`),
+or an address with a fixed key of its own (`env.ANTHROPIC_AUTH_TOKEN` or `env.ANTHROPIC_API_KEY`).
 They come from two places, read with the client library's own settings reader (`resolveSettings`, `src/core/claude/claudeAccess.ts`), the same merge the client runs at start.
 The organization's tier is the managed settings the client reads at start - the installed file and its drop-in folder, a device-management profile and the Windows registry - except settings an administrator's `policyHelper` program computes, which the reader does not run, and the server-managed settings, which the reader reads only when handed them: the policy read before each client start hands it the account's own copy ([a policy that turns bypass off](#a-policy-that-turns-bypass-off)), and this access read hands it none.
 A token command only such a program sets is not seen here, so the account reads its subscription sign-in as before.
@@ -860,11 +866,11 @@ Infinitary never runs the command and never sees what it prints: the client does
 
 The organization's tier needs nothing from the app, because the client reads it in every session whatever `settingSources` says.
 Of the person's own settings the token command,
-the address and a gateway's custom headers (below) reach a session (`accessSettings` on the session deps),
+the address, its fixed key and a gateway's custom headers (below) reach a session (`accessSettings` on the session deps),
 read again each time a client starts,
 and `settingSources` stays empty.
-All three go in the client's environment (`carriedAccess`):
-the address and headers under Claude Code's own names,
+All of them go in the client's environment (`carriedAccess`), never in its arguments:
+the address, key and headers under Claude Code's own names,
 and the command as `INFINITARY_CLAUDE_TOKEN_COMMAND`,
 with one flag setting,
 `apiKeyHelper: eval "$INFINITARY_CLAUDE_TOKEN_COMMAND"`,
@@ -875,11 +881,18 @@ and the app's crew shell runs a crewmate's own commands without the variable ("A
 On Windows that flag setting is the command itself,
 since `cmd.exe` expands variables once,
 so those a command names would stay as written if it came out of another.
+The person's own key counts only beside an address, whichever tier sets that address, and where no tier sets a token command:
+alone it is a key for Anthropic, and a connected subscription goes on serving.
+With a key set, the client signs in to the address with that key and the subscription sign-in is never sent there (`claudeAccess.integration.test.ts`).
+The key stays in the settings file and the client's environment:
+the crew shell runs a crewmate's own commands without it ("A crewmate's shell"),
+the account's record holds only a short digest of the access,
+and `withoutPrivateValues` (`src/core/claude/claudeNetwork.ts`) replaces it with `[key]` in the client's error stream and in the words of a failed turn before they reach a log, the record or a card.
 The client's own configuration file (`.claude.json`) can hold environment variables too,
 which it lays over the environment it was started with and under its flag settings.
-So where that file sets another address or other headers than the person did,
+So where that file sets another address, key or other headers than the person did,
 or cannot be read,
-their address and headers are flag settings as well (`accessForClient`),
+their address, key and headers are flag settings as well (`accessForClient`),
 and requests keep going where the person's settings send them, with their headers.
 That client takes its flag settings from a file named by its path (`handedSettings`, `src/core/claude/claudeSettingsFile.ts`):
 mode 0600 in a folder of its own in the temporary folder,
@@ -906,22 +919,56 @@ never a key (`readClaudeBedrockSetup`,
 "Amazon Bedrock");
 everything else in that file stays out.
 The organization's tier ranks above flag settings and the environment in the client, so where it sets any of these keys, its own wins.
-An address alone, with no token command, also reaches sessions, as it reaches Claude Code.
+An address alone, with no token command or key, also reaches sessions, as it reaches Claude Code.
 So do the custom headers a gateway asks for (`env.ANTHROPIC_CUSTOM_HEADERS`, such as a team id), from the person's settings file or, where it sets none, their login shell, whose one-time ask (`src/core/userBin.ts`) prints that key beside the reporting keys and nothing else; `claudeAccess.integration.test.ts` holds that the header reaches the gateway from each.
 
-When either tier sets a token command, the account's access is that command (`ClaudeAuthBackend`, `src/core/claude/claudeAuth.ts`), ahead of any subscription sign-in in the store:
+When either tier sets a token command,
+or a fixed key as above,
+the account's access is that command or key (`ClaudeAuthBackend`,
+`src/core/claude/claudeAuth.ts`),
+ahead of any subscription sign-in in the store:
 
 - Connect, and the row's Try again, check the access and open no browser; the notice says which access is in use.
-- Health is healthy with the access's source (`organization` or `claude-settings`, `src/shared/claudeAccess.ts`) and a stamp naming a digest of the command and address, so a changed command is a new sign-in that ends a refusal recorded under the old one.
-- Renewal is unsupported: the client runs the command again on a refusal, which `claudeAccess.integration.test.ts` holds on the client the product would run.
+- Health is healthy with the access's source (`organization` or `claude-settings`,
+  `src/shared/claudeAccess.ts`) and a stamp naming a digest of the command,
+  key and address,
+  so a changed command or key is a new sign-in that ends a refusal recorded under the old one.
+- Renewal is unsupported:
+  a fixed key changes only in the settings,
+  and the client runs a command again on a refusal,
+  which `claudeAccess.integration.test.ts` holds on the client the product would run.
 - The allowance is `not_measured` with a detail naming who sets it (`claudeAccessOutcome`), never a zero, and the store is not read for it; the row names an allowance reader, a command the person approves in Settings that asks their hub what is left, and with one set the row shows what it read (`docs/quota.md`, "An allowance reader"), and a 429 with no typed cut-off asks it whether the allowance is spent.
 - The account is named "Claude Code access" (`CLAUDE_ACCESS_ACCOUNT_LABEL`), since Claude's row follows its current identity, and the row names where the access comes from in place of a plan and the email; a sign-out cut-off asks the person to renew the sign-in the way they renew it for Claude Code and offers Try again, and the crewmate's and first mate's cards say the same (`claudeAccessRefusedText`, titled `CLAUDE_ACCESS_SIGN_IN_TITLE`; the first mate's pause card, its feed line and a kept message's reply line with `CLAUDE_ACCESS_PAUSED_SENTENCE` and `CLAUDE_ACCESS_RENEW_WORDS`, and the line under the refused message and a crewmate's failed turn in the feed with `CLAUDE_ACCESS_REFUSED_LINE`, which the turn's typed failure carries as its access).
 
 An account already connected with a subscription switches at its next reading after the update, as Claude Code itself does with the same settings: the row is renamed and stops showing the subscription's email, the allowance becomes not measured with no earlier subscription reading carried over (`mergeStaleProviders`), and requests are billed wherever the access bills them rather than to the subscription.
 A settings reader that fails reads as no such access, so the account reads its subscription sign-in for that reading, a choice the captain made over keeping the last good reading.
 
-When neither tier sets a token command but one names an address, the subscription sign-in still serves and its requests go to that address: health carries who set it (`gateway`), and the row adds "sent through" that address after the plan and email (`CLAUDE_GATEWAY_LABEL`).
+When neither tier sets a token command or key but one names an address,
+the subscription sign-in still serves and its requests go to that address:
+health carries who set it (`gateway`),
+and the row adds "sent through" that address after the plan and email (`CLAUDE_GATEWAY_LABEL`).
 A computer with neither behaves as before.
+
+### An address that refuses
+
+A 401 on a subscription sent through such an address is the address's own refusal, as from a gateway that takes only its own key, or Anthropic's passed on.
+The turn alone cannot tell, and a new sign-in answers only the second.
+So the turn's typed cut-off carries who set the address and the words that came back (`CutOff.gateway`,
+`src/core/claude/claudeQueryCore.ts`,
+`gatewaySaid`),
+and the account keeps them on its `signed_out` cut-off ([typed cut-offs](quota.md#the-cut-off-on-the-account)):
+
+- An allowance reading is asked of Anthropic itself.
+  One it accepts proves the sign-in, so the refusal stays and is marked the address's own (`accepted`); without one the words name both possibilities.
+- One Anthropic refuses, after a renewal, proves the sign-in is the fault, and the cut-off becomes an ordinary lost sign-in (`noteRejected`).
+- The refusal ends on a turn that succeeds, another login, another address or a key added to the settings, or Try again.
+  A renewal's rewrite of the store ends it only while no reading was accepted, since an accepted login renews itself every few hours.
+- Try again reads the settings again and lets the next turn ask; it opens no browser.
+
+The row, the pause and crewmate cards, a kept message, a waiting task and a start that could not be made say it with the words of `src/shared/gatewayRefusal.ts`.
+A failed turn's feed line is saved as the 401 arrives, so it always names both possibilities.
+`accountVault.cutOff.test.ts` holds what ends a refusal, over every order of up to three of the events above,
+and `claudeAccess.bounded.test.ts` which sign-in serves, over every combination of an address, keys and a token command in both tiers.
 
 A company's Claude Code usage reporting set up in the person's own settings file or shell reaches its collector through the app's local receiver, never from the client directly (`docs/usage.md`, "A company's Claude Code setup").
 
@@ -953,7 +1000,7 @@ Each computer reads its own person's file, so a proxy set on the home does not r
   The client's usage reports reached the app's own receiver with or without this (measured on 2.1.234).
 - **No proxy address is logged or shown.**
   The client quotes an address it cannot parse whole on its error stream,
-  so `withoutProxyAddresses` replaces it with `[proxy address]` before that text reaches a log,
+  so `withoutPrivateValues` replaces it with `[proxy address]` before that text reaches a log,
   a renewal's record or a failed sign-in's words.
 - **They are not part of the account's access**: a changed proxy is no new sign-in, and the row says nothing about it.
 

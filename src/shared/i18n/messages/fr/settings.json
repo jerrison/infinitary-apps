@@ -2970,6 +2970,8 @@
   "settingsSubscriptionsFirstmateAccountLabel": "Compte du second",
   "settingsSubscriptionsFirstmateAccountTag": "second",
   "settingsSubscriptionsFirstmateAccountTagTitle": "Votre second fonctionne avec ce compte",
+  "settingsSubscriptionsGatewayHoldLabel": "refus de l’adresse",
+  "settingsSubscriptionsGatewayHoldText": "Le travail est en pause. {refusal} {way}",
   "settingsSubscriptionsHeading": "Abonnements d’IA",
   "settingsSubscriptionsKindSubscription": "abonnement",
   "settingsSubscriptionsMenuCheckModels": "Rechercher de nouveaux modèles",

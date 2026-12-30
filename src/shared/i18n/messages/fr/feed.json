@@ -203,6 +203,8 @@
   "feedFirstmateStepFiled": "Enregistrée pour votre second quand {change} a été fusionnée, comme sa carte de fusion l’indiquait",
   "feedFirstmateStepFiledWhy": "Enregistrée pour votre second quand {change} a été fusionnée, comme sa carte de fusion l’indiquait : {why}",
   "feedFirstmateWaitedOnCommand": "votre second réessaiera de lui-même – la commande de l’app {command} n’a pas répondu à temps",
+  "feedGatewayRefusedOrganization": "l’adresse de votre organisation pour Claude a refusé la requête, ou Anthropic a refusé votre connexion passant par elle : « {words} » - demandez à votre organisation la clé propre à l’adresse si elle en a besoin, puis appuyez sur Réessayer",
+  "feedGatewayRefusedOwn": "l’adresse indiquée dans vos réglages Claude Code a refusé la requête, ou Anthropic a refusé votre connexion passant par elle : « {words} » - ajoutez la clé propre à l’adresse si elle en a besoin, puis appuyez sur Réessayer",
   "feedGuidanceKeepsPlace": "Ta fusion de « {task} » est conservée, et sa modification garde sa place. Elle sera fusionnée dès que son équipier dira que tes nouveaux mots laissent le travail approuvé tel quel.",
   "feedHandedToFirstmate": "Remise à votre second, qui la fait avec ses propres outils",
   "feedLineKeptByDirection": "Reste ici dans la file des exécutions lourdes, comme le dit votre consigne : {direction}",

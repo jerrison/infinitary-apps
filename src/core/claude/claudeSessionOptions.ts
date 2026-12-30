@@ -475,7 +475,7 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
         ...(input.exit ? { exit: input.exit } : {}),
       }),
       // The account's own login and nothing ambient, the person's own token
-      // command, address and gateway headers, none of their Claude notes,
+      // command, address, its key and gateway headers, none of their Claude notes,
       // plus the session state events the settle rule reads, the output
       // bound, for the seat none of the client's per-turn extras, and for a
       // coding session the longest command time limit and, on a client that
@@ -494,9 +494,9 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
       },
       // The person's own Claude configuration is not the app's: a session
       // imports no settings source on any machine. Of the person's own
-      // settings only the token command, address and gateway headers reach
-      // it (`carriedAccess`), a company's usage reporting setup is passed on
-      // by the app's receiver (`claudeReporting.ts`), their proxy and
+      // settings only the token command, address, its key and gateway
+      // headers reach it (`carriedAccess`), a company's usage reporting setup
+      // is passed on by the app's receiver (`claudeReporting.ts`), their proxy and
       // certificate authority come through `claudeNetwork.ts`, and an
       // organization's
       // managed settings reach the client whatever this says. Nor is a

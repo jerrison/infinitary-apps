@@ -187,6 +187,8 @@
   "feedFirstmateStepFiled": "{change} のマージ時に、マージカードの記載どおり一等航海士の作業として登録",
   "feedFirstmateStepFiledWhy": "{change} のマージ時に、マージカードの記載どおり一等航海士の作業として登録: {why}",
   "feedFirstmateWaitedOnCommand": "一等航海士が自動でもう一度試します - アプリのコマンド {command} が時間内に応答しませんでした",
+  "feedGatewayRefusedOrganization": "組織の Claude 用アドレスがリクエストを拒否したか、Anthropic がそのアドレス経由のサインインを拒否しました：「{words}」 - アドレス専用のキーが必要な場合は組織に問い合わせてから「もう一度試す」を押してください",
+  "feedGatewayRefusedOwn": "Claude Code の設定にあるアドレスがリクエストを拒否したか、Anthropic がそのアドレス経由のサインインを拒否しました：「{words}」 - アドレス専用のキーが必要な場合は追加してから「もう一度試す」を押してください",
   "feedGuidanceKeepsPlace": "「{task}」のマージは保たれ、その変更は順番を失いません。担当の乗組員があなたの新しい言葉で承認済みの作業は変わらないと答えると、マージされます。",
   "feedHandedToFirstmate": "一等航海士に渡しました。一等航海士が自分のツールで行います",
   "feedLineKeptByDirection": "方針どおり、ここで重い実行の順番待ちを続けます：{direction}",

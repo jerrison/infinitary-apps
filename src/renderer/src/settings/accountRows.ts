@@ -9,6 +9,7 @@ import {
 } from "@shared/claudeAccess";
 import { awayWord } from "@shared/devices";
 import { formatDurationShort } from "@shared/durationWords";
+import { gatewayRefusalText, gatewayWayText } from "@shared/gatewayRefusal";
 import { formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import {
@@ -384,9 +385,9 @@ function readRow(account: AccountView, row: QuotaProviderView | undefined, now: 
       // Access with no reader names the one thing that would measure it.
       if (account.access && !account.allowanceReader && row.reason === CLAUDE_ACCESS_REASON)
         view.stateText = `${view.stateText} ${m.settingsSubscriptionsReaderLine()}`;
-      // Access set up for Claude Code is never measured, so its hold would
-      // never show behind the allowance line: the hold says it instead.
-      return account.access ? withHold(view, account, now) : view;
+      // With no reading, the hold says why the account serves nothing; the
+      // allowance line beside it would not.
+      return withHold(view, account, now);
     }
   }
   view.meters = (row?.windows ?? []).map((window) => {
@@ -435,9 +436,17 @@ function withHold(view: RowView, account: AccountView, now: number): RowView {
   view.stateTone = "danger";
   if (hold.class === "signed_out") {
     view.signIn = true;
-    // A refused token command is renewed where the person renews it for
+    // An address that refused the request is tried again, never signed in to.
+    // A refused token command or key is renewed where the person renews it for
     // Claude Code; the row's button checks again and opens no browser.
-    if (account.access) {
+    if (hold.gateway) {
+      view.dotLabel = m.settingsSubscriptionsGatewayHoldLabel();
+      view.stateText = m.settingsSubscriptionsGatewayHoldText({
+        refusal: gatewayRefusalText(hold.gateway),
+        way: gatewayWayText(hold.gateway),
+      });
+      view.signInLabel = m.accountsGatewayTryAgain();
+    } else if (account.access) {
       view.stateText = CLAUDE_ACCESS_REFUSED_TEXT[account.access];
       view.signInLabel = CLAUDE_ACCESS_TRY_AGAIN_LABEL;
     }

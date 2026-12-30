@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { CUT_OFF_CLASSES } from "./authFailure";
+import { gatewayRefusalSchema } from "./claudeAccess";
 
 /**
  * The typed cut-off behind a paused-for-access posture, when one stands on
@@ -20,6 +21,8 @@ export const accountHoldSchema = z.object({
    * absent for this Mac's own.
    */
   where: z.string().optional(),
+  /** The address the refusal came back from (`gateway-refusal.md`). */
+  gateway: gatewayRefusalSchema.optional(),
 });
 export type AccountHold = z.infer<typeof accountHoldSchema>;
 

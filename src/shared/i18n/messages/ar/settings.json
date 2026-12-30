@@ -3153,6 +3153,8 @@
   "settingsSubscriptionsFirstmateAccountLabel": "حساب نائب القبطان",
   "settingsSubscriptionsFirstmateAccountTag": "النائب",
   "settingsSubscriptionsFirstmateAccountTagTitle": "يعمل نائب القبطان على هذا الحساب",
+  "settingsSubscriptionsGatewayHoldLabel": "العنوان يرفض",
+  "settingsSubscriptionsGatewayHoldText": "العمل متوقف مؤقتًا. {refusal} {way}",
   "settingsSubscriptionsHeading": "اشتراكات الذكاء الاصطناعي",
   "settingsSubscriptionsKindSubscription": "اشتراك",
   "settingsSubscriptionsMenuCheckModels": "التحقق من نماذج جديدة",

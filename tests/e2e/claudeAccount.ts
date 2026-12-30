@@ -69,7 +69,11 @@ export async function expectClaudeConnected(page: Page, accountId: string): Prom
  * `address` it is sent to, beside keys the app must leave out
  * (`src/core/claude/claudeAccess.ts` reads it). No Claude login is in it.
  */
-export function claudeSettingsGateway(address: string, token: string) {
+export function claudeSettingsGateway(
+  address: string,
+  token: string,
+  kept: "command" | "key" = "command",
+) {
   return (homeDir: string): void => {
     const bin = join(homeDir, "bin");
     mkdirSync(bin, { recursive: true });
@@ -82,8 +86,12 @@ export function claudeSettingsGateway(address: string, token: string) {
       join(claude, "settings.json"),
       `${JSON.stringify(
         {
-          apiKeyHelper: command,
-          env: { ANTHROPIC_BASE_URL: address, DISABLE_TELEMETRY: "1" },
+          ...(kept === "command" ? { apiKeyHelper: command } : {}),
+          env: {
+            ANTHROPIC_BASE_URL: address,
+            ...(kept === "key" ? { ANTHROPIC_AUTH_TOKEN: token } : {}),
+            DISABLE_TELEMETRY: "1",
+          },
           model: "opus",
         },
         null,

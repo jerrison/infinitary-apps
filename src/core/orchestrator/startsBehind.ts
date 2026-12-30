@@ -1,10 +1,11 @@
 import { randomUUID } from "node:crypto";
 import { capWithOverflow } from "../overflow";
 import type { CrewCore } from "./crewCore";
+import type { DispatchOptions } from "./dispatchOptions";
 import { namedModelDiffers, namedModelFor } from "./namedModel";
 import type { SpentStarts } from "./spentStarts";
 import { type StartSettle, startFailureReason } from "./startSettle";
-import type { CrewStarts, DispatchOptions } from "./starts";
+import type { CrewStarts } from "./starts";
 
 /**
  * Starts that run behind the first mate's answer (INF-3060): a start the

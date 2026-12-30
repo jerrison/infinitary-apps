@@ -2848,6 +2848,8 @@
   "settingsSubscriptionsFirstmateAccountLabel": "大副帳號",
   "settingsSubscriptionsFirstmateAccountTag": "大副",
   "settingsSubscriptionsFirstmateAccountTagTitle": "你的大副在這個帳號上運作",
+  "settingsSubscriptionsGatewayHoldLabel": "位址拒絕",
+  "settingsSubscriptionsGatewayHoldText": "工作已暫停。{refusal}{way}",
   "settingsSubscriptionsHeading": "AI 訂閱方案",
   "settingsSubscriptionsKindSubscription": "訂閱方案",
   "settingsSubscriptionsMenuCheckModels": "檢查新模型",

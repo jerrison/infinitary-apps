@@ -371,6 +371,13 @@ export const CORE_LIMITS: Record<string, Record<string, LimitEntry>> = {
       way: "the client stops the command; the crewmate starts it again with a fresh limit",
     },
   },
+  // A gateway's refusal is one sentence in a row, a card and a feed line; a
+  // web page answered in its place would fill them.
+  "src/core/claude/claudeGateway.ts": {
+    GATEWAY_SAID_LIMIT: physical(
+      "the gateway's words are cut there wherever the refusal is told; the failed turn's record keeps them whole",
+    ),
+  },
   "src/core/claude/claudeRollingSession.ts": {
     DISPOSE_LIMIT_MS: physical(
       "a client that has not gone by then is stopped outright, so a quit goes on; a background task whose end it never said is told as one the app does not know the end of, with where its output is",

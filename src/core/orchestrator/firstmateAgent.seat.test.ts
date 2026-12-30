@@ -167,6 +167,33 @@ describe("the paused seat: each cut-off class through the ladder (W1 S9)", () =>
     expect(`${card.title} ${card.body} ${kept}`).not.toMatch(/sign in/i);
   });
 
+  // Outside issue #2408: an address that refused is named with its own words
+  // and tried again; a sign-in here changes nothing there.
+  it("names an address that refused in the card, the reply and the kept message, and tries it again", async () => {
+    const t = await claudeLoginSeat();
+    await t.agent.converse("hello");
+    const seat = t.sessions[0] as FakeSession;
+    const said = "This gateway takes only its own key.";
+    await cutOffTurn(seat, { class: "signed_out", gateway: { source: "claude-settings", said } });
+
+    const card = t.cards()[0] as Card;
+    expect(card.title).not.toMatch(/sign in/i);
+    expect(card.body).toContain(said);
+    expect(card.actions.map((action) => [action.label, action.effect])).toEqual([
+      ["Try again", { kind: "host", op: "try-again", arg: CLAUDE_ACCOUNT }],
+    ]);
+    const reply = t.events.find((event) => event.type === "firstmate_reply" && event.problem);
+    expect(reply).toMatchObject({ text: expect.stringContaining(said) });
+    await t.agent.converse("still there?");
+    await tick();
+    expect(notes(t.events).filter((note) => note.includes(said)).length).toBeGreaterThan(1);
+
+    t.supervisor.cardActions.act(card.id, "try-again");
+    await tick();
+    expect(t.account(CLAUDE_ACCOUNT).cutOff).toBeUndefined();
+    expect(seat.prompts).toHaveLength(2);
+  });
+
   // The same plan: the first mate's sign-in card, raised when a failure
   // carries no cut-off class, names the refused access in its title too.
   it("titles the first mate's sign-in card for a refused Claude access, never a sign-in", async () => {

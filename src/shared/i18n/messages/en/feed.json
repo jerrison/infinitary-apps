@@ -195,6 +195,8 @@
   "feedFirstmateStepFiled": "Filed for your first mate when {change} merged, as its merge card listed",
   "feedFirstmateStepFiledWhy": "Filed for your first mate when {change} merged, as its merge card listed: {why}",
   "feedFirstmateWaitedOnCommand": "your first mate will try again - the app's command {command} did not answer in time",
+  "feedGatewayRefusedOrganization": "your organization's address for Claude refused the request, or Anthropic refused your sign-in through it: “{words}” - ask your organization for the address's own key if it needs one, then press Try again",
+  "feedGatewayRefusedOwn": "the address in your Claude Code settings refused the request, or Anthropic refused your sign-in through it: “{words}” - add the address's own key if it needs one, then press Try again",
   "feedGuidanceKeepsPlace": "Your merge of \"{task}\" is kept, and its change keeps its place. It merges once its crewmate says your newer words leave the work you approved as it was.",
   "feedHandedToFirstmate": "Handed to your first mate, which does it with its own tools",
   "feedLineKeptByDirection": "Stays in the heavy-run line here, as your direction says: {direction}",

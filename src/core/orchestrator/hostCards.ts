@@ -105,6 +105,8 @@ export type FirstmatePauseCard = {
    * subscription: a lost sign-in is then renewed where Claude Code's is.
    */
   access?: ClaudeAccessSource;
+  /** An address Claude Code's settings name refused the lost sign-in: its way back is to try it again. */
+  gateway?: boolean;
 };
 
 /** A pause card's attempt on the paused account: a refusal's, or a spent allowance's after a recheck. */
@@ -282,11 +284,13 @@ export function firstmatePauseCard(id: string, input: FirstmatePauseCard): HostC
   return hostCard({
     id,
     title:
-      input.pause === "signed_out" && input.access
-        ? CLAUDE_ACCESS_PAUSE_TITLE
-        : input.modelHeld
-          ? m.cardModelCreditsTitle()
-          : firstmatePauseTitle(input.pause, input.providerName),
+      input.pause === "signed_out" && input.gateway
+        ? m.cardGatewayTitle()
+        : input.pause === "signed_out" && input.access
+          ? CLAUDE_ACCESS_PAUSE_TITLE
+          : input.modelHeld
+            ? m.cardModelCreditsTitle()
+            : firstmatePauseTitle(input.pause, input.providerName),
     meta: FIRSTMATE_CARD_META,
     body: input.body,
     actions: firstmatePauseActions(input),
@@ -363,11 +367,11 @@ function firstmatePauseActions(input: FirstmatePauseCard): CardAction[] {
     ];
   }
   const wayBack: CardAction[] =
-    input.pause === "refused" && input.accountId
+    (input.pause === "refused" || input.gateway) && input.accountId
       ? [
           {
             id: "try-again",
-            label: tryAgainLabel(input.providerName),
+            label: input.gateway ? m.accountsGatewayTryAgain() : tryAgainLabel(input.providerName),
             variant: input.move ? "secondary" : "primary",
             ...(input.move ? {} : { default: true }),
             effect: { kind: "host", op: "try-again", arg: input.accountId },
@@ -610,6 +614,8 @@ export function authDecisionCard(
     move?: { arg: string; modelName: string };
     /** Claude access set up for Claude Code was refused: renewed there, not signed in here. */
     access?: ClaudeAccessSource;
+    /** An address Claude Code's settings name refused the request: tried again, not signed in. */
+    gateway?: boolean;
   },
 ): HostCard {
   const restoreAccountId = options?.restoreAccountId;
@@ -621,9 +627,11 @@ export function authDecisionCard(
     ...(options?.taskId ? { taskId: options.taskId } : {}),
     title: restoreAccountId
       ? body
-      : options?.access
-        ? CLAUDE_ACCESS_SIGN_IN_TITLE
-        : PROVIDER_SIGN_IN_TITLE,
+      : options?.gateway
+        ? m.cardGatewayTitle()
+        : options?.access
+          ? CLAUDE_ACCESS_SIGN_IN_TITLE
+          : PROVIDER_SIGN_IN_TITLE,
     meta,
     body: restoreAccountId ? NEEDS_REAUTH_CONSEQUENCE : body,
     actions: [
@@ -641,7 +649,11 @@ export function authDecisionCard(
       target
         ? {
             id: "sign-in",
-            label: options?.access ? CLAUDE_ACCESS_TRY_AGAIN_LABEL : "Sign in",
+            label: options?.gateway
+              ? m.accountsGatewayTryAgain()
+              : options?.access
+                ? CLAUDE_ACCESS_TRY_AGAIN_LABEL
+                : "Sign in",
             variant: move ? "secondary" : "primary",
             effect: restoreAccountEffect(target),
           }

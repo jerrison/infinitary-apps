@@ -2909,6 +2909,8 @@
   "settingsSubscriptionsFirstmateAccountLabel": "Konto des ersten Offiziers",
   "settingsSubscriptionsFirstmateAccountTag": "Offizier",
   "settingsSubscriptionsFirstmateAccountTagTitle": "Dein erster Offizier läuft mit diesem Konto",
+  "settingsSubscriptionsGatewayHoldLabel": "Adresse lehnt ab",
+  "settingsSubscriptionsGatewayHoldText": "Die Arbeit ist pausiert. {refusal} {way}",
   "settingsSubscriptionsHeading": "KI-Abos",
   "settingsSubscriptionsKindSubscription": "Abo",
   "settingsSubscriptionsMenuCheckModels": "Nach neuen Modellen suchen",

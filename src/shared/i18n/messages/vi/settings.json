@@ -2848,6 +2848,8 @@
   "settingsSubscriptionsFirstmateAccountLabel": "Tài khoản thuyền phó",
   "settingsSubscriptionsFirstmateAccountTag": "thuyền phó",
   "settingsSubscriptionsFirstmateAccountTagTitle": "Thuyền phó của bạn chạy trên tài khoản này",
+  "settingsSubscriptionsGatewayHoldLabel": "địa chỉ từ chối",
+  "settingsSubscriptionsGatewayHoldText": "Công việc đang tạm dừng. {refusal} {way}",
   "settingsSubscriptionsHeading": "Gói đăng ký AI",
   "settingsSubscriptionsKindSubscription": "gói đăng ký",
   "settingsSubscriptionsMenuCheckModels": "Kiểm tra mô hình mới",

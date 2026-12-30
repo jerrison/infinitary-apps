@@ -2970,6 +2970,8 @@
   "settingsSubscriptionsFirstmateAccountLabel": "Conta do imediato",
   "settingsSubscriptionsFirstmateAccountTag": "imediato",
   "settingsSubscriptionsFirstmateAccountTagTitle": "Seu imediato roda nesta conta",
+  "settingsSubscriptionsGatewayHoldLabel": "endereço recusou",
+  "settingsSubscriptionsGatewayHoldText": "O trabalho está pausado. {refusal} {way}",
   "settingsSubscriptionsHeading": "Assinaturas de IA",
   "settingsSubscriptionsKindSubscription": "assinatura",
   "settingsSubscriptionsMenuCheckModels": "Verificar novos modelos",

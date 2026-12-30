@@ -582,6 +582,34 @@ describe("Subscriptions rowView: a withholding cut-off", () => {
     expect(view.signIn).toBe(true);
   });
 
+  // Outside issue #2408: the row asked for a sign-in that an address in the settings had refused.
+  it("names an address that refused, what it answered and Try again, whether or not the allowance reads", () => {
+    const gateway = { source: "claude-settings" as const, said: "Only its own key." };
+    const unread: QuotaProviderView = { ...ok, status: "error", windows: [] };
+    for (const reading of [ok, unread]) {
+      const row = (accepted?: true) =>
+        rowView(
+          {
+            ...account,
+            cutOff: {
+              class: "signed_out",
+              since: 1,
+              gateway: { ...gateway, ...(accepted ? { accepted } : {}) },
+            },
+          },
+          reading,
+          Date.now(),
+        );
+      expect(row().dotLabel).toBe("address refused");
+      expect(row().signIn).toBe(true);
+      expect(row().signInLabel).toBe("Try again");
+      expect(row().stateText).toContain("Only its own key.");
+      expect(row().stateText).toContain("Anthropic");
+      expect(row(true).stateText).toContain("Only its own key.");
+      expect(row(true).stateText).not.toContain("Anthropic");
+    }
+  });
+
   it("shows a refusal without offering Sign in", () => {
     const view = rowView({ ...account, cutOff: { class: "refused", since: 1 } }, ok, Date.now());
     expect(view.stateText).toBe(SUBSCRIPTIONS_WORDS.refusedHoldText);

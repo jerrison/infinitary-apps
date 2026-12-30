@@ -15,7 +15,7 @@ import {
   type ClaudeNetwork,
   readClaudeNetwork,
   withClaudeNetwork,
-  withoutProxyAddresses,
+  withoutPrivateValues,
 } from "./claudeNetwork";
 import { handedSettings } from "./claudeSettingsFile";
 
@@ -141,7 +141,7 @@ async function askIdleClient<Q extends Pick<Query, "close">, T>(
   start: Pick<Options, "env" | "settings" | "pathToClaudeCodeExecutable">,
 ): Promise<T> {
   const input = idleInput();
-  const shown = withoutProxyAddresses(start.env ?? {});
+  const shown = withoutPrivateValues(start.env ?? {});
   const write = options.output;
   const output = write ? stderrReader((text) => write(shown(text))) : undefined;
   const exits = options.stop

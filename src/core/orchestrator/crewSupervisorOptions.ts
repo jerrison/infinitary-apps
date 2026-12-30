@@ -2,7 +2,7 @@ import type { AttachmentRef } from "@shared/attachments";
 import type { CutOff, CutOffClass } from "@shared/authFailure";
 import type { Card, CardAnswer, CardThread, TurnImage } from "@shared/cards";
 import type { CheckChangeInput } from "@shared/checkRepair";
-import type { ClaudeAccessSource } from "@shared/claudeAccess";
+import type { ClaudeAccessSource, GatewayRefusal } from "@shared/claudeAccess";
 import type { ComputerReach } from "@shared/devices";
 import type { FmEvent } from "@shared/events";
 import type { IntegrationApprovalChoice, IntegrationRule } from "@shared/integrations";
@@ -270,6 +270,11 @@ export type AccountAttachment = {
    * subscription: one of this Mac's by its id, a computer's by its key there.
    */
   accessOf?(accountId: string): ClaudeAccessSource | undefined;
+  /**
+   * The refusal of an address Claude Code's settings name that keeps this
+   * Mac's accounts for the provider from serving, when one stands.
+   */
+  gatewayRefusal?(piProviderId: string): GatewayRefusal | undefined;
   /**
    * What a pick reads of the accounts on the computer the task runs on
    * (absent or null, this Mac), as one comparable string - each account,

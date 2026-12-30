@@ -1,4 +1,4 @@
-import type { ClaudeAccessSource } from "@shared/claudeAccess";
+import type { ClaudeAccessSource, GatewayRefusal } from "@shared/claudeAccess";
 import type { FmEvent } from "@shared/events";
 import { offeringKey } from "@shared/modelSlots";
 import { LOCAL_MACHINE_ID, type SessionEvent } from "../session/session";
@@ -35,12 +35,21 @@ export class CrewServing {
     const record = this.core.options.tasks.get(task.id);
     const device = record?.deviceId;
     const label = task.accountId ? this.core.options.accounts?.labelOf(task.accountId) : undefined;
+    const place = device ? this.core.options.machines?.placeOf(device) : undefined;
     return signInCardText({
-      where: device ? this.core.options.machines?.placeOf(device).where : undefined,
+      where: place?.where,
+      whereSaid: place?.said.where,
       provider: signInProvider(task.session?.modelRef()?.provider, record?.model),
       label,
       access: this.accessOf(task),
+      gateway: this.gatewayOf(task),
     });
+  }
+
+  /** The address Claude Code's settings name whose refusal stands on the account serving the task. */
+  private gatewayOf(task: TaskRuntime): GatewayRefusal | undefined {
+    const account = this.servingAccount(task);
+    return account ? this.core.facts.serveability()?.cutOff(account)?.gateway : undefined;
   }
 
   /**
@@ -68,13 +77,14 @@ export class CrewServing {
     const record = this.core.options.tasks.get(task.id);
     if (!record || TaskService.isClosed(record) || this.core.tasks.get(task.id) !== task) return;
     const access = this.accessOf(task);
+    const gateway = this.gatewayOf(task) !== undefined;
     const account = this.core.ladder.accountOf(task.id);
     const facts = { ...(account ? { account } : {}), ...(move ? { move } : {}) };
     this.core.cards.hostCards.addAuthDecisionCard(
       crewSignInCardId(task.id),
       task.title,
       this.signInCardBody(task),
-      { taskId: task.id, ...facts, ...(access ? { access } : {}) },
+      { taskId: task.id, ...facts, ...(access ? { access } : {}), ...(gateway ? { gateway } : {}) },
     );
   }
 

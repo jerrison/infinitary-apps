@@ -2909,6 +2909,8 @@
   "settingsSubscriptionsFirstmateAccountLabel": "First mate account",
   "settingsSubscriptionsFirstmateAccountTag": "firstmate",
   "settingsSubscriptionsFirstmateAccountTagTitle": "Your first mate runs on this account",
+  "settingsSubscriptionsGatewayHoldLabel": "address refused",
+  "settingsSubscriptionsGatewayHoldText": "Work is paused. {refusal} {way}",
   "settingsSubscriptionsHeading": "AI subscriptions",
   "settingsSubscriptionsKindSubscription": "subscription",
   "settingsSubscriptionsMenuCheckModels": "Check for new models",

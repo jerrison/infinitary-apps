@@ -5,6 +5,7 @@ import { isAuthFailureMessage } from "@shared/authFailure";
 import { CLAUDE_ACCESS_RENEW_WORDS, claudeAccessRefusedText } from "@shared/claudeAccess";
 import { isCustomApiProvider } from "@shared/customApi";
 import { FIRSTMATE_SESSION_ID } from "@shared/firstmateSession";
+import { gatewayWayText } from "@shared/gatewayRefusal";
 import * as m from "@shared/i18n/messages.generated";
 import { saidLine } from "@shared/i18n/said";
 import { commandWaitedOn, isRunawayProviderError } from "@shared/plainProblem";
@@ -1126,10 +1127,12 @@ export class FirstmateSeat {
       providerId && flagship ? flagship.providerNameOf(providerId) : "its provider";
     const other = this.moveOption(accountId, providerId, pause);
     const access = flagship?.accessOf(accountId);
+    const gateway = pause.class === "signed_out" && flagship?.gatewayRefusal(accountId);
     const credits = pause.class === "no_headroom" ? flagship?.creditsOffer(accountId) : undefined;
     return {
       pause: pause.class,
       ...(access ? { access } : {}),
+      ...(gateway ? { gateway: true } : {}),
       body: this.pauseCardBody(accountId, pause, providerName, other?.providerName),
       ...(flagship?.labelOf(accountId) ? { accountId } : {}),
       providerName,
@@ -1219,6 +1222,8 @@ export class FirstmateSeat {
     if (moveTo) return `${said} Move your first mate to ${moveTo} in the meantime?`;
     if (pause.class === "refused") return `${said} Then choose Try ${providerName} again.`;
     if (pause.class === "signed_out") {
+      const gateway = flagship.gatewayRefusal(accountId);
+      if (gateway) return `${said} ${gatewayWayText(gateway)}`;
       const access = flagship.accessOf(accountId);
       return access
         ? `${said} ${CLAUDE_ACCESS_RENEW_WORDS[access]}`

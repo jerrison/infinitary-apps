@@ -3031,6 +3031,8 @@
   "settingsSubscriptionsFirstmateAccountLabel": "Konto pierwszego oficera",
   "settingsSubscriptionsFirstmateAccountTag": "pierwszy oficer",
   "settingsSubscriptionsFirstmateAccountTagTitle": "Twój pierwszy oficer działa na tym koncie",
+  "settingsSubscriptionsGatewayHoldLabel": "adres odmawia",
+  "settingsSubscriptionsGatewayHoldText": "Praca jest na pauzie. {refusal} {way}",
   "settingsSubscriptionsHeading": "Subskrypcje AI",
   "settingsSubscriptionsKindSubscription": "subskrypcja",
   "settingsSubscriptionsMenuCheckModels": "Sprawdź nowe modele",

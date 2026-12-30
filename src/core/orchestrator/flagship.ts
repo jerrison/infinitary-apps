@@ -1,8 +1,13 @@
 import type { CutOffClass } from "@shared/authFailure";
-import { CLAUDE_ACCESS_PAUSED_SENTENCE, type ClaudeAccessSource } from "@shared/claudeAccess";
+import {
+  CLAUDE_ACCESS_PAUSED_SENTENCE,
+  type ClaudeAccessSource,
+  type GatewayRefusal,
+} from "@shared/claudeAccess";
 import { isClientIssueReason } from "@shared/claudeClient";
 import { isCustomApiProvider } from "@shared/customApi";
 import { HERE } from "@shared/deviceNames";
+import { gatewayRefusalText } from "@shared/gatewayRefusal";
 import * as m from "@shared/i18n/messages.generated";
 import {
   type BackendId,
@@ -88,7 +93,9 @@ export type FlagshipVaultView = {
   /** The projects the account may serve; undefined is All projects (`AccountVault.limitedToSync`). */
   limitedToSync?(accountId: string): readonly string[] | undefined;
   /** The typed cut-off standing on the account (`AccountVault.noteCutOff`). */
-  cutOff(accountId: string): { class: CutOffClass; resetsAt?: number } | undefined;
+  cutOff(
+    accountId: string,
+  ): { class: CutOffClass; resetsAt?: number; gateway?: GatewayRefusal } | undefined;
   /** A spent allowance held on one model of the account (`AccountVault.modelHolds`). */
   modelHolds?: { held(accountId: string, model: string): { resetsAt: number } | undefined };
   /** The captain's "Try again" on a refusal; answers whether one stood. */
@@ -445,6 +452,8 @@ export class Flagship {
     const provider = account ? this.providerNameOf(account.providerId) : "Its provider";
     switch (pause.class) {
       case "signed_out": {
+        const gateway = this.gatewayRefusal(accountId);
+        if (gateway) return gatewayRefusalText(gateway);
         // Claude access set up for Claude Code is renewed where the person
         // renews it for Claude Code, never by a sign-in here.
         const access = this.accessOf(accountId);
@@ -472,8 +481,9 @@ export class Flagship {
   }
 
   /**
-   * The captain's "Try again" on a refused account: the refusal clears on
-   * their word (S7's `tryAgain`), and the next turn is the attempt.
+   * The captain's "Try again" on a refused account, or on an address that
+   * refused its sign-in: the refusal clears on their word (S7's
+   * `tryAgain`), and the next turn is the attempt.
    */
   tryAgain(accountId: string): boolean {
     const cleared = this.options.vault.tryAgain(accountId);
@@ -527,6 +537,11 @@ export class Flagship {
   /** Where a Claude account's access comes from when it is not a subscription. */
   accessOf(accountId: string): ClaudeAccessSource | undefined {
     return this.options.vault.accessSync?.(accountId);
+  }
+
+  /** The address Claude Code's settings name whose refusal stands on the account. */
+  gatewayRefusal(accountId: string): GatewayRefusal | undefined {
+    return this.options.vault.cutOff(accountId)?.gateway;
   }
 
   providerOf(accountId: string): string | undefined {

@@ -2842,6 +2842,8 @@
   "settingsSubscriptionsFirstmateAccountLabel": "일등항해사 계정",
   "settingsSubscriptionsFirstmateAccountTag": "일등항해사",
   "settingsSubscriptionsFirstmateAccountTagTitle": "일등항해사가 이 계정에서 실행돼요",
+  "settingsSubscriptionsGatewayHoldLabel": "주소가 거부함",
+  "settingsSubscriptionsGatewayHoldText": "작업이 일시 정지됐어요. {refusal} {way}",
   "settingsSubscriptionsHeading": "AI 구독",
   "settingsSubscriptionsKindSubscription": "구독",
   "settingsSubscriptionsMenuCheckModels": "새 모델 확인",

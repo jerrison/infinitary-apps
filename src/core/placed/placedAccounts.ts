@@ -5,6 +5,7 @@ import { catalogEntry } from "@shared/providers";
 import type { ComputerSignIns, signInPlace } from "@shared/signIns";
 import type { AccountSelectors } from "../computers/accountChoice";
 import { choiceThere, choiceWhateverUseOn, heldBySignIn } from "../computers/accountChoice";
+import type { StandingCutOff } from "../orchestrator/idleAccountHolds";
 import type { QuotaCatalogModel } from "../quota/auth";
 import {
   actualComputerPool,
@@ -146,7 +147,7 @@ export class PlacedAccounts
     return session instanceof PlacedSession ? session.servingAccount() : undefined;
   }
 
-  cutOffOf(account: string): { class: CutOffClass; since: number; resetsAt?: number } | undefined {
+  cutOffOf(account: string): StandingCutOff | undefined {
     const row = this.accountRow(account);
     return row ? standingCutOff(row, this.options.now()) : undefined;
   }

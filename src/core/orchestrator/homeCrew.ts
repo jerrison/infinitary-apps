@@ -482,6 +482,12 @@ export function startHomeCrew({
       ...selectorsAttachment(selectors),
       // An account a computer that runs work holds is named by its key there.
       accessOf: (accountId) => placed.accessOf(accountId) ?? vault.accessSync(accountId),
+      gatewayRefusal: (providerId) =>
+        vault
+          .list(providerId)
+          .filter((account) => account.enabled)
+          .map((account) => vault.cutOff(account.id)?.gateway)
+          .find((refusal) => refusal !== undefined),
       allowsTask: (accountId, taskId) =>
         limits.allows(accountId, selectors.at(null).projectOf(taskId)),
       activateOneActive: (toAccountKey, fromAccountKey) =>

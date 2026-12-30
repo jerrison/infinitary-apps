@@ -147,6 +147,7 @@ describe("Claude access set up for Claude Code", () => {
     // from.
     expect(accessFlagSettings(read)).toEqual({
       env: { ANTHROPIC_BASE_URL: "https://proxy.example.com" },
+      gateway: "claude-settings",
     });
     expect(read.gateway).toBe("claude-settings");
   });
@@ -301,7 +302,13 @@ describe("the person's Claude Code access as a client starts", () => {
     "~/bin/gateway-token --profile work-gwmk",
     'GATEWAY_KEY="made-up-gwmk" \\\n  ~/bin/gateway-token | tr -d "\\n"',
   ];
-  const ADDRESSES = [undefined, "https://llm-gateway.example.com/team-gwmk"];
+  const URL_SET = { ANTHROPIC_BASE_URL: "https://llm-gateway.example.com/team-gwmk" };
+  const ADDRESSES = [
+    {},
+    URL_SET,
+    { ...URL_SET, ANTHROPIC_AUTH_TOKEN: "made-up-token-gwmk" },
+    { ...URL_SET, ANTHROPIC_API_KEY: "made-up-api-key-gwmk" },
+  ];
   const HEADERS = [
     undefined,
     "X-Team-Id: platform-gwmk",
@@ -316,10 +323,10 @@ describe("the person's Claude Code access as a client starts", () => {
   });
 
   const ACCESSES: ClaudeAccessSettings[] = COMMANDS.flatMap((apiKeyHelper) =>
-    ADDRESSES.flatMap((ANTHROPIC_BASE_URL) =>
+    ADDRESSES.flatMap((address) =>
       HEADERS.map((ANTHROPIC_CUSTOM_HEADERS) => {
         const env = {
-          ...(ANTHROPIC_BASE_URL ? { ANTHROPIC_BASE_URL } : {}),
+          ...address,
           ...(ANTHROPIC_CUSTOM_HEADERS ? { ANTHROPIC_CUSTOM_HEADERS } : {}),
         };
         return {
@@ -361,7 +368,8 @@ describe("the person's Claude Code access as a client starts", () => {
     expect(start.env.ANTHROPIC_CUSTOM_HEADERS, where).toBe(
       access.env?.ANTHROPIC_CUSTOM_HEADERS ?? app,
     );
-    expect(start.env.ANTHROPIC_BASE_URL, where).toBe(access.env?.ANTHROPIC_BASE_URL);
+    for (const name of ["ANTHROPIC_BASE_URL", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_API_KEY"] as const)
+      expect(start.env[name], where).toBe(access.env?.[name]);
     expect(start.env.INFINITARY_CLAUDE_TOKEN_COMMAND, where).toBe(fromEnv ? command : undefined);
     const at = start.args.indexOf("--settings");
     const { apiKeyHelper, ...settings } = at < 0 ? {} : JSON.parse(start.args[at + 1] ?? "");
@@ -469,6 +477,7 @@ describe("the person's Claude Code access as a client starts", () => {
    */
   const ADDRESS = { ANTHROPIC_BASE_URL: "https://llm-gateway.example.com/team-gwmk" };
   const HEADER = { ANTHROPIC_CUSTOM_HEADERS: "X-Gateway-Key: made-up-key-gwmk" };
+  const KEYED = { ...ADDRESS, ANTHROPIC_AUTH_TOKEN: "made-up-token-gwmk" };
   const setting = (env: Record<string, unknown>) => JSON.stringify({ numStartups: 3, env });
   const other = (env: Record<string, unknown>) => ({ text: setting(env), replaces: env });
   it.each([
@@ -481,11 +490,12 @@ describe("the person's Claude Code access as a client starts", () => {
     { holds: "an address of null", ...other({ ANTHROPIC_BASE_URL: null }) },
     { holds: "another header", ...other({ ANTHROPIC_CUSTOM_HEADERS: "X-Gateway-Key: old" }) },
     { holds: "empty headers", ...other({ ANTHROPIC_CUSTOM_HEADERS: "" }) },
+    { holds: "another key", ...other({ ANTHROPIC_AUTH_TOKEN: "old" }) },
     { holds: "headers of null", ...other({ ANTHROPIC_CUSTOM_HEADERS: null }) },
     {
       holds: "half a file",
       text: '{"numStartups":3,"env":{"ANTHROPIC',
-      replaces: { ...ADDRESS, ...HEADER },
+      replaces: { ...KEYED, ...HEADER },
     },
   ])("holds against a configuration file with $holds", async ({ text, replaces }) => {
     for (const platform of PLATFORMS) {
@@ -497,7 +507,7 @@ describe("the person's Claude Code access as a client starts", () => {
         { file: "account/.config.json", folder: "account" },
       ])
         for (const apiKeyHelper of COMMANDS)
-          for (const env of [ADDRESS, HEADER, { ...ADDRESS, ...HEADER }]) {
+          for (const env of [ADDRESS, HEADER, { ...ADDRESS, ...HEADER }, KEYED]) {
             const home = scratchDir("infinitary-claude-access-config-");
             mkdirSync(join(home, ".claude"));
             mkdirSync(join(home, "account"));

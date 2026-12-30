@@ -72,6 +72,21 @@ describe("the waiting line's words", () => {
     for (const line of [spent, refused]) expect(line).not.toMatch(/retry|try again/i);
   });
 
+  // Outside issue #2408
+  it("names the address that refused in place of a sign-in", () => {
+    const line = words({
+      on: "account",
+      hold: {
+        class: "signed_out",
+        provider: "Claude",
+        gateway: { source: "organization", said: "Only its own key." },
+      },
+    });
+    expect(line).toContain("Only its own key.");
+    expect(line).toContain("crewmate 7");
+    expect(line).not.toMatch(/sign in again/i);
+  });
+
   it("names the Mac a held account is on, for a task that runs on another Mac", () => {
     const where = "on Mac mini";
     expect(words({ on: "account", hold: { class: "signed_out", provider: "Claude", where } })).toBe(

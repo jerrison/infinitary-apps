@@ -915,6 +915,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
       flags = await handedSettings(options.settings);
       options.settings = flags.settings;
       this.stillServing(mine);
+      this.clientStarts(env, access);
       query = (this.deps.query ?? sdkQuery)({ prompt: input, options });
     } catch (caught) {
       costReports?.close();

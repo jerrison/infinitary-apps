@@ -2848,6 +2848,8 @@
   "settingsSubscriptionsFirstmateAccountLabel": "一等航海士のアカウント",
   "settingsSubscriptionsFirstmateAccountTag": "航海士",
   "settingsSubscriptionsFirstmateAccountTagTitle": "一等航海士はこのアカウントで動いています",
+  "settingsSubscriptionsGatewayHoldLabel": "アドレスが拒否",
+  "settingsSubscriptionsGatewayHoldText": "作業は一時停止中です。{refusal}{way}",
   "settingsSubscriptionsHeading": "AI サブスクリプション",
   "settingsSubscriptionsKindSubscription": "サブスクリプション",
   "settingsSubscriptionsMenuCheckModels": "新しいモデルを確認",

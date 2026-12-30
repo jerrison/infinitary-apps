@@ -1,4 +1,5 @@
 import type { CutOffClass } from "@shared/authFailure";
+import type { GatewayRefusal } from "@shared/claudeAccess";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { IdleLadderHost } from "./idleLadder";
 import {
@@ -17,6 +18,14 @@ import type { TypedWake, WakeTask } from "./wakes";
 /** What says which account serves a task: this Mac's own on its record, or where it runs. */
 export type TaskAccount = Pick<TaskRecord, "id" | "accountId" | "deviceId">;
 
+/** A cut-off standing on an account, as crew delivery reads it. */
+export type StandingCutOff = {
+  class: CutOffClass;
+  since: number;
+  resetsAt?: number;
+  gateway?: GatewayRefusal;
+};
+
 /**
  * What crew delivery reads of an account's serveability (the cut-off
  * contract, docs/quota.md "Typed cut-offs"): the typed cut-off standing on
@@ -24,7 +33,7 @@ export type TaskAccount = Pick<TaskRecord, "id" | "accountId" | "deviceId">;
  */
 export type AccountServeability = {
   /** The cut-off standing on the account, if any (`AccountVault.cutOff`). */
-  cutOff(accountId: string): { class: CutOffClass; since: number; resetsAt?: number } | undefined;
+  cutOff(accountId: string): StandingCutOff | undefined;
   /**
    * A hold on one model of the account, for usage credits the plan does not
    * cover, or for its model group's own spent limit (`limit`)
@@ -108,13 +117,7 @@ export class AccountHolds {
   heldBy(record: TaskAccount):
     | {
         account: string;
-        cutOff: {
-          class: CutOffClass;
-          since: number;
-          resetsAt?: number;
-          model?: string;
-          limit?: string;
-        };
+        cutOff: StandingCutOff & { model?: string; limit?: string };
       }
     | undefined {
     const account = this.servingAccount(record);

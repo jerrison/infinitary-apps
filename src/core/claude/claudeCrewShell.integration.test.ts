@@ -152,17 +152,22 @@ describe("a Claude crewmate's command whose shell snapshot the client cut short"
   }
 });
 
-describe("a Claude crewmate's command on a computer with a token command", () => {
+describe("a Claude crewmate's command on a computer with a token command or a gateway's own key", () => {
   for (const one of SHELLS) {
-    it.skipIf(!one.path)(`runs in ${one.name} without the token command`, async () => {
+    it.skipIf(!one.path)(`runs in ${one.name} without either`, async () => {
       const dir = scratchDir(`infinitary-crew-shell-token-${one.name}-`);
       const { env } = carriedAccess({
         apiKeyHelper: "gateway-token --profile work",
-        env: { ANTHROPIC_BASE_URL: "https://llm-gateway.example.com" },
+        env: {
+          ANTHROPIC_BASE_URL: "https://llm-gateway.example.com",
+          ANTHROPIC_AUTH_TOKEN: "made-up-fixed-key",
+          ANTHROPIC_API_KEY: "made-up-fixed-key",
+        },
       });
       const { stdout } = await runAsTheClient(one.path ?? "", { ...env, KEPT: "kept" }, dir, "env");
       expect(stdout).toContain("KEPT=kept");
       expect(stdout).not.toContain("gateway-token");
+      expect(stdout).not.toContain("made-up-fixed-key");
     });
   }
 });

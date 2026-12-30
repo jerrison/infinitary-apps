@@ -25,6 +25,9 @@ const NETWORK_KEYS: ReadonlySet<string> = new Set([
   "NODE_EXTRA_CA_CERTS",
 ]);
 
+/** What an address of the person's takes as its key (`carriedAccess`). */
+const GATEWAY_KEYS: ReadonlySet<string> = new Set(["ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_API_KEY"]);
+
 /** The network keys the person's settings hold, in the file's order, values as written. */
 export type ClaudeNetwork = Readonly<Record<string, string>>;
 
@@ -91,28 +94,35 @@ export function withClaudeNetwork(
 }
 
 /**
- * What a client wrote, without the proxy addresses it was started with: one
- * the client cannot parse is quoted whole on its error stream, and that
- * stream reaches logs and a failed sign-in's words.
+ * What a client wrote, without the private values it was started with. A
+ * proxy address the client cannot parse is quoted whole on its error stream,
+ * and a gateway may repeat the key it refuses; both reach logs, a failed
+ * sign-in's words and a failed turn's record.
  */
-export function withoutProxyAddresses(env: NodeJS.ProcessEnv): (text: string) => string {
-  const written = new Set<string>();
+export function withoutPrivateValues(env: NodeJS.ProcessEnv): (text: string) => string {
+  const written = new Map<string, string>();
   for (const [name, value] of Object.entries(env)) {
     const address = value?.trim();
-    if (!address || !/^https?_proxy$/i.test(name)) continue;
+    // i18n-exempt: each stands inside the client's own English words.
+    const placeholder = GATEWAY_KEYS.has(name)
+      ? "[key]"
+      : /^https?_proxy$/i.test(name)
+        ? "[proxy address]"
+        : undefined;
+    if (!address || !placeholder) continue;
+    // A stand-in key of a letter or two is no secret, and would cut into every word.
+    if (GATEWAY_KEYS.has(name) && address.length < 4) continue;
     // The client drops control characters before it quotes an address.
     for (const form of [address, address.replace(/\p{Cc}/gu, "").trim()]) {
       if (!form) continue;
-      written.add(form);
-      written.add(JSON.stringify(form).slice(1, -1));
+      written.set(form, placeholder);
+      written.set(JSON.stringify(form).slice(1, -1), placeholder);
     }
   }
   // The longest first: an address can begin with another.
-  const longestFirst = [...written].sort((a, b) => b.length - a.length);
-  // i18n-exempt: it stands inside the client's own English words.
-  const placeholder = "[proxy address]";
+  const longestFirst = [...written].sort(([a], [b]) => b.length - a.length);
   return (text) =>
-    longestFirst.reduce((said, address) => said.replaceAll(address, placeholder), text);
+    longestFirst.reduce((said, [value, placeholder]) => said.replaceAll(value, placeholder), text);
 }
 
 /** What each Claude session reads of the person's own setup as its client starts, here and on a computer that runs work. */

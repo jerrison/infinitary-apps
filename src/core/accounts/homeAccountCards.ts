@@ -36,6 +36,7 @@ export function startHomeAccountCards({
   homeQuota,
   firstmate,
   scheduleWorkPresentation,
+  accountsChanged,
 }: {
   deviceSignIns: Pick<HomeDevices["signIns"], "view" | "deviceIds">;
   computerPort: ReturnType<typeof computerPortOf>;
@@ -58,6 +59,8 @@ export function startHomeAccountCards({
   homeQuota: Pick<HomeQuota, "forgetLogin" | "readerChanged" | "limitRefused">;
   firstmate: Pick<FirstmateAgent, "onCutOffChanged">;
   scheduleWorkPresentation: (trigger?: string) => void;
+  /** Tells every window its account rows are out of date. */
+  accountsChanged: () => void;
 }) {
   // Every change to the task record lists the computers, so the list never goes
   // through `view`, which narrows each report against the kept models in settings.
@@ -94,6 +97,7 @@ export function startHomeAccountCards({
   // paused seat.
   vault.onCutOffChange(() => {
     scheduleWorkPresentation("cutoff");
+    accountsChanged();
     supervisor.reconcileCutOffs();
     firstmate.onCutOffChanged();
     syncClaudeCards();

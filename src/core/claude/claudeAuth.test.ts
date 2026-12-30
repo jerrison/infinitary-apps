@@ -1459,6 +1459,34 @@ describe("ClaudeAuthBackend on access set up for Claude Code", () => {
     expect(client.calls).toEqual([]);
   });
 
+  // Outside issue #2408's second fault: the row described the subscription
+  // while the organization's file held a key of its own.
+  it.each([
+    { set: "the organization", source: "organization" as const },
+    { set: "the person", source: "claude-settings" as const },
+  ])(
+    "takes an address's own key from $set as the access, and a changed key as another",
+    async ({ source }) => {
+      const keyed = (key: string) => ({
+        env: { ANTHROPIC_BASE_URL: "https://llm-gateway.example.com", ANTHROPIC_AUTH_TOKEN: key },
+      });
+      const store = accountDir(`access-key-${source}`);
+      writeFileSync(join(store, "credential"), "a-subscription-login");
+      const healthOn = async (key: string) => {
+        ownSettings(source === "organization" ? { model: "opus" } : keyed(key));
+        const client = fakeClient({ identity: { email: "kun@example.com", plan: "max" } });
+        const organization = source === "organization" ? keyed(key) : undefined;
+        return backendOver(store, client, organization).health(accountRef(store));
+      };
+
+      const health = await healthOn("made-up-key-one");
+      expect(health).toMatchObject({ state: "healthy", authType: "api_key", access: source });
+      expect(health.identity, "a gateway's key has no plan or email").toBeUndefined();
+      expect(JSON.stringify(health)).not.toContain("made-up-key-one");
+      expect((await healthOn("made-up-key-two")).stamp?.login).not.toBe(health.stamp?.login);
+    },
+  );
+
   it("reads the subscription as before when no token command is set", async () => {
     ownSettings({ model: "opus" });
     const client = fakeClient({ identity: { email: "kun@example.com", plan: "max" } });

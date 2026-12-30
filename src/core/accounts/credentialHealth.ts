@@ -98,6 +98,8 @@ export type CredentialStamp = {
   login?: string;
   /** When the store's credential was last written (a new sign-in, or a renewal). */
   written?: string;
+  /** Where the login's requests go, when the backend's settings can send them elsewhere (`ClaudeAccessRead.route`). */
+  route?: string;
   /** The version of the client that serves it, for a backend with a client of its own. */
   client?: string;
 };

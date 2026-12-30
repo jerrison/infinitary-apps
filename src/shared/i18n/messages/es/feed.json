@@ -203,6 +203,8 @@
   "feedFirstmateStepFiled": "Registrada para tu primer oficial cuando se fusionó {change}, como indicaba su tarjeta de fusión",
   "feedFirstmateStepFiledWhy": "Registrada para tu primer oficial cuando se fusionó {change}, como indicaba su tarjeta de fusión: {why}",
   "feedFirstmateWaitedOnCommand": "tu primer oficial lo reintentará por su cuenta: el comando de la app {command} no respondió a tiempo",
+  "feedGatewayRefusedOrganization": "la dirección de tu organización para Claude rechazó la solicitud, o Anthropic rechazó tu inicio de sesión a través de ella: «{words}» - pide a tu organización la clave propia de la dirección si la necesita y pulsa Volver a intentar",
+  "feedGatewayRefusedOwn": "la dirección de tu configuración de Claude Code rechazó la solicitud, o Anthropic rechazó tu inicio de sesión a través de ella: «{words}» - añade la clave propia de la dirección si la necesita y pulsa Volver a intentar",
   "feedGuidanceKeepsPlace": "Tu fusión de «{task}» queda pendiente, y su cambio conserva su lugar. Se fusiona en cuanto su tripulante diga que tus palabras más recientes dejan el trabajo que aprobaste como estaba.",
   "feedHandedToFirstmate": "Entregada a tu primer oficial, que la hace con sus propias herramientas",
   "feedLineKeptByDirection": "Sigue aquí en la cola de ejecuciones pesadas, como dice tu directriz: {direction}",

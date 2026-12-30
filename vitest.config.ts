@@ -155,6 +155,7 @@ const isolatedUnit = [
   "src/core/accounts/claudeAccounts.test.ts",
   // Each reads settings through the Claude SDK's own reader, and importing
   // the SDK writes a process environment variable.
+  "src/core/claude/claudeAccess.bounded.test.ts",
   "src/core/claude/claudeAccess.test.ts",
   "src/core/claude/claudeAuth.test.ts",
   "src/core/claude/claudeAuth.workComputer.test.ts",
