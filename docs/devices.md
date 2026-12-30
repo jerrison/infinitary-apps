@@ -1932,7 +1932,10 @@ under a key derived from the archive's key and bound to that archive (`sealLocks
 so a first mate that takes the values over saves exactly those locks with them, in the same step as the values, and seals to them;
 a file sealed by a version from before carries none,
 and its taker seals to no other copy until the captain presses Keep Secrets there again for each.
-That list is only as trusted as the file: a program that writes the data folder can seal a file of its own to this computer's public lock, and a first mate that starts here with no values of its own takes it as a copy's, its values and its locks together.
+That list is only as trusted as the file:
+a program that writes the data folder can seal a file of its own to this computer's public lock,
+and a first mate that starts here with no values of its own takes it as a copy's,
+its values and its locks together.
 Such a file replaces every value, so none of the earlier home's Secrets reach that program; only Secrets added here afterwards are sealed to its lock.
 The taken file (`standby-secrets-taken.json`) only keeps a decided file from asking again; it never adds a lock.
 The sealed file is a recovery archive of every value (`sealRecovery`, `docs/secrets.md`, "Recovery boundary"), under a fresh key each time, and that key sealed again to each lock: a one-time X25519 key, HKDF-SHA256 and AES-256-GCM, bound to that exact archive (`StandbySecrets`, `src/core/standby/secrets.ts`).
