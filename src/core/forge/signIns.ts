@@ -592,7 +592,7 @@ export class ForgeSignIns {
       return "token" in asked ? asked.token : undefined;
     }
     if (!record) return undefined;
-    if (this.custody.expiring(host, record)) await this.custody.renew(host, record);
+    if (this.custody.expiring(host, record)) await this.custody.renewBehind(host, record);
     const current = this.usable(host);
     if (!current) return undefined;
     const got = await this.custody.accessOf(host, current);

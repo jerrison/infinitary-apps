@@ -697,7 +697,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "window",
     "Where the phone that started a call plays the voice, as it reads its own sound",
   ],
-  "inf:call:end": ["window", "Hangs up the call this window started"],
   "inf:settings:live-voice:set": [
     "consent",
     "Picks the model a call's speech goes to; only the person's own approval screen and test call keep a pick",

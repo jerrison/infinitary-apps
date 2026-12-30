@@ -3,6 +3,7 @@ import { existsSync, writeFileSync } from "node:fs";
 import { rm } from "node:fs/promises";
 import { homedir, tmpdir, userInfo } from "node:os";
 import { basename, join } from "node:path";
+import { computerSizeStandIn, thisComputerSize } from "@core/browser/browserLimit";
 import { changesWithout } from "@core/connection/contractChanges";
 import { shellSignIn } from "@core/devices/addressSignIn";
 import { ownComputerName } from "@core/devices/computerName";
@@ -92,6 +93,7 @@ import { frameFontFiles } from "./frames/fontFiles";
 import { frameLibPins } from "./frames/frameLibFiles";
 import { FrameMountRegistry } from "./frames/frameMounts";
 import { type FrameHosts, handleFrameProtocol } from "./frames/frameProtocol";
+import { panelMountLimit } from "./frames/panelMountLimit";
 import { armFreezeRecorder } from "./freezeArming";
 import { handOverProfileDir, runHandOver } from "./handOver";
 import { handOverNames, handOverReach } from "./handOverReach";
@@ -1358,7 +1360,7 @@ export async function startApp(
         ...(host.secrets?.clipboard ? { secretClipboard: host.secrets.clipboard } : {}),
         ...(host.secrets?.recovery ? { secretRecovery: host.secrets.recovery } : {}),
         // This computer's own system confirmation, as its Secrets confirm a use:
-        // it confirms the first approving device, and on a Windows PC also Take over (docs/devices.md, "Taking over").
+        // it confirms the first approving device, and on a Windows PC and Linux also Take over (docs/devices.md, "Taking over").
         ownAuthentication: () => secrets?.authentication,
         // The view's dial hands the look its own signal, which ends with the
         // policy's remote access and with the view's connection, so a look
@@ -1497,6 +1499,11 @@ export async function startApp(
       // version asked for, whichever computer it is on - with the first mate's
       // panel library when those files were built for another version.
       const frameMounts = new FrameMountRegistry({
+        // Sized from this computer's memory as its task browsers are; the
+        // dev and end-to-end stand-in INFINITARY_COMPUTER_SIZE answers here.
+        panelCap: panelMountLimit(
+          computerSizeStandIn(process.env, app.isPackaged) ?? thisComputerSize(),
+        ),
         panels: {
           libPins: frameLibPins,
           version: app.getVersion(),

@@ -1080,7 +1080,9 @@ The upload key and the service account's key are kept in Infinitary's Secrets an
 
 A move sends a build the internal track already holds to the closed test (Play's `alpha` track) or to production: dispatch with `move` and `build`, the upload run's number.
 Each move asks the captain first, as TestFlight's external groups and the App Store do.
-The move job captures and validates the localized listing before it publishes the supported assets and moves the build.
+The move job captures and validates the localized listing,
+then sends its supported assets and the build to Play in one commit,
+so Google's review of the listing never refuses the build (`docs/android/play-commits-in-review.md`).
 Play reviews the build before testers or people get it.
 Foldable pictures are staged separately in Play Console ("The listing").
 The closed test's testers are the people from issue #201, as a Google Group the crew makes and adds to the closed track in Play Console in the task's browser, after the captain signs in and on their yes.

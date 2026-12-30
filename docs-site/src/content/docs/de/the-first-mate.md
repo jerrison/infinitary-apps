@@ -152,6 +152,8 @@ Drück **Anruf beenden** oder noch einmal ⌥⌘C, um aufzulegen; Esc beendet ni
 Wenn ein Anruf abbricht oder nicht starten kann, sagt eine Zeile unter dem Nachrichtenfeld, warum, mit einer Schaltfläche für den nächsten Schritt.
 Mit **Ausblenden** verschwindet die Zeile.
 Ist **Karten über anderen Apps zeigen** unter Einstellungen → Tastatur an, kannst du auch aus dem Nachrichtenfeld unter den Karten anrufen, sogar über einem Spiel im Vollbild. Dieser Anruf endet, wenn die Karten verschwinden. Ein Anruf aus dem Infinitary-Fenster geht weiter, und ein kleiner Chip oben am Bildschirm zeigt ihn, solange eine andere App vorne ist. Während eines Anrufs schaltet ⌃⇧M (Strg+Umschalt+M unter Windows) aus jeder App stumm und wieder laut.
+Während ein Anruf läuft, sagt jeder andere Computer, jedes andere Telefon und jeder andere Browser mit diesem ersten Offizier, auf welchem Gerät er läuft, etwa „Auf Studio läuft ein Anruf“, und **Anruf beenden** beendet ihn dort und schließt das Mikrofon jenes Geräts.
+Du kannst auch deinen ersten Offizier bitten, den Anruf zu beenden.
 Die Apps für iPhone, iPad und Android rufen deinen ersten Offizier genauso an, über deinen Computer ([iPhone und iPad](/de/iphone-and-ipad/#talk-to-your-first-mate)).
 Was ein Anruf sendet und an wen, steht unter [Was deinen Computer verlässt](/de/what-leaves-your-computer/#calls-with-your-first-mate).
 

@@ -934,7 +934,7 @@ The routes:
 | Journeys | `pnpm exec playwright test` naming a committed journey (`playwright.config.ts`) | Portable proof uses `journeys.yml` with `platforms=linux`; the admitted selected-native route above is allowed locally without changing CI mode |
 | The phone check | `pnpm test:phone` and `scripts/test-phone.ts` | `phone.yml` on request ("The phone check on request") |
 | The replay gate | `pnpm replay:gate` | `replay.yml` on request (`docs/replay-harness.md`, "The gate") |
-| The typecheck | `pnpm typecheck` | the branch check's `code-checks` job; on a branch no push checks, or one built on a batch's or practice version, `ci.yml` on request |
+| The typecheck | `pnpm typecheck` | the branch check's `code-checks` job; on a branch no push checks, `ci.yml` on request; on one built on a batch's or practice version, that request with `branch_check` ("A conflict repair's gate") |
 | The lint | `pnpm check`, `pnpm lint` and `pnpm lint:adherence` | the branch check's `code-checks` job runs `pnpm check`; the adherence lint runs in `ci.yml` on request |
 
 `pnpm check` (`scripts/check.ts`) runs every step it names in `package.json`, one after another, even after one fails, and ends by naming each step that failed, so one failure never hides the lints after it (INF-5379).
@@ -971,7 +971,7 @@ The adherence lint is the one step of `pnpm check:changed` that a push's code ch
 A branch built on a batch's or a practice version,
 whose branch check runs the release notes check and `pnpm check` but skips the rest of its code checks,
 the typecheck included ("A pushed branch"),
-gets them when it needs them from a plain `ci.yml` request on the branch,
+gets its typecheck when it needs one from a `ci.yml` request with `branch_check`,
 made once its branch check has ended ("A conflict repair's gate").
 A push owes the rest of its proof as before:
 three local rounds of each edited file hosted Linux cannot prove ("This project's rulings on tests"),
@@ -1033,7 +1033,14 @@ or regenerates the file with its script on `main` and keeps the version's copy o
 Run them together as `pnpm test --focused <test files>` directly, never inside `infinitary-load-axi run`,
 which puts the command in the line the focused run bypasses ([Focused tests beside the heavy-run line](testing/focused-tests.md)).
 Then push, read the branch checks and declare the repair; the batch's own checks run everything else beside the other changes.
-When the resolution edits anything beyond the clashing files, or the repair carries a fix for the change's own failing check, the code checks prove that too before the repair is declared: the branch check's own on a branch rebuilt on `main`, and on a branch rebuilt on a batch's or practice version, whose branch check runs `pnpm check` but skips the typecheck, a plain `ci.yml` request on the branch (`docs/forge.md`, "Verification workflow requests"), which runs the typecheck and the full lint on GitHub but not the size headroom.
+When the resolution edits anything beyond the clashing files,
+or the repair carries a fix for the change's own failing check,
+the code checks prove that too before the repair is declared:
+the branch check's own on a branch rebuilt on `main`,
+and on a branch rebuilt on a batch's or practice version,
+whose branch check runs `pnpm check` but skips the typecheck,
+one `ci.yml` request on the branch with `{"ref":"<branch>","inputs":{"branch_check":"true"}}`,
+which runs both but not the size headroom ([The typecheck on a version](testing/stale-generated-files.md#the-typecheck-on-a-version)).
 Make that request only once the branch check has ended: both runs share `ci.yml`'s concurrency group for the branch, so the request cancels a branch check still running, and a push made while the request runs cancels the request.
 The trade:
 on `main` a break that the resolution brings in shows in the branch check,
@@ -1155,7 +1162,9 @@ Priority never interrupts running work, and capacity, test gates and merge conse
 ## The prompt budget's two lines
 
 The first mate's and a crewmate's fixed prompts each have a budget derived from the smallest local window (`docs/orchestrator-contract.md`, "The fixed-context budget"), and each budget has two lines (INF-2930).
-`tests/helpers/promptBudget.ts` owns the budgets, the count in real tokens (`tests/helpers/realTokens.ts`) and both lines; the two fixed-context tests and `scripts/prompt-budget.ts` read it.
+`tests/helpers/promptBudget.ts` owns the budgets,
+the count in real tokens (`tests/helpers/realTokens.ts`) and both lines;
+the two fixed-context tests and `scripts/prompt-budget.ts` read it ([the crewmate tool list's own two lines](testing/crewmate-tool-list-budget.md)).
 
 - **The hard line, one and a half times a crewmate's budget and a quarter over the first mate's raised one.**
   `tests/firstmate-fixed-context.test.ts` and `tests/crewmate-fixed-context.test.ts` fail only past it, naming each reading, its budget and its hard line.
@@ -1420,7 +1429,19 @@ It lists the run's jobs until its group's job appears, then reads that one job e
 A group cancelled by the stop after failed code checks takes its confirm with it, so neither leaves a red line beside the real failure.
 GitHub's Re-run failed jobs runs a failed group again without its confirm when that confirm passed, so a confirm takes a failed group only from the group's own run attempt or a later one, and the later confirm runs a newer failure's files.
 Each one reads its own group's failed job's log for the test files it names as failed (`scripts/batch-failures.mjs`) and runs each of those files three rounds with no retries on the same version on hosted Linux (`.github/actions/batch-confirm`, `scripts/batch-confirm.ts`; the captain's pick on INF-3012, "A only: the confirm step"); a group that did not fail passes it, and a failed group whose log names no test file fails it.
-Each one's reads of GitHub, the run's jobs and the failed job's log, wait out a server error or a lost connection, 30 seconds apart for up to 30 minutes, naming each wait in the job's log, and so do the `failures` job's reads below (`scripts/github-patience.mjs`): GitHub sometimes answers the run's jobs with a 502 after ten seconds, and a read sent once would then fail the confirm, and hold the batch, for something no test did.
+Each one's reads of GitHub,
+the run's jobs and the failed job's log,
+wait out a server error or a lost connection,
+30 seconds apart for up to 30 minutes,
+naming each wait in the job's log,
+and so do the `failures` job's reads below (`scripts/github-patience.mjs`):
+GitHub sometimes answers the run's jobs with a 502 after ten seconds,
+and a read sent once would then fail the confirm,
+and hold the batch,
+for something no test did;
+a rerun's jobs,
+which GitHub refuses a hundred at a time,
+are read in shorter pages ([a rerun's job list](testing/rerun-job-lists.md)).
 When a failed file is a browser test file,
 under `tests/browser/`,
 or a journey of the browser door,
@@ -1562,10 +1583,21 @@ Main's check,
 an alpha cut and an outside pull request never start it,
 since a main check is never retried and an outside run waits for a review's pass (`docs/public-ci.md`,
 "Starting a reviewed version").
-GitHub runs a `workflow_run` workflow from the default branch, so it checks out only `scripts/unplaced-jobs.mjs` and `scripts/batch-pull.mjs` from there, never the batch's code, reads jobs and annotations from GitHub as data, holds only Actions writes and check and pull request reads, uses no secret beyond its own token, and runs on GitHub's hosted Ubuntu.
+GitHub runs a `workflow_run` workflow from the default branch,
+so it checks out only `scripts/unplaced-jobs.mjs`,
+`scripts/batch-pull.mjs` and `scripts/github-patience.mjs` from there,
+never the batch's code,
+reads jobs and annotations from GitHub as data,
+holds only Actions writes and check and pull request reads,
+uses no secret beyond its own token,
+and runs on GitHub's hosted Ubuntu.
 Its job summary names each job GitHub never placed and why it reran or did not.
 Started by hand with a batch run's id, and an attempt when wanted, it is a dry run: its summary says what it would do, and it reruns nothing.
-`tests/unplaced-jobs.test.ts` runs the workflow's own step on recorded batch runs: one whose only failure was a job GitHub never placed, one with such a job beside a failed journey group, and one whose release notes check failed while a newer version of the batch cancelled the jobs still running or waiting.
+`tests/unplaced-jobs.test.ts` runs the workflow's own step on recorded batch runs:
+one whose only failure was a job GitHub never placed,
+one with such a job beside a failed journey group,
+one whose release notes check failed while a newer version of the batch cancelled the jobs still running or waiting,
+and a second attempt whose jobs GitHub refuses a hundred at a time.
 
 ### A probe of a job GitHub never placed
 
@@ -1642,7 +1674,9 @@ is never a main push),
 `Every 15 minutes` (the start of reviewed outside checks,
 `docs/public-ci.md` "Starting a reviewed version"),
 `Hourly` (the registry's start of what waits,
-`docs/public-ci.md` "The registry"),
+`docs/public-ci.md` "The registry",
+and the look for fixed and repeated issues,
+`docs/public-ci.md` "Intake"),
 `Agreement check` (the start of a listing that waited for the contributor agreement,
 once that check finishes) and `Handed over` (the list of issues that GitHub's side of intake hands the local rounds,
 which its own run starts,
@@ -1954,7 +1988,8 @@ It makes no Play edit and keeps the checked listing as an artifact (`packaging/p
 UiAutomator's `waitForIdle` waits for accessibility events to end, but Compose sends none while UiAutomator is the only listener.
 `CardNodes.awaitSettled` crosses the frame that consumes the input and reads the app's scroll, keyboard and sheet signals on the main thread (`docs/android.md`, "Home").
 Journeys with a Compose test rule pass it to the wait so its animation clock advances while the app scrolls.
-A swipe can stretch the drawing past the scroll's end without moving the accessibility bounds, so `CardsMergeJourney` also checks the control's bounds and pixels twice a quarter second apart through `whenStill`.
+A swipe can stretch the drawing past the scroll's end without moving the accessibility bounds,
+so `CardPagesJourney` also checks the control's bounds and pixels twice a quarter second apart through `whenStill`.
 Android takes a finger as stopped, and reads no fling, once 40 ms pass between the times of two of its touches, and `UiDevice.swipe` stamps each touch after the app has finished the one before, so a journey that needs a fling sends its own touches with a finger's times (`CardsMediaJourney`'s `flingDown`).
 A Compose long press counts from when the app's main thread reads the finger's down, and an up it reads before its long press timer runs makes the press a tap, while UiAutomator's `longClick` lifts one and a half long press timeouts after the down it sent, whatever the app is doing.
 So a task row's long press (`TalkJourney`'s `openMoves`) holds the finger down until the row's moves show and lifts then (`Journey`'s `longPressUntil`), since a main thread busy as the down arrives and until past a fixed lift, such as on frames of the tablet's stage that take most of a second, reads the down and the lift together and takes the press for a tap (INF-16624).
@@ -2081,7 +2116,7 @@ The step then names that version as its `batch` output and in a notice,
 `Checked in the batch`,
 and every later step skips except the code checks' setup,
 release notes check (`docs/testing/release-notes-on-a-batch.md`),
-install, `pnpm check` (`docs/testing/stale-generated-files.md`) and job order step, with the stand-ins it starts (`docs/testing/job-order.md`),
+install, `pnpm check`, on a request the typecheck (`docs/testing/stale-generated-files.md`) and job order step, with the stand-ins it starts (`docs/testing/job-order.md`),
 which run measured from that version,
 so its ledger checks,
 such as the raw-words count,
@@ -2134,10 +2169,20 @@ A push of `main` or of a batch's own branch, `infinitary-batch/<id>`, starts not
 A branch pushed only to request another check, such as a Windows, phone or journeys diagnostic, follows the naming runbook: `tmp/` and a few hyphenated lowercase words.
 Its push starts no branch check of its own because the workflow allows only task branch names on push.
 A request names a version a branch of the project holds (`docs/public-ci.md`, "A check requested by hand"), so the push is what lets the request run, and the branch is deleted once its diagnostic ends.
-A diagnostic that needs the branch check asks for it by name: `ci.yml` requested on the branch with `branch_check: true` runs the jobs and steps a push of a task branch runs, measured from where the branch left `main`, or from the batch version it is built on, current or earlier, or the practice version, as a push finds it ("A pushed branch"), under `Manual request` names such as `Manual request · Build and critical path (Linux)`.
+A diagnostic that needs the branch check asks for it by name:
+`ci.yml` requested on the branch with `branch_check: true` runs the jobs and steps a push of a task branch runs,
+measured from where the branch left `main`,
+or from the batch version it is built on,
+current or earlier,
+or the practice version,
+as a push finds it ("A pushed branch"),
+where it adds the typecheck a push leaves to the batch,
+under `Manual request` names such as `Manual request · Build and critical path (Linux)`.
 A request without it runs only the code checks and the build, as before.
 A task's own branch keeps its `inf/` name and its branch check at each push, since that check is what its change needs to join a batch ("The swept batch").
-`tests/batch-pull.test.ts` holds that a `tmp/` push starts no branch check, and `tests/release-workflows-pr-checks.test.ts` holds that a request for the branch check runs what a push runs.
+`tests/batch-pull.test.ts` holds that a `tmp/` push starts no branch check,
+and `tests/release-workflows-pr-checks.test.ts` holds that a request for the branch check runs what a push runs,
+and `tests/push-proof.test.ts` that on a batch's version it adds only the typecheck.
 
 ### An outside contributor's pull request
 
@@ -2398,7 +2443,7 @@ When the failure needs a repair, the repair makes a new version, which a rerun c
 A diagnostic retry there names only the part that failed and the device it failed on (INF-3726's fix 2): `phone.yml` with that one `parts` value and `device`, at the repaired version; on a `tmp/` branch the `request` job refuses a request without both unless it names `task` and `reason` ("What a task branch requests").
 It never sends the whole affected selection again, and never the device that passed.
 An affected request runs many parts,
-the core set alone about 28 recorded minutes on the iPhone;
+the core set alone about 35 recorded minutes on the iPhone;
 a one-part retry on one device takes minutes and holds one phone Mac,
 which the merge batch's Mac jobs share.
 Read the failed part's logs and repair it before the retry, as for any failed check; a retry that fails again names that same part and device again.

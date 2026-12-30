@@ -875,7 +875,14 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     "intake-shadow.yml:draft",
     "intake-shadow.yml:check",
     "intake-shadow.yml:judge",
+    "intake-shadow.yml:close",
     "intake-shadow.yml:gate",
+    "intake-shadow.yml:keep-digests",
+    "intake-closing.yml:list",
+    "intake-closing.yml:read",
+    "intake-closing.yml:close",
+    "intake-closing.yml:gate",
+    "intake-closing.yml:keep",
     "intake-shadow.yml:keep-cursor",
     // The registry's jobs, which read strangers' submissions, some beside the
     // review's sign-in or a write token (docs/public-ci.md, "The registry").

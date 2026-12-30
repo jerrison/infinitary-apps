@@ -49,6 +49,8 @@ export function openHomeCalls(input: {
   cardActs?: VoiceCardHost;
   onEvent(listener: (event: FmEvent) => void): () => void;
   recordUsage: LiveVoiceModelsOptions["recordUsage"] & CallsOptions["recordUsage"];
+  deviceName: NonNullable<CallsOptions["deviceName"]>;
+  tellViews: NonNullable<CallsOptions["tellViews"]>;
   /** Stand-in addresses and times, honored only in development and journeys (`standIns.ts`). */
   standIns: Pick<
     StandIns,
@@ -141,6 +143,8 @@ export function openHomeCalls(input: {
     onEvent: input.onEvent,
     recordUsage: input.recordUsage,
     traces: buildCallTraces(tracesDir, input.build.version),
+    deviceName: input.deviceName,
+    tellViews: input.tellViews,
   });
   return { liveVoice, voiceSamples, calls };
 }

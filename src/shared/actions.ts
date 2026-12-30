@@ -10,6 +10,7 @@ import { automationLines } from "./automationActions";
 import { batchLines } from "./batchActions";
 import { budgetLines } from "./budgetActions";
 import { shortCommit } from "./buildIdentity";
+import { callLines } from "./callActions";
 import { cardMoveLines } from "./cardMoveActions";
 import { type AppCostLimitView, costLimitSchema, formatUsd } from "./costLimit";
 import { crewActionsLines } from "./crewActionsActions";
@@ -1547,6 +1548,7 @@ const actionLines = {
   ...summaryPointLines,
   ...crewActionsLines,
   ...liveVoiceStyleLines,
+  ...callLines,
   ...keptFilesLines,
   ...settingsActs,
 } as const satisfies Record<string, ActionLine>;

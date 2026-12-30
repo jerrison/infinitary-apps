@@ -18,7 +18,7 @@ import {
 import { RecognizerError } from "@shared/voiceRecognizer";
 import { isPreparing, MAIN_FILES_KEY, whenPrepared } from "../attachments/intake";
 import type { ImageAttachment } from "../design";
-import { changesOff, isView, messagesWhileReading } from "../devices/viewWords";
+import { changesOff, changesOffWords, isView, messagesWhileReading } from "../devices/viewWords";
 import { voiceController } from "../voice/voiceController";
 import { insertVoiceTranscript } from "../voice/voiceInput";
 import { messageProjectFilter } from "./projectFocus";
@@ -211,6 +211,11 @@ export function callRefusal(
   s: Pick<ShellState, "callsShown"> & Parameters<typeof mainMessageRefusal>[0],
 ): string | null {
   return s.callsShown ? mainMessageRefusal(s) : m.refuseCallsAreNotInThisBuild();
+}
+
+/** Why a call on another device cannot be ended from here now, or null: the first mate's computer is out of reach, or too far apart. */
+export function otherCallEndRefusal(s: Pick<ShellState, "thisMac">): string | null {
+  return isView(s.thisMac) && changesOff(s.thisMac) ? changesOffWords(s.thisMac) : null;
 }
 
 /**

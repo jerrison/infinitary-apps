@@ -250,7 +250,7 @@ not at the foot of Intelligence;
 while the group is not drawn (the Decisions view not read,
 or no model placed) it and a failed read show in the board's always-shown body,
 or beside Live voice when no board is drawn,
-and while any write on the Models board is out the board says "Saving…" above its levels (INF-10279).
+and while a change only the first mate's computer can judge is out, such as a decision key, a provider's pick or a reset of the levels, the board says "Saving…" above its levels (INF-10279).
 Secrets' Manage on a kept key opens Decisions on the key menu of the first maker whose key is kept, Jev's before Gemini Decision 1's.
 Its view records the current approval screen in the existing settings owner; the key call alone records the first.
 

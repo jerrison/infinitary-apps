@@ -1,5 +1,7 @@
 import { readerSheetAccount } from "@shared/allowanceReader";
+import type { AllowKind } from "@shared/allowMenu";
 import type { AttachedFile } from "@shared/attachments";
+import { broughtOverCleared } from "@shared/cardDrafts";
 import { NOTE_DONE_ACTION_ID } from "@shared/cardLeave";
 import type { CardNote } from "@shared/cardNotes";
 import type {
@@ -38,6 +40,7 @@ import {
 } from "@shared/pictureSets";
 import type { FrameAnswers, FrameBox } from "@shared/plugins/bridge";
 import { isPreparing } from "../attachments/intake";
+import { fillShownBodies } from "../cards/draftFill";
 import { forgetMarked, markedPictureCount, markedPictures } from "../cards/markedPictures";
 import { clearSecretValues, readSecretValues } from "../cards/SecretAskFields";
 import { readBringPicks } from "../cards/SecretBringPicks";
@@ -58,6 +61,7 @@ import { askThread } from "./askThread";
 import { endedUnsent, onceDraftsSettle } from "./cardDrafts";
 import { readCardsAgain } from "./cardsReadAgain";
 import { picturesRefusal, takePictures, takesAnyFiles, takesPictureSets } from "./composer";
+import { withDraftAnswers } from "./draftSync";
 import { sendPress } from "./predictedCards";
 import { pressesSoFar } from "./presses";
 import type { ThreadLine } from "./pressLedger";
@@ -94,8 +98,23 @@ export type CardSlice = {
    * that ended, and only where that computer keeps an ended card's draft.
    */
   unsentPicks: Record<string, number>;
+  /**
+   * The questions of each open card that still hold a pick brought over from
+   * an ended card that asked the same (`CardDraft.broughtOver`,
+   * docs/card-authoring.md, "A question asked again").
+   */
+  broughtOver: Record<string, string[]>;
+  /** Clears the picks brought over to a card, as if none had been. */
+  clearBroughtOver: (cardId: string) => void;
   /** Sets a card's review model pick, or clears it back to Auto. */
   setReviewModelPick: (cardId: string, pick: StoredReviewModelPick | null) => void;
+  /**
+   * The kind of yes picked on each card's Allow button menu, one part of the
+   * card's unsent draft (./cardDrafts.ts), which brings it back after a restart.
+   */
+  allowPicks: Record<string, AllowKind>;
+  /** Sets a card's Allow button to a yes, or takes it back to its start. */
+  setAllowPick: (cardId: string, kind: AllowKind | null) => void;
   /**
    * Cards as threads (phase 1): each card's messages, oldest first, read
    * once when the card comes up and kept live by the core's own push.
@@ -407,6 +426,25 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
     cardAnswers: savedCardAnswers(),
     reviewModelPicks: savedReviewModelPicks(),
     unsentPicks: {},
+    broughtOver: {},
+    clearBroughtOver: (cardId) => {
+      const cleared = broughtOverCleared(get().broughtOver[cardId] ?? []);
+      if (cleared.length === 0) return;
+      // A body on screen takes each question back to how the card wrote it and reads that back,
+      // so one the captain may skip shows and sends its Default again.
+      fillShownBodies(
+        cardId,
+        cleared.map((answer) => ({ ...answer, skipped: true, cleared: true })),
+      );
+      set((s) => ({
+        broughtOver: withoutKey(s.broughtOver, cardId),
+        cardAnswers: {
+          ...s.cardAnswers,
+          [cardId]: withDraftAnswers(s.cardAnswers[cardId], cleared),
+        },
+      }));
+    },
+    allowPicks: {},
     threads: {},
     threadsLoaded: {},
     replyDrafts: {},
@@ -685,6 +723,10 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
         reviewModelPicks: pick
           ? { ...s.reviewModelPicks, [cardId]: pick }
           : withoutKey(s.reviewModelPicks, cardId),
+      })),
+    setAllowPick: (cardId, kind) =>
+      set((s) => ({
+        allowPicks: kind ? { ...s.allowPicks, [cardId]: kind } : withoutKey(s.allowPicks, cardId),
       })),
     closeCard: (cardId, mounted) => {
       const thisMac = get().thisMac;

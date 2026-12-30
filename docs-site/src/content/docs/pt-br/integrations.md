@@ -235,6 +235,8 @@ O Infinitary guarda o login em [Segredos](/pt-br/secrets/) e o renova sozinho.
 Quando o serviço o encerra, a linha diz **precisa fazer login de novo**, com **Fazer login de novo** na linha e no menu dela.
 Fazer login de novo mantém o botão de cada ação como estava e volta todas as ações para **Pergunta a você**.
 Remover o servidor esquece o login e o encerra no serviço, quando o serviço permite isso.
+O serviço ainda pode listar o Infinitary entre os apps conectados depois que você remove o servidor ou faz login de novo, porque cada login adiciona o Infinitary lá uma vez.
+As configurações então dizem onde removê-lo, como **Settings**, **Notion MCP**, **Manage workspace clients** no Notion.
 
 #### Slack {#slack}
 
@@ -356,6 +358,7 @@ Um servidor com muitas ações começa com os grupos recolhidos sob **Encontrar 
 Quando seu imediato ou um tripulante usa uma ação que pergunta a você, o Infinitary mostra um cartão de aprovação próprio.
 O cartão mostra exatamente o que seria executado e o motivo informado.
 Uma alteração de um tripulante no GitHub, GitLab ou Bitbucket que espera por você vem no mesmo cartão, com as mesmas opções, seja qual for o jeito como o tripulante a fez.
+As opções que permitem ficam em um único botão **Permitir**, cuja seta as abre ([Escolher qual permissão dar](/pt-br/cards-and-decisions/#choose-which-yes)).
 
 - **Sempre permitir aqui**, numa adição, alteração ou envio num lugar, a executa, e a partir daí seu imediato, qualquer tripulante e seus painéis rodam a mesma ação nesse lugar sem perguntar, até você removê-la em Ajustes.
   No GitHub, GitLab e Bitbucket o lugar é um projeto: apagar qualquer coisa e mudar o próprio projeto ainda perguntam, e os cartões deles não oferecem **Sempre permitir**. Uma alteração em outro projeto também pergunta, e o cartão dela oferece esse projeto como seu próprio lugar. Fora de um projeto, o lugar é o mesmo tipo de pedido para esse endereço, como criar qualquer repositório.
@@ -377,7 +380,7 @@ Desmarque uma linha, e ela nunca é executada.
 Deixar o cartão de lado mantém os pedidos dele esperando.
 
 Um tripulante que sabe do que seu trabalho precisa pode perguntar uma única vez, antes de começar.
-O cartão dele, **Permitir que esta tarefa use GitHub?**, lista cada lugar de que o trabalho precisa em uma linha marcada, como qualquer adição ou alteração em um projeto, com as exclusões destacadas.
+O cartão dele, **Permitir que “Etiquetar issues antigas” use GitHub?**, lista cada lugar de que o trabalho precisa em uma linha marcada, como qualquer adição ou alteração em um projeto, com as exclusões destacadas.
 Desmarque qualquer linha que você não queira e escolha **Permitir nesta tarefa**: nada é executado no clique, e os pedidos seguintes do tripulante dentro das linhas marcadas são executados sem perguntar enquanto a tarefa dele, ou uma tarefa que assuma o trabalho dele, estiver aberta.
 Todo o resto continua perguntando.
 

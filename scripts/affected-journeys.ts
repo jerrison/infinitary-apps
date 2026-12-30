@@ -228,6 +228,50 @@ export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly str
     request: true,
   },
   {
+    // These journeys reach the task browsers through what imports them, and the owners behind
+    // taskBrowsers.ts only one import further than rule 14 reads
+    // (docs/testing/task-browser-owners.md).
+    paths: [
+      "src/core/browser/browserFacts.ts",
+      "src/core/browser/captainOpens.ts",
+      "src/core/browser/endedBrowsers.ts",
+      "src/core/browser/pageWatchers.ts",
+    ],
+    specs: [
+      "card-presses.spec.ts",
+      "check-list-card.spec.ts",
+      "task-browser-opened-window.spec.ts",
+    ],
+    request: true,
+  },
+  {
+    // These journeys import taskBrowsers.ts, whose owners read these.
+    paths: [
+      "src/core/browser/engineRefusal.ts",
+      "src/core/browser/googleRefusal.ts",
+      "src/core/browser/projectServer.ts",
+      "src/core/browser/webSignIns.ts",
+    ],
+    specs: [
+      "task-browser-actions.spec.ts",
+      "task-browser-audit.spec.ts",
+      "task-browser-booking.spec.ts",
+      "task-browser-client-certificate.spec.ts",
+      "task-browser-diagnostics.spec.ts",
+      "task-browser-download.spec.ts",
+      "task-browser-drawn-typed.spec.ts",
+      "task-browser-file-request.spec.ts",
+      "task-browser-form-reload.spec.ts",
+      "task-browser-frames.spec.ts",
+      "task-browser-offscreen.spec.ts",
+      "task-browser-pictures.spec.ts",
+      "task-browser-rules.spec.ts",
+      "task-browser-typed-names.spec.ts",
+      "task-browser-user-agent.spec.ts",
+    ],
+    request: true,
+  },
+  {
     paths: ["src/renderer/src/settings/UpdateChannelRow.tsx"],
     specs: ["update-channels.spec.ts"],
     request: true,
@@ -303,6 +347,7 @@ export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly str
       "run-work-tasks.spec.ts",
       "run-work-update.spec.ts",
       "run-work.spec.ts",
+      "settings-presses.spec.ts",
       "silence-guard.spec.ts",
       "take-back.spec.ts",
       "task-wait-reason.spec.ts",
@@ -356,6 +401,21 @@ export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly str
       "task-timeline-tab.spec.ts",
       "timeline-migration.spec.ts",
     ],
+    request: true,
+  },
+  {
+    // The idle ladder's journey reaches what only the ladder's rungs and its tasks' waits import
+    // one import further than rule 14 reads (docs/testing/idle-ladder-owners.md).
+    paths: [
+      "src/core/orchestrator/cardEmit.ts",
+      "src/core/orchestrator/holds.ts",
+      "src/core/orchestrator/keptMergeStop.ts",
+      "src/core/orchestrator/reportWakes.ts",
+      "src/core/tasks/dependencyWaits.ts",
+      "src/core/tasks/taskQuery.ts",
+      "src/shared/recovery.ts",
+    ],
+    specs: ["idle-ladder.spec.ts"],
     request: true,
   },
   {

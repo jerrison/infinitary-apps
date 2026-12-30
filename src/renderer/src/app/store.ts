@@ -44,6 +44,7 @@ import { type PredictionSlice, predictionSlice } from "./predictedCards";
 import { conversationFocus, projectFocus } from "./projectFocus";
 import { mirrorReviewModelPicks } from "./reviewModelPicks";
 import { mirrorCardAnswers } from "./savedCardAnswers";
+import { noteLink } from "./sentChanges";
 import { shownEntry, withoutKey } from "./stack";
 import { holdOf, openNotifiedCard, type StackSlice, stackSlice } from "./stackActions";
 import { followStageBoard } from "./stageBoard";
@@ -495,6 +496,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
   applyThisMac: (thisMac) => {
     const before = get().thisMac;
     set({ thisMac });
+    noteLink(before, thisMac);
     // The window's own first reads cover what the first answer counts.
     if (get().rereadThrough < 0 && isView(thisMac)) set({ rereadThrough: thisMac.caughtUp });
     // A window whose control is off shows nothing of the first mate, command

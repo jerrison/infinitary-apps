@@ -152,6 +152,8 @@ Pressione **Encerrar ligação**, ou ⌥⌘C de novo, para desligar; Esc nunca e
 Se uma ligação cair ou não conseguir começar, uma linha abaixo da caixa de mensagem diz o porquê, com um botão para o que fazer em seguida.
 Toque em **Dispensar** para tirar a linha.
 Com **Mostrar cartões sobre outros apps** ligado em Ajustes → Teclado, você também pode ligar pela caixa de mensagem sob os cartões, até sobre um jogo em tela cheia. Essa chamada termina quando os cartões somem. Uma chamada da janela do Infinitary continua, e um pequeno selo no topo da tela a mostra enquanto outro app está na frente. Durante uma chamada, ⌃⇧M (Ctrl+Shift+M no Windows) silencia e reativa o microfone de qualquer app.
+Durante uma ligação, qualquer outro computador, celular ou navegador que use este imediato diz em qual dispositivo ela está, como "Há uma ligação em andamento em Studio", e **Encerrar ligação** a encerra dali e fecha o microfone daquele dispositivo.
+Você também pode pedir ao seu imediato que encerre a ligação.
 Os apps de iPhone, iPad e Android ligam para o seu imediato do mesmo jeito, pelo seu computador ([iPhone e iPad](/pt-br/iphone-and-ipad/#talk-to-your-first-mate)).
 O que uma ligação envia, e para quem, está em [O que sai do seu computador](/pt-br/what-leaves-your-computer/#calls-with-your-first-mate).
 

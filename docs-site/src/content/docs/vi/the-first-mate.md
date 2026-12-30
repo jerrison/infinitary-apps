@@ -152,6 +152,8 @@ Nhấn **Kết thúc cuộc gọi**, hoặc nhấn ⌥⌘C lần nữa, để g�
 Nếu cuộc gọi bị ngắt hoặc không thể bắt đầu, một dòng dưới ô tin nhắn sẽ cho biết lý do, kèm một nút cho bước tiếp theo.
 Nhấn **Bỏ qua** để ẩn dòng đó.
 Khi bật **Hiện thẻ phía trên ứng dụng khác** trong Cài đặt → Bàn phím, bạn cũng có thể gọi từ ô tin nhắn dưới các thẻ, kể cả trên một trò chơi toàn màn hình. Cuộc gọi đó kết thúc khi các thẻ biến mất. Cuộc gọi từ cửa sổ Infinitary vẫn tiếp tục, và một nhãn nhỏ ở đầu màn hình hiện nó khi một ứng dụng khác ở phía trước. Trong cuộc gọi, ⌃⇧M (Ctrl+Shift+M trên Windows) tắt và bật tiếng từ mọi ứng dụng.
+Khi đang có cuộc gọi, mọi máy tính, điện thoại và trình duyệt khác dùng thuyền phó này đều cho biết cuộc gọi đang ở thiết bị nào, chẳng hạn “Đang có cuộc gọi trên Studio”, và nút **Kết thúc cuộc gọi** ở đó sẽ kết thúc cuộc gọi và đóng micro của thiết bị kia.
+Bạn cũng có thể nhờ thuyền phó kết thúc cuộc gọi.
 Ứng dụng iPhone, iPad và Android gọi thuyền phó của bạn theo cùng cách đó, qua máy tính của bạn ([iPhone và iPad](/vi/iphone-and-ipad/#talk-to-your-first-mate)).
 Những gì một cuộc gọi gửi đi, và gửi cho ai, có trong [Những gì rời khỏi máy tính của bạn](/vi/what-leaves-your-computer/#calls-with-your-first-mate).
 

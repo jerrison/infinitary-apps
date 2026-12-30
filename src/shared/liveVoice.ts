@@ -471,6 +471,25 @@ export const callStartedSchema = z.discriminatedUnion("started", [
 ]);
 export type CallStarted = z.infer<typeof callStartedSchema>;
 
+/**
+ * The one call the first mate's computer holds, as every window and phone
+ * that controls it is told (docs/live-voice/a-call-on-another-device.md):
+ * the device whose microphone is open, or null while no call is on, and how
+ * the last one ended, which reaches a device whose own word of that end was
+ * lost.
+ */
+export const callNowSchema = z.object({
+  call: z
+    .object({
+      callId: z.string().min(1).max(64),
+      /** The device's name as Settings lists it; absent when none could be read. */
+      device: z.string().min(1).max(200).optional(),
+    })
+    .nullable(),
+  ended: z.object({ callId: z.string().min(1).max(64), reason: callEndSchema }).optional(),
+});
+export type CallNow = z.infer<typeof callNowSchema>;
+
 /** At most a second of 16 kHz 16-bit mono speech per piece, as base64. */
 export const CALL_AUDIO_IN_RATE = 16_000;
 export const CALL_AUDIO_OUT_RATE = 24_000;

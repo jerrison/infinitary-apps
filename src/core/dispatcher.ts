@@ -1022,7 +1022,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:call:card": refuse(CALL_WINDOW_ONLY),
     "inf:call:moved": refuse(CALL_WINDOW_ONLY),
     "inf:call:output": refuse(CALL_WINDOW_ONLY),
-    "inf:call:end": refuse(CALL_WINDOW_ONLY),
+    // The first mate's own end; a window's comes with its viewer (`answerViewer`).
+    "inf:call:end": (callId) => {
+      services.calls.end(callId);
+      return { ok: true };
+    },
     ...localYesHandlers(services),
 
     "inf:update:check": () => services.updateChecker.checkNow(),
@@ -1395,6 +1399,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:live-voice:key:set": (key) => services.liveVoice.setKey(key),
     "inf:live-voice:key:remove": () => services.liveVoice.removeKey(),
     "inf:call:shown": () => ({ shown: true }),
+    "inf:call:now": () => services.calls.now,
 
     "inf:decisions:use:set": (request) => {
       const view = services.decisions.setUse(request);
@@ -1597,6 +1602,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         onGone: (listener) => viewer.onGone(listener),
         ...callCapabilities(viewer.changes),
         phone: viewer.phone === true,
+        device: viewer.device,
       });
     }
     if (channel === "inf:call:audio") {
@@ -1701,6 +1707,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     const lines = catalogLines(channel, actor ?? { kind: "captain" });
     if (invokeContract[channel].effect !== "change" || lines.length === 0)
       return dispatch(channel, rawArgs, actor);
+    // The microphone stays open until a call ends, so its end waits behind no Settings write.
+    if (channel === "inf:call:end") return dispatch(channel, rawArgs, actor);
     // A sign-in waits on a person for minutes, and nothing in line may hold
     // its first step: it runs at once, in no queue (`waitsOnPerson`).
     if (lines.every((name) => ACTIONS[name].waitsOnPerson))

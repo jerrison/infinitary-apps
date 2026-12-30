@@ -266,6 +266,14 @@ Rule 0's first case is its own fact on the record.
 The sequences document marks every plan, retrieval, research and reproduce step read-only, and the constraint’s description says a task without read-only or operation ships a change.
 Folder work is an operation; read-only beside operation or folder work is refused before starting.
 Everything else is a change; no feature-specific kind overrides the typed deliverable.
+Both filing tools refuse work that names neither a kind nor one of those constraints (`undeclaredWorkRefusal`, #3364),
+so work told only in words to post or change nothing cannot start as a change that writes to its project unasked;
+the refusal names the ways that pass.
+A review,
+an outside action,
+the first mate's own work and a panel need no kind,
+since another typed fact settles each (`filingDeclares.bounded.test.ts`).
+A saved record sorted as an answer that still delivers a change keeps that deliverable, and its outside writes ask (`onlyAnswers`; `docs/forge.md`).
 For work the first mate commissioned, the classifier's kind only routes, never decides the deliverable (INF-990 friction 7: a build whose goal asked for a preview first was classified a plan, so its brief said answer only and the captain's choice on the preview closed it).
 A plan is its own answer step since contract v4.6 (`docs/sequences.md`), so the retired `plan-first` constraint - which a stored intent may still name - changes nothing here.
 No agent judges it, the same way none judges the model tier or the care.
@@ -685,7 +693,7 @@ Critique on a ready plan card, Advise on a Review finding card and Review carefu
 one pill whose border wraps the words and a chevron segment,
 parted by a hairline (design skill Button,
 "A split button";
-`ReviewModelSplit` in `src/renderer/src/cards/ReviewModelSplit.tsx`).
+`MenuSplit`, which an approval card's Allow button shares, filled by `ReviewModelSplit` in `src/renderer/src/cards/ReviewModelSplit.tsx`).
 The host marks no action for it: the three host-only buttons, `critique`, `advise` and `care: reviewed`, carry the menu (`hasModelMenu` in `src/shared/reviewModels.ts`), so no agent can add one.
 The words half presses as it always has; the chevron is its own Tab stop that opens the menu, as ↓ on it and `cards.review-model` (⌥⌘2) do.
 The menu reuses the record's model menu (docs/task-record.md,
@@ -736,8 +744,8 @@ A Default or Careful report, and a legacy PR body, carry five headings, in this 
 | **Risk** | low, medium or high, with one sentence |
 | **Not done** | what the words asked for that this change leaves out and why; each setup the change leaves out and each captain control it leaves only on the first mate's own computer, with the reason for each (`docs/principles.md`, "A new feature works in every setup" and "A first mate's computer may be one nobody visits") |
 
-A change ended with a short story needs no report of its own: the app writes these five headings from its six fields and records them as the report (`docs/forge.md`, "The short story").
-Careful work writes its own report and keeps the full story.
+A change ended with its story needs no report of its own: the app writes these five headings from the story and records them as the report (`docs/forge.md`, "The change story").
+A Careful change's crewmate still writes the reports that come before it, such as the one asking for the review and the one with its live validation run.
 The report and the PR body are where the contract lives.
 The merge card is not a third copy of it (captain lock 3, 2026-09-19).
 Contract v4.37 gives finished code-work merge cards and notes a loose outline: **Why**, **What changed**, **Before**, **After**, in order, with no body lead; the title alone carries the answer.
@@ -968,7 +976,11 @@ The host never infers a stop from a wait on the captain and keeps no round count
    It stays silent when it declares nothing for the first mate and its assignment is still the head, evidence revision and state revision its last verdict read: that is the card's turn or an answer under it.
    A declared needs_firstmate reaches the first mate as the ordinary report wake, and a turn assigned newer facts that ends with no verdict wakes it as an unstated review.
    A blocked review, a no-op finding that blocks and a failed handoff wake the first mate rather than losing the report.
+   A report that declares `needs_firstmate` beside a findings or blocked verdict changes none of these handoffs (#2386).
+   The ask reaches the first mate as a wake of its own, which names the verdict and says the host hands it on (`reviewed` on the facts).
 6. **A pass goes directly to the builder.**
+   A pass whose report declares `needs_firstmate` is the exception: the builder would deliver on it, so it waits for the ask's answer.
+   The pass is on the builder's record, the review stays open, and the ask's wake tells the first mate that the builder has not heard the pass and to steer it with the pass and the answer.
    A pass with no accepted proof yet keeps the reviewer idle for the proof read; it records the code pass so the next turn reads only proof or the repair's difference.
    Once the proof is accepted, or no scenarios were declared, the host closes the review task (done / finished) and sends the builder its delivery handoff.
    The one feed line is the builder's own event - `review passed at <sha>, risk <level>: <note> - <builder title>` - and the review's close is silent.

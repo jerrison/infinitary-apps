@@ -6,11 +6,13 @@ import {
   realpathSync,
   renameSync,
 } from "node:fs";
+import { readdir } from "node:fs/promises";
 import { basename, dirname, join, relative, sep } from "node:path";
 import { said } from "@shared/i18n/said";
 import type { ComputerMove } from "@shared/placement";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import { placedEventRecordSchema } from "@shared/work";
+import { placedTaskIdSchema } from "@shared/workIdentity";
 import { writePrivate } from "../devices/identity";
 import { DevicePairing } from "../devices/pairing";
 import { readInstalled, writeInstalled } from "../helper/background";
@@ -20,8 +22,17 @@ import { STANDBY_DIR } from "../standby/keeper";
 import { STANDBYS_FILE, standbysSchema } from "../standby/named";
 import { HOME_REACH, readTakeOver, TAKE_OVER_ANSWER, TAKE_OVER_ASK } from "../standby/takeOver";
 import { openDatabase } from "../storage/db";
+import { moveLeftoverNotes } from "../storage/taskEventStore";
 import { bringKeptFiles, KEPT_FILES_DIR } from "../tasks/keptFilesFolder";
 import { keptJobsFile, keptJobsText, readKeptJobs, withComputer } from "../tasks/keptJobs";
+import {
+  FIRST_MATE_LEFT_DIR,
+  KEPT_LEFTOVERS_FILE,
+  keptLeftoversText,
+  keptMarker,
+  mergeKept,
+  readKept,
+} from "../tasks/leftBehind";
 import { TaskPlacement } from "../tasks/taskPlacement";
 import { TaskService } from "../tasks/taskService";
 import { holdsStops, joinedStops, readStops, stopsFile, stopsText } from "../tasks/taskStops";
@@ -226,6 +237,8 @@ export async function handOverWork(
       });
       tasks.push({ id, copy: how });
     }
+    const left = await bringFirstMateLeft(workDir, homeData, journal);
+    if (left.length) moveLeftoverNotes(db, deviceId, null, left);
     // Its Runs on choices name this computer itself from now on.
     // i18n-exempt: SQL
     db.prepare("UPDATE repos SET runs_on = NULL WHERE runs_on = ?").run(deviceId);
@@ -272,6 +285,36 @@ async function bringStops(
   }
   journal.write(to, stopsText(joinedStops(readStops(own), readStops(folder))));
   journal.rename(from, stopsFile(aside));
+}
+
+/**
+ * What an earlier first mate here could not stop, which its move or step-down
+ * left in the work (`takeStopsLeftHere`): each task's list becomes the first
+ * mate's again, after any it keeps, so this computer lists it as its own,
+ * and the service's folder goes aside with the work. Answers those tasks,
+ * whose close reports the record names on the service's device.
+ */
+export async function bringFirstMateLeft(
+  workDir: string,
+  homeData: string,
+  journal: HandOverJournal,
+): Promise<string[]> {
+  const dir = join(workDir, FIRST_MATE_LEFT_DIR);
+  const names = await readdir(dir).catch(() => [] as string[]);
+  const brought: string[] = [];
+  for (const task of names) {
+    if (!placedTaskIdSchema.safeParse(task).success) continue;
+    const left = readKept(join(dir, task));
+    if (!left.stops.length && !left.programs.length) continue;
+    const own = join(homeData, "crewmates", task);
+    journal.write(
+      join(own, KEPT_LEFTOVERS_FILE),
+      keptLeftoversText(mergeKept(readKept(own), left)),
+    );
+    journal.write(keptMarker(own), "");
+    brought.push(task);
+  }
+  return brought;
 }
 
 /**

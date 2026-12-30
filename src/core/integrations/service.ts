@@ -400,6 +400,7 @@ export class IntegrationsService {
       name: this.names.rowName(row),
       event: spec.name,
       label: spec.label,
+      kind: row.binding.kind,
       every: spec.every,
       ...(spec.shared ? { shared: true } : {}),
       ...(spec.filters ? { filters: [...spec.filters] } : {}),
@@ -482,7 +483,7 @@ export class IntegrationsService {
     const asks = (words?: string) =>
       keepAsk(
         {
-          ...this.asked(caller, row, view.name, spec, parsed, words),
+          ...this.consent.withWhy(this.asked(caller, row, view.name, spec, parsed, words), mode),
           reason:
             caller.kind === "panel"
               ? this.grants.entryOf(caller.panel, row, this.rowsForPanels())?.why
@@ -735,7 +736,8 @@ export class IntegrationsService {
           return { refused: { text: AHEAD_WORDS.askFirst, refused: "refused" } };
         const named = await this.consent.scopeWords(caller, row, spec, parsed);
         if ("refused" in named) return { refused: this.redacted(named.refused) };
-        return { call: this.asked(caller, row, view.name, spec, parsed, named.words) };
+        const asked = this.asked(caller, row, view.name, spec, parsed, named.words);
+        return { call: this.consent.withWhy(asked) };
       },
     });
   }
@@ -786,7 +788,7 @@ export class IntegrationsService {
     const ask = taken.ask;
     const done = (outcome: WriteAskOutcome, answer?: string, told = false): IntegrationAskSent => {
       if (!told) outcome = withRan(ask, outcome);
-      asks?.record(taskId, ask.id, outcome);
+      asks?.record(taskId, ask.id, outcome, ...(choice === "once" ? (["once"] as const) : []));
       return {
         ok: outcome.kind === "ran" || outcome.kind === "allowed",
         ask,

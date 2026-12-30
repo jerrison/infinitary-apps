@@ -53,7 +53,7 @@ import {
 } from "./keyboard";
 import { keymapSnapshotSchema, nextKeysSchema } from "./keymap";
 import { keyRemindersSchema } from "./keyReminders";
-import { callLiveSchema } from "./liveVoice";
+import { callLiveSchema, callNowSchema } from "./liveVoice";
 import { managedPolicySchema } from "./managedPolicy";
 import { nearbyMacsViewSchema } from "./nearbyMacs";
 import { lendAskSchema, lentDraftSchema } from "./overlayDraft";
@@ -416,6 +416,8 @@ export const pushContract = {
   "inf:browser:private-sites": { payload: privateSitesViewSchema, surface: "core" },
   // The sign-ins where projects live, whole, after every change (PR 1.2).
   "inf:forges": { payload: forgesViewSchema, surface: "core" },
+  // The call on now and the device it is on, whole, at its start and its end (docs/live-voice/a-call-on-another-device.md).
+  "inf:call:now": { payload: callNowSchema, surface: "core" },
   // The integrations, whole, after every change to one or to a sign-in it reads.
   "inf:integrations": { payload: integrationsViewSchema, surface: "core" },
   // The whisper model download the renderer drives; the shell serves it.

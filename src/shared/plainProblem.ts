@@ -521,8 +521,6 @@ const CUT_OFF_LINES: Record<CutOffClass, string> = {
   refused: PLAIN_PROBLEM_FALLBACK,
 };
 
-const WORD_RULES = RULES.filter((rule) => !rule.readsClass);
-
 /** The plain line for a raw error, or the fallback; a typed failure by its class. */
 export function plainProblem(error: string | undefined, typed?: TypedFailure): string {
   const line = plainProblemSaid(error, typed);
@@ -548,8 +546,9 @@ export function plainProblemSaid(
   if (typed?.cutOff) return CUT_OFF_LINES[typed.cutOff.class];
   const raw = error?.trim() ?? "";
   if (!raw) return PLAIN_PROBLEM_FALLBACK;
-  const rules = typed ? WORD_RULES : RULES;
-  const line = rules.find((rule) => rule.test(raw))?.line ?? PLAIN_PROBLEM_FALLBACK;
+  const line =
+    RULES.find((rule) => !(typed && rule.readsClass) && rule.test(raw))?.line ??
+    PLAIN_PROBLEM_FALLBACK;
   return typeof line === "function" ? line(raw) : line;
 }
 

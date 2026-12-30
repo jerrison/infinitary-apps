@@ -12,6 +12,7 @@ import { homeDialOptions } from "@core/helper/route";
 import { setUpWork } from "@core/helper/workSetup";
 import type { HostNotifications } from "@core/host";
 import type { Core } from "@core/index";
+import { hostPlatform } from "@core/platform";
 import { ComputerDictation } from "@core/storage/computerDictation";
 import { COMPUTER, HERE } from "@shared/deviceNames";
 import type { JoinOutcome, TakeOverOffer, ThisMac } from "@shared/devices";
@@ -43,6 +44,7 @@ import type { BesideMode, HomeMode, ShellOptions, ViewMode } from "./shellOption
 import { ShellTailscale } from "./shellTailscale";
 import type { AdminConnection } from "./view/adminSteps";
 import { ViewBackend } from "./view/viewBackend";
+import { viewTakeOverWords } from "./view/viewTakeOver";
 import { settingsNowWithLook, WINDOW_LOOK } from "./view/windowLook";
 import { sizeCommands } from "./windowSize";
 import { WorkGrant } from "./workGrant";
@@ -359,10 +361,18 @@ export class Shell {
     const list = this.firstMates.read();
     if (list.entries.length + (list.own ? 1 : 0) < 2) return {};
     if (id === OWN) return { subtitle: this.ownName ?? HERE.This };
-    const said = this.links.get(id)?.thisMac();
-    const name =
-      said?.role === "view" ? said.name : (this.firstMates.store(id).read()?.name ?? null);
+    const name = this.keptName(id);
     return name ? { subtitle: name } : {};
+  }
+
+  /**
+   * A kept first mate's name as its link says it, which a window refused for
+   * Can control learns from this computer's work (`ViewBackend.homeName`),
+   * or as it was saved; null for one with neither.
+   */
+  private keptName(id: string): string | null {
+    const said = this.links.get(id)?.thisMac();
+    return said?.role === "view" ? said.name : (this.firstMates.store(id).read()?.name ?? null);
   }
 
   thisMac(): ThisMac {
@@ -826,7 +836,7 @@ export class Shell {
       const cannotControl = this.workGrant.controlOffThere(record.grant.deviceId);
       rows.push({
         id,
-        name: record.name ?? record.grant.at,
+        name: this.keptName(id) ?? record.grant.at,
         own: false,
         reach: id === shown ? "shown" : this.reachOf(id, cannotControl),
         runsWork: cannotControl || working.includes(id),
@@ -901,7 +911,7 @@ export class Shell {
   async takeOver(firstMate?: string): Promise<{ ok: boolean; text: string }> {
     // Taking over is another computer's work, beside the window that asks.
     if (this.remoteOff() || this.workOff()) return { ok: false, text: this.refusal() };
-    const refused = { ok: false, text: "This Mac cannot take over now." };
+    const refused = { ok: false, text: viewTakeOverWords(hostPlatform()).noOffer };
     if (this.switching) return refused;
     const shown = this.shownView();
     if (firstMate !== undefined && firstMate !== shown?.id) {
@@ -1247,8 +1257,12 @@ export class Shell {
   /** A kept first mate the window does not show answers now, or no longer: the list is pushed again. */
   private reachChanged(id: string): void {
     if (!this.links.has(id)) return;
-    // A row's Take over changes without its reach, as its copy, goodbye or answer moves.
-    const reach = `${this.reachOf(id)} ${JSON.stringify(this.rowTakeOver(id) ?? null)}`;
+    // A row's Take over and name change without its reach, as its copy, goodbye, answer or work moves.
+    const reach = JSON.stringify([
+      this.reachOf(id),
+      this.rowTakeOver(id) ?? null,
+      this.keptName(id),
+    ]);
     if (this.reachTold.get(id) === reach) return;
     this.reachTold.set(id, reach);
     this.tellFirstMates();

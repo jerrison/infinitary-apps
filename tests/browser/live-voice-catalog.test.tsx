@@ -7,7 +7,7 @@ import { afterEach, beforeEach, expect, test } from "vitest";
 import { useShellStore } from "../../src/renderer/src/app/store";
 import { LiveVoiceGroup } from "../../src/renderer/src/settings/LiveVoiceGroup";
 import { type FakeBridge, fakeBridge } from "./bridge";
-import { shown } from "./devicesTab";
+import { button, shown } from "./devicesTab";
 import { freshHome } from "./freshHome";
 
 /**
@@ -160,19 +160,16 @@ test("the Gemini key dialog stays open with what went wrong until the key is kep
     field.dispatchEvent(new Event("input", { bubbles: true }));
   };
   type("made-up-gemini-key");
-  const save = () =>
-    [...document.querySelectorAll("button")].find(
-      (button) => button.textContent === m.settingsLiveVoiceKeySave(),
-    );
-  await expect.poll(() => save()?.disabled).toBe(false);
-  save()?.click();
+  const save = () => button(document.body, m.settingsLiveVoiceKeySave());
+  await expect.poll(() => save().disabled).toBe(false);
+  save().click();
   await expect
     .poll(() => text("[data-live-voice-key-problem]"))
     .toBe(m.settingsLiveVoiceKeyNotKept());
   expect(field.isConnected).toBe(true);
 
   refuse = false;
-  save()?.click();
+  save().click();
   await expect.poll(() => field.isConnected).toBe(false);
   expect(bridge.requests("inf:live-voice:key:set")).toEqual([
     ["made-up-gemini-key"],

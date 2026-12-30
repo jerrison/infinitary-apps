@@ -120,7 +120,13 @@ export function ReturnPaste({ mac, id, name }: { mac: ViewMac; id: string; name:
             aria-label={RETURN_PASTE_WORDS.label(name)}
           />
         </div>
-        <Button variant="primary" size="sm" type="submit" disabled={!typed.trim() || sending}>
+        <Button
+          variant="primary"
+          size="sm"
+          type="submit"
+          pending={sending}
+          disabled={!typed.trim()}
+        >
           {RETURN_PASTE_WORDS.send(mac)}
         </Button>
       </div>

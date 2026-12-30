@@ -277,6 +277,13 @@ GitHub, each GitLab host and each GitHub Enterprise host are shown in Settings -
   The app once kept only the access token, so the owner's sign-in died eight hours in, while the app was closed, with no revoke in the captain's security log.
   Now `pollForToken` keeps all three, and `ForgeSignIns` renews with `refreshSignIn` (`POST /login/oauth/access_token`, `grant_type=refresh_token` and the client id; a device-flow sign-in needs no secret): ahead of the end by `RENEW_LEAD_MS` (10 minutes) on the tick and before handing a forge request its sign-in, at the first read after a start - for a file's sign-in when it ran out while the app was closed, for one kept in Secrets or sealed always, since its access token lives only in memory - and once when GitHub answers 401.
   A kept sign-in's renewal that the host or the store cannot answer waits for the next tick rather than each request, since each attempt is a Secrets use in Use history.
+  A renewal runs behind the requests that need it (`renewBehind`):
+  while the token in hand has more than 30 seconds left,
+  a request waits at most three seconds for the renewal to reach GitHub and three more for its answer,
+  then goes on with that token,
+  so a stalled keyring stops no request until the sign-in in hand runs out.
+  A renewed token is in memory as soon as GitHub issues it, before Secrets has kept the new refresh token, and a store that fails after GitHub answered loses neither.
+  A renewal the store could not serve is a line in the health log, which says when the keyring gave no answer, for a sealed sign-in too.
   A refresh token works once and retires the access token it came with, so renewals run one at a time per host and never beside a move of the same sign-in ("Where a sign-in is kept"), and a renewal never writes over a sign-out or a new sign-in made while GitHub answered.
   A refused refresh token is dropped: from the file, or, for a sign-in kept in Secrets or sealed, the access token still in memory replaces it as the lasting value ("Where a sign-in is kept").
   A renewal fires `onRenewed`, which takes down a card a git refusal raised, dispatches the work held behind `forge-sign-in:<host>`, retries any waiting failed project-setup clone for that host once, and wakes the first mate once if a first-mate sign-in card is waiting on that host with no resumed setup.
@@ -1279,12 +1286,30 @@ and an hour of 3,300 runs and 3,000 logs beside ordinary work that ends near 6,0
 Whether a write is kept, and whether a named yes passes it, is the one check's answer (`primitives/cards-and-consent.md`, "What a yes covers").
 FI3-1571 piece 4, the captain's answers: the crewmate asks, and the app adds the exact call and the button; a task that only answers asks for every write it makes but a run start or rerun on its own project (INF-729 way D), and so does a side-effect task, whose reply or close on an outside item is the captain's to send (`docs/task-graph.md`, "A side-effect task"); GitLab follows the same rule.
 `github_write` keeps, instead of sending, a write outside the task's own project, any other write of a task that only answers - cancelling a run included - and any write through the github.com sign-in.
+A reading the app starts itself - a review,
+a plan critique,
+the advice on review findings or a repair assessment - counts here as a task that only answers (`onlyAnswers`,
+`src/shared/routingPolicy.ts`),
+by its host-set kind `review`;
+its record names no answer deliverable,
+because its brief,
+cards and close are a review's own rather than an answer task's (`hostReviewWrites.bounded.test.ts`).
+A task whose record names an answer kind yet delivers a change,
+as an older version's sorting left it,
+counts the same way and keeps its deliverable (`answerKindWrites.bounded.test.ts`).
+An operation sends whatever its kind.
 The merge guard runs first: a merge or default-branch move on the task's own project is refused with its pointer to the merge card, asked or not, and so is deleting a GitLab project or a GraphQL call.
 
 **One tool rule and one approval card.**
 INF-8232's plan, part 3: where a connection on Integrations calls through the sign-in that would send the write - the project's, or the named host's (`sendingSignIn`) - and has a `write` action, found by the sign-in store's key it declares (`IntegrationConnection.forgeSignIn`, `forgeSignInKey`, `IntegrationsService.connectionSending`) rather than by a kind or an id, a plain kept write - a JSON call with no release file and no validation effect, by a task that is no unsafe data reader - becomes a request to that connection's `write` (`cover`'s `through`, `askThrough` in `keptWriteThrough.ts`).
 The integrations service answers it as it answers the same call through the integrations command (`docs/integrations.md`, "The rules"): the Settings rule, Always allow here, Allow for this task and, when it is on, the model screen let it run with no card; otherwise it joins that connection's approval card, or raises one, with the crewmate's `reason`, which `github_write` then requires and refuses unsent without.
-The card offers Only this time, Allow for this task, Always allow here where the place allows it, and Not now; the crewmate emits no card of its own and hears the outcome once (`write-answered`), so a write `github_write` holds gets the same answer from either tool.
+The card offers Not now and one Allow button whose menu holds Only this time,
+For this task and,
+where the place allows it,
+Always here (`docs/integrations.md`,
+"The Allow menu");
+the crewmate emits no card of its own and hears the outcome once (`write-answered`),
+so a write `github_write` holds gets the same answer from either tool.
 The crew's mode applies before any yes, as it does to the integrations command: under Ask first the card offers Only this time and Not now alone and a yes in words passes nothing, and under Automatic review the reviewer reads the write before a yes in words lets it go (`docs/integrations.md`, "The crew's mode").
 A shipping task's write on its own project is not held:
 `github_write` sends it at once,
@@ -4747,12 +4772,25 @@ The saved story is a soft hold (`story`): when the captain's recorded override p
 The same override passes the story at the merge, ordinary or past the branch rules, at the version it covers (INF-1365): the merge goes without a current published story, while its checks, review, approval, version and the host's rules still hold.
 It marks no story published, uploads, refreshes and rewrites nothing, and is read after the merge's last wait, so an override taken back before the send holds the merge.
 A merge card that names a story revision still needs its destination's current readiness: a hosted description published and read back, a pushed plain branch confirmed, or local committed work checked.
-An ordinary change is told in six short fields the app expands into this shape ("The short story" below); the rest of this section is about the full form.
+Every change is told in this one shape, and one call sends it ("The change story" below).
 New stories use version 2: the same title on the card and pull request, chosen by the author, up to two short Why sentences, five change bullets, one Before and After sentence, and six typed `checked` facts (`check`, `result`).
 The story's words ask for less than those counts allow: one Why sentence, change bullets of one clause naming what a person gains, and a Before and After carrying any measured number; commands, file names and counts go in folded verification.
 Aim for 150 open words on the card and 250 on the pull request.
 The zod schema carries the captain’s selected item counts and refuses past them; the author owns sentence length and word targets, with no invented per-sentence character refusal.
-The `story` parameter's own description (`PREPARE_CHANGE_STORY_DESCRIPTION`, `src/core/pi/forgeTools.ts`) says the item counts, that `base`, `head` and every `captureHead` are full commit ids, that a later revision keeps the first base, which version Before and After media name, when `layout` adjacent applies, what a view's `map` is ("A map view" below), what each After picture's `faults` answer is, what `whatChangedPart` is ("A free-form part" below), and who reads the story and what `publishable` declares, because no served schema carries those relationships or counts: the served `story` leaves its lengths and item counts to the parse (`zodParameter`, `docs/orchestrator-contract.md`).
+The `story` parameter's own description (`PREPARE_CHANGE_STORY_DESCRIPTION`,
+`src/core/pi/forgeTools.ts`) says the item counts,
+that `base`,
+`head` and `captureHead` are the app's to read,
+that a later revision keeps the first base,
+when a picture names its own version,
+when `layout` adjacent applies,
+what a view's `map` is ("A map view" below),
+what each After picture's `faults` answer is,
+what `whatChangedPart` is ("A free-form part" below),
+and who reads the story and what sending it declares,
+because no served schema carries those relationships or counts:
+the served `story` leaves its lengths and item counts to the parse (`zodParameter`,
+`docs/orchestrator-contract.md`).
 Every After picture or poster carries `faults`: the crewmate's answer, for that final take, to what a person using the view would call wrong, `[]` when nothing (INF-3814's direction B).
 Each fault names its cause: `change`, `before-change` (there before the change, filed by the follow-up rule when it is a real defect) or `chosen` (what the captain's words or an approved plan chose).
 Preparation refuses the story while any fault's cause is `change`, so the crewmate fixes it, takes the picture again and answers for the new take; the host judges no picture and reads only the declared cause.
@@ -4913,8 +4951,8 @@ With no identical copy left, the refusal names the view and side the picture sho
 #### The one call to the merge card
 
 `show_merge_card` (`src/core/pi/forgeTools.ts`, INF-3717) takes a crewmate from its committed work to the saved-story merge card in one call, walking fixed steps in order (`src/core/orchestrator/mergeCardSteps.ts`): work committed, story words, branch pushed at that version, review and live proof at this version, pull request open, story published and read back, checks passed, no open waits, card shown.
-It takes its words as a full `story` or as a `short_story` ("The short story" below).
-The optional full story carries the full shape itself (`docs/axi-commands/open-story-parts.md`), and both calls validate it through the same story parser before staging.
+It takes its words as an optional `story` ("The change story" below).
+That parameter carries the full shape itself (`docs/axi-commands/open-story-parts.md`), and `prepare_change` and this call validate it through the same story parser before staging.
 It resolves the change from the checkout.
 On direct pull-request delivery, a selected request pins its number: a different checkout or a request no longer open never opens a replacement, and a request that predates saved stories uses its explicit merge review instead.
 To return to the task’s own branch instead, select its change id with `check_change`.
@@ -5024,35 +5062,52 @@ Every merge offer, the crewmate's or the first mate's, names the change it was s
 The first mate's offer names no head, so its click approves nothing kept and is one attempt.
 Only a crewmate-authored merge card counts as a replacement for a kept merge approval, including at the final merge boundary; a first-mate card restored from an older run does not end that approval.
 
-#### The short story
+#### The change story
 
-An ordinary change ends with one short story,
-given to `show_merge_card` as `short_story` (`--short-story`):
-the merge card,
-the pull request's description and the crewmate's report all come from it (INF-18951;
-INF-15990's approved plan,
-"One story,
-one report").
-`story` and `short_story` are two parameters of one call, and a call that gives both is refused.
-It holds six fields: `title`, `why`, `changed`, `checked`, `risk` and `open`, and `views` only for a changed screen (`shortStorySchema`, `src/shared/changePresentation.ts`).
-`risk` names all seven dimensions, each `low`, or `medium: why` or `high: why`; one left out is refused by name, since a dimension nobody assessed never counts as low.
-`src/shared/shortStory.bounded.test.ts` runs every combination of ratings and omissions, and checks that the saved story keeps each field's words.
+Every change, Careful included, ends with one change story in one form,
+given to `show_merge_card` as `story` (`--story`):
+the merge card, the pull request's description and the crewmate's report all come from it.
+`changePresentationDraftSchema` (`src/shared/changePresentation.ts`) is that form.
 
-The app fills the rest of the full shape (`fullStory`) and saves it as an ordinary revision marked `brief`, so publication, checks, the merge and every reader treat it as any other story.
-The head is the committed version, and each picture's version is the story's own base or head.
-The base is the first revision's,
+Each part a card shows is required, so none goes missing in silence: `title`, `why`, `whatChanged`, `before`, `after`, `views` or `noPicture`, `checked`, `verification`, `risk` and `unfinished`.
+`risk` gives all seven dimensions a level and its reason; one left out is refused by name, since a dimension nobody assessed never counts as low.
+Everything else is added only when a change needs it:
+`squash` for a commit subject,
+body or footers of its own,
+`sections`,
+`validationRows`,
+`requiredActions`,
+`afterMerge`,
+`files`,
+`whatChangedPart` and `projectText`.
+A field the form does not have is refused by name, at any depth.
+`src/shared/changeStory.bounded.test.ts` runs every set of parts, every combination of rated and unrated risks, and every combination of versions given and left out.
+
+The app fills what it can read itself (`atVersions`): the head is the committed version, and each picture's version is the story's own base or head.
+Sending the story declares it fit to publish, so `publishable` is needed only by an author who still writes it, and `false` is refused.
+A base its author left out is measured in the working copy and marked `baseMeasured` on its way home, where the first revision's base takes its place,
 then the approved version the task was built on,
 then the point where it left the branch its work goes into ("A task's own branch";
-`ChangePublication.shortStoryBase`).
-Before and After would repeat Why and What changed, so a `brief` story's card and description draw only its pictures there, or the line saying no screen changed.
+`ChangePublication.truerBase`).
+A base its author named stands.
 
-Once nothing is left for the crewmate, the call records the story as its report, under the five headings, once per revision (`reportFromStory`, `src/core/orchestrator/storyReport.ts`).
+A crewmate's prompt writes the whole command out wherever the task has a change to merge, so it reads no help first (`changeStoryGuide`, `src/core/pi/piResources.ts`).
+The example holds a validation row where the task is Careful, and an entry for each card section its runbooks ask for (`docs/runbooks.md`, "Card sections").
+Raising a change to Careful after its story was saved asks only for the same story with a row for each recorded scenario.
+A crewmate on a computer whose app came before the one form (`story-base-measured`) is sent to that app's own help instead,
+since it refuses a story without the fields this one fills in (`CrewmateProcedureFacts.olderStory`).
+A review of an outside contributor's pull request keeps its own steps: `prepare_change`, `open_change`, then `emit_card`.
+
+Once nothing is left for the crewmate, the call records the story as its report, under the five headings (`reportFromStory`, `src/core/orchestrator/storyReport.ts`).
+It does so once for the same words at the same version, so a revision the app adds, such as one with live proof accepted since, records no second report.
+The record keeps a digest of what was reported (`reported.said`), since a published story's earlier revisions are dropped.
 A step the crewmate or the app still owes records none, and neither does a stop its answer asks the crewmate to report: a sign-in, a closed pull request, a review or work the task waits on.
+A Careful change's report asking for its review and its live validation record come before the story and are its crewmate's own.
 When the command ran as a background job,
 the turn that hears only its end leaves no second report,
 whatever its closing words say (`CrewTurns.storyReportedByCommand`);
 a turn that also read a message, or that follows a command which ran beside another background job, reports as any turn does.
-What `open` lists goes in that report as its ask of the first mate,
+What `unfinished` lists goes in that report as its ask of the first mate,
 who files it with the change's key as `found_on`,
 or names the change on the task that already has it,
 so the open merge card lists the task under "Filed while working on this" (`docs/task-graph.md`,
@@ -5060,16 +5115,24 @@ so the open merge card lists the task under "Filed while working on this" (`docs
 a remark with nothing to do files nothing,
 and a later revision asks only for lines the last recorded one did not have.
 
-These keep the full story:
+Work begun when a change could also end with six short fields still ends with them:
+`show_merge_card` reads `short_story` (`--short-story`),
+and no prompt,
+help,
+template,
+refusal of another field or served schema names it (`retiredStorySchema`,
+`src/shared/retiredStory.ts`;
+`BoundTool.validationFields`).
+A call that gives both forms is refused.
+Such a story is saved marked `brief`:
+it has no Before or After of its own,
+so its card and description draw only its pictures there,
+or the line saying no screen changed,
+as every story saved so before still does.
 
-- Careful work, whose story needs a validation row for each recorded scenario: the short form is refused, and one saved before the task was raised to Careful shows no card (`CAREFUL_STORY_WORDS`).
-- A change that needs required actions, steps after the merge, sections, files, its own commit text or a map view.
-
-A crewmate's prompt writes the whole command out where the task has a change to merge and is not Careful, so it reads no help first (`shortStoryGuide`, `src/core/pi/piResources.ts`).
-A home on a version before the `short-story` contract change is sent the story without `brief` (`storyForHome`,
+A home on a version before a mark's contract change, `short-story` or `story-base-measured`, is sent the story without it (`storyForHome`,
 `src/core/helper/toolCallbacks.ts`):
-its card draws the repeated sentences,
-and the crewmate sends its own report.
+it keeps the measured base, and before `short-story` the crewmate sends its own report.
 
 ### Description hosts, plain branches and local work
 

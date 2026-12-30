@@ -269,6 +269,10 @@ whether a run holds it,
 and `own-abilities.json`,
 which a run writes only after its home let it in.
 A run that stops or never hears its home is named after the same wait the home gives it (`WORK_REACH_GRACE_MS`), as `not-running`, `local-network` or `not-reached`.
+Such a window is never welcomed, so it never hears its home's name either:
+it names the home as that home's welcome told its work (`name` in the work's `home.json`), read from the same folder for the same device id only (`ViewWorkHere.homeName`, `ViewBackend.homeName`),
+and its pill, top line, work notice and its row in Settings → Devices, while another first mate is shown, follow that name once the work saves it (`Shell.keptName`).
+Until its work is first welcomed, which a computer added to take work only waits for only while that work starts, nothing on it knows the name, and these say the address it dials.
 Such a window has no input to carry the notice of work that cannot run, so the notice stands at the window's foot, with Try again and Not now (`ControlOffNotes`; below, "Setting its work up again").
 A computer added to take work only is refused from its first dial on,
 and a refusal answers every read that waited for that dial,
@@ -390,7 +394,14 @@ Design every captain control to work from a view without waiting for a prompt or
   The top bar shows the same update notice, with this Mac's version, channel and upgrade command, and the version in its line opens that version's release page here.
   The other Mac is never asked: its own notice is about its own app.
 - A press of Only this time, or of Allow for this task when the home lists the task kind, on a Secrets use card is this Mac's own signed answer (`MacApprover`, `src/main/view/macApprover.ts`): set up as an approver, it asks this Mac's Touch ID or password and signs; otherwise it refuses with where to set it up, or, while the home cannot confirm the person, with the devices that can allow, and never sends the press (`docs/secrets.md`, "Remote decisions").
-  The window draws each use card with only the answers this Mac gives, Not now and, while it approves, Only this time and Allow for this task where the home lists it, and a line saying where the rest is answered (`MacApprover.shown`).
+  The window draws each use card with only the answers this Mac gives,
+  Not now and,
+  while it approves,
+  Only this time and Allow for this task where the home lists it,
+  and says where the rest is answered:
+  dim in the Allow menu on a card with one (`docs/secrets.md`,
+  "The Allow menu"),
+  otherwise in a line under the card (`MacApprover.shown`).
   It shapes every card so, the setup card's code and Confirm here and a key bring card's line included, in each `inf:cards` push and in the list it reads at its start or after a reload (`inf:cards:list`).
   When this Mac's standing changes it shapes the newest cards it heard again: a list read counts as of when it went out, so a push that came while it was out wins (`HeardCards`, `src/main/view/heardCards.ts`).
   Bring into Secrets on a bring that hands kept keys to its program goes the same way (`MacApprover.bring`): it carries this Mac's signed decision in `inf:secrets:bring`, or is refused here with where to set it up, and that bring's card says where while this Mac does not approve; while the home cannot confirm the person, both name the devices that can allow instead, and the card adds nothing when there are none.
@@ -655,7 +666,7 @@ a note's place (`notePlaces`),
 a button that carries the field (`choiceAttachments`),
 the Crewmate tab's files (`crewmateFiles`),
 the exact update seen (`seenUpdates`),
-shared card drafts (`cardDrafts`) and a review button's model menu (`reviewModelMenu`,
+shared card drafts (`cardDrafts`), and a review button's model menu (`reviewModelMenu`,
 which a window without it leaves undrawn so the button presses as Auto).
 Each is absent before the first welcome and whenever the latest welcome does not list its change, except that notes on a card hold for a first mate on major 16 or later and the exact update seen on major 13 or later, which no longer list those names; so the window acts as against an older first mate until it hears otherwise.
 The window on the first mate's own computer still asks its own first mate's healthcheck for the update seen and card drafts, since a command an earlier version started may run it.
@@ -879,6 +890,8 @@ Catching up changes nothing about what is refused: changes are on as soon as the
   Your words stay here until MacBook Pro is back." under it.
   The words stay; nothing is queued, and nothing is sent later.
   The notice goes when changes are on again.
+  A Settings control pressed then keeps its value and says why beside it, until changes are on again;
+  one pressed before a drop whose change had not left goes back, and says it was not sent.
 
 ## Your own styles and themes
 

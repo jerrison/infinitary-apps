@@ -21,11 +21,12 @@ import {
   OPENAI_VOICE_ADDRESS,
 } from "@shared/liveVoice";
 import type { LiveVoiceSample } from "@shared/liveVoiceSample";
+import type { LiveVoiceStyleSet } from "@shared/liveVoiceStyle";
 import { BEDROCK_PROVIDER_ID, GROK_PROVIDER_ID } from "@shared/providers";
-import { Fragment, useCallback, useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { CustomApiDialog, CustomApiForm } from "../accounts/CustomApiForm";
 import { useShellStore } from "../app/store";
-import { Input, RowMenu, type RowMenuItem } from "../design";
+import { Input, RowMenu, type RowMenuItem, WorkingMark } from "../design";
 import { ConsentDialog } from "../design/core/ConsentDialog";
 import { arrivalOf } from "./accountArrival";
 import { LiveVoiceStyle } from "./LiveVoiceStyle";
@@ -37,6 +38,9 @@ import {
   ChoiceSection,
   LockedChoice,
 } from "./SupportedChoices";
+import { SettingError } from "./settingRows";
+import { rowAt, type SettingDraw } from "./settingSave";
+import { useSettingSave } from "./useSettingSave";
 
 /** Where Google lists the person's Gemini keys. */
 const GEMINI_KEYS_URL = "aistudio.google.com/apikey";
@@ -66,6 +70,38 @@ function modelsApi() {
 }
 
 const keyOf = (pick: LiveVoicePick) => `${pick.source}/${pick.model}`;
+
+/** The places of the changes that no voice's row carries. */
+const OFF = "off";
+const STYLE = "style";
+const KEY = "key";
+const REMOVE_KEY = "remove-key";
+const APPROVE = "approve";
+
+const drawStyle =
+  ({ speaker, ...shared }: LiveVoiceStyleSet): SettingDraw<LiveVoiceView> =>
+  (view) =>
+    view.style
+      ? {
+          ...view,
+          style: {
+            ...view.style,
+            ...shared,
+            ...(speaker && view.style.pick
+              ? { pick: { ...view.style.pick, speaker: speaker.speaker } }
+              : {}),
+          },
+        }
+      : view;
+
+/** The group's own words where the home refuses with none a person can use. */
+const orWords = async <T,>(answer: Promise<T>, words: string): Promise<T> => {
+  try {
+    return await answer;
+  } catch {
+    throw new Error(words);
+  }
+};
 
 /** A model and its provider, since two providers may offer the same model. */
 function lineOf(model: Pick<LiveVoiceModel, "name" | "source">): string {
@@ -220,34 +256,31 @@ export function LiveVoiceGroup({
   decisionsGeminiKept?: boolean;
 }) {
   const callsShown = useShellStore((s) => s.callsShown);
-  const [view, setView] = useState<LiveVoiceView | null>(null);
-  const [checking, setChecking] = useState<LiveVoiceModel | null>(null);
+  const {
+    value: view,
+    errors,
+    working,
+    refresh: read,
+    save,
+    orSay,
+  } = useSettingSave(() => modelsApi().liveVoice());
   /**
    * The model this window's newest test call tried, for a home from before
    * the view named it (`tried`). A failed test call keeps the earlier pick,
    * so the line names the tried model, never the pick.
    */
   const [checked, setChecked] = useState<LiveVoiceModel | null>(null);
-  /** A pick the first mate's computer refused, beside its row. */
-  const [refusal, setRefusal] = useState<{ key: string; text: string } | null>(null);
   const [dialog, setDialog] = useState<Dialog | null>(null);
   /** The key as it is typed, cleared once kept or the dialog closes. */
   const [keyDraft, setKeyDraft] = useState("");
-  const [keySaving, setKeySaving] = useState(false);
-  const [keyProblem, setKeyProblem] = useState<string | null>(null);
+  /** The dialog's own last save failed: a key refused before it opened is not this one's. */
+  const [keyRefused, setKeyRefused] = useState(false);
+  const keySaving = working?.includes(KEY) ?? false;
+  /** The pick whose test call the home holds now. */
+  const checking = working?.find((at) => at.includes("/"));
 
-  const read = useCallback(() => {
-    let live = true;
-    void modelsApi()
-      .liveVoice()
-      .then((next) => live && setView(next))
-      .catch(() => {});
-    return () => {
-      live = false;
-    };
-  }, []);
   // biome-ignore lint/correctness/useExhaustiveDependencies: a change of accounts is the reason to read again
-  useEffect(read, [read, accountsKey]);
+  useEffect(() => void read(), [read, accountsKey]);
   const geminiKept = view?.geminiKey === "kept" || view?.geminiKey === "rejected";
   useEffect(() => {
     if (view) onGeminiKept?.(geminiKept);
@@ -261,10 +294,10 @@ export function LiveVoiceGroup({
     id: "remove-key",
     label: m.settingsLiveVoiceRemoveKey(),
     onSelect: () =>
-      void modelsApi()
-        .removeLiveVoiceKey()
-        .then(setView, () => {}),
+      // Which of Google's voices then need a key is the home's to say.
+      void save(() => modelsApi().removeLiveVoiceKey(), undefined, REMOVE_KEY),
   };
+  const removing = working?.includes(REMOVE_KEY) ?? false;
   const keyMenu = (items: RowMenuItem[]) => (
     <RowMenu label={m.settingsLiveVoiceKeyActions()} items={items} size={24} />
   );
@@ -286,33 +319,33 @@ export function LiveVoiceGroup({
         style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}
       >
         <span style={{ ...NOTE_STYLE, flex: 1 }}>{liveVoiceSourceName("gemini")}</span>
+        {removing && <WorkingMark />}
         {keyMenu([removeKey])}
+        <SettingError error={errors?.[REMOVE_KEY]} surface="live-voice-key" />
       </div>,
     );
 
   const choose = (model: LiveVoiceModel, approve: boolean) => {
-    setChecking(model);
     setChecked(model);
-    setRefusal(null);
-    void modelsApi()
-      .setLiveVoice({
-        pick: { source: model.source, model: model.model },
-        ...(approve ? { approve: LIVE_VOICE_APPROVAL_VERSION } : {}),
-      })
-      .then(setView, () =>
-        setRefusal({
-          key: keyOf(model),
-          text: m.settingsLiveVoicePickFailed({ model: model.name }),
-        }),
-      )
-      .finally(() => setChecking(null));
+    void save(
+      () =>
+        orWords(
+          modelsApi().setLiveVoice({
+            pick: { source: model.source, model: model.model },
+            ...(approve ? { approve: LIVE_VOICE_APPROVAL_VERSION } : {}),
+          }),
+          m.settingsLiveVoicePickFailed({ model: model.name }),
+        ),
+      undefined,
+      keyOf(model),
+    );
   };
-  const turnOff = () => {
-    setRefusal(null);
-    void modelsApi()
-      .setLiveVoice({ pick: null })
-      .then(setView, () => {});
-  };
+  const turnOff = () =>
+    void save(
+      () => modelsApi().setLiveVoice({ pick: null }),
+      (now) => ({ ...now, pick: null, state: "none", check: undefined, tried: undefined }),
+      OFF,
+    );
   const approved = (source: LiveVoiceSource) =>
     (view.approvals[source] ?? 0) >= view.approvalVersion;
   const unlock = (source: LiveVoiceSource) => {
@@ -333,7 +366,7 @@ export function LiveVoiceGroup({
     const ask = async () => {
       const sample = await modelsApi().hearLiveVoice(pick);
       // A provider that refused the style is named beside the settings from now on.
-      if (sample.outcome !== "approve") read();
+      if (sample.outcome !== "approve") void read();
       return sample;
     };
     if (approved(model.source)) {
@@ -344,31 +377,32 @@ export function LiveVoiceGroup({
       setDialog({ kind: "approve", model, answer }),
     );
     if (!agreed) return null;
-    setView(await modelsApi().setLiveVoice({ pick, approve: LIVE_VOICE_APPROVAL_VERSION }));
+    await orSay(
+      save(
+        () => modelsApi().setLiveVoice({ pick, approve: LIVE_VOICE_APPROVAL_VERSION }),
+        undefined,
+        APPROVE,
+      ),
+      APPROVE,
+    );
     return ask();
   };
 
   const closeDialog = () => {
     if (dialog?.kind === "approve") dialog.answer?.(false);
     setKeyDraft("");
-    setKeyProblem(null);
+    setKeyRefused(false);
     setDialog(null);
   };
   const saveKey = () => {
     const key = keyDraft.trim();
     if (!key || keySaving) return;
-    setKeySaving(true);
-    setKeyProblem(null);
-    void modelsApi()
-      .setLiveVoiceKey(key)
-      .then(
-        (next) => {
-          setView(next);
-          closeDialog();
-        },
-        () => setKeyProblem(m.settingsLiveVoiceKeyNotKept()),
-      )
-      .finally(() => setKeySaving(false));
+    setKeyRefused(false);
+    void save(
+      () => orWords(modelsApi().setLiveVoiceKey(key), m.settingsLiveVoiceKeyNotKept()),
+      undefined,
+      KEY,
+    ).then((kept) => (kept ? closeDialog() : setKeyRefused(true)));
   };
 
   const catalog = catalogOf(view);
@@ -379,10 +413,8 @@ export function LiveVoiceGroup({
   const statusOf = (source: LiveVoiceSource, voice: LiveVoiceCatalogVoice): string | undefined => {
     const key = keyOf({ source, model: voice.model });
     if (checking)
-      return keyOf(checking) === key
-        ? m.settingsLiveVoiceChecking({ model: voice.name })
-        : undefined;
-    if (refusal?.key === key) return refusal.text;
+      return checking === key ? m.settingsLiveVoiceChecking({ model: voice.name }) : undefined;
+    if (errors?.[key]) return errors[key];
     if (view.check && triedKey === key) return liveVoiceCheckLine(view.check, { name: voice.name });
     return undefined;
   };
@@ -417,9 +449,10 @@ export function LiveVoiceGroup({
       >
         <ChoiceRow
           checked={!view.pick}
-          disabled={checking !== null}
+          disabled={checking !== undefined}
           name={m.settingsLiveVoiceCallsOff()}
           about={m.settingsLiveVoiceCallsOffNote()}
+          status={errors?.[OFF]}
           data={{ "data-live-voice-off": "" }}
           onPick={turnOff}
         />
@@ -436,9 +469,11 @@ export function LiveVoiceGroup({
               key={entry.source}
               name={m.settingsLiveVoiceProviderName({ provider })}
               state={
-                entry.state === "ready"
-                  ? m.settingsLiveVoiceStateReady()
-                  : m.settingsLiveVoiceStateLocked()
+                entry.source === "gemini" && removing
+                  ? m.uiButtonPending()
+                  : entry.state === "ready"
+                    ? m.settingsLiveVoiceStateReady()
+                    : m.settingsLiveVoiceStateLocked()
               }
               tone={entry.state === "ready" ? "ok" : "muted"}
               menu={
@@ -478,7 +513,7 @@ export function LiveVoiceGroup({
                       <Fragment key={key}>
                         <ChoiceRow
                           checked={pickKey === key}
-                          disabled={checking !== null}
+                          disabled={checking !== undefined}
                           name={nameOf(entry.source, voice)}
                           label={lineOf(model)}
                           about={m.settingsLiveVoiceAbout({
@@ -501,12 +536,15 @@ export function LiveVoiceGroup({
                           <LiveVoiceStyle
                             style={styled}
                             modelName={voice.name}
-                            disabled={checking !== null}
-                            onSet={(sent) => {
-                              const answer = modelsApi().setLiveVoiceStyle(sent);
-                              void answer.then(setView, () => {});
-                              return answer;
-                            }}
+                            disabled={checking !== undefined}
+                            error={errors?.[STYLE]}
+                            onSet={(sent) =>
+                              void save(
+                                () => modelsApi().setLiveVoiceStyle(sent),
+                                drawStyle(sent),
+                                rowAt(STYLE, Object.keys(sent).join()),
+                              )
+                            }
                             onHear={() => hear(model)}
                           />
                         )}
@@ -566,6 +604,9 @@ export function LiveVoiceGroup({
                   data={{ "data-live-voice-locked": entry.reason }}
                 />
               )}
+              {entry.source === "gemini" && (
+                <SettingError error={errors?.[REMOVE_KEY]} surface="live-voice-key" />
+              )}
             </ChoiceProvider>
           );
         })}
@@ -590,7 +631,8 @@ export function LiveVoiceGroup({
           title={m.settingsLiveVoiceKeyTitle()}
           facts={[[MODELS_WORDS.decisionDisclosureLabels[0], m.settingsLiveVoiceKeyNote()]]}
           act={m.settingsLiveVoiceKeySave()}
-          actDisabled={!keyDraft.trim() || keySaving}
+          actDisabled={!keyDraft.trim()}
+          acting={keySaving}
           onClose={closeDialog}
           onAct={saveKey}
         >
@@ -615,7 +657,7 @@ export function LiveVoiceGroup({
               data-live-voice-key-problem=""
               style={{ ...NOTE_STYLE, color: "var(--danger)" }}
             >
-              {keyProblem}
+              {keyRefused ? errors?.[KEY] : null}
             </span>
           </div>
         </ConsentDialog>
@@ -624,16 +666,16 @@ export function LiveVoiceGroup({
         <CustomApiDialog
           onClose={() => {
             closeDialog();
-            read();
+            void read();
           }}
         >
           <CustomApiForm
             preset={{ label: OPENAI_CONNECTION_NAME, baseUrl: OPENAI_VOICE_ADDRESS }}
             onClose={() => {
               closeDialog();
-              read();
+              void read();
             }}
-            onSaved={read}
+            onSaved={() => void read()}
           />
         </CustomApiDialog>
       )}
