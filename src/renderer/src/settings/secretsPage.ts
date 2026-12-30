@@ -1,9 +1,5 @@
 import * as m from "@shared/i18n/messages.generated";
-import {
-  SECRETS_CREW_OFF_WORDS,
-  type SecretAction,
-  type SecretsView,
-} from "@shared/secrets";
+import { SECRETS_CREW_OFF_WORDS, type SecretAction, type SecretsView } from "@shared/secrets";
 import { useShellStore } from "../app/store";
 import { isView } from "../devices/viewWords";
 
