@@ -35,6 +35,8 @@ afterEach(() => {
 const TASK = "publish";
 const OTHER = "tidy";
 const LOOK = "look";
+/** A review the app itself starts, which only its kind says changes nothing. */
+const REVIEW = "review";
 
 const write = (description: string): IntegrationActionSpec => ({
   name: "write",
@@ -56,6 +58,12 @@ function fixture(mode: ApprovalMode = "full", verdict: ReviewVerdict = "allow") 
     title: "Read the open reports",
     status: "idle",
     shape: { kind: "research", deliverable: "answer" },
+  });
+  seedTask(tasks, {
+    id: REVIEW,
+    title: "Read the open reports",
+    status: "idle",
+    shape: { kind: "review" },
   });
   const notes: string[] = [];
   const asksOf = (task: string) =>
@@ -211,9 +219,14 @@ describe("Why an integration's card says it asks", () => {
 const ONLY = "It asks only because this task was not originally allowed to change anything.";
 
 describe("a task told to change nothing", () => {
-  it.each(["always", "place"] as const)(
-    "asks under a saved yes (%s) that lets another task go, says the task is the only reason, and offers no lasting yes",
-    async (saved) => {
+  it.each([
+    ["always", LOOK],
+    ["place", LOOK],
+    ["always", REVIEW],
+    ["place", REVIEW],
+  ] as const)(
+    "asks under a saved yes (%s) that lets another task go (%s), says the task is the only reason, and offers no lasting yes",
+    async (saved, look) => {
       const f = fixture();
       if (saved === "always") f.allow(true);
       else {
@@ -221,8 +234,8 @@ describe("a task told to change nothing", () => {
         await f.press("always");
       }
       await f.runs(...CHANGE, OTHER);
-      expect(await f.asks(...CHANGE, LOOK)).toBe(ONLY);
-      const { body, choices } = f.card(LOOK);
+      expect(await f.asks(...CHANGE, look)).toBe(ONLY);
+      const { body, choices } = f.card(look);
       expect(choices).toEqual(["deny", "once", "task"]);
       // No decision model places this task's calls, so its card names none.
       expect(body).not.toContain("Screen approval requests");
