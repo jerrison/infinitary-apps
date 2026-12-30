@@ -1009,6 +1009,7 @@
         "!tests/android-gradle-retries.test.ts",
         "!tests/android-emulator-stop.test.ts",
         "!tests/android-sdk-install.test.ts",
+        "!tests/android-tools.test.ts",
         "!tests/batch-regenerate.test.ts",
         "!tests/stale-version.test.ts",
         "!tests/journey-groups.test.ts",
