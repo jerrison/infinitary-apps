@@ -19,12 +19,14 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The `store-dialog` part (scripts/android-test-plan.ts): the store capture's 4:3 foldable set passes in every language
- * though a process of the emulator crashes between the capture's look at the front and its search for the card's words.
- * Android run 52598674016 failed es-ES on the outer screen with those words in no search for 15 seconds.
+ * The `store-dialog` part (scripts/android-test-plan.ts): the store capture goes on past a process of the emulator that
+ * crashes between the capture's look at the front and its search for a card's words. The es-ES capture of the 4:3
+ * foldable's outer screen in Android run 52598674016 failed as such a crash fails one: no search found the words for 15
+ * seconds. That run kept no device log to name its own cause.
  *
- * Fixture: the app's own sample, and the crash dialog Android raises when the emulator's launcher crashes. Completion:
- * the words were found, went out of accessibility's reach under the dialog, and were found again.
+ * Fixture: the app's own sample, and the crash dialog Android raises when the emulator's launcher crashes. Android shows
+ * none for a second crash soon after, so a second run waits a few minutes or takes a new emulator, as each request does.
+ * Completion: the words were found, went out of accessibility's reach under the dialog, and were found again.
  */
 @RunWith(AndroidJUnit4::class)
 class AppInFrontTest {
@@ -33,12 +35,12 @@ class AppInFrontTest {
     private val launcher = "com.google.android.apps.nexuslauncher"
 
     // Android keeps an app's first crash to itself unless told to show it.
-    @Before fun showsAFirstCrash() { device.executeShellCommand("settings put global show_first_crash_dialog 1") }
+    @Before fun showsAFirstCrash() {
+        device.executeShellCommand("settings put global show_first_crash_dialog 1")
+    }
 
-    @After fun forgetsTheCrash() {
+    @After fun keepsAFirstCrashQuiet() {
         device.executeShellCommand("settings delete global show_first_crash_dialog")
-        // A second crash within two minutes of one Android remembers shows no dialog and stops the launcher for good.
-        device.executeShellCommand("am force-stop $launcher")
     }
 
     @Test fun findsACardsWordsPastADialogThatCameUpSinceTheAppWasInFront() {
@@ -50,13 +52,12 @@ class AppInFrontTest {
         assertTrue("The sample card's words are found", front.shows(words))
 
         device.executeShellCommand("am crash $launcher")
-        assertTrue(
-            "The launcher's crash dialog takes the card's words out of accessibility's reach: ${front.focusedWindows()}",
-            CardNodes.waitUntil(15_000) {
-                front.focusedWindows().any { it.trimEnd().endsWith(" Application Error: $launcher}") } && !device.hasObject(By.text(words))
-            },
-        )
+        val hidden = CardNodes.waitUntil(15_000) {
+            front.focusedWindows().any { it.trimEnd().endsWith(" Application Error: $launcher}") } && !device.hasObject(By.text(words))
+        }
+        assertTrue("The launcher's crash dialog takes the card's words out of accessibility's reach: ${front.focusedWindows()}", hidden)
 
-        assertTrue("The sample card's words are found past the launcher's crash dialog: ${front.focusedWindows()}", front.shows(words))
+        val found = front.shows(words)
+        assertTrue("The sample card's words are found past the launcher's crash dialog: ${front.focusedWindows()}", found)
     }
 }

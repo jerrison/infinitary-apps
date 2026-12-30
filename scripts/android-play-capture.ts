@@ -70,9 +70,9 @@ async function processorTime(link: AdbLink): Promise<{ all: number; idle: number
 
 /**
  * Waits until a new emulator has done its first boot's work. `sys.boot_completed` comes before it: Play services, the
- * other system apps and their compiler then hold every processor for one to three minutes more. An app started under them
- * gets too little time to start, and Android ends one that takes too long ("failed to complete startup"), which the
- * test runner reports as "Process crashed". The work comes in waves, so one idle reading is no end of it: the
+ * other system apps and their compiler then hold every processor for up to three and a half minutes more. An app started
+ * under them gets too little time to start, and Android ends one that takes too long ("failed to complete startup"),
+ * which the test runner reports as "Process crashed". The work comes in waves, so one idle reading is no end of it: the
  * processors have to stay half idle or more through `QUIET_READINGS` readings in a row.
  */
 export async function firstBootOver(
