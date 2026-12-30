@@ -94,10 +94,10 @@ export async function firstBootOver(
 }
 
 /**
- * Reads the pictures one language's capture left in `folder`, as a tar archive, or none when it left none. The emulator first takes
- * the SHA-256 of the same archive, which tar writes the same way each time for files that have not changed; an archive
- * that arrived cut short or changed is read again only when the watch saw a drop since it was asked for, and otherwise
- * fails the capture.
+ * Reads the pictures one language's capture left in `folder`, as a tar archive, or none when it left none. The emulator
+ * first takes the SHA-256 of the same archive, which tar writes the same way each time for files that have not changed;
+ * an archive that arrived cut short or changed is read again only when the watch saw a drop since it was asked for, and
+ * otherwise fails the capture.
  */
 export async function readPictures(link: AdbLink, folder = PICTURES): Promise<Buffer | undefined> {
   const there = await throughDrop(link, [
