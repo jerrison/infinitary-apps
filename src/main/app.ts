@@ -18,7 +18,7 @@ import {
 import { grantFollowed } from "@core/helper/fromWindow";
 import { workForUpdate } from "@core/helper/workForUpdate";
 import { JoinHeldError } from "@core/homeMove/joinHeld";
-import { hostEnv, hostPath } from "@core/hostEnv";
+import { hostPath, personEnv } from "@core/hostEnv";
 import type { Core } from "@core/index";
 import { isAllowedOpenExternalUrl } from "@core/openExternal";
 import { PanelLog } from "@core/panels/panelLog";
@@ -416,7 +416,7 @@ export async function startApp(
       isolated: false,
       execPath,
       args,
-      env: hostEnv(),
+      env: personEnv(),
       pid: process.pid,
       electronRelaunch: (next, nextArgs) => {
         app.relaunch({ args: [...nextArgs], ...(next ? { execPath: next } : {}) });
