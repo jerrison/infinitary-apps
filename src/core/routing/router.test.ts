@@ -335,6 +335,23 @@ describe("Router", () => {
     expect(line).not.toContain("used up");
   });
 
+  // Outside issue #2408: the feed asked for a sign-in the address would refuse again.
+  it("names the address that refused when that is what sends a task to a weaker model", () => {
+    const line = downgradeLine(
+      "Hull fittings",
+      "medium",
+      {
+        bucket: "high",
+        withheld: { provider: "anthropic-claude", reason: "signed_out" },
+      },
+      { source: "organization", said: "Only our own key works here.", accepted: true },
+    );
+    expect(line).toContain(
+      "Your organization's address for Claude refused the request. It said: “Only our own key works here.”",
+    );
+    expect(line).not.toContain("sign in again");
+  });
+
   it("leads the record with the shape and the rule that chose the tier", () => {
     const db = openInMemoryDatabase();
     const settings = new SettingsStore(db);
