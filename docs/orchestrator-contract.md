@@ -402,7 +402,7 @@ so less is read again at each of its steps.
 - **What is not added.**
   Infinitary's own source facts go only to a builder whose project is Infinitary (`withoutSource`).
 - **Who keeps the full text.**
-  Planning, answers, research, reviews, work in the personal workspace, tasks that act outside the project, unsafe data readers and a task whose kind is not recorded.
+  Planning, answers, research, reviews, work in the personal workspace, work with no project, tasks that act outside the project, unsafe data readers and a task whose kind is not recorded.
 - **Other computers.**
   A builder on another computer is served the short text only where that computer lists the `builder-text` contract change, since that computer answers its guides.
   One that does not serves the full text.
