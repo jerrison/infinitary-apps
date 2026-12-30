@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { makeHalf, makeLock } from "../standby/sealedSecrets";
 import { sealApprovers } from "./carriedApprovers";
 import { openLocks, sealLocks } from "./carriedLocks";
+import { canonical } from "./custody";
 
 // Intent: INF-7303's choice "Protect the list": a first mate that takes the
 // copies' Secrets over seals them again only to the locks the earlier home's
@@ -27,7 +28,12 @@ describe("the confirmed locks a sealed file carries", () => {
   it("opens nothing from a changed byte or from a move's sealed approving devices", () => {
     const these = files();
     const bytes = Buffer.from(sealLocks(these, locks), "base64");
-    bytes[bytes.length - 1] = (bytes[bytes.length - 1] ?? 0) ^ 1;
+    // The laptop's "at" digit, 2 turned 3: the list would still parse, so only
+    // the seal's authentication refuses it.
+    const body = canonical({ format: 1, locks });
+    const start = "infinitary-standby-locks/1\n".length + 12 + 16;
+    const at = start + body.indexOf('"at":2') + 5;
+    bytes[at] = (bytes[at] ?? 0) ^ 1;
     expect(openLocks(these, bytes.toString("base64"))).toBeUndefined();
     expect(openLocks(these, sealApprovers(these, mini.key, []))).toBeUndefined();
   });
