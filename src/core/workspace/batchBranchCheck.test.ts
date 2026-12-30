@@ -20,16 +20,22 @@ const CODE = "1a2b3c4d";
 
 describe("a batch branch name", () => {
   // The rule, in plain words: a name is taken exactly when Git takes the branch a batch would get
-  // from it. Bounded check: every name of one to three of these parts, against real git.
+  // from it. Bounded check, against real git: every ASCII character inside a name but NUL and the
+  // line break that ends one here, and every name of one to three of these parts.
   it("is refused exactly where Git takes no branch that starts with it", () => {
-    const parts = ["a", "Z9", "-", "/", ".", ".lock", "@{", "@", "~", "*", " ", "\t", "HEAD", "é"];
-    const names = parts.flatMap((first) => [
-      first,
-      ...parts.flatMap((second) => [
-        `${first}${second}`,
-        ...parts.map((third) => `${first}${second}${third}`),
+    const parts = ["a", "-", "/", ".", ".lock", "@{", "~", " ", "\t", "HEAD", "é"];
+    const names = [
+      ...Array.from({ length: 127 }, (_, at) => String.fromCharCode(at + 1))
+        .filter((character) => character !== "\n")
+        .map((character) => `a${character}b`),
+      ...parts.flatMap((first) => [
+        first,
+        ...parts.flatMap((second) => [
+          `${first}${second}`,
+          ...parts.map((third) => `${first}${second}${third}`),
+        ]),
       ]),
-    ]);
+    ];
     const answers = execFileSync(
       "sh",
       [
@@ -39,7 +45,7 @@ describe("a batch branch name", () => {
       { input: `${names.join("\n")}\n`, encoding: "utf8" },
     );
     const git = answers.trim().split("\n");
-    expect(git).toHaveLength(14 + 14 ** 2 + 14 ** 3);
+    expect(git).toHaveLength(126 + 11 + 11 ** 2 + 11 ** 3);
     expect(names.map((name) => (batchBranchNameRefusal(name) ? "refused" : "taken"))).toEqual(git);
     // Both answers were met often enough for the comparison to say something.
     expect(git.filter((answer) => answer === "taken").length).toBeGreaterThan(100);
