@@ -11,13 +11,11 @@ import "../../src/renderer/src/settings/devices.css";
  * Get the app on the phone panel (`src/shared/contract-changes/android-system.md`;
  * design skill components/devices/PhoneView): the plan's android-contract part
  * offers Google Play beside the App Store, and the captain chose to show it
- * only once the listing is live, so this draws the panel with a listing
- * address passed in.
+ * only once the listing is live. With no `stores` given, this draws the panel
+ * as the app does, with the listings that are live.
  */
 
-const PLAY = "https://play.google.com/store/apps/details?id=com.example.app";
-
-function draw(stores: ReturnType<typeof phoneAppStores>) {
+function draw(stores?: ReturnType<typeof phoneAppStores>) {
   const mount = document.createElement("div");
   mount.style.width = "900px";
   document.body.append(mount);
@@ -32,8 +30,8 @@ function draw(stores: ReturnType<typeof phoneAppStores>) {
   };
 }
 
-test("with a Google Play listing, Get the app shows both stores' codes side by side, App Store first", () => {
-  const { mount, close } = draw(phoneAppStores(PLAY));
+test("Get the app shows the App Store's and Google Play's codes side by side, App Store first", () => {
+  const { mount, close } = draw();
   try {
     expect(mount.textContent).toContain(
       "Scan a code with your phone’s camera to get Infinitary: the App Store for an iPhone or iPad, Google Play for an Android phone.",

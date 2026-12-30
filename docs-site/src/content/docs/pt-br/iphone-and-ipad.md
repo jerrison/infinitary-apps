@@ -18,7 +18,7 @@ Baixe o Infinitary para iPhone e iPad na [App Store](https://apps.apple.com/app/
 ## Conectar-se ao seu computador {#join-your-computer}
 
 1. No seu computador, abra Ajustes → **Dispositivos** e aperte **+ Um celular**.
-   Se nenhum celular se conectou ainda, primeiro aparece um código que abre a App Store: leia-o com a câmera do celular para baixar o Infinitary.
+   Se nenhum celular se conectou ainda, primeiro aparecem um código da App Store e outro do Google Play: leia o da App Store com a câmera do celular para baixar o Infinitary.
    Depois aperte **Já tenho o app**, e aparece um código para ler, com o link dele ao lado.
 2. Abra o Infinitary no seu celular.
    Ele dá as boas-vindas com três formas de entrar: **Ler o código**, **Colar o link** e **Conectar pelo endereço**.

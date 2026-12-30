@@ -249,21 +249,15 @@ describe("what it prints", () => {
     ]);
   });
 
-  // The android-contract part: `infinitary link --phone` offers Google Play beside the App Store.
-  it("prints Google Play's line under the App Store's once Infinitary is listed there", () => {
+  // The android-contract part: `infinitary link --phone` offers Google Play beside the App Store,
+  // and the captain chose to show it once the listing is live.
+  it("prints Google Play's line under the App Store's, and leaves it out with no listing", () => {
     const invite = link(true);
     const now = invite.expiresAt - PAIRING_LINK_TTL_MS;
-    const play = "https://play.google.com/store/apps/details?id=com.getinfinitary.app";
-    const said = linkOutput(
-      { for: "phone", json: false },
-      invite,
-      now,
-      null,
-      phoneAppStores(play),
-    ).out.split("\n");
+    const said = linkOutput({ for: "phone", json: false }, invite, now).out.split("\n");
     expect(said.slice(LINK_SAY.phone.length, LINK_SAY.phone.length + 3)).toEqual([
       "Get Infinitary for iPhone and iPad on the App Store. https://apps.apple.com/app/infinitary/id6838484382",
-      `Get Infinitary for Android phones on Google Play. ${play}`,
+      "Get Infinitary for Android phones on Google Play. https://play.google.com/store/apps/details?id=com.getinfinitary.app",
       "",
     ]);
     expect(

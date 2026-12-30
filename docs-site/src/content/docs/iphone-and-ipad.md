@@ -18,7 +18,7 @@ Get Infinitary for iPhone and iPad on the [App Store](https://apps.apple.com/app
 ## Join your computer
 
 1. On your computer, open Settings → **Devices** and press **+ A phone**.
-   If no phone has joined yet, it first shows a code that opens the App Store: scan it with your phone's camera to get Infinitary.
+   If no phone has joined yet, it first shows a code for the App Store and one for Google Play: scan the App Store's with your phone's camera to get Infinitary.
    Then press **I have the app**, and a code to scan appears, with its link beside it.
 2. Open Infinitary on your phone.
    It welcomes you with three ways in: **Scan the code**, **Paste its link** and **Join by its address**.

@@ -15,11 +15,11 @@ export const DOWNLOADS_PAGE = "https://getinfinitary.com/downloads/";
 export const APP_STORE_PAGE = "https://apps.apple.com/app/infinitary/id6838484382";
 /**
  * Infinitary for Android phones on Google Play, which the desktop's phone panel draws beside the App Store's code and
- * `infinitary link --phone` prints. It stays null until the listing is live, since a code for an app Google Play does
- * not list opens its "not found" page; the listing's address is `https://play.google.com/store/apps/details?id=` and
- * the Android app's package name.
+ * `infinitary link --phone` prints. The address names no country or language, so Google Play shows each visitor their
+ * own. Null means Google Play does not list the app: a code for an unlisted app opens its "not found" page.
  */
-export const GOOGLE_PLAY_PAGE: string | null = null;
+export const GOOGLE_PLAY_PAGE: string | null =
+  "https://play.google.com/store/apps/details?id=com.getinfinitary.app";
 
 /** Where each phone gets Infinitary, in the order the phone panel and the link command show them. */
 export function phoneAppStores(

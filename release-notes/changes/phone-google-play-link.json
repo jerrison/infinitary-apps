@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "phone-google-play-link",
+      "kind": "feature",
+      "area": "devices",
+      "title": "Get Infinitary for Android phones on Google Play",
+      "body": "Infinitary for Android is now on Google Play. When you add a phone in Settings → Devices, the panel first shows two codes side by side, one for the App Store and one for Google Play, and your phone's camera opens the listing you scan. The command that makes a link for a phone prints both addresses too.",
+      "picture": {
+        "dark": "phone-google-play-link-dark.webp",
+        "light": "phone-google-play-link-light.webp",
+        "alt": "The phone panel in Settings → Devices at its first step, Get the app, with the App Store's code and Google Play's code side by side and an I have the app button"
+      },
+      "docsSite": [
+        "iphone-and-ipad"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

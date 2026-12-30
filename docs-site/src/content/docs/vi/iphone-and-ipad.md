@@ -18,7 +18,7 @@ Tải Infinitary cho iPhone và iPad trên [App Store](https://apps.apple.com/ap
 ## Tham gia máy tính của bạn {#join-your-computer}
 
 1. Trên máy tính của bạn, mở Cài đặt → **Thiết bị** và nhấn **+ Một điện thoại**.
-   Nếu chưa có điện thoại nào tham gia, trước tiên nó hiển thị một mã mở App Store: quét mã bằng máy ảnh của điện thoại để tải Infinitary.
+   Nếu chưa có điện thoại nào tham gia, trước tiên nó hiển thị một mã cho App Store và một mã cho Google Play: quét mã App Store bằng máy ảnh của điện thoại để tải Infinitary.
    Sau đó nhấn **Tôi đã có ứng dụng**, và một mã để quét sẽ xuất hiện, kèm liên kết của mã bên cạnh.
 2. Mở Infinitary trên điện thoại của bạn.
    Ứng dụng chào bạn với ba cách vào: **Quét mã**, **Dán liên kết** và **Tham gia bằng địa chỉ**.

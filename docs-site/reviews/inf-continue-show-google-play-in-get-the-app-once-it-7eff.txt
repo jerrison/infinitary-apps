@@ -1,0 +1,11 @@
+reviewed ar/iphone-and-ipad.md #join-your-computer read=7b7107ee30a931b3 lines=ccb04710,aaac6571
+reviewed de/iphone-and-ipad.md #join-your-computer read=7b7107ee30a931b3 lines=ccb04710,aaac6571
+reviewed es/iphone-and-ipad.md #join-your-computer read=7b7107ee30a931b3 lines=ccb04710,aaac6571
+reviewed fr/iphone-and-ipad.md #join-your-computer read=7b7107ee30a931b3 lines=ccb04710,aaac6571
+reviewed ja/iphone-and-ipad.md #join-your-computer read=7b7107ee30a931b3 lines=ccb04710,aaac6571
+reviewed ko/iphone-and-ipad.md #join-your-computer read=7b7107ee30a931b3 lines=ccb04710,aaac6571
+reviewed pt-br/iphone-and-ipad.md #join-your-computer read=7b7107ee30a931b3 lines=ccb04710,aaac6571
+reviewed ru/iphone-and-ipad.md #join-your-computer read=7b7107ee30a931b3 lines=ccb04710,aaac6571
+reviewed vi/iphone-and-ipad.md #join-your-computer read=7b7107ee30a931b3 lines=ccb04710,aaac6571
+reviewed zh-hans/iphone-and-ipad.md #join-your-computer read=7b7107ee30a931b3 lines=ccb04710,aaac6571
+reviewed zh-hant/iphone-and-ipad.md #join-your-computer read=7b7107ee30a931b3 lines=ccb04710,aaac6571

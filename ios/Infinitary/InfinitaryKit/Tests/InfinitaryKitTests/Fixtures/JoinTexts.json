@@ -29,7 +29,12 @@
     {
       "text": "https://apps.apple.com/app/infinitary/id6838484382",
       "read": "download",
-      "is": "the code Get the app shows"
+      "is": "the App Store code Get the app shows"
+    },
+    {
+      "text": "https://play.google.com/store/apps/details?id=com.getinfinitary.app",
+      "read": "download",
+      "is": "the Google Play code Get the app shows"
     },
     {
       "text": "https://getinfinitary.com/downloads/",
