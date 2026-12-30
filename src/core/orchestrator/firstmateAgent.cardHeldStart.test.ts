@@ -344,8 +344,13 @@ describe("FirstmateAgent start held by its own open card", () => {
       title: "Your panel layout has two options",
       body: "<p>The panel can sit on the left or the right.</p>",
       actions: [
-        { id: "left", label: "Keep it on the left", default: true },
-        { id: "right", label: "Move it to the right" },
+        {
+          id: "left",
+          label: "Keep it on the left",
+          follows: "Its author takes it from here.",
+          default: true,
+        },
+        { id: "right", label: "Move it to the right", follows: "Its author takes it from here." },
       ],
     });
     const other = f.supervisor.cards.snapshot().find((shown) => shown.id !== f.card.id);

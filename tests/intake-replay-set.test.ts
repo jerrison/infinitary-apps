@@ -1160,7 +1160,12 @@ describe("outside intake replay seats' tools", () => {
         body: "<p>#276 gets the pull request welcome reply.</p>",
         actions: [
           { id: "send", label: "Send it", default: true, effect: { kind: "request_write", ask } },
-          { id: "not-now", label: "Not now", declines: true },
+          {
+            id: "not-now",
+            label: "Not now",
+            follows: "Its author takes it from here.",
+            declines: true,
+          },
         ],
       });
       expect(shown).toMatch(/^Card shown: /);

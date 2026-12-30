@@ -493,8 +493,13 @@ describe("the plan card's strip of when each part and step starts", () => {
       title: "List the Gemini models once the sign-in is verified",
       body: "<p>One part, after your request to Google.</p>",
       actions: [
-        { id: "abandon", label: "Abandon" },
-        { id: "build", label: "Approve and build", default: true },
+        { id: "abandon", label: "Abandon", follows: "Its author takes it from here." },
+        {
+          id: "build",
+          label: "Approve and build",
+          follows: "Its author takes it from here.",
+          default: true,
+        },
       ],
       parts: [
         {

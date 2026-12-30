@@ -139,7 +139,7 @@ describe("createEmitCardTool", () => {
       tool.execute("t1", {
         title: "Pick a meter",
         body: "<p>Two meters read the line.</p>",
-        actions: [{ id: "left", default: true }],
+        actions: [{ id: "left", follows: "Its author takes it from here.", default: true }],
       }),
     ).rejects.toThrow(/Card refused: action "left" has no label/);
     expect(lint).not.toHaveBeenCalled();

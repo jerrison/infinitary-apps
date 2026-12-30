@@ -800,8 +800,8 @@ describe("FirstmateAgent capture", () => {
       title: "Second choice",
       body: "<p>Pick C.</p><ul><li>D also works.</li></ul>",
       actions: [
-        { id: "d", label: "D" },
-        { id: "c", label: "C", default: true },
+        { id: "d", label: "D", follows: "Its author takes it from here." },
+        { id: "c", label: "C", follows: "Its author takes it from here.", default: true },
       ],
     });
     const firstId = first?.content[0]?.text?.match(/\((card-fm-[^)]+)\)/)?.[1] ?? "";

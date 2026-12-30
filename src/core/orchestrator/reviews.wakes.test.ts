@@ -755,8 +755,13 @@ describe("a review of plan-built work", () => {
         title: "Display decimal precision",
         body: "<p>Display prices to two decimal places.</p>",
         actions: [
-          { id: "keep", label: "Keep the setting", default: true },
-          { id: "change", label: "Change the setting" },
+          {
+            id: "keep",
+            label: "Keep the setting",
+            follows: "Its author takes it from here.",
+            default: true,
+          },
+          { id: "change", label: "Change the setting", follows: "Its author takes it from here." },
         ],
       });
       await endTurn(builder, builderId);

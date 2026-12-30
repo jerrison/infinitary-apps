@@ -295,7 +295,13 @@ describe("CrewSupervisor", () => {
 <label><input type="radio" name="depth-unit" value="fathoms"> Fathoms</label>
 <label><input type="radio" name="depth-unit" value="else" data-inf-write-in> Something else</label></fieldset>`,
         actions: [
-          { id: "send", label: "Send my answers", default: true, ...(send && { effect: send }) },
+          {
+            id: "send",
+            label: "Send my answers",
+            follows: "Its author takes it from here.",
+            default: true,
+            ...(send && { effect: send }),
+          },
           {
             id: "not-now",
             label: "Not now",
