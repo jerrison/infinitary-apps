@@ -799,12 +799,14 @@ export async function approvalHost(
   // (`directionsFor`).
   const shortText = test.role === "builder" && spec.callbacks?.guides === "builder";
   const crewNote = shortText ? builderCommandsNote : appCommandsNote;
-  const standing = knowledge
-    ? renderDirections(knowledge.directions.standing({ kind: "firstmate", origin: "agent", canCreate: false }))
-    : "";
+  const standing =
+    knowledge &&
+    renderDirections(knowledge.directions.standing({ kind: "firstmate", origin: "agent", canCreate: false }));
+  const told =
+    standing && shortText && test.runbooks?.care !== false ? withRadarMoment(standing) : standing;
   // Fictional aliases in the prompt map to fresh task ids; the host never resolves real records.
   const directionContext = knowledge
-    ? `\n${shortText && test.runbooks?.care !== false ? withRadarMoment(standing) : standing}\nDisposable app catalog line: ${JSON.stringify({ action: "direction", line: ACTIONS.direction.line, valueSchema: ACTIONS.direction.value.toJSONSchema() })}\nOnly direction app changes are connected; other settings and sign-ins are disconnected.`
+    ? `\n${told}\nDisposable app catalog line: ${JSON.stringify({ action: "direction", line: ACTIONS.direction.line, valueSchema: ACTIONS.direction.value.toJSONSchema() })}\nOnly direction app changes are connected; other settings and sign-ins are disconnected.`
     : "";
   // The quota fact reaches a real first mate in its saved context; the evaluated turn opens
   // a fresh session, so the turn carries it. The case's catalog lines are reached as in the
