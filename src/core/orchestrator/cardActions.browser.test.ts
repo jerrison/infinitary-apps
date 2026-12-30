@@ -589,7 +589,7 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
         ...(effect ? { effect } : {}),
       })),
     ).toEqual([
-      { id: "leave", label: "Leave waiting", follows: "Its author takes it from here." },
+      { id: "leave", label: "Leave waiting" },
       {
         id: "sign-in",
         label: SIGN_IN_MYSELF_LABEL,
@@ -648,7 +648,7 @@ describe('the captain takes a task\'s browser over (docs/task-browser.md, "Takin
         ...(chosen ? { default: true } : {}),
       })),
     ).toEqual([
-      { id: "leave", label: "Leave waiting", follows: "Its author takes it from here." },
+      { id: "leave", label: "Leave waiting" },
       { id: USE_SAVED_SIGN_IN_ACTION, label: SAVED_SIGN_IN_FAILED_LABEL },
       // The default stands last in the row.
       { id: "sign-in", label: SIGN_IN_MYSELF_LABEL, default: true },

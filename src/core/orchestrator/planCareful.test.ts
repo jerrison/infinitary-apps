@@ -36,8 +36,8 @@ const shownBody = (h: Awaited<ReturnType<typeof plannerWithPlanCard>>) =>
 const section = (body: string) => body.slice(0, body.indexOf("</section>"));
 /** The English of each saved fact in a card body, in order. */
 const lines = (body: string) =>
-  [...body.matchAll(/<(?:p|span|div)[^>]*data-inf-said="[^"]*"[^>]*>([^<]*)</g)].map((hit) =>
-    (hit[1] ?? "").replaceAll("&quot;", '"'),
+  [...body.matchAll(/<(?:p|span|div)[^>]*data-inf-said(?:-sentence)?="[^"]*"[^>]*>([^<]*)</g)].map(
+    (hit) => (hit[1] ?? "").replaceAll("&quot;", '"'),
   );
 
 /** What the tick changes, said beside it (its approved line of what follows). */

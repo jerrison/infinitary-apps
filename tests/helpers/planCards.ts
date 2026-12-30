@@ -85,7 +85,7 @@ export const strip = (body: string) => {
   ].map((row) => ({
     number: Number(row[1]) || Number.POSITIVE_INFINITY,
     words: (row[2] ?? "").replace(
-      /<label class="inf-plan-careful">[\s\S]*?<\/label>(<p class="inf-plan-careful-why">[^<]*<\/p>)?/g,
+      /<label class="inf-plan-careful"[^>]*>[\s\S]*?<\/label><span class="inf-plan-careful-rest"[^>]*>[^<]*<\/span>(<p class="inf-plan-careful-why">[^<]*<\/p>)?/g,
       "",
     ),
   }));

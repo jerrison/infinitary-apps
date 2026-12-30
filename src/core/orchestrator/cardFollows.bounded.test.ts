@@ -23,7 +23,7 @@ import { seedTask } from "../tasks/seedTask";
 const KINDS = {
   reply: {},
   no: { declines: true },
-  task: { until: { kind: "close", task: "WEB-12" } },
+  task: { until: { kind: "close", task: "signing" } },
   date: { until: { kind: "date", at: "2031-05-02T09:00:00Z" } },
   word: { until: { kind: "word" } },
   settings: { effect: { kind: "open", target: "settings" } },
@@ -81,6 +81,8 @@ function crewmate() {
     title: "Release the site",
     status: "running",
   }).id;
+  // The task a put-off waits for: the card tool refuses one that names no task.
+  seedTask(tasks, { id: "signing", title: "Sign the release", status: "running" });
   const service = make();
   const tool = bindTool(EMIT_CARD_TOOL, {
     onCard: (card: EmittedCardInput) => service.emitCrewmateCard(taskId, card, "crewmate"),
@@ -114,13 +116,14 @@ describe("each button a card shows has one line, its own", () => {
   it("refuses a card that leaves a line out, naming each button that owes one", async () => {
     const { emit, shown } = crewmate();
     for (const card of CARDS) {
-      const owing = buttons(card, "one").filter((b) => !APP_LINES[b.kind]);
+      const given = buttons(card, "one");
+      const owing = given.filter((b) => !APP_LINES[b.kind]);
       if (owing.length === 0) continue;
-      const refusal = await emit(declared(buttons(card, "one"), false)).then(
+      const refusal = await emit(declared(given, false)).then(
         () => "",
         (error: Error) => error.message,
       );
-      for (const b of buttons(card, "one"))
+      for (const b of given)
         expect(refusal.includes(`"Choice ${b.id}" (${b.id})`), `${card.join(", ")} ${b.id}`).toBe(
           owing.includes(b),
         );
