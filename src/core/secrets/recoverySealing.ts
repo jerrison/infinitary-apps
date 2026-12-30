@@ -158,19 +158,6 @@ export class RecoverySealing {
     return ready.authority.authority.standbyLocks ?? "unset";
   }
 
-  /** The confirmed locks replaced, in turn with the other writes; true once saved. */
-  saveStandbyLocks(locks: readonly StandbyLockEntry[]): Promise<boolean> {
-    return this.host.change(async () => {
-      const ready = this.ready;
-      if (!ready || !(await this.host.current())) return false;
-      try {
-        return (await ready.authority.saveStandbyLocks(locks)) === "stored";
-      } catch {
-        return false;
-      }
-    });
-  }
-
   /**
    * The values sealed for the computers that keep a copy (docs/devices.md,
    * "Secrets on a computer that keeps a copy"): a recovery archive under a

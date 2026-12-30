@@ -9,8 +9,12 @@ import {
 } from "../../../tests/helpers/disposableCustody";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { RECORD_ROOTS } from "../homeMove/record";
+import { ProtectedAuthority } from "../secrets/authority";
+import { sealLocks } from "../secrets/carriedLocks";
+import { RootKeys } from "../secrets/custody";
 import { httpSecretBroker } from "../secrets/httpBroker";
 import { ProtectedSecrets } from "../secrets/protected";
+import { openSecretHome } from "../secrets/recoveryHome";
 import { SecretsSettings } from "../secrets/settings";
 import { readStandbyHalf, readStandbyLock, StandbyLockKeeper } from "./lock";
 import {
@@ -20,9 +24,12 @@ import {
   readSealedSecrets,
   readStandbyLocks,
   SEALED_SECRETS_FILE,
+  type SealedSecrets,
   STANDBY_LOCKS_FILE,
+  sealKeyTo,
   writeSealedSecrets,
   writeStandbyLocks,
+  writeTakenFile,
 } from "./sealedSecrets";
 import { StandbySecrets } from "./secrets";
 import { STANDBY_WORDS } from "./words";
@@ -78,8 +85,7 @@ function computer(id: string): Computer {
 }
 
 /** A first mate's Secrets on one computer, as Settings drives them, with a calendar broker that records what it sends. */
-function home(custody: DisposableCustody) {
-  const dir = scratchDir("standby-secrets-home-");
+function home(custody: DisposableCustody, dir = scratchDir("standby-secrets-home-")) {
   const sent: string[] = [];
   const cards: { actions: { label: string; effect?: unknown }[] }[] = [];
   /** What hears Secrets change here, as the copies' sealing does in the app. */
@@ -166,7 +172,7 @@ function home(custody: DisposableCustody) {
     if (effect?.kind !== "host" || !effect.arg) throw new Error(`No ${label} on a card.`);
     await settings.decide(effect.arg);
   };
-  return { settings, sent, put, use, hooks, cards, choose, confirmation };
+  return { settings, sent, put, use, hooks, cards, choose, confirmation, dir };
 }
 
 function standbySecrets(
@@ -212,6 +218,30 @@ function copyRecord(from: string): string {
     cpSync(source, target, { recursive: true });
   }
   return to;
+}
+
+/** A home with Secrets of its own that starts from the copy the old home sealed to it and to the laptop. */
+async function startedWithOwn() {
+  const mini = computer("mini");
+  const laptop = computer("laptop");
+  const oldHome = home(disposableCustody());
+  const userData = scratchDir("standby-secrets-record-");
+  await oldHome.put(TOKEN);
+  const standbys = standbySecrets(userData, oldHome.settings, [mini, laptop]);
+  await standbys.keep("mini");
+  await kept(standbys, "mini");
+  await standbys.keep("laptop");
+  await kept(standbys, "laptop");
+  standbys.dispose();
+
+  const newHome = home(mini.secretsCustody);
+  await newHome.put(CHANGED);
+  const record = copyRecord(userData);
+  const sealed = readSealedSecrets(record);
+  const taken = standbySecrets(record, newHome.settings, [laptop], mini.lockCustody);
+  newHome.hooks.changed = () => void taken.seal();
+  await taken.adopt();
+  return { mini, laptop, newHome, record, sealed, taken };
 }
 
 describe("Secrets on a computer that keeps a copy", () => {
@@ -279,30 +309,6 @@ describe("Secrets on a computer that keeps a copy", () => {
     expect(readSealedSecrets(userData)).toBeUndefined();
     standbys.dispose();
   });
-
-  /** A home with Secrets of its own that starts from the copy the old home sealed to it and to the laptop. */
-  async function startedWithOwn() {
-    const mini = computer("mini");
-    const laptop = computer("laptop");
-    const oldHome = home(disposableCustody());
-    const userData = scratchDir("standby-secrets-record-");
-    await oldHome.put(TOKEN);
-    const standbys = standbySecrets(userData, oldHome.settings, [mini, laptop]);
-    await standbys.keep("mini");
-    await kept(standbys, "mini");
-    await standbys.keep("laptop");
-    await kept(standbys, "laptop");
-    standbys.dispose();
-
-    const newHome = home(mini.secretsCustody);
-    await newHome.put(CHANGED);
-    const record = copyRecord(userData);
-    const sealed = readSealedSecrets(record);
-    const taken = standbySecrets(record, newHome.settings, [laptop], mini.lockCustody);
-    newHome.hooks.changed = () => void taken.seal();
-    await taken.adopt();
-    return { mini, laptop, newHome, record, sealed, taken };
-  }
 
   it("a first mate that starts from a copy with Secrets of its own keeps both and asks on one card which to use", async () => {
     const { newHome, record, sealed, taken } = await startedWithOwn();
@@ -851,7 +857,8 @@ describe("which locks the copies' Secrets are sealed to", () => {
 
   it("trusts the locks kept before the update once, and a later change to the file seals to nothing new", async () => {
     const mini = computer("mini");
-    const oldHome = home(disposableCustody());
+    const custody = disposableCustody();
+    const oldHome = home(custody);
     const userData = scratchDir("standby-secrets-record-");
     await oldHome.put(TOKEN);
     const before = standbySecrets(userData, oldHome.settings, [mini]);
@@ -860,34 +867,25 @@ describe("which locks the copies' Secrets are sealed to", () => {
     before.dispose();
     const confirmed = readStandbyLocks(userData).locks;
 
-    // Secrets from before the list moved into their record hold none.
-    let unset = true;
-    const updated = new StandbySecrets({
-      userData,
-      secrets: {
-        sealedState: () => oldHome.settings.sealedState(),
-        sealForStandbys: (seal) => oldHome.settings.sealForStandbys(seal),
-        standbyLocks: async () => (unset ? "unset" : oldHome.settings.standbyLocks()),
-        saveStandbyLocks: async (locks) => {
-          const saved = await oldHome.settings.saveStandbyLocks(locks);
-          if (saved) unset = false;
-          return saved;
-        },
-        adoptStandby: (files) => oldHome.settings.adoptStandby(files),
-        offer: (...args) => oldHome.settings.offer(...args),
-      },
-      ownLock: undefined,
-      speaks: () => true,
-      ask: (_deviceId, _channel, args) => mini.keeper.answer(args),
-      listed: () => ["mini"],
-      changed: () => {},
-      log: () => {},
-    });
-    await oldHome.settings.saveStandbyLocks([]);
-    await oldHome.put(CHANGED);
+    // An older version saved the record and dropped the list, as every
+    // record from before the update holds none.
+    const opened = await openSecretHome(oldHome.dir, custody);
+    if (typeof opened === "string") throw new Error(opened);
+    const keys = await RootKeys.open(opened.custody, { initialize: false, hasRecords: true });
+    if (typeof keys === "string") throw new Error(keys);
+    const record = await ProtectedAuthority.load(opened.dir, keys, opened.custody);
+    if (typeof record === "string") throw new Error(record);
+    const { standbyLocks: _dropped, ...older } = record.authority;
+    expect(await record.save({ ...older, revision: older.revision + 1 })).toBe("stored");
+    keys.destroy();
+
+    const after = home(custody, oldHome.dir);
+    expect(await after.settings.standbyLocks()).toBe("unset");
+    expect(await after.settings.sealForStandbys(() => "sealed")).toBe("unavailable");
+    const updated = standbySecrets(userData, after.settings, [mini]);
+    await after.put(CHANGED);
     await updated.seal();
-    expect(unset).toBe(false);
-    expect(await oldHome.settings.standbyLocks()).toEqual(confirmed);
+    expect(await after.settings.standbyLocks()).toEqual(confirmed);
     expect(readSealedSecrets(userData)?.keys.map((each) => each.key)).toEqual(
       confirmed.map((each) => each.key),
     );
@@ -899,5 +897,160 @@ describe("which locks the copies' Secrets are sealed to", () => {
     expect(openKeyWith(swapped, sealed)).toBeUndefined();
     expect(sealed.keys.map((each) => each.key)).toEqual(confirmed.map((each) => each.key));
     updated.dispose();
+  });
+
+  it("a forged file and taken marker on a first mate started from a copy add no lock to its list", async () => {
+    const { mini, laptop, newHome, record, taken } = await startedWithOwn();
+    await newHome.choose(STANDBY_WORDS.whichOwn);
+    await taken.seal();
+    taken.dispose();
+    const confirmed = await newHome.settings.standbyLocks();
+    expect(Array.isArray(confirmed) && confirmed.map((each) => each.device)).toEqual(["laptop"]);
+
+    // A program that writes the data folder seals a file of its own to this
+    // computer's public lock, naming its own lock, and marks it taken.
+    const own = await readStandbyLock(mini.lockCustody);
+    if (!own || own === "unavailable") throw new Error("The mini kept no lock.");
+    const mallory = makeLock();
+    const elsewhere = home(disposableCustody());
+    await elsewhere.put("ya29.invented-forged-token");
+    const forged = await elsewhere.settings.sealForStandbys(
+      (files, source): SealedSecrets => ({
+        format: 1,
+        source,
+        made: "forged",
+        at: 1,
+        archive: files.archive.toString("base64"),
+        keys: [sealKeyTo({ device: "mini", key: own.publicKey }, files.archive, files.key)],
+        locks: sealLocks(files, [{ device: "studio", key: mallory.publicKey, at: 1 }]),
+      }),
+    );
+    if (forged === "unavailable") throw new Error("Nothing was forged.");
+    writeSealedSecrets(record, forged);
+    writeTakenFile(record, forged);
+
+    const next = standbySecrets(record, newHome.settings, [laptop], mini.lockCustody);
+    await next.adopt();
+    await newHome.put(`${CHANGED}-again`);
+    await next.seal();
+    const locks = await newHome.settings.standbyLocks();
+    expect(Array.isArray(locks) && locks.map((each) => each.device)).toEqual(["laptop"]);
+    const sealed = readSealedSecrets(record);
+    if (!sealed) throw new Error("Nothing was sealed for the copies.");
+    expect(sealed.keys.map((each) => each.device)).toEqual(["laptop"]);
+    expect(openKeyWith(mallory, sealed)).toBeUndefined();
+    next.dispose();
+  });
+
+  it("a lock save the keychain may have half written retires the owner and asks for a restart", async () => {
+    const mini = computer("mini");
+    const laptop = computer("laptop");
+    const custody = disposableCustody();
+    const oldHome = home(custody);
+    const userData = scratchDir("standby-secrets-record-");
+    await oldHome.put(TOKEN);
+    const standbys = standbySecrets(userData, oldHome.settings, [mini, laptop]);
+    await standbys.keep("mini");
+    await kept(standbys, "mini");
+    const write = custody.write;
+    custody.write = async (slot, bytes) => {
+      if (slot === "authority-head") throw new Error("the keychain did not answer");
+      return write(slot, bytes);
+    };
+    await standbys.keep("laptop");
+    await until(() => standbys.state("laptop") !== "asking");
+    expect(standbys.state("laptop")).toBe("none");
+    expect((await oldHome.settings.view()).restart).toBe(true);
+    standbys.dispose();
+  });
+
+  it("a computer that leaves the list while its home cannot save gets no value sealed after", async () => {
+    const mini = computer("mini");
+    const laptop = computer("laptop");
+    const custody = disposableCustody();
+    const oldHome = home(custody);
+    const userData = scratchDir("standby-secrets-record-");
+    await oldHome.put(TOKEN);
+    const listed = ["mini", "laptop"];
+    const byId = new Map([mini, laptop].map((each) => [each.id, each]));
+    const standbys = new StandbySecrets({
+      userData,
+      secrets: oldHome.settings,
+      ownLock: undefined,
+      speaks: () => true,
+      ask: (deviceId, _channel, args) => {
+        const there = byId.get(deviceId);
+        if (!there) throw new Error("out of reach");
+        return there.keeper.answer(args);
+      },
+      listed: () => [...listed],
+      changed: () => {},
+      log: () => {},
+      pollMs: 5,
+    });
+    await standbys.keep("mini");
+    await kept(standbys, "mini");
+    await standbys.keep("laptop");
+    await kept(standbys, "laptop");
+
+    custody.state = "locked";
+    listed.splice(listed.indexOf("laptop"), 1);
+    await standbys.sweep();
+    custody.state = "open";
+    await oldHome.put(CHANGED);
+    await standbys.seal();
+    const sealed = readSealedSecrets(userData);
+    if (!sealed) throw new Error("Nothing was sealed for the copies.");
+    expect(sealed.keys.map((each) => each.device)).toEqual(["mini"]);
+    const locks = await oldHome.settings.standbyLocks();
+    expect(Array.isArray(locks) && locks.map((each) => each.device)).toEqual(["mini"]);
+    standbys.dispose();
+  });
+
+  // Formal verification, bounded check. The rule: Secrets for the copies are
+  // sealed only to the locks each computer confirmed itself, whatever a
+  // program running as the captain writes to the data folder between seals.
+  // Bound: every sequence of up to three such writes (85 sequences), each
+  // followed by a seal, run one after another on one home.
+  it("seals only to confirmed locks after every sequence of up to three writes to the data folder", async () => {
+    const mini = computer("mini");
+    const laptop = computer("laptop");
+    const oldHome = home(disposableCustody());
+    const userData = scratchDir("standby-secrets-record-");
+    await oldHome.put(TOKEN);
+    const standbys = standbySecrets(userData, oldHome.settings, [mini, laptop]);
+    await standbys.keep("mini");
+    await kept(standbys, "mini");
+    await standbys.keep("laptop");
+    await kept(standbys, "laptop");
+    const confirmed = readStandbyLocks(userData)
+      .locks.map(({ device, key }) => `${device}:${key}`)
+      .sort();
+    let value = 0;
+    const writes: Record<string, () => Promise<void> | void> = {
+      "add a lock": () => void planted(userData, "studio"),
+      "swap a lock": () => void planted(userData, "laptop"),
+      "empty the lock file": () => writeStandbyLocks(userData, { locks: [] }),
+      "mark the file taken": () => {
+        const now = readSealedSecrets(userData);
+        if (now) writeTakenFile(userData, now);
+      },
+    };
+    const names = Object.keys(writes);
+    const sequences: string[][] = [[]];
+    for (let length = 1; length <= 3; length += 1)
+      for (const prefix of sequences.filter((each) => each.length === length - 1))
+        for (const name of names) sequences.push([...prefix, name]);
+    expect(sequences.length).toBe(85);
+    for (const sequence of sequences) {
+      for (const name of sequence) await writes[name]?.();
+      value += 1;
+      await oldHome.put(`${CHANGED}-${value}`);
+      await standbys.seal();
+      const sealed = readSealedSecrets(userData);
+      const to = sealed?.keys.map(({ device, key }) => `${device}:${key}`).sort();
+      expect({ sequence, to }).toEqual({ sequence, to: confirmed });
+    }
+    standbys.dispose();
   });
 });

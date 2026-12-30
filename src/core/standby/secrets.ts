@@ -120,6 +120,13 @@ export class StandbySecrets {
   private waiting = false;
   /** While the taking runs: the change it announces itself is no reason to try again. */
   private adopting = false;
+  /**
+   * The file the captain chose Keep this computer's Secrets over, while a
+   * locked store keeps that choice from finishing.
+   * Held in memory only: the taken file a program could write never vouches
+   * for a list.
+   */
+  private keptOwn: string | null = null;
   private readonly now: () => number;
 
   constructor(private readonly options: StandbySecretsOptions) {
@@ -353,9 +360,14 @@ export class StandbySecrets {
     const secrets = this.options.secrets;
     if (!secrets || this.disposed || this.holding !== null) return;
     const userData = this.options.userData;
-    const locks = await this.confirmedLocks();
+    const held = await this.confirmedLocks();
     // Secrets not open here now: the copies keep what was sealed last.
-    if (!locks) return;
+    if (!held) return;
+    // A computer that keeps no copy now leaves the list before anything is
+    // sealed again, so no newer value reaches it after a save that failed.
+    const listed = new Set(this.options.listed());
+    const locks = held.filter((each) => listed.has(each.device));
+    if (locks.length !== held.length && !(await this.saveLocks(locks))) return;
     // The record's file says what the owner holds, whatever was written there.
     if (canonical(readStandbyLocks(userData).locks) !== canonical(locks))
       writeStandbyLocks(userData, { locks });
@@ -433,7 +445,12 @@ export class StandbySecrets {
     const key = openKeyWith(held, sealed, half);
     if (!key) return;
     const archive = Buffer.from(sealed.archive, "base64");
-    const carriedLocks = sealed.locks ? openLocks({ archive, key }, sealed.locks) : undefined;
+    // Values kept over this file add its locks only on the captain's choice
+    // in this run: a taken file alone, which a program could write, adds none.
+    const chosen =
+      this.keptOwn === sealedFileId(sealed) && sealed.locks
+        ? openLocks({ archive, key }, sealed.locks)
+        : undefined;
     let result: string;
     this.adopting = true;
     try {
@@ -475,7 +492,9 @@ export class StandbySecrets {
     }
     // The taking replaced the home of Secrets here, which took the card down.
     this.waiting = false;
-    await this.becomeHome(held.publicKey, carriedLocks);
+    // A taking saved the carried locks with the values themselves.
+    this.keptOwn = null;
+    await this.becomeHome(held.publicKey, chosen);
   }
 
   /**
@@ -573,10 +592,12 @@ export class StandbySecrets {
             const held = await readStandbyLock(custody);
             // A locked store finishes at the next change, through the taken file.
             this.holding = "retry";
+            this.keptOwn = file;
             if (!held || held === "unavailable") return;
             const carried = await this.carriedBy(now, custody, held);
             if (carried === "unavailable") return;
             this.holding = null;
+            this.keptOwn = null;
             await this.becomeHome(held.publicKey, carried);
           }),
       },
