@@ -15,7 +15,7 @@ import { resizeWindow } from "./layout";
 import { heroShot, regionShot } from "./pictures";
 import { seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
-import { openRecord, recordFrame } from "./rails";
+import { openRecord, recordAttention } from "./rails";
 import { buildMenu } from "./scenarios/buildMenu";
 import {
   PLAN_CRITIQUE_APPROVE,
@@ -270,7 +270,7 @@ test("a picked computer and start time hold every build for that time there, and
     expect(record.hold?.text).toContain(clock);
   }
   await openRecord(page, first.key, first.id);
-  await expect(recordFrame(page).locator("body")).toContainText(clock);
+  await expect(recordAttention(page)).toContainText(clock);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/build-menu-held.png` });
 });
 
