@@ -25,7 +25,8 @@ import {
  *
  * - No person has more than 3 issues, and nobody together more than 10, filed in any 24 hours.
  * - One matter of one post never has two issues.
- * - A message never gets two answers, nor one written before a newer message was read.
+ * - A message never gets two answers, nor one written before a newer message was read: anyone's in a
+ *   post, and its writer's own in a chat channel, where others talk past a report.
  * - An issue is filed only on a message its report's writer sent after the bot replied to them, and in
  *   a chat channel only when that message replies to the bot (the maintainer's ask-first choice on
  *   INF-20763's card).
@@ -109,10 +110,10 @@ function attempt(
     expect(held, "an issue another account made").toEqual(decided(world.issues));
   if (held.length) return world;
   if (write === "answer") {
-    expect(
-      last(thread.filter(({ author }) => author.id !== BOT)).id,
-      "answers the newest message",
-    ).toBe(message.id);
+    const read = people(thread).filter(
+      ({ author }) => !world.chat || author.id === message.author.id,
+    );
+    expect(last(read).id, "answers the newest message").toBe(message.id);
     const now = world.now + 1_000;
     const reply = said(idAt(now, world.ids), BOT, now, { replyTo: message.id });
     return {

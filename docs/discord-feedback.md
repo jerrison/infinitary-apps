@@ -3,7 +3,7 @@
 People post problems, ideas and questions about Infinitary in three forums of its Discord server: infinitary-feedback, bug-reports and feature-requests.
 The first mate and its crew answer them, and a post with enough detail becomes a GitHub issue, where outside intake takes over (`docs/outside-intake.md`).
 This is a repo rule: it is the maintainer's work on this repository alone, and nothing here is part of the app.
-What the bot reads and publishes is told to members at `docs-site/public/discord-bot-privacy.html`, which changes with this page.
+What the bot reads and publishes is told to members at `docs-site/public/discord-bot-privacy.txt`, which changes with this page.
 
 - Every post about Infinitary is acknowledged, at least with the 👀 reaction.
 - A clear bug, idea or question becomes a public issue once its writer agrees, in the crew's own words and without their name.
