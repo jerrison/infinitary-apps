@@ -70,11 +70,12 @@ test("a secret's row lists each project it is allowed in, with its last use, End
     expect(lines()[index]).toContain(`Any program in any task of ${project} may use it`);
     expect(lines()[index]).toContain("Dec 14");
   }
-  const end = document.querySelector<HTMLButtonElement>(
-    `[data-secret-project-yes="${PROJECTS.shop}"] button`,
-  );
-  expect(end?.textContent).toBe(m.settingsSecretsEndAllowance());
-  end?.focus();
+  const end = page
+    .elementLocator(
+      document.querySelector(`[data-secret-project-yes="${PROJECTS.shop}"]`) as HTMLElement,
+    )
+    .getByRole("button", { name: m.settingsSecretsEndAllowance(), exact: true });
+  (end.element() as HTMLButtonElement).focus();
   await userEvent.keyboard("{Enter}");
   await expect
     .poll(() => bridge.requests("inf:secrets:action").map(([input]) => input))
