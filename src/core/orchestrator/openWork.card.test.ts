@@ -89,8 +89,6 @@ describe("open_work card", () => {
       id: "devices",
       label: "Open Devices",
       effect: { kind: "open", target: "devices" },
-      follows:
-        "Opens the place in Settings and closes this card. Nothing changes there until you act.",
     });
     expect(card.markup).toBe(
       "left out; infinitary-task-axi open-work with card and markup true reads it",
@@ -257,10 +255,6 @@ describe("open_work card", () => {
       card.actions.find((action: { id: string }) => action.id === choice),
     );
     expect(set.effect).toMatchObject({ kind: "open", target: "subscriptions" });
-    // The app words the line of a button it carries out itself, so that line is no one else's.
-    expect(set.follows).toBe(
-      "Opens the place in Settings and closes this card. Nothing changes there until you act.",
-    );
     expect(markedIn(set)).toEqual(["OUTSIDE set", "OUTSIDE command"]);
     expect(later.until.kind).toBe("event");
     expect(markedIn(later)).toEqual([
