@@ -1109,15 +1109,6 @@ The crew does the setup after merge; the captain gives only the sign-ins and the
 `android-play-pictures.yml` builds the app once and takes 15 pictures of its built-in sample in each of the 12 languages: eight phone, three foldable and four 10-inch tablet.
 The picture jobs use free hosted Ubuntu and Google's Play emulator profiles; they need no joined computer, Play sign-in or release signing key.
 Each job runs `scripts/android-play-capture.ts`, which reads through the hosted emulator's adb drops as the journeys do (`scripts/android-adb-link.ts`): it finishes the boot wait the Android CLI gives up at a closed link, runs each language's capture on the emulator detached from the link, and reads that language's pictures as one tar stream whose SHA-256 must match the one the emulator takes, reading it again only after a drop the watch saw.
-No capture starts until the new emulator's processors have stayed half idle or more for five readings, four seconds apart (`firstBootOver`):
-a hosted emulator works on its first boot for up to three and a half minutes after it says it booted, and Android ends an app that cannot finish starting under that work, which the test runner reports as `Process crashed`.
-The emulator's own processes can raise a crash or ANR dialog at any moment of a capture, and while one shows, Android leaves the app's windows out of what accessibility reads.
-So the waits for the app in front and for a card's words look for one at every try and press it away, and stop at a dialog of the app itself (`AppInFront`; the Android check's `store-dialog` part).
-A failed capture keeps what says why under `failure/<locale>-<shape>` of the job's `play-partial-<profile>-attempt-<n>` artifact, for three days:
-the screen and its nodes as the test failed (`moment`),
-then the emulator's whole log, the crash trace, why each of the app's processes ended, the system's crash records, its windows and the screen,
-with the emulator program's own log beside them.
-The job's log prints the crash trace and the process ends, so they outlast the artifact.
 The release does not commit the pictures: the workflow keeps the complete listing as `play-store-listing`, with review captions from the catalog beside the PNGs.
 An Android workflow request with `parts: play-listing` previews those same assets without touching Play.
 The crew checks each PNG before requesting the move.
