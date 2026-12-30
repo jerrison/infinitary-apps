@@ -72,6 +72,7 @@
   "devicesBrowserGetAddress": "내 주소 받기",
   "devicesBrowserGetTailscale": "Tailscale 받기",
   "devicesBrowserHere": "또는 이 컴퓨터의 브라우저를 쓰세요. 설정할 것이 없어요.",
+  "devicesBrowserHereHeld": "다른 프로그램(예: 다른 계정의 Infinitary)이 이 컴퓨터의 브라우저 사용을 막고 있어요. 그 프로그램을 종료한 다음 다시 시도하세요.",
   "devicesBrowserMakeFailed": "Infinitary가 브라우저 링크를 만들지 못했어요. 다시 시도하세요.",
   "devicesBrowserNameOn": "{system}의 {browser}",
   "devicesBrowserNotAllowed": "조직 정책에 따라 어떤 브라우저도 일등항해사를 열 수 없어요.",

@@ -12,14 +12,17 @@ import {
 } from "./webAddress";
 
 /**
- * Two rules of Control from a web browser (docs/browser-door.md, "The steps to
+ * Three rules of Control from a web browser (docs/browser-door.md, "The steps to
  * an address"):
  *
  * - from the person's report of a panel that counted down with nothing to use:
  *   the time left and Stop it show exactly while an address a browser can open
  *   shows;
  * - from the approved plan for opening the first mate in a browser: a name goes
- *   into public lists only after a press beside a line that says so and names it.
+ *   into public lists only after a press beside a line that says so and names it;
+ * - from the same report, read by the careful review for each step: the panel
+ *   speaks of Tailscale's sign-in page only after the person pressed Sign in to
+ *   Tailscale, and only while Tailscale still waits for them there.
  *
  * A bounded check: every combination of what the first mate's computer can
  * answer and what the person can have pressed, over the values below, through
@@ -127,13 +130,14 @@ const drawn = (facts: WebAddressFacts, presses: WebAddressPresses, device: strin
       step={webAddressStep(facts, presses)}
       now={facts.now}
       device={device}
-      here={facts.invite.here ?? null}
+      here={{ link: facts.invite.here ?? null }}
       account={undefined}
       firewall={undefined}
       pageOpened={false}
-      busy={false}
+      renewing={false}
       onGo={() => {}}
       onOpenHere={() => {}}
+      onAgain={() => {}}
       onStop={() => {}}
       onLeave={() => null}
     />,
@@ -179,6 +183,46 @@ describe("Control from a web browser's steps", () => {
     expect(checked).toBe(COUNT);
     // Eight ready names, two links that name each, two ends still ahead, the rest as they come.
     expect(addresses).toBe(8 * 81 * 2 * 2 * 2 * 5);
+  });
+
+  it("speaks of the sign-in page only once pressed and while Tailscale waits for it", () => {
+    const panels = new Map<string, "coming" | "opened" | null>();
+    const said = { coming: 0, opened: 0 };
+    let checked = 0;
+    for (const { facts, presses } of cases()) {
+      const step = JSON.stringify([webAddressStep(facts, presses), facts.invite.here]);
+      let panel = panels.get(step);
+      if (panel === undefined) {
+        const html = drawn(facts, presses, DEVICE);
+        const says = (line: string) => html.includes(line.replaceAll("'", "&#x27;"));
+        panel = says(m.devicesBrowserStepOpening())
+          ? "coming"
+          : says(m.devicesBrowserStepSigningIn())
+            ? "opened"
+            : null;
+        panels.set(step, panel);
+      }
+      const { device, tailscale } = facts;
+      const waits =
+        tailscale.state === "none" && device?.enabled === true && device.state === "needs-login";
+      // Without its address, a page that could not be asked for is not on its way.
+      const comes = device?.authUrl !== undefined || device?.error === undefined;
+      const expected =
+        waits && presses.signIn === "asked" && comes
+          ? "coming"
+          : waits && presses.signIn === "opened" && device?.authUrl
+            ? "opened"
+            : null;
+      if (panel !== expected)
+        expect.fail(`${JSON.stringify({ facts, presses })} spoke of a page ${panel}`);
+      if (panel) said[panel] += 1;
+      checked += 1;
+    }
+    expect(checked).toBe(COUNT);
+    // Here or not, over each link, end and held name; two presses each: three of the four answers
+    // with a page or no error, and the two with a page.
+    const each = 2 * 5 * 4 * 2 * 2;
+    expect(said).toEqual({ coming: 3 * each, opened: 2 * each });
   });
 
   it("puts a name in public lists only after a press beside a line that names it", () => {

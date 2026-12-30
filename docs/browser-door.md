@@ -33,7 +33,12 @@ A link is handed out only at an origin the door holds the port at once it follow
 on this computer,
 127.0.0.1 and ::1 both,
 or ::1 missing because the computer has no IPv6 loopback.
-While another program, such as another account on this computer, holds the port there, the panel says so and offers no link on this computer, since that program's page would read the code.
+While another program,
+such as another account on this computer,
+holds the port there,
+the panel says so with Try again and offers no link on this computer,
+since that program's page would read the code.
+The built-in Tailscale device's address takes no port on this computer, so the panel still leads to that one.
 The door holds loopback whole or not at all:
 while another program holds 127.0.0.1 or ::1 at the port,
 it listens at neither,
@@ -113,6 +118,9 @@ In the other order no link would be open for a moment,
 and with no browser paired the home drops its reading of the Tailscale app then,
 so the next link would again be for this computer alone.
 A link that runs out while someone is still on the way to an address is made again the same way.
+The window counts a link's ten minutes on its own clock, from when it asked for the link:
+a window on another computer may run ahead of the first mate's computer,
+where every new link would read as run out already.
 One that runs out with its address shown ends the panel, which then says so with Make a new one.
 
 ### The steps to an address
@@ -126,7 +134,8 @@ Its words never say certificate, port or DNS.
 | The first mate's computer | The panel says | Its one press |
 | --- | --- | --- |
 | Has no Tailscale signed in | That Tailscale gives it a web address only the person's own devices can open, and that anyone can find the name | Sign in to Tailscale, which turns on built-in Tailscale and opens its sign-in page |
-| Waits for that sign-in | To finish on the page that opened | Open the page again |
+| Is starting built-in Tailscale | That Tailscale is starting | None |
+| Waits for that sign-in | That the page is opening, then to finish on it | None, then Open the page again |
 | Is on a network that gives no certificates | To allow secure web addresses once | Open Tailscale, at the page Tailscale names for that alone |
 | Could have a certificate and asked for none | The address, and that anyone can find the name | Get my address |
 | Is getting it | That it is making the address | None |
@@ -135,13 +144,15 @@ Its words never say certificate, port or DNS.
 The time left and **Stop it** stand only beside an address, since before one there is nothing to use or stop;
 until then the panel has **Cancel**.
 Cancel before the sign-in ended turns built-in Tailscale off again if the panel turned it on.
+Tailscale starts once more between the sign-in and running, so from then on the panel says it is making the address, and Cancel leaves Tailscale on (`signedIn`).
 
 A name goes into public lists only after a press beside a line that says so.
 Sign in to Tailscale says it of the name the built-in device takes (`tailscaleHostname`),
 so a name that starts with it needs no second press,
 with the number Tailscale adds where another device has the name already;
 any other name stops at Get my address.
-`src/renderer/src/settings/webAddress.bounded.test.tsx` runs both rules over every combination of what the computer can answer and what the person can have pressed.
+The panel speaks of Tailscale's sign-in page only after the press that asks for it, and only while Tailscale waits for the person there.
+`src/renderer/src/settings/webAddress.bounded.test.tsx` runs the three rules, the time left's too, over every combination of what the computer can answer and what the person can have pressed.
 
 The page that allows certificates is the one `tailscale serve` prints (`HomeBrowserDoor.tailscalePermissionPage`):
 the built-in device's helper asks Tailscale for it (`permission`,
@@ -154,7 +165,8 @@ for anything else, or no answer, Tailscale's DNS settings open, which hold the s
 A step that failed says what happened with **Try again**:
 Tailscale could not be reached or did not start,
 it refused the certificate,
-or another program holds the door's port.
+or another program holds the door's port and only the Tailscale app could give an address.
+Anywhere else a held port stands in the way of a browser on the first mate's computer alone, and that row says so with its own Try again.
 Where this build has no Tailscale of its own and no Tailscale app answers, the panel offers Tailscale's download page.
 
 "Here" is always the first mate's computer,

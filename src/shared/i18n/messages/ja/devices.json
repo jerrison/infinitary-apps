@@ -72,6 +72,7 @@
   "devicesBrowserGetAddress": "アドレスを取得",
   "devicesBrowserGetTailscale": "Tailscale を入手",
   "devicesBrowserHere": "または、このコンピューターのブラウザを使います。設定は不要です。",
+  "devicesBrowserHereHeld": "別のプログラム（別のアカウントの Infinitary など）が、このコンピューターでのブラウザの利用を妨げています。そのプログラムを終了してから、再試行してください。",
   "devicesBrowserMakeFailed": "Infinitary はブラウザ用リンクを作成できませんでした。もう一度お試しください。",
   "devicesBrowserNameOn": "{system} の {browser}",
   "devicesBrowserNotAllowed": "組織のポリシーにより、一等航海士を開けるブラウザはありません。",

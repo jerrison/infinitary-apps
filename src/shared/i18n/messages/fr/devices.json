@@ -72,6 +72,7 @@
   "devicesBrowserGetAddress": "Obtenir mon adresse",
   "devicesBrowserGetTailscale": "Obtenir Tailscale",
   "devicesBrowserHere": "Ou utilisez un navigateur sur cet ordinateur, sans rien configurer.",
+  "devicesBrowserHereHeld": "Un autre programme, comme Infinitary dans un autre compte, bloque l’utilisation d’un navigateur sur cet ordinateur. Quittez-le, puis réessayez.",
   "devicesBrowserMakeFailed": "Infinitary n’a pas pu créer de lien pour navigateur. Réessayez.",
   "devicesBrowserNameOn": "{browser} sur {system}",
   "devicesBrowserNotAllowed": "La stratégie de votre organisation n’autorise aucun navigateur à ouvrir votre second.",

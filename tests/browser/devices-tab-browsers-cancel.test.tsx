@@ -8,10 +8,12 @@ import { button, gone, shown, unansweredOf } from "./devicesTab";
  * Settings -> Devices, from the same ask as the steps to an address
  * (docs/browser-door.md): Cancel before signing in ended leaves this computer as
  * it was found, with built-in Tailscale off and the link stopped, and focus back
- * on the button that opened the panel (docs/keyboard.md).
+ * on the button that opened the panel (docs/keyboard.md). Cancel after it leaves
+ * Tailscale on, from its careful review: Tailscale starts before it runs, and
+ * Cancel in between undid a sign-in the person had finished.
  */
 
-test("Cancel while signing in turns built-in Tailscale off again and puts focus back", async () => {
+test("Cancel turns built-in Tailscale off again until signing in ended, and puts focus back", async () => {
   const { bridge, devices } = await openedBrowsers(view({ tailscale: { state: "none" } }));
   const link = invite(false);
   bridge.answer("inf:browsers:invite", link);
@@ -23,12 +25,13 @@ test("Cancel while signing in turns built-in Tailscale off again and puts focus 
   await userEvent.keyboard("{Enter}");
   const panel = await shown('[data-browser-panel="sign-in"]');
   await userEvent.keyboard("{Enter}");
-  bridge.push("inf:devices:tailscale", {
+  const waiting = {
     ...BUILT_IN_OFF,
     enabled: true,
     state: "needs-login",
     authUrl: "https://login.tailscale.com/a/1b2c3d4e5f60",
-  });
+  } as const;
+  bridge.push("inf:devices:tailscale", waiting);
   await shown('[data-browser-panel="signing-in"]');
 
   await userEvent.click(button(panel, m.settingsDevicesCancel()));
@@ -39,5 +42,21 @@ test("Cancel while signing in turns built-in Tailscale off again and puts focus 
   ]);
   expect(bridge.requests("inf:browsers:stop")).toEqual([[link.handle]]);
   await expect.poll(() => document.activeElement).toBe(add);
+
+  bridge.push("inf:devices:tailscale", BUILT_IN_OFF);
+  await userEvent.keyboard("{Enter}");
+  const again = await shown('[data-browser-panel="sign-in"]');
+  await userEvent.keyboard("{Enter}");
+  bridge.push("inf:devices:tailscale", waiting);
+  await shown('[data-browser-panel="signing-in"]');
+  bridge.push("inf:devices:tailscale", { ...waiting, state: "starting" });
+  await gone('[data-browser-panel="signing-in"]');
+  await userEvent.click(button(again, m.settingsDevicesCancel()));
+  await gone("[data-browser-panel]");
+  expect(bridge.requests("inf:devices:tailscale:set")).toEqual([
+    [{ enabled: true }],
+    [{ enabled: false }],
+    [{ enabled: true }],
+  ]);
   expect(unansweredOf(bridge)).toEqual([]);
 });

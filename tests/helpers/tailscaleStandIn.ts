@@ -26,9 +26,14 @@ export type StandInTailscaleConfig = {
     displayName?: string;
     tailscaleIP?: string;
   };
-  /** Optional file path; once created (or when signInAfterMs elapses), stand-in transitions from NeedsLogin to Running. */
+  /**
+   * Optional file path; once created (or when signInAfterMs elapses), the sign-in ends: the
+   * stand-in goes from NeedsLogin through Starting to Running, as Tailscale does.
+   */
   signInTriggerFile?: string;
   signInAfterMs?: number;
+  /** Optional file path; until it is created, a sign-in that ended waits at Starting. */
+  startedTriggerFile?: string;
   /** The page a `permission` request answers while `httpsEnabled` is false; absent, none. */
   permissionPage?: string;
   /** Optional file path; once created, a network with `httpsEnabled` false has HTTPS certificates on. */
@@ -90,6 +95,7 @@ export function writeTailscaleStandIn(dir: string, config: StandInTailscaleConfi
     },
     signInTriggerFile: config.signInTriggerFile ?? "",
     signInAfterMs: config.signInAfterMs ?? 0,
+    startedTriggerFile: config.startedTriggerFile ?? "",
     permissionPage: config.permissionPage ?? "",
     httpsTriggerFile: config.httpsTriggerFile ?? "",
     dialMap: config.dialMap ?? {},
@@ -149,6 +155,23 @@ function statusEvent() {
       certDomains: cfg.httpsEnabled ? cfg.certDomains : [],
     } : {}),
   };
+}
+
+function signedIn() {
+  state = "Starting";
+  emit(statusEvent());
+  if (!cfg.startedTriggerFile) return started();
+  pollTimer = setInterval(() => {
+    if (!existsSync(cfg.startedTriggerFile)) return;
+    clearInterval(pollTimer);
+    pollTimer = null;
+    started();
+  }, 50);
+}
+
+function started() {
+  state = "Running";
+  emit(statusEvent());
 }
 
 // A listen held open by its proxy connection, as the helper's own: each
@@ -264,15 +287,11 @@ function startServers(cmd) {
           if (existsSync(cfg.signInTriggerFile)) {
             clearInterval(pollTimer);
             pollTimer = null;
-            state = "Running";
-            emit(statusEvent());
+            signedIn();
           }
         }, 50);
       } else if (cfg.signInAfterMs > 0) {
-        pollTimer = setTimeout(() => {
-          state = "Running";
-          emit(statusEvent());
-        }, cfg.signInAfterMs);
+        pollTimer = setTimeout(signedIn, cfg.signInAfterMs);
       }
     }
   });

@@ -72,6 +72,7 @@
   "devicesBrowserGetAddress": "Get my address",
   "devicesBrowserGetTailscale": "Get Tailscale",
   "devicesBrowserHere": "Or use a browser on this computer, which needs no setup.",
+  "devicesBrowserHereHeld": "Another program, such as Infinitary in another account, is in the way of a browser on this computer. Quit it, then try again.",
   "devicesBrowserMakeFailed": "Infinitary could not make a browser link. Try again.",
   "devicesBrowserNameOn": "{browser} on {system}",
   "devicesBrowserNotAllowed": "Your organization's policy allows no browser to open your first mate.",

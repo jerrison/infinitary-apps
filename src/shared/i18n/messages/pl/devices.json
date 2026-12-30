@@ -72,6 +72,7 @@
   "devicesBrowserGetAddress": "Pobierz mój adres",
   "devicesBrowserGetTailscale": "Pobierz Tailscale",
   "devicesBrowserHere": "Możesz też użyć przeglądarki na tym komputerze, bez żadnej konfiguracji.",
+  "devicesBrowserHereHeld": "Inny program, na przykład Infinitary na innym koncie, blokuje użycie przeglądarki na tym komputerze. Zamknij go, a potem spróbuj ponownie.",
   "devicesBrowserMakeFailed": "Aplikacji Infinitary nie udało się utworzyć linku dla przeglądarki. Spróbuj ponownie.",
   "devicesBrowserNameOn": "{browser} w systemie {system}",
   "devicesBrowserNotAllowed": "Zasady twojej organizacji nie pozwalają żadnej przeglądarce otwierać twojego pierwszego oficera.",

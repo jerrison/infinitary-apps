@@ -10,6 +10,8 @@ import type { TailscaleStatus } from "@shared/tailscale";
 export type WebAddressStep =
   /** Nothing on the first mate's computer gives it an address yet. */
   | { at: "sign-in" }
+  /** Built-in Tailscale starts, before it says whether anyone has to sign in. */
+  | { at: "starting" }
   /** Tailscale's sign-in page is on its way. */
   | { at: "opening" }
   /** It opened, and the person signs in there. */
@@ -24,7 +26,7 @@ export type WebAddressStep =
   | { at: "agree"; name: string }
   | { at: "making" }
   | { at: "refused"; name: string }
-  /** Another program holds the port the address needs. */
+  /** Another program holds the port the Tailscale app's address needs. */
   | { at: "held" }
   | { at: "address"; link: string; expiresAt: number };
 
@@ -33,7 +35,7 @@ export type WebAddressFacts = {
   tailscale: BrowserTailscale;
   /** Its built-in Tailscale device; null until it is read. */
   device: Pick<TailscaleStatus, "enabled" | "available" | "state" | "authUrl" | "error"> | null;
-  /** The one-use link this panel holds. */
+  /** The one-use link this panel holds, its end on this window's own clock. */
   invite: Pick<BrowserInvite, "here" | "tailscale" | "expiresAt">;
   /** The name a link made since that name was ready still carries no address at. */
   heldAt: string | null;
@@ -86,26 +88,40 @@ export function webAddressStep(facts: WebAddressFacts, presses: WebAddressPresse
   }
 }
 
+/**
+ * Whether signing in ended. Tailscale starts again after it, before it runs,
+ * so starting once its page opened is past the sign-in, and before that is not.
+ */
+export function signedIn(
+  device: WebAddressFacts["device"],
+  { signIn }: Pick<WebAddressPresses, "signIn">,
+): boolean {
+  return device?.state === "running" || (device?.state === "starting" && signIn === "opened");
+}
+
 /** With no name yet, the built-in device says how far signing in is. */
 function withoutAName(
   { device, invite }: WebAddressFacts,
-  { signIn }: WebAddressPresses,
+  presses: WebAddressPresses,
 ): WebAddressStep {
-  if (device?.enabled) {
-    // Off while turned on: Tailscale stopped by itself.
-    if (device.state === "error" || device.state === "off")
-      return { at: device.available ? "stopped" : "unavailable" };
-    // Its name follows a moment after it runs.
-    if (device.state === "running") return { at: "making" };
-    if (device.state === "starting") return { at: "opening" };
-    if (!device.authUrl) return { at: device.error ? "unreachable" : "opening" };
-    return { at: SIGN_IN[signIn] };
+  const { signIn } = presses;
+  // Only the Tailscale app's address needs the door's port, which another program holds where a
+  // link is served nowhere. Built-in Tailscale's takes no port on the first mate's computer.
+  const noBuiltIn = { at: invite.here || invite.tailscale ? "unavailable" : "held" } as const;
+  if (!device?.enabled) {
+    if (device && !device.available) return noBuiltIn;
+    // Turned off again somewhere after its page opened, it starts from the press once more.
+    return { at: signIn === "asked" ? "starting" : "sign-in" };
   }
-  // The home stops a link it can serve nowhere, and reads the Tailscale app only while one is open.
-  if (!invite.here && !invite.tailscale) return { at: "held" };
-  if (device && !device.available) return { at: "unavailable" };
-  // Turned off again somewhere after its page opened, it starts from the press once more.
-  return { at: signIn === "asked" ? "opening" : "sign-in" };
+  // Off while turned on: Tailscale stopped by itself.
+  if (device.state === "error" || device.state === "off")
+    return device.available ? { at: "stopped" } : noBuiltIn;
+  // Its name follows a moment after it runs.
+  if (signedIn(device, presses)) return { at: "making" };
+  if (device.state === "starting") return { at: "starting" };
+  if (device.authUrl) return { at: SIGN_IN[signIn] };
+  if (device.error) return { at: "unreachable" };
+  return { at: signIn === "asked" ? "opening" : "starting" };
 }
 
 const SIGN_IN = { no: "sign-in", asked: "opening", opened: "signing-in" } as const;

@@ -72,6 +72,7 @@
   "devicesBrowserGetAddress": "الحصول على عنواني",
   "devicesBrowserGetTailscale": "الحصول على Tailscale",
   "devicesBrowserHere": "أو استخدم متصفحًا على هذا الحاسوب، من دون أي إعداد.",
+  "devicesBrowserHereHeld": "يعيق برنامج آخر، مثل Infinitary في حساب آخر، استخدام متصفح على هذا الحاسوب. أغلقه، ثم حاول مجددًا.",
   "devicesBrowserMakeFailed": "تعذّر على Infinitary إنشاء رابط للمتصفح. حاول مرة أخرى.",
   "devicesBrowserNameOn": "{browser} على {system}",
   "devicesBrowserNotAllowed": "لا تسمح سياسة مؤسستك لأي متصفح بفتح نائب القبطان.",

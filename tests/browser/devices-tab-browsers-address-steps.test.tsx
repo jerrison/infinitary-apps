@@ -25,6 +25,7 @@ import { button, shown, unansweredOf } from "./devicesTab";
 const DEVICE = "infinitary-studio";
 const ADDRESS = `${DEVICE}.tail4f2a9c.ts.net`;
 const SIGN_IN = "https://login.tailscale.com/a/1b2c3d4e5f60";
+const SIGN_IN_AGAIN = "https://login.tailscale.com/a/7f8e9d0c1b2a";
 const ALLOW = "https://login.tailscale.com/f/serve?node=nQ8vJ2kL4mCNTRL";
 const LINK = `https://${ADDRESS}/pair#${CODE}`;
 
@@ -54,7 +55,11 @@ test("two presses lead from no Tailscale to the address with its code, and nothi
   await userEvent.click(button(panel, m.settingsDevicesTailscaleSignIn()));
   expect(bridge.requests("inf:devices:tailscale:set")).toEqual([[{ enabled: true }]]);
 
+  // No page is on its way until Tailscale asks for a sign-in: one that kept its key opens none.
   bridge.push("inf:devices:tailscale", device({ state: "starting" }));
+  await shown('[data-browser-panel="starting"]');
+  expect(linkShown()).toEqual({ step: "starting", ...NOT_STARTED });
+  bridge.push("inf:devices:tailscale", device({ state: "needs-login" }));
   await shown('[data-browser-panel="opening"]');
   expect(linkShown()).toEqual({ step: "opening", ...NOT_STARTED });
   bridge.push("inf:devices:tailscale", device({ state: "needs-login", authUrl: SIGN_IN }));
@@ -62,13 +67,29 @@ test("two presses lead from no Tailscale to the address with its code, and nothi
   expect(linkShown()).toEqual({ step: "signing-in", ...NOT_STARTED });
   expect(bridge.requests("inf:app:open-external")).toEqual([[SIGN_IN]]);
 
+  // Tailscale stopped by itself, its page is of no more use: Try again brings the next one.
+  bridge.push("inf:devices:tailscale", device({ state: "error" }));
+  await shown('[data-browser-panel="stopped"]');
+  await userEvent.click(button(panel, m.devicesBrowserTryAgain()));
+  bridge.push("inf:devices:tailscale", device({ state: "starting" }));
+  await shown('[data-browser-panel="starting"]');
+  bridge.push("inf:devices:tailscale", device({ state: "needs-login", authUrl: SIGN_IN_AGAIN }));
+  await shown('[data-browser-panel="signing-in"]');
+  const opened = () => bridge.requests("inf:app:open-external").map(([page]) => page);
+  expect(opened()).toEqual([SIGN_IN, SIGN_IN_AGAIN]);
+
+  // Signed in, Tailscale starts before it runs: the page it opened is done with.
+  bridge.push("inf:devices:tailscale", device({ state: "starting", authUrl: SIGN_IN_AGAIN }));
+  await shown('[data-browser-panel="making"]');
+  expect(linkShown()).toEqual({ step: "making", ...NOT_STARTED });
+
   bridge.push("inf:devices:tailscale", running);
   bridge.push("inf:browsers", none({ state: "no-certificates" }));
   await shown('[data-browser-panel="allow"]');
   expect(linkShown()).toEqual({ step: "allow", ...NOT_STARTED });
   bridge.answer("inf:browsers:tailscale-permission", { page: ALLOW });
   await userEvent.click(button(panel, m.devicesBrowserOpenTailscale()));
-  await expect.poll(() => bridge.requests("inf:app:open-external")).toEqual([[SIGN_IN], [ALLOW]]);
+  await expect.poll(opened).toEqual([SIGN_IN, SIGN_IN_AGAIN, ALLOW]);
 
   bridge.answer("inf:browsers:tailscale-certificate", none({ state: "fetching", name: ADDRESS }));
   bridge.push("inf:browsers", none({ state: "ask", name: ADDRESS }));

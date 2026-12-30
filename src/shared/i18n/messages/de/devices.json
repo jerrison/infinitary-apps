@@ -72,6 +72,7 @@
   "devicesBrowserGetAddress": "Meine Adresse holen",
   "devicesBrowserGetTailscale": "Tailscale holen",
   "devicesBrowserHere": "Oder nutze einen Browser auf diesem Computer, ganz ohne Einrichtung.",
+  "devicesBrowserHereHeld": "Ein anderes Programm, etwa Infinitary in einem anderen Konto, steht einem Browser auf diesem Computer im Weg. Beende es und versuche es dann erneut.",
   "devicesBrowserMakeFailed": "Infinitary konnte keinen Browser-Link erstellen. Versuch es noch einmal.",
   "devicesBrowserNameOn": "{browser} auf {system}",
   "devicesBrowserNotAllowed": "Die Richtlinie deiner Organisation erlaubt keinem Browser, deinen ersten Offizier zu öffnen.",

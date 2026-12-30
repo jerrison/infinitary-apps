@@ -72,6 +72,7 @@
   "devicesBrowserGetAddress": "取得我的網址",
   "devicesBrowserGetTailscale": "取得 Tailscale",
   "devicesBrowserHere": "也可以使用這台電腦上的瀏覽器，不需要任何設定。",
+  "devicesBrowserHereHeld": "另一個程式（例如另一個帳號中的 Infinitary）妨礙了在這台電腦上使用瀏覽器。請結束它，然後再試一次。",
   "devicesBrowserMakeFailed": "Infinitary 無法產生瀏覽器連結。請再試一次。",
   "devicesBrowserNameOn": "{system} 上的 {browser}",
   "devicesBrowserNotAllowed": "你的組織原則不允許任何瀏覽器開啟你的大副。",

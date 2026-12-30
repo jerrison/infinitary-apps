@@ -72,6 +72,7 @@
   "devicesBrowserGetAddress": "Získat moji adresu",
   "devicesBrowserGetTailscale": "Získat Tailscale",
   "devicesBrowserHere": "Nebo použijte prohlížeč na tomto počítači, bez jakéhokoli nastavování.",
+  "devicesBrowserHereHeld": "Prohlížeči na tomto počítači brání jiný program, například Infinitary v jiném účtu. Ukončete ho a zkuste to znovu.",
   "devicesBrowserMakeFailed": "Aplikace Infinitary nedokázala vytvořit odkaz pro prohlížeč. Zkuste to znovu.",
   "devicesBrowserNameOn": "{browser} v systému {system}",
   "devicesBrowserNotAllowed": "Zásady vaší organizace nedovolují žádnému prohlížeči otevřít vašeho prvního důstojníka.",

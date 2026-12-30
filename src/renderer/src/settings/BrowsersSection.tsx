@@ -1,4 +1,9 @@
-import type { BrowserInvite, BrowsersView, BrowserView } from "@shared/browsers";
+import {
+  BROWSER_LINK_MS,
+  type BrowserInvite,
+  type BrowsersView,
+  type BrowserView,
+} from "@shared/browsers";
 import type { DeviceFirewall } from "@shared/devices";
 import { formatDate, formatDateTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
@@ -17,6 +22,7 @@ import { SECTION_GAP, SectionLabel, SettingError } from "./settingRows";
 import { STEP_BUTTON, WebAddressPanel } from "./WebAddressPanel";
 import {
   NO_PRESSES,
+  signedIn,
   type WebAddressFacts,
   type WebAddressPresses,
   webAddressDoes,
@@ -61,6 +67,10 @@ export function BrowsersSection({
   const [invite, setInvite] = useState<BrowserInvite | null>(null);
   const [presses, setPresses] = useState<WebAddressPresses>(NO_PRESSES);
   const [heldAt, setHeldAt] = useState<string | null>(null);
+  // The link a new one is on its way for, and the name that was ready as it was asked for.
+  const [renewal, setRenewal] = useState<{ of: BrowserInvite; readyName: string | null } | null>(
+    null,
+  );
   const [pageOpened, setPageOpened] = useState(false);
   // Cancel before signing in ended leaves built-in Tailscale as it was found.
   const turnedOn = useRef(false);
@@ -123,36 +133,39 @@ export function BrowsersSection({
     (invite.here !== undefined || invite.tailscale !== undefined) &&
     now >= invite.expiresAt;
   const addressRanOut = ranOut && readyName !== null && linkName === readyName;
+  const renewing = invite !== null && renewal?.of === invite ? renewal : null;
   const renews =
     invite !== null &&
+    !renewing &&
     !addressRanOut &&
     // Once for each name that turns ready: where another program holds the door's port at the
     // Tailscale address, no new link has one there either.
     ((readyName !== null && linkName !== readyName && heldAt !== readyName) || ranOut);
+  if (renews) setRenewal({ of: invite, readyName });
+  // Only the panel closing takes a new link back. With no link open before it, as beside a held
+  // port, the home says the address is still being made until the new link has the door open.
   useEffect(() => {
-    if (!renews || !invite) return;
+    if (!renewing) return;
     let replaces = true;
-    void browsersApi()
-      .invite()
-      .then(
-        (made) => {
-          // The panel closed while the new link was made, so that link must open nothing.
-          if (!replaces) return stopLink(made.handle);
-          setNow(Date.now());
-          setHeldAt(made.tailscale ? null : readyName);
-          setInvite(made);
-          stopLink(invite.handle);
-        },
-        () => {
-          if (!replaces) return;
-          setInvite(null);
-          setProblem(m.devicesBrowserMakeFailed());
-        },
-      );
+    void makeLink().then(
+      (made) => {
+        // The panel closed while the new link was made, so that link must open nothing.
+        if (!replaces) return stopLink(made.handle);
+        setNow(Date.now());
+        setHeldAt(made.tailscale ? null : renewing.readyName);
+        setInvite(made);
+        stopLink(renewing.of.handle);
+      },
+      () => {
+        if (!replaces) return;
+        setInvite(null);
+        setProblem(m.devicesBrowserMakeFailed());
+      },
+    );
     return () => {
       replaces = false;
     };
-  }, [renews, readyName, invite]);
+  }, [renewing]);
   useEffect(() => {
     if (!addressRanOut) return;
     setInvite(null);
@@ -214,15 +227,13 @@ export function BrowsersSection({
     setExpired(false);
     try {
       pairedAtOpen.current = view.browsers.length;
-      const made = await browsersApi().invite();
+      const made = await makeLink();
       setNow(Date.now());
       setPresses(NO_PRESSES);
       setPageOpened(false);
       setHeldAt(null);
       turnedOn.current = false;
       setInvite(made);
-      // Tried again beside a held port, the link before it would stay open with nothing showing it.
-      if (invite) stopLink(invite.handle);
     } catch {
       setProblem(m.devicesBrowserMakeFailed());
     } finally {
@@ -239,7 +250,7 @@ export function BrowsersSection({
   const close = () => {
     if (invite) stopLink(invite.handle);
     setInvite(null);
-    if (turnedOn.current && device?.state !== "running") turnTailscale(false);
+    if (turnedOn.current && !signedIn(device, presses)) turnTailscale(false);
   };
   const allowAddresses = () => {
     setPageOpened(true);
@@ -250,6 +261,10 @@ export function BrowsersSection({
         ({ page }) => openPage(page),
         () => openPage(TAILSCALE_CONSOLE_DNS_URL),
       );
+  };
+  // Beside a held port: a new link shows whether the program in the way has quit.
+  const again = () => {
+    if (invite) setRenewal({ of: invite, readyName });
   };
   const go = () => {
     setProblem(null);
@@ -266,6 +281,8 @@ export function BrowsersSection({
         return;
       case "unreachable":
       case "stopped":
+        // A page that opened before belongs to the sign-in that stopped.
+        if (presses.signIn === "opened") setPresses({ ...presses, signIn: "asked" });
         return turnTailscale(true);
       case "unavailable":
         return openPage(TAILSCALE_DOWNLOAD_URL);
@@ -276,7 +293,7 @@ export function BrowsersSection({
       case "refused":
         return certificate();
       case "held":
-        return void make();
+        return again();
     }
   };
   const remove = (id: string) => {
@@ -305,7 +322,7 @@ export function BrowsersSection({
                 step={step}
                 now={now}
                 device={deviceName}
-                here={fromAView ? null : (invite.here ?? null)}
+                here={fromAView ? null : { link: invite.here ?? null }}
                 account={
                   step.at === "address" && device?.dnsName === new URL(step.link).hostname
                     ? device.account
@@ -313,9 +330,10 @@ export function BrowsersSection({
                 }
                 firewall={firewall}
                 pageOpened={pageOpened}
-                busy={busy}
+                renewing={renewing !== null}
                 onGo={go}
                 onOpenHere={openPage}
+                onAgain={again}
                 onStop={close}
                 onLeave={() => add.current}
               />
@@ -399,6 +417,16 @@ export function BrowsersSection({
     </div>
   );
 }
+
+/**
+ * A new one-use link, its ten minutes counted here from when it was asked for:
+ * a window on another computer has a clock of its own, and against that one a
+ * new link could read as run out already.
+ */
+const makeLink = async (): Promise<BrowserInvite> => {
+  const asked = Date.now();
+  return { ...(await browsersApi().invite()), expiresAt: asked + BROWSER_LINK_MS };
+};
 
 const stopLink = (handle: string) =>
   void browsersApi()

@@ -72,6 +72,7 @@
   "devicesBrowserGetAddress": "获取我的网址",
   "devicesBrowserGetTailscale": "获取 Tailscale",
   "devicesBrowserHere": "也可以使用这台电脑上的浏览器，无需任何设置。",
+  "devicesBrowserHereHeld": "另一个程序（例如另一个账户中的 Infinitary）妨碍了在这台电脑上使用浏览器。请退出它，然后重试。",
   "devicesBrowserMakeFailed": "Infinitary 无法生成浏览器链接。请重试。",
   "devicesBrowserNameOn": "{system} 上的 {browser}",
   "devicesBrowserNotAllowed": "你的组织的策略不允许任何浏览器打开你的大副。",

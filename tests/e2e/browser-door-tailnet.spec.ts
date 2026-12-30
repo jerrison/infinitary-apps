@@ -56,6 +56,7 @@ test("signing in to Tailscale leads to an address a browser on another Tailscale
   const tls = collectorTlsFixture(helper, NAME);
   const devicePort = await claimedPort();
   const signedIn = join(helper, "signed-in");
+  const started = join(helper, "started");
   const allowed = join(helper, "addresses-allowed");
   const launched = await launchApp({
     userDataDir,
@@ -66,6 +67,7 @@ test("signing in to Tailscale leads to an address a browser on another Tailscale
         initialState: "NeedsLogin",
         authUrl: SIGN_IN,
         signInTriggerFile: signedIn,
+        startedTriggerFile: started,
         // A network that never allowed secure addresses, as a new one does not.
         httpsEnabled: false,
         permissionPage: ALLOW,
@@ -113,7 +115,11 @@ test("signing in to Tailscale leads to an address a browser on another Tailscale
     await expect.poll(opened).toEqual([SIGN_IN]);
     await nothingStarted();
 
+    // Signed in, Tailscale starts before it runs: the panel no longer waits for a page.
     writeFileSync(signedIn, "");
+    await expect(at("making")).toBeVisible({ timeout: 20_000 });
+    await nothingStarted();
+    writeFileSync(started, "");
     await expect(at("allow")).toBeVisible({ timeout: 20_000 });
     await nothingStarted();
     await pressKey(panel.getByRole("button", { name: m.devicesBrowserOpenTailscale() }), "Enter");

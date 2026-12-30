@@ -621,6 +621,7 @@ Its micro label is "Your web address" at every step.
 - No Tailscale yet: "Tailscale gives this computer a web address that only your own devices can open.
   Sign in, or create an account there, to get it.", then "The address starts with infinitary-studio and ends with your Tailscale network's name.
   Anyone can find it in public lists, but it opens nothing without a link from you.", with "Sign in to Tailscale".
+- Before Tailscale answers: "Starting Tailscale…", then "Opening Tailscale's sign-in page…" once it asks for a sign-in, with no button but Cancel.
 - While its page is open: "Finish signing in on the page that opened.
   Your address then appears here by itself.", with "Open the page again".
 - One permission left: "One thing left: allow secure web addresses in Tailscale.
@@ -634,6 +635,7 @@ Time left and "Stop it" stand only beside an address: before one, nothing has st
 The panel's words name what the person gets or does, and never a certificate, HTTPS, DNS or a port.
 A step that needs no press goes on by itself, and a step that failed says what happened in `--warn` with "Try again".
 On the first mate's own computer a last row under a hairline reads "Or use a browser on this computer, which needs no setup." with a secondary "Open" and a ghost "Copy link"; its localhost link is never written out.
+While another program is in its way the row says so instead, with one secondary "Try again" that turns into "Open".
 In a window on another computer that row is gone, and every line names the first mate's computer.
 
 **Asking the first mate.**

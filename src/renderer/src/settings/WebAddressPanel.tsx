@@ -15,18 +15,24 @@ export type WebAddressPanelProps = {
   now: number;
   /** The device name an address made after signing in starts with; null while the computer's name is unread. */
   device: string | null;
-  /** The link on the first mate's own computer; null in a window on another, whose localhost is not it. */
-  here: string | null;
+  /**
+   * A browser on the first mate's own computer, with no link while another program holds the
+   * door's port there; null in a window on another computer, whose localhost is not it.
+   */
+  here: { link: string | null } | null;
   /** The first mate's computer's Tailscale account, which a device that cannot open the address signs in with. */
   account: string | undefined;
   /** The home's firewall that may keep browsers on other devices out, where the address names its port. */
   firewall: DeviceFirewall | undefined;
   /** Whether a step's page opened once already. */
   pageOpened: boolean;
-  busy: boolean;
+  /** Whether a new link is on its way, which Try again beside a held port waits for. */
+  renewing: boolean;
   /** The step's one press. */
   onGo: () => void;
   onOpenHere: (link: string) => void;
+  /** Try again for a browser on the first mate's own computer. */
+  onAgain: () => void;
   /** Cancel, and Stop it once there is an address. */
   onStop: () => void;
   /** Where focus goes when the panel closes with it inside. */
@@ -43,7 +49,7 @@ export const STEP_BUTTON = "[data-web-address-go] button";
  * one nothing has started.
  */
 export function WebAddressPanel(props: WebAddressPanelProps) {
-  const { step, busy, onGo, onStop, onLeave } = props;
+  const { step, renewing, onGo, onStop, onLeave } = props;
   const here = useHereAs();
   const panel = useRef<HTMLDivElement>(null);
   // Read while the old step is still drawn: the press that moves the panel on is on a button that
@@ -92,7 +98,7 @@ export function WebAddressPanel(props: WebAddressPanelProps) {
           {says.go && (
             <span data-web-address-go="">
               {/* Off, never disabled: a disabled button drops the keyboard the next step takes up. */}
-              <Button size="sm" off={busy} onClick={onGo}>
+              <Button size="sm" off={renewing && step.at === "held"} onClick={onGo}>
                 {says.go}
               </Button>
             </span>
@@ -102,7 +108,10 @@ export function WebAddressPanel(props: WebAddressPanelProps) {
           </Button>
         </div>
       )}
-      {props.here && <OnThisComputer link={props.here} onOpen={props.onOpenHere} />}
+      {/* The held step says itself what is in the way. */}
+      {props.here && (props.here.link || step.at !== "held") && (
+        <OnThisComputer {...props} link={props.here.link} />
+      )}
     </div>
   );
 }
@@ -124,6 +133,8 @@ function stepWords({ step, device, pageOpened }: WebAddressPanelProps): StepWord
         go: m.settingsDevicesTailscaleSignIn(),
         ...(device ? { name: m.devicesBrowserPublicStart({ name: device }) } : {}),
       };
+    case "starting":
+      return { say: m.settingsDevicesTailscaleStarting() };
     case "opening":
       return { say: m.devicesBrowserStepOpening() };
     case "signing-in":
@@ -198,17 +209,32 @@ function Address({
  * A browser on the first mate's own computer, which needs no address. Its
  * link is opened or copied and never shown, so nobody types localhost into a phone.
  */
-function OnThisComputer({ link, onOpen }: { link: string; onOpen: (link: string) => void }) {
+function OnThisComputer({
+  link,
+  renewing,
+  onOpenHere,
+  onAgain,
+}: Pick<WebAddressPanelProps, "renewing" | "onOpenHere" | "onAgain"> & { link: string | null }) {
   const [copied, copy] = useCopied();
   return (
     <div className="fm-browser-here" data-browser-here="">
-      <span className="fm-devices-panel-say">{m.devicesBrowserHere()}</span>
-      <Button variant="secondary" size="sm" onClick={() => onOpen(link)}>
-        {m.devicesBrowserOpen()}
+      <span className="fm-devices-panel-say">
+        {link ? m.devicesBrowserHere() : m.devicesBrowserHereHeld()}
+      </span>
+      {/* One button, so the keyboard stays on it as Try again turns into Open. */}
+      <Button
+        variant="secondary"
+        size="sm"
+        off={!link && renewing}
+        onClick={() => (link ? onOpenHere(link) : onAgain())}
+      >
+        {link ? m.devicesBrowserOpen() : m.devicesBrowserTryAgain()}
       </Button>
-      <Button variant="ghost" size="sm" onClick={() => void copy(link)}>
-        {copied === "copied" ? m.settingsDevicesCopied() : m.devicesBrowserCopy()}
-      </Button>
+      {link && (
+        <Button variant="ghost" size="sm" onClick={() => void copy(link)}>
+          {copied === "copied" ? m.settingsDevicesCopied() : m.devicesBrowserCopy()}
+        </Button>
+      )}
       {copied === "failed" && <SettingError error={m.settingsDevicesCopyLinkFailed()} />}
     </div>
   );

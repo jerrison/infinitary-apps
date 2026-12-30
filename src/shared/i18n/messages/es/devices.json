@@ -72,6 +72,7 @@
   "devicesBrowserGetAddress": "Obtener mi dirección",
   "devicesBrowserGetTailscale": "Conseguir Tailscale",
   "devicesBrowserHere": "O usa un navegador en esta computadora, sin configurar nada.",
+  "devicesBrowserHereHeld": "Otro programa, como Infinitary en otra cuenta, le estorba a un navegador en esta computadora. Ciérralo y vuelve a intentarlo.",
   "devicesBrowserMakeFailed": "Infinitary no pudo crear un enlace para navegador. Vuelve a intentarlo.",
   "devicesBrowserNameOn": "{browser} en {system}",
   "devicesBrowserNotAllowed": "La directiva de tu organización no permite que ningún navegador abra a tu primer oficial.",

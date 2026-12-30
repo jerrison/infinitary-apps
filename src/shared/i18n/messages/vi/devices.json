@@ -72,6 +72,7 @@
   "devicesBrowserGetAddress": "Nhận địa chỉ của tôi",
   "devicesBrowserGetTailscale": "Tải Tailscale",
   "devicesBrowserHere": "Hoặc dùng trình duyệt trên máy tính này, không cần thiết lập gì.",
+  "devicesBrowserHereHeld": "Một chương trình khác, chẳng hạn Infinitary ở tài khoản khác, đang cản việc dùng trình duyệt trên máy tính này. Hãy thoát chương trình đó rồi thử lại.",
   "devicesBrowserMakeFailed": "Infinitary không thể tạo liên kết trình duyệt. Hãy thử lại.",
   "devicesBrowserNameOn": "{browser} trên {system}",
   "devicesBrowserNotAllowed": "Chính sách của tổ chức bạn không cho trình duyệt nào mở thuyền phó của bạn.",

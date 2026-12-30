@@ -72,6 +72,7 @@
   "devicesBrowserGetAddress": "Получить мой адрес",
   "devicesBrowserGetTailscale": "Скачать Tailscale",
   "devicesBrowserHere": "Или используйте браузер на этом компьютере, без всякой настройки.",
+  "devicesBrowserHereHeld": "Другая программа, например Infinitary в другой учётной записи, мешает браузеру на этом компьютере. Закройте её и повторите попытку.",
   "devicesBrowserMakeFailed": "Приложению Infinitary не удалось создать ссылку для браузера. Попробуйте снова.",
   "devicesBrowserNameOn": "{browser} в системе {system}",
   "devicesBrowserNotAllowed": "Политика вашей организации не разрешает ни одному браузеру открывать вашего старпома.",
