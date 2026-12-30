@@ -7,13 +7,16 @@ import { answering, sinceLastUser } from "../providerRequest";
  * mate turn carrying `BUTTON_LINES_MARKER` spawns a planning task; its mock
  * planner first emits the card with one button's line left empty, which the
  * real emit_card refuses, then emits it with every line. The captain's reply
- * `BUTTON_LINES_REPLY` gets the same card back with other lines and two more
- * buttons the app carries out: one opens Settings, one puts the card off.
+ * `BUTTON_LINES_REPLY` gets the same card back with other lines and a button
+ * that opens Settings, and `LATER_REPLY` gets one that puts the card off in
+ * its place, since a card takes three choices.
  */
 export const BUTTON_LINES_MARKER = "plan the export page:";
 export const BUTTON_LINES_TITLE = "Plan: one export button for both lists";
 export const BUTTON_LINES_REPLY = "Can the docs part wait for a release?";
 export const BUTTON_LINES_ANSWER = "Yes, the docs part now waits for the next release.";
+export const LATER_REPLY = "Can the whole plan wait until I ask?";
+export const LATER_ANSWER = "Yes, one button now puts the plan off until you ask.";
 
 export const BUILD = { id: "build", label: "Build the export button" };
 export const KEEP = { id: "keep", label: "Keep the two buttons" };
@@ -66,7 +69,7 @@ const card = (lines: { build: string; keep: string }): CrewmateCardArgs => ({
   ],
 });
 
-/** Only the revision has these: a plan card with a button the app carries out offers no Critique. */
+/** Only the revisions have these: a plan card with a button the app carries out offers no Critique. */
 const PUTS_OFF = { ...LATER, follows: PROMISED.later, until: { kind: "word" } } as const;
 const OPENS_SETTINGS = {
   ...SETTINGS,
@@ -94,7 +97,8 @@ export const buttonLines: Scenario = () => {
         ],
       };
     }
-    if (latestUserTail.includes(BUTTON_LINES_REPLY)) {
+    const asksLater = latestUserTail.includes(LATER_REPLY);
+    if (asksLater || latestUserTail.includes(BUTTON_LINES_REPLY)) {
       if (hasToolResults) return { text: "done" };
       const revised = card(REVISED_LINES);
       return {
@@ -103,8 +107,8 @@ export const buttonLines: Scenario = () => {
             name: "emit_card",
             args: {
               ...revised,
-              actions: [...(revised.actions ?? []), PUTS_OFF, OPENS_SETTINGS],
-              reply: BUTTON_LINES_ANSWER,
+              actions: [...(revised.actions ?? []), asksLater ? PUTS_OFF : OPENS_SETTINGS],
+              reply: asksLater ? LATER_ANSWER : BUTTON_LINES_ANSWER,
               ...answering(latestUserTail),
             },
           },
