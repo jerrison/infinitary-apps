@@ -108,6 +108,7 @@ export function startHomeTaskFiles(
     settings,
     outsideReads,
     holds,
+    awayCopies,
   }: {
     paths: ClosedTaskFilesOptions["paths"] &
       KeptWorkingFilesOptions["paths"] &
@@ -130,6 +131,7 @@ export function startHomeTaskFiles(
     >;
     outsideReads: KeptWorkingFilesOptions["outside"];
     holds?: ClosedTaskFilesOptions["holds"];
+    awayCopies?: TaskTempFilesOptions["awayCopies"];
   },
 ): KeptFilesControl {
   const removals = {
@@ -215,6 +217,7 @@ export function startHomeTaskFiles(
       if (result.status === "kept") void elsewhere.sweep();
       return result;
     },
+    awayCopies,
     leftoversSettled: (taskId) => leftoverPrograms.settled(taskId),
     deleteInBackground: (dir) => workspace.deleteInBackground(dir),
     now: ticker.now,

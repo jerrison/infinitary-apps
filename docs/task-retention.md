@@ -196,7 +196,17 @@ Both passes walk and delete through `src/core/plainFs.ts`, so an app's `.asar` f
 A successful removal notes the byte count; a pending removal does not claim the space is free.
 
 On another computer the home asks `inf:session:clean-temp` only after that computer's conversation is closed, and only when it speaks protocol 7.1 or later.
-An acknowledged removal or an absent folder clears the task.
+After that answer, removed or absent, the home removes the marked folder on this computer too,
+which a task that moved off it left here,
+under the same choice of how long working files stay.
+It waits for the answer because the answer settles which files from outside still stand in this computer's hand-over folder,
+and those are deleted, never kept.
+The task is cleared, and its timeline says how many bytes went, only once no computer it worked on still holds one:
+a copy left on a computer the task moved off while that computer was out of reach goes by its own rule (`docs/helper.md`, "Moving a task off a computer that is out of reach"),
+and until it has gone the timeline says a computer is out of reach.
+A task that moves to this computer gets its folder marked before its handed files arrive in it, so the close removes that one too.
+`src/core/tasks/closedTaskTemp.bounded.test.ts` runs every state the two folders can be in against this,
+with each choice of keeping.
 A pending answer is asked again; the computer does not treat a pending answer as finished.
 An out-of-reach computer, or one that needs an update, is not reported as cleaned, and the next contact or hourly pass tries again.
 
