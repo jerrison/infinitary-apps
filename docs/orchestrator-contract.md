@@ -339,6 +339,7 @@ A rule that the core, a tool description and a parameter each stated is said onc
 
 The first mate's budget is derived: the 65,536-token floor, minus the 12,288 reserve, minus a promised 31,428-token conversation, is 21,820: the 19,772 its situational guides' move behind a read reached, raised by 2,048 until the AXI change brings the prompt back down.
 A crewmate's budget, for each runtime and kind of work, is derived from the same floor and reserve: the conversation is promised at least as much room as the fixed part takes, so the budget is half of what the floor leaves after the reserve, 26,624, and the captain raised that by 4,096 to 30,720 after per-task notes were counted and by a further 3,072 to 33,792 when the next trim stopped short of 90%, which leaves the conversation 19,456.
+A builder's readings ("What a builder is served") count against the same budget, and the test also holds each under three fifths of the same work's full text.
 The first mate's reading counts every one of its tools' schemas,
 though its session is served them as commands and pays less:
 the served size is the seat summary point's to read ("The first mate's commands" in `docs/axi-commands.md`).
@@ -375,11 +376,49 @@ The general validation resource rule owns secret handling on every tier;
 the core keeps the specific Keychain consent sentence,
 and the `keychain` guide holds the scratch home and stand-in instructions.
 
+### What a builder is served
+
+A builder is a crewmate that implements,
+fixes or does a chore on a project and ends with a change (`isBuilder`, `src/shared/builder.ts`).
+It is served a short text in place of most of the instructions every other crewmate reads,
+the same words on every model and client (`src/core/prompts/builderText.ts`),
+so less is read again at each of its steps.
+
+- **What stays word for word.**
+  Every protected sentence, whose words both texts take from `src/core/prompts/protectedWords.ts`, and how a change ends (`changeStoryGuide`).
+- **What each runbook says.**
+  Testing rules, Rigor levels and Commit and PR naming each hold a builder's section in their own folder (`builder.md`), chosen by the `builder` selector (`docs/runbooks.md`, "Typed crew reach").
+  So a switch still removes the runbook's words, and a person's own copy still replaces them.
+  Delivery judgment is served whole.
+- **Where the rest is.**
+  Its guides hold the card,
+  hand-off,
+  writing,
+  folder and consent rules ("Guides a crewmate opens"),
+  each command's `--help` how it is called,
+  and the captain's reply how a reply is answered (`THREAD_STEER_PREAMBLE`).
+  The standing directions it is served name the risk radar guide (`withRadarMoment`), since only a direction asks for a reading.
+  A few rules are left to its judgment: briefing itself, recording an acceptance plan and accounting for everything open.
+- **What is not added.**
+  Infinitary's own source facts go only to a builder whose project is Infinitary (`withoutSource`).
+- **Who keeps the full text.**
+  Planning, answers, research, reviews, work in the personal workspace, tasks that act outside the project, unsafe data readers and a task whose kind is not recorded.
+- **Other computers.**
+  A builder on another computer is served the short text only where that computer lists the `builder-text` contract change, since that computer answers its guides.
+  One that does not serves the full text.
+
+The open conversation keeps the text it was opened with (`TaskRuntime.builderText`), so a runbook section added to it mid-task is read for the same reader.
+`src/core/pi/builderText.bounded.test.ts` and `tests/crewmate-fixed-context.test.ts` check every case: who is a builder,
+the protected sentences,
+how a change ends,
+and each runbook's switch and copy.
+
 ### Guides a crewmate opens
 
 Rules only some work needs leave a crewmate's prompt for a guide it reads whole when that work comes (INF-16001's approved plan,
 part 4):
 `infinitary-task-axi guide <name>` answers `cards`,
+`consent`,
 `demos`,
 `evidence`,
 `keychain` or `risk-radar`.
@@ -391,9 +430,18 @@ part 4):
   an unsafe data reader,
   and one on a computer that does not list the `crew-guides` contract change.
   `opensGuides` (`src/core/orchestrator/crewAppCommands.ts`) decides it once at the open, for the prompt and the command alike, and `src/core/prompts/crewGuides.test.ts` checks every setup.
+- **A builder's guides hold more.**
+  Its prompt leaves out the card, hand-off, writing and folder rules, so its `cards` and `evidence` guides add them, and its `consent` guide holds how the captain is asked and what a yes covers.
+  Only a builder's prompt names `consent`; every other crewmate's carries those words whole.
 - **What never moves.**
   A protected sentence stays in the prompt word for word (`docs/testing.md`, "The protected sentences").
-  So do the rules on pronouns, language, times and computer names (`CREWMATE_WRITING`), since they cover reports, replies, commits and comments as well as cards.
+  So do the rules on pronouns,
+  language,
+  times and computer names (`CREWMATE_WRITING`),
+  since they cover reports,
+  replies,
+  commits and comments as well as cards;
+  a builder's prompt keeps the pronoun and language rules and its `cards` guide the rest.
 - **After a fold.**
   The `cards` sentence asks for its guide again once the conversation folds into a summary, since the summary may not hold it.
 

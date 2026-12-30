@@ -166,8 +166,8 @@ it("serves a shortened runbook's section to its own reader, and nothing of one s
   for (let bits = 0; bits < 2 ** names.length; bits++) {
     const off = names.filter((_, at) => bits & (1 << at));
     const books = booksWith(off);
+    // Quick care serves its own section to both readers.
     for (const backend of BACKENDS)
-      // Quick care serves its own section to both readers.
       for (const delivery of DELIVERIES)
         for (const rigor of ["standard", "reviewed"] as const)
           for (const builder of EITHER) {

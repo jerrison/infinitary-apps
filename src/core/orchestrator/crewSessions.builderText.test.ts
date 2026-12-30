@@ -25,7 +25,10 @@ fakeCrewTimersEachTest();
 const SHORT = "Work autonomously, in few, full steps";
 const FULL = "Your task's structured intent gives goal, verbatim user words";
 
-async function opened(kind: WorkKind, origin = "https://github.com/octo/meterlab.git") {
+async function opened(
+  kind: Exclude<WorkKind, "review">,
+  origin = "https://github.com/octo/meterlab.git",
+) {
   const crewmate = fakeCrewmate();
   const h = setup(crewmate, { runbooks: bundledRunbooks() });
   seedProject(h.db, {
@@ -54,7 +57,7 @@ async function guide(spec: SessionSpec, name: string): Promise<string> {
   return (await tool.run({ name }, new AbortController().signal)).text;
 }
 
-it("opens a builder on the short text and its own guides, and a reviewer on the full one", async () => {
+it("opens a builder on the short text and its own guides, and a researcher on the full one", async () => {
   const { spec: builder } = await opened("fix");
   expect(builder.instructions.base).toContain(SHORT);
   expect(builder.instructions.base).not.toContain(FULL);
@@ -62,17 +65,17 @@ it("opens a builder on the short text and its own guides, and a reviewer on the 
   expect(builder.instructions.base).toContain("- You also hold ");
   expect(await guide(builder, "cards")).toContain("Never steer an unstarted builder");
 
-  const { spec: reviewer } = await opened("review");
-  expect(reviewer.instructions.base).toContain(FULL);
-  expect(reviewer.instructions.base).not.toContain(SHORT);
-  expect(await guide(reviewer, "cards")).not.toContain("Never steer an unstarted builder");
+  const { spec: reader } = await opened("research");
+  expect(reader.instructions.base).toContain(FULL);
+  expect(reader.instructions.base).not.toContain(SHORT);
+  expect(await guide(reader, "cards")).not.toContain("Never steer an unstarted builder");
 });
 
 it("leaves the app's own source facts out of a builder's text unless its project is the app", async () => {
   expect((await opened("implement")).spec.withoutSource).toBe(true);
   const own = await opened("implement", "https://github.com/infinitary-labs/infinitary-apps.git");
   expect(own.spec.withoutSource).toBeUndefined();
-  expect((await opened("review")).spec.withoutSource).toBeUndefined();
+  expect((await opened("research")).spec.withoutSource).toBeUndefined();
 });
 
 /** The spec a builder's conversation reopens with on another computer that lists `changes`. */

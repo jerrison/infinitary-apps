@@ -47,6 +47,7 @@ The rule is about what the app serves: the Claude client and the Antigravity pro
 Pi serves the instruction file through its resource loader's `agentsFiles` and exposes the project skills through its skill loader; Claude stages the project skills as a local plugin and appends the project instructions to its prompt (`piResourceLoader.ts`, `claudeProjectResources.ts`, `claude/claudeSessionOptions.ts`).
 These are project resources, not the person's machine-wide instructions, skills, or agent configuration; Claude's empty `settingSources` does not prevent the app from supplying the working copy's own resources.
 The prompt's core carries the consent rule and the facts every crewmate needs; the Rigor levels runbook's sections follow by the care's name - its Default section when care is standard or reviewed, its Careful section beside that when care is reviewed, and its Quick sentence when care is quick (`resources/runbooks/care/runbook.json`, `docs/runbooks.md`).
+A builder is served the runbook's shorter sections for Default and Careful in their place (`docs/orchestrator-contract.md`, "What a builder is served").
 A task whose typed delivery and care say a section does not apply is not served that section, on either model backend and on a task that runs on another computer.
 Unknown facts are served the Default section and the delivery judgment.
 The resource readers supply the project-specific instructions and skills.

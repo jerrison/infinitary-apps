@@ -255,9 +255,12 @@ backend,
 project id,
 whether the task is a side-effect task (`sideEffect`,
 `shape.side_effect`,
-`docs/task-graph.md`) and whether it is an unsafe data reader (`reader`,
+`docs/task-graph.md`),
+whether it is an unsafe data reader (`reader`,
 `shape.unsafe_data_reader`,
-`docs/agents-reach.md`),
+`docs/agents-reach.md`) and whether its crewmate is served a builder's short text (`builder`,
+`docs/orchestrator-contract.md`,
+"What a builder is served"),
 all known at dispatch,
 and,
 for a review,
@@ -267,6 +270,8 @@ read each round.
 Each supplied selector must match; an omitted selector is unrestricted, and an empty selector matches nothing.
 The kinds selected by the testing runbook are data: plan, reproduce, implement, fix and chore on a project.
 Research, retrieval, review and the personal workspace receive none of that section.
+Testing rules, Rigor levels and Commit and PR naming hold a shorter section for a builder beside the full one, and each task is served one of the two.
+A section with no `builder` selector, such as one in a person's own copy, reaches both.
 A runbook's optional projects list restricts its crew reach by project id.
 Its skills remain available on demand throughout that reach, independently of the narrower crew-section selectors.
 A manifest with several crew sections serves each one whose selector the facts match, in manifest order, so one runbook says one thing at Quick and another at Careful.

@@ -75,7 +75,9 @@ describe("the task-restart evaluation's arms", () => {
       try {
         const instructions = JSON.stringify(host.spec.instructions);
         expect(instructions).toContain("# Delivery judgment");
-        expect(instructions).toContain("Delivery, care and autonomy are the task's recorded facts.");
+        expect(instructions).toContain(
+          "Delivery, care and autonomy are the task's recorded facts.",
+        );
       } finally {
         await host.close();
       }
