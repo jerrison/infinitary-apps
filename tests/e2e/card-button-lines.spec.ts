@@ -127,9 +127,10 @@ test("each button of a card says what follows its press, on the pointer, the key
       await expectLine(page, m.cardDecline(), DECLINE_LINE);
     });
 
-    await test.step("a button's key stays beside its line", async () => {
+    await test.step("a button keeps its key on its face while its line shows", async () => {
       await button(page, BUILD.label).hover();
-      await expect(restLabel(page).locator("[data-icon-label-keys]")).toContainText("1");
+      await expect(restLabel(page)).toBeVisible();
+      await expect(button(page, BUILD.label)).toContainText(/1$/);
       if (SHOTS) await windowShot(page, `${SHOTS}/after-button-default.png`);
       if (HERO)
         await heroShot(app, page, {
