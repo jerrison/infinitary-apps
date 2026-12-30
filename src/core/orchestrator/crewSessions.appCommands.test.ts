@@ -15,6 +15,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { APP_TOOL_COMMANDS, appCommandDescription, isBridgedAppTool } from "../axi/appToolRegistry";
 import { DISTINCTIVE_BRIDGED_APP_TOOLS } from "../axi/appToolWords";
 import { READER_RECORD_REFUSAL, sandboxedCrewSpec } from "../axi/crewCommandTool";
+import { builderCommandsNote } from "../prompts/builderText";
 import { compactionNow } from "../session/compaction";
 import type { SessionBinding } from "../session/session";
 import type { BoundTool } from "../session/tools";
@@ -172,6 +173,23 @@ describe.each<Backend>(["pi", "claude", "antigravity"])("a %s crewmate", (backen
     expect(mentions(brief)).toEqual([]);
     expect(brief).toContain("infinitary-change-axi open");
   });
+});
+
+// Intent: the same approved text, for a builder that holds more commands than its three calls use.
+it("names a builder's other commands on one line", () => {
+  const every = APP_TOOL_COMMANDS.flatMap((def) =>
+    def.verbs.map((verb) => ({ name: verb.tool, description: "", parameters: {} })),
+  );
+  const line = builderCommandsNote(every)
+    ?.split("\n")
+    .find((words) => words.startsWith("- You also hold "));
+  for (const command of [
+    "infinitary-change-axi",
+    "infinitary-forge-axi",
+    "infinitary-knowledge-axi",
+  ])
+    expect(line).toContain(`\`${command}\``);
+  expect(line).not.toContain("`infinitary-task-axi`");
 });
 
 // Intent: INF-15538's approved plan, part 6 (`shell-less`): an unsafe data reader and a crewmate
