@@ -26,7 +26,7 @@ export function batchBranchClash(name: string, branches: Iterable<string>): stri
   for (const branch of branches) {
     if (name.startsWith(`${branch}/`)) return m.settingsProjectsBatchBranchBlocked({ branch });
     if (branch.startsWith(name) && batchNameOfBranch(branch) !== name)
-      return m.settingsProjectsBatchBranchShared({ name, branch });
+      return m.settingsProjectsBatchBranchShared({ branch });
   }
   return undefined;
 }

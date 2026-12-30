@@ -136,7 +136,7 @@ test("a project's next batch takes the branch name typed in Settings, and an ope
       await expect(refusal()).toHaveCount(0);
       await page().keyboard.press("Enter");
       await expect(refusal()).toContainText(
-        m.settingsProjectsBatchBranchShared({ name: "release/", branch: "release/1.0" }),
+        m.settingsProjectsBatchBranchShared({ branch: "release/1.0" }),
       );
       expect((await project())?.batchBranch).toBeUndefined();
 

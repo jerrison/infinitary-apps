@@ -95,7 +95,7 @@ export function createOwnBatches(owners: {
   /** The combine, the push and the read of merged commits; git's own where left out. */
   git?: Pick<
     BatchesOptions,
-    "combine" | "push" | "landed" | "branchName" | "leftovers" | "unnamedBase"
+    "combine" | "push" | "landed" | "branchCode" | "leftovers" | "unnamedBase"
   >;
   /**
    * What the stuck rule reads (`batchHoldState`): `batches.list`'s answer
