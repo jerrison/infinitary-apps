@@ -71,6 +71,8 @@ describe("EMIT_CARD_TOOL_DESCRIPTION", () => {
     expect(Object.keys(actions.items.properties)).toEqual([
       "id",
       "label",
+      // INF-22223: what follows the press, in the button's tooltip.
+      "follows",
       "default",
       "effect",
       "danger",
