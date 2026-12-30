@@ -1397,8 +1397,17 @@ describe("the crewmate that keeps a thread", () => {
           title: THREAD_CARD_TITLE,
           body: expect.any(String),
           actions: [
-            { id: "mock-clock", label: "Mock the clock" },
-            { id: "await-queue", label: "Await the queue", default: true },
+            {
+              id: "mock-clock",
+              label: "Mock the clock",
+              follows: "Mock the clock goes to its author.",
+            },
+            {
+              id: "await-queue",
+              label: "Await the queue",
+              default: true,
+              follows: "Await the queue goes to its author.",
+            },
           ],
         },
       },
@@ -1577,8 +1586,17 @@ describe("the Claude crewmate", () => {
           title: MOCK_CLAUDE_CARD_TITLE,
           body: expect.any(String),
           actions: [
-            { id: "port", label: "Inspect the port hatch", default: true },
-            { id: "starboard", label: "Inspect the starboard hatch" },
+            {
+              id: "port",
+              label: "Inspect the port hatch",
+              default: true,
+              follows: "Inspect the port hatch goes to its author.",
+            },
+            {
+              id: "starboard",
+              label: "Inspect the starboard hatch",
+              follows: "Inspect the starboard hatch goes to its author.",
+            },
           ],
         },
       },
