@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { openDatabase } from "../../src/core/storage/db";
+import { PROJECT_POLICY_WORDS } from "../../src/renderer/src/settings/projectsWords";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { hostRepo, seedGitHubSignIn, seedRepo, startGitHubStub } from "./githubStub";
@@ -132,6 +133,7 @@ test("a project's next batch takes the branch name typed in Settings, and an ope
       await expect(refusal()).toContainText(
         m.settingsProjectsBatchBranchInvalid({ name: "acme batch/" }),
       );
+      await expect(row()).not.toContainText("acme batch/1a2b3c4d");
       await typeName("release/");
       await expect(refusal()).toHaveCount(0);
       await page().keyboard.press("Enter");
@@ -156,8 +158,9 @@ test("a project's next batch takes the branch name typed in Settings, and an ope
         await heroShot(launched.app, page(), {
           region: shown,
           anchors: [
-            shown.getByText(m.settingsProjectsBatchBranch(), { exact: true }),
-            shown.getByText(oldChecks),
+            projectSettings(page(), ID).getByText(PROJECT_POLICY_WORDS.checksTitle, {
+              exact: true,
+            }),
           ],
           name: "batch-branch-name",
           ready: inView,

@@ -1465,16 +1465,19 @@ function BatchBranchField({ repo }: { repo: RepoView }) {
         title={m.settingsProjectsBatchBranch()}
         note={m.settingsProjectsBatchBranchNote()}
         line={
-          <>
-            <div style={{ overflowWrap: "anywhere" }}>
-              {m.settingsProjectsBatchBranchPreview({ branch: `${name}${BATCH_CODE_EXAMPLE}` })}
-            </div>
-            {changed && (
+          // No batch gets a refused name's branch, so only the reason shows until it changes.
+          !error && (
+            <>
               <div style={{ overflowWrap: "anywhere" }}>
-                {m.settingsProjectsBatchBranchChecks({ before: saved, name })}
+                {m.settingsProjectsBatchBranchPreview({ branch: `${name}${BATCH_CODE_EXAMPLE}` })}
               </div>
-            )}
-          </>
+              {changed && (
+                <div style={{ overflowWrap: "anywhere" }}>
+                  {m.settingsProjectsBatchBranchChecks({ before: saved, name })}
+                </div>
+              )}
+            </>
+          )
         }
         wrapsBesideControl
         control={
