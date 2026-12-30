@@ -146,9 +146,11 @@ test("For this project on one card lets the project's other tasks run, until End
 
     await test.step("End access in Settings makes the next run ask, and its card says why", async () => {
       await runFromSearch(launched.app, launched.page, "settings.secrets");
-      const line = settingsSection(launched.page, "secrets").locator(
-        `[data-secret-row="${ENTRY.ref}"] [data-secret-project-yes]`,
+      const row = settingsSection(launched.page, "secrets").locator(
+        `[data-secret-row="${ENTRY.ref}"]`,
       );
+      await pressKey(row.locator("summary").first(), "Enter");
+      const line = row.locator("[data-secret-project-yes]");
       await expect(line).toContainText(m.settingsSecretsAllowedForProjectRow({ project: PROJECT }));
       await pressKey(
         line.getByRole("button", { name: m.settingsSecretsEndAllowance(), exact: true }),
