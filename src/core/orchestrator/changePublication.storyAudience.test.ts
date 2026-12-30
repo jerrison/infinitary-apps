@@ -25,10 +25,7 @@ it("tells the crewmate what a story leaves out on a host with no pull requests",
     change: null,
   });
   at.readHead.mockResolvedValue(original);
-  const answer = await at.service.publication.preparePresentation("ab12cd34", {
-    ...at.story,
-    destination,
-  });
+  const answer = await at.service.publication.preparePresentation("ab12cd34", at.story);
   expect(answer).toContain("Everyone who can reach the branch");
   expect(answer).toContain("no address, clock time, time zone, other project or record of");
   expect(answer).toContain("Name a person who must act by their handle");
