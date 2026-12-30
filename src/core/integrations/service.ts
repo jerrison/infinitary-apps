@@ -843,6 +843,7 @@ export class IntegrationsService {
     } catch (error) {
       return done({ kind: "refused", why: this.redact(String(error)) });
     }
+    const clicked = row;
     row = this.rows().find((entry) => entry.connection.id === ask.integration);
     if (!row) return done({ kind: "refused", why: `${ask.place} is no longer connected` });
     // The id alone can name a connection added after this one was removed.
@@ -852,6 +853,9 @@ export class IntegrationsService {
         why: `it was kept before the app could tell one ${ask.place} connection from another; ask again`,
       });
     if (ask.connection !== row.ref) return done({ kind: "refused", why: replacedWhy(ask.place) });
+    // Before the click keeps any yes: it was given under the sign-in there as it was made.
+    const ended = this.signInTurns.refused(clicked, ask.place);
+    if (ended) return done({ kind: "refused", why: ended });
     const view = this.viewOf(row);
     const spec = row.connection.actions.find((entry) => entry.name === ask.action);
     if (view.paused) return done({ kind: "refused", why: `${view.name} is paused` });
@@ -1011,7 +1015,6 @@ export class IntegrationsService {
       if (
         (row.connection.canEditRuns &&
           this.options.store.connections()[row.connection.id]?.ref !== row.ref) ||
-        // Signed in again since the call was checked: its yes ended with the earlier sign-in.
         this.signInTurns.passed(row)
       )
         return { answer: { text: m.integrationsMcpEditChanged(), refused: "refused" } };
@@ -1304,9 +1307,7 @@ Do not repeat this call; read ${name} to check what happened first.`
 
   /**
    * Sign one connection in again in the person's browser (an MCP server
-   * whose sign-in ended). Its switches stay as they were; every yes given
-   * under the earlier sign-in ends in the step that keeps the new one, since
-   * it may be another account, and one that fails before then ends none.
+   * whose sign-in ended). Its switches stay; its yeses end (`SignInTurns`).
    */
   async signInAgain(id: string): Promise<IntegrationsView> {
     const row = this.byId(id);

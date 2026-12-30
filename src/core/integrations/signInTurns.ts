@@ -24,9 +24,20 @@ export class SignInTurns {
     }
   }
 
-  /** Whether a row's connection was signed in again since the row was read. */
+  /**
+   * Whether a row's connection was signed in again since the row was read:
+   * a yes found or clicked then ended with the sign-in it was given under.
+   */
   passed(row: IntegrationRow): boolean {
     return row.turn !== this.turns.get(row.ref);
+  }
+
+  /** The refusal of a click on a card, with the row as the click found it; undefined while it holds. */
+  refused(row: IntegrationRow, place: string): string | undefined {
+    return this.passed(row)
+      ? // i18n-exempt: words served to the crew, which stay English
+        `${place} was signed in again as this was clicked, maybe to another account; ask again`
+      : undefined;
   }
 
   /**

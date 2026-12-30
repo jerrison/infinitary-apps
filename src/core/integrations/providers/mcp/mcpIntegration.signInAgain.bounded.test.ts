@@ -10,6 +10,7 @@ import {
 import { serveSignInNotes } from "../../../../../tests/helpers/mcpSignInStandIn";
 import { NOTES_ADD_TOOL, type StandInEra } from "../../../../../tests/helpers/mcpStandIn";
 import { scratchDir } from "../../../../../tests/helpers/scratchDirs";
+import { MCP_RESOURCE_EVENT } from "./mcpActions";
 
 vi.setConfig({ testTimeout: 10_000 });
 
@@ -47,8 +48,8 @@ const POINTS = [
 ] as const;
 type Point = (typeof POINTS)[number];
 
-/** Notes added and signed in to, as Settings does, with the yes `yes` for adding a note. */
-async function signedInWorld(era: StandInEra, yes: Yes) {
+/** Notes added and signed in to, as Settings does, with the yes `yes` for adding a note, or with a card that asks for it. */
+async function signedInWorld(era: StandInEra, yes: Yes, given = true) {
   const secrets = integrationKeys();
   const { keys } = secrets;
   const standIn = await serveSignInNotes(era);
@@ -61,6 +62,8 @@ async function signedInWorld(era: StandInEra, yes: Yes) {
     renewed?: () => Promise<void>;
     /** The crewmate's calls are read by a reviewer, which allows each once this ends. */
     reviewed?: () => Promise<void>;
+    /** Holds a call or a click, once the server is looked at for it, until this ends. */
+    prepared?: () => Promise<void>;
   } = {};
   const world = serviceIn(
     scratchDir("mcp-sign-in-again-"),
@@ -81,7 +84,12 @@ async function signedInWorld(era: StandInEra, yes: Yes) {
       },
     },
   );
-  const { service, tasks } = world;
+  const { service, tasks, binding } = world;
+  const prepare = binding.prepare;
+  binding.prepare = async (id) => {
+    await prepare?.(id);
+    await hooks.prepared?.();
+  };
   const entry = {
     service,
     close: () => {
@@ -100,7 +108,9 @@ async function signedInWorld(era: StandInEra, yes: Yes) {
         method === "tools/list" || method === "resources/list" ? method : "handshake",
       );
     const status = await hooks.answers?.(method, client);
-    if (status === undefined && client && method === "tools/call") carried.push(client);
+    // A key revoked while its request waited is refused now.
+    const taken = [...standIn.access].some((key) => standIn.issuedTo.get(key) === client);
+    if (status === undefined && client && taken && method === "tools/call") carried.push(client);
     return status;
   };
   const keep = keys.keepHidden.bind(keys);
@@ -121,10 +131,15 @@ async function signedInWorld(era: StandInEra, yes: Yes) {
     (tasks.get(task.taskId)?.delivery?.writeAsks ?? []).filter(
       (ask): ask is IntegrationAsk => ask.kind === "integration" && ask.sentAt === undefined,
     );
-  if (yes === "always") service.setRule("mcp-notes", NOTES_ADD_TOOL, true);
+  /** The captain's click on the waiting card: the yes, and the call it lets go. */
+  const click = async () => {
+    const sent = await service.sendAsk(task.taskId, asks()[0]?.id ?? "", yes);
+    return { refused: sent.ok ? undefined : ("refused" as const) };
+  };
+  if (yes === "always" && given) service.setRule("mcp-notes", NOTES_ADD_TOOL, true);
   else {
     await add("The first line");
-    await service.sendAsk(task.taskId, asks()[0]?.id ?? "", "task");
+    if (given) await click();
     carried.length = 0;
   }
   return {
@@ -133,6 +148,7 @@ async function signedInWorld(era: StandInEra, yes: Yes) {
     hooks,
     carried,
     add,
+    click,
     asks,
     row: () => service.view().integrations.find((one) => one.id === "mcp-notes"),
     rule: () =>
@@ -140,6 +156,11 @@ async function signedInWorld(era: StandInEra, yes: Yes) {
         .view()
         .integrations.flatMap((one) => one.actions)
         .find((action) => action.name === NOTES_ADD_TOOL)?.rule,
+    /** The server stops taking the earlier sign-in's access keys, which it still renews. */
+    endAccess: () => {
+      for (const [key, client] of standIn.issuedTo)
+        if (client === EARLIER) standIn.access.delete(key);
+    },
     /** What Secrets keeps now: a sign-in's lasting key each. */
     refs: async () => (await secrets.entries()).map((one) => one.ref),
     /** Close this one now, where many are made in one test. */
@@ -227,11 +248,14 @@ describe.each(["legacy", "modern"] as const)("signing in again, in the %s era", 
  * Bound: one server, one yes of either kind, one sign-in again that is kept
  * or that the handshake, the tools or the resources end with a 503, a 401
  * or Cancel, and one call made at each point it reaches - answered before
- * it goes on; renewing its key on the way, the renewal answered last; or
- * read by a reviewer, who allows it once the sign-in again is over.
+ * it goes on; renewing its key on the way, the renewal answered last; read
+ * by a reviewer, who allows it once the sign-in again is over; let go, with
+ * the yes itself, by a click whose look at the server ends then; or already
+ * at the server, which answers it then, with a watch open on the same
+ * connection.
  */
 type Ending = { at: "handshake" | "tools/list" | "resources/list"; how: 503 | 401 | "cancel" };
-const CALLS = ["answered", "renewing", "reviewed"] as const;
+const CALLS = ["answered", "renewing", "reviewed", "clicked", "arrived"] as const;
 type Case = {
   yes: Yes;
   ending: Ending | undefined;
@@ -255,68 +279,30 @@ function casesOf(yes: Yes, call: Case["call"]): Case[] {
   });
 }
 
-/** What one case broke, in words; none when the rule held. */
-async function brokenBy({ yes, ending, call, when }: Case): Promise<string[]> {
-  const world = await signedInWorld("modern", yes);
-  const { service, standIn, hooks, carried } = world;
-  const kept = ending === undefined;
-  let over = () => {};
-  const isOver = new Promise<void>((resolve) => {
-    over = resolve;
+/** A wait the test ends itself. */
+function wait() {
+  let end = () => {};
+  const ended = new Promise<void>((resolve) => {
+    end = resolve;
   });
-  let listed = () => {};
-  /** A server a tenth of a second slow to renew, counted from the new sign-in's last list. */
-  const slowly = new Promise<void>((resolve) => {
-    listed = () => void setTimeout(resolve, 100);
-  });
-  let calling: ReturnType<typeof world.add> | undefined;
-  const at = async (point: Point) => {
-    if (point === when && !calling) {
-      if (call === "reviewed") hooks.reviewed = () => isOver;
-      if (call === "renewing") {
-        for (const [key, client] of standIn.issuedTo)
-          if (client === EARLIER) standIn.access.delete(key);
-        hooks.renewed = () => Promise.race([isOver, slowly]);
-      }
-      calling = world.add("While it signs in");
-      if (call === "answered") await calling;
-    }
-    if (point === "resources/list") listed();
-    if (ending?.how === "cancel" && point === ending.at) service.cancelSignIn();
-  };
-  await at("before");
-  hooks.at = at;
-  if (ending && ending.how !== "cancel") {
-    const { at: point, how } = ending;
-    hooks.answers = (method, client) =>
-      client === NEW && (point === "handshake" || method === point) ? how : undefined;
-  }
-  const failed = await service.signInAgain("mcp-notes").then(
-    () => false,
-    () => true,
-  );
-  over();
-  hooks.answers = undefined;
-  await at("after");
-  const first = await calling;
-  hooks.at = undefined;
-  hooks.reviewed = undefined;
-  const ranFirst = carried.length;
+  return { end, ended };
+}
 
-  const broken: string[] = [];
+type World = Awaited<ReturnType<typeof signedInWorld>>;
+
+/** What is wrong, in words, once a sign-in again that was `kept` or not is over, asking for one more call. */
+async function wrongAfter(world: World, kept: boolean): Promise<string[]> {
+  const { standIn, carried } = world;
+  const wrong: string[] = [];
   const holds = (held: boolean, words: string) => {
-    if (!held) broken.push(words);
+    if (!held) wrong.push(words);
   };
-  holds(failed !== kept, kept ? "it was not kept" : "it was kept");
-  holds(first !== undefined, "no call was made");
+  const ran = carried.length;
   holds(!carried.includes(NEW), "the call ran under the new sign-in");
-  // A call answered before the new sign-in is kept runs as it always did, and every one does when it is not.
-  if (!kept || (call === "answered" && when !== "forget" && when !== "after"))
-    holds(ranFirst === 1 && first?.refused === undefined, "the call did not run");
   const last = await world.add("Once it is over");
   holds(!carried.includes(NEW), "the yes covers the new sign-in");
   holds(kept === (last.refused !== undefined), kept ? "the yes stands" : "the yes ended");
-  holds(kept === carried.length <= ranFirst, "the last call ran or asked wrongly");
+  holds(carried.length === ran + (kept ? 0 : 1), "the last call ran or asked wrongly");
   const now = kept ? NEW : EARLIER;
   const whose = [...standIn.lasting].map((key) => standIn.issuedTo.get(key));
   holds(whose.length === 1 && whose[0] === now, `the lasting keys are ${whose.join(" and ")}'s`);
@@ -326,8 +312,144 @@ async function brokenBy({ yes, ending, call, when }: Case): Promise<string[]> {
   );
   holds((await world.refs()).length === 1, "Secrets keeps another key");
   holds(world.row()?.health === "ok", `the row reads ${world.row()?.health}`);
+  return wrong;
+}
+
+/** What one case broke, in words; none when the rule held. */
+async function brokenBy({ yes, ending, call, when }: Case): Promise<string[]> {
+  const world = await signedInWorld("modern", yes, call !== "clicked");
+  const { service, hooks, carried } = world;
+  const kept = ending === undefined;
+  const over = wait();
+  const arrived = wait();
+  /** A server a tenth of a second slow to renew, counted from the new sign-in's last list. */
+  const slow = wait();
+  let calling: Promise<{ refused?: string | undefined }> | undefined;
+  const at = async (point: Point) => {
+    if (point === when && !calling) {
+      if (call === "reviewed") hooks.reviewed = () => over.ended;
+      if (call === "renewing") {
+        world.endAccess();
+        hooks.renewed = () => Promise.race([over.ended, slow.ended]);
+      }
+      if (call === "clicked") hooks.prepared = () => over.ended;
+      calling = call === "clicked" ? world.click() : world.add("While it signs in");
+      if (call === "answered") await calling;
+      if (call === "arrived") await arrived.ended;
+    }
+    if (point === "resources/list") setTimeout(slow.end, 100);
+    if (ending?.how === "cancel" && point === ending.at) service.cancelSignIn();
+  };
+  const fails: typeof hooks.answers = (method, client) =>
+    ending &&
+    ending.how !== "cancel" &&
+    client === NEW &&
+    (ending.at === "handshake" || method === ending.at)
+      ? ending.how
+      : undefined;
+  hooks.answers = fails;
+  if (call === "arrived") {
+    // The watch's end is told to the server before the connection it is on closes.
+    await service.look("mcp-notes", MCP_RESOURCE_EVENT, null);
+    hooks.answers = async (method, client) => {
+      if (method === "notifications/cancelled") await calling;
+      if (method === "tools/call" && client === EARLIER) {
+        arrived.end();
+        await over.ended;
+      }
+      return fails(method, client);
+    };
+  }
+  await at("before");
+  hooks.at = at;
+  const failed = await service.signInAgain("mcp-notes").then(
+    () => false,
+    () => true,
+  );
+  over.end();
+  await at("after");
+  const first = await calling;
+  hooks.answers = undefined;
+  hooks.at = undefined;
+  hooks.reviewed = undefined;
+  hooks.prepared = undefined;
+  const ran = carried.length === 1 && first?.refused === undefined;
+  const broken = await wrongAfter(world, kept);
+  if (failed === kept) broken.push(kept ? "it was not kept" : "it was kept");
+  if (!first) broken.push("no call was made");
+  // A call answered before the new sign-in is kept runs as it always did, and every one does when it is not.
+  if (!ran && (!kept || (call === "answered" && when !== "forget" && when !== "after")))
+    broken.push("the call did not run");
   await world.end();
   return broken;
+}
+
+/**
+ * A yes is read and its call leaves a few steps of the app's own queue
+ * later, with nothing outside to wait on between, and the new sign-in is
+ * kept in one such step. So two calls are held as the sign-in again is
+ * otherwise done: one with the reviewer, and one whose key the server
+ * refused, whose renewal the sign-in again waits on. The two waits end
+ * `steps` steps apart, the renewal's first when that is above zero.
+ */
+const STEPS = Array.from({ length: 26 }, (_, at) => at - 5);
+async function brokenInStep(
+  yes: Yes,
+  steps: number,
+): Promise<{ broken: string[]; asked: boolean }> {
+  const world = await signedInWorld("modern", yes);
+  const { service, hooks } = world;
+  const [review, renewal, reviewing, renewing] = [wait(), wait(), wait(), wait()];
+  const calls: ReturnType<typeof world.add>[] = [];
+  hooks.at = async (point) => {
+    if (point !== "resources/list") return;
+    hooks.at = undefined;
+    hooks.reviewed = () => {
+      reviewing.end();
+      return review.ended;
+    };
+    calls.push(world.add("With the reviewer"));
+    await reviewing.ended;
+    hooks.reviewed = undefined;
+    hooks.prepared = async () => world.endAccess();
+    hooks.renewed = () => {
+      renewing.end();
+      return renewal.ended;
+    };
+    calls.push(world.add("With a key the server refuses"));
+    await renewing.ended;
+    // The new sign-in's last list is answered, and it comes to its wait on the renewal, meanwhile.
+    setTimeout(async () => {
+      const [first, second] = steps < 0 ? [review, renewal] : [renewal, review];
+      first.end();
+      for (let step = 0; step < Math.abs(steps); step += 1) await Promise.resolve();
+      second.end();
+    }, 100);
+  };
+  await service.signInAgain("mcp-notes");
+  const [reviewed] = await Promise.all(calls);
+  hooks.prepared = undefined;
+  hooks.renewed = undefined;
+  const asked = world.asks().length > 0;
+  const broken = await wrongAfter(world, true);
+  if (!reviewed) broken.push("no call was made");
+  await world.end();
+  return { broken, asked };
+}
+
+/** Each case's answer, eight worlds at a time: each has its own servers, Secrets and record. */
+async function eachOf<Case, Answer>(
+  cases: readonly Case[],
+  answer: (one: Case) => Promise<Answer>,
+): Promise<Answer[]> {
+  const answers: Answer[] = [];
+  const waiting = cases.entries();
+  await Promise.all(
+    Array.from({ length: 8 }, async () => {
+      for (const [at, one] of waiting) answers[at] = await answer(one);
+    }),
+  );
+  return answers;
 }
 
 describe("a yes and the sign-in it was given under", () => {
@@ -335,19 +457,27 @@ describe("a yes and the sign-in it was given under", () => {
     "hold together at every point a call is $call, on a yes kept as $yes",
     async ({ yes, call }) => {
       const cases = casesOf(yes, call);
-      const broken: string[] = [];
-      // Eight worlds at a time: each has its own servers, Secrets and record.
-      const waiting = cases.values();
-      await Promise.all(
-        Array.from({ length: 8 }, async () => {
-          for (const one of waiting)
-            for (const words of await brokenBy(one))
-              broken.push(`${JSON.stringify(one)}: ${words}`);
-        }),
+      const broken = await eachOf(cases, async (one) =>
+        (await brokenBy(one)).map((words) => `${JSON.stringify(one)}: ${words}`),
       );
 
-      expect(broken).toEqual([]);
+      expect(broken.flat()).toEqual([]);
       expect(cases).toHaveLength(call === "answered" ? 81 : 61);
+    },
+    60_000,
+  );
+
+  it.each(["always", "task"] as const)(
+    "hold together whichever of a call and the new sign-in goes first, on a yes kept as %s",
+    async (yes) => {
+      const ended = await eachOf(STEPS, (steps) => brokenInStep(yes, steps));
+
+      expect(
+        ended.flatMap(({ broken }, at) => broken.map((words) => `${STEPS[at]} steps: ${words}`)),
+      ).toEqual([]);
+      // The steps reach both sides: a call let go under the earlier sign-in, and one that asks under the new.
+      expect(ended.at(0)?.asked).toBe(false);
+      expect(ended.at(-1)?.asked).toBe(true);
     },
     60_000,
   );

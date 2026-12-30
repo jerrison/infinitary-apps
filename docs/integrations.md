@@ -692,7 +692,9 @@ it is undone instead:
 every key it was given is revoked and leaves Secrets,
 the earlier sign-in and its yeses stay as they were,
 and Settings says why.
-A call checked before that step and not yet sent refuses after it, so a yes never lets a call run under another sign-in than its own.
+A call checked, or a click made on its card, before that step and not yet sent refuses after it (`SignInTurns`),
+and a request already at the server is never sent again with the new sign-in's key,
+so a yes never lets a call run under another sign-in than its own.
 Sign in again pressed twice keeps the later press's sign-in: the earlier one, once its wait ended, takes back only its own keys and pending sign-in, never the later one's, however late its browser or its server answers.
 Removing the server revokes its keys at the sign-in where it offers revocation (RFC 7009) and forgets them in Secrets either way.
 
@@ -1584,7 +1586,8 @@ The panel caller's cases in `service.test.ts` list and show only what a manifest
 `tests/browser/integrations-mcp-refill.test.tsx` opens the MCP form from a card while another server's sign-in waits and finds the new server's fields with Connect, no wait and one cancel naming the earlier form's attempt, and the earlier server's late answer leaves the new form open, and `tests/browser/integrations-mcp-refill-older-home.test.tsx` finds Connect and no cancel for a home that knows no attempts; `src/core/integrations/providers/signInEnded.test.ts` ends a sign-in's wait just as its browser comes back - by Cancel or by another server's sign-in - and finds no MCP server, Google sign-in or key kept, an MCP server's earlier sign-in still in place, the later of two Sign in again presses kept whichever answers last, its first look at the server included, and an earlier Google sign-in still connected when a new one's wait ends before or while it would replace it, or before a failed one takes the wait, still working for the same account, and a failed one that took its wait says why it failed when Cancel comes while Google forgets the grant; `src/core/integrations/service.test.ts` ends and reopens a sign-in only by the attempt it was for; `src/core/connection/signInAttemptCompatibility.test.ts` reads a waiting sign-in as an older view and a current one do; `src/core/orchestrator/firstmateAgent.mcpOffers.test.ts` puts two servers' offers on two cards, and runs every order of a steered message, its read and the offer, up to four steps, on a captain's wake and on a report with and without the captain's words: the offer goes up only once the turn holds the captain's words the model read.
 `mcpIntegration.signInAgain.bounded.test.ts` signs in again in both eras while the first list of tools or of resources answers 503 or 401,
 finding the new sign-in undone whole and Settings' words saying why,
-and then checks the rule on yeses and sign-ins over each way a sign-in again can end and each point at which a call can be made meanwhile.
+and then checks the rule on yeses and sign-ins over each way a sign-in again can end and each point at which a call can be made or its card clicked meanwhile,
+and with a call let go up to 20 steps of the app's own queue after the new sign-in may be kept.
 `src/core/secrets/programBroker.test.ts` starts nothing once the program changed after its use was prepared, still starts after its data file changed, and hides the key in a failed start's words.
 `tests/e2e/integrations-mcp.spec.ts` adds the stand-in by keyboard, reads through an Always allow card, refuses one change with Not now, runs another with Only this time, and changes the read’s state by keyboard; it also opens Edit command from the menu at the end of the row, verifies focus on Runs, and checks that Escape closes the editor and returns focus to the menu button.
 It then adds the stand-in that asks for a sign-in by keyboard, signs in through the stand-in's page, and sees the row open on its tools.
