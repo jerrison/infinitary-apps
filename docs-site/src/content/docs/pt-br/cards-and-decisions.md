@@ -78,6 +78,7 @@ A maioria das decisões também tem um botão discreto, **Recusar**, para encerr
 
 Pressione um botão para escolher.
 ⌘1 (Ctrl+1 no Linux e no Windows) pressiona o botão principal, e ⌘2 a ⌘4, os outros.
+Deixe o ponteiro sobre um botão, ou vá até ele com Tab, para ler o que ele começa e o que espera.
 
 Alguns cartões fazem mais de uma pergunta no corpo, ao lado da parte de que cada pergunta trata.
 Escolha uma resposta para cada uma e depois pressione um botão para enviar todas juntas.

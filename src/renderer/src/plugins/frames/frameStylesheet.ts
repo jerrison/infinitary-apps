@@ -502,6 +502,8 @@ export const FRAME_BASE_STYLE = `
   .inf-plan-steps li > span { color: var(--fg-1); }
   /* A part's careful review tick, under its start and condition lines, and the planner's reason for recommending it. */
   .inf-plan-parts .inf-plan-careful { margin-top: var(--space-1); font-size: var(--text-sm); color: var(--fg-2); }
+  .inf-plan-parts .inf-plan-careful-rest { display: none; padding-inline-start: calc(13px + var(--space-2)); font-size: var(--text-xs); color: var(--fg-3); }
+  .inf-plan-parts .inf-plan-careful:has(:focus-visible) + .inf-plan-careful-rest { display: block; }
   .inf-plan-parts .inf-plan-careful-why { padding-inline-start: calc(13px + var(--space-2)); color: var(--fg-3); }
   .inf-fact-dot { vertical-align: -1px; margin-inline-end: var(--space-1); }
   /* A plan card's Critique line (critiqueLine), the body's last line, just above its reply field and buttons. */

@@ -78,6 +78,7 @@ Most decisions also have a quiet **Decline** button, to end the card with none o
 
 Press a button to choose.
 ⌘1 (Ctrl+1 on Linux and Windows) presses the main button, and ⌘2 to ⌘4 the others.
+Rest the pointer on a button, or move to it with Tab, to read what it starts and what waits.
 
 Some cards ask more than one question in their body, beside the part each question is about.
 Pick an answer for each, then press a button to send them all together.

@@ -994,6 +994,13 @@ Its hello lists the `card-drafts` change; a computer whose welcome does not list
   A throw closes no such card: it springs back until the answers are sent or Close is pressed (`PhoneSwipeCardState.unsentAnswers`).
   The hello lists the `ended-card-drafts` change; from a computer that does not know it, the phone hears no count and shows Close alone, keeping its own picks.
 
+### What follows a button's press
+
+A card's button says what its press starts, what stays and what waits (`docs/card-authoring.md`).
+The desktop shows it as the button's label on rest; a phone has no pointer, so it draws nothing and gives the line to the screen reader:
+VoiceOver reads it as the button's hint, and TalkBack after the button's name, as its state (`PhoneCard.follows` in each kit).
+A past card's button, and one written before the line, gives none.
+
 ### The review button's model menu
 
 Critique, Advise and Review carefully carry the model menu the Mac's buttons do (`docs/delivery-rigor.md`,

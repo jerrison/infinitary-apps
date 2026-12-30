@@ -195,11 +195,12 @@ const APP_NAMED: ReadonlySet<string> = new Set([
  * agent and the record name the choice by it.
  */
 export function choiceWithAuthorWordsMarked<
-  T extends Pick<CardAction, "label" | "effect" | "until">,
+  T extends Pick<CardAction, "label" | "follows" | "effect" | "until">,
 >(choice: T, mark: (words: string) => string): T {
   return {
     ...choice,
     label: mark(choice.label),
+    ...(choice.follows ? { follows: mark(choice.follows) } : {}),
     ...(choice.effect ? { effect: stringsMarked(choice.effect, mark) } : {}),
     ...(choice.until ? { until: stringsMarked(choice.until, mark) } : {}),
   };

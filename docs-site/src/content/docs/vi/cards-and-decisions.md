@@ -78,6 +78,7 @@ Hầu hết các quyết định còn có một nút **Từ chối** kín đáo,
 
 Nhấn một nút để chọn.
 ⌘1 (Ctrl+1 trên Linux và Windows) nhấn nút chính, và ⌘2 đến ⌘4 nhấn các nút còn lại.
+Đặt con trỏ lên một nút, hoặc chuyển đến nút đó bằng Tab, để đọc nút đó bắt đầu việc gì và việc gì chờ.
 
 Một số thẻ hỏi nhiều hơn một câu hỏi trong phần thân, đặt cạnh phần mà mỗi câu hỏi nói tới.
 Chọn một câu trả lời cho từng câu, rồi nhấn một nút để gửi tất cả cùng lúc.

@@ -570,9 +570,11 @@ describe("the plan card's strip of when each part and step starts", () => {
       "Only if you choose “Yes, the phone draws it”",
       "Asks you when you approve this plan",
     ]);
-    expect(listed).toContain('<input type="checkbox" name="careful" value="guard">');
     expect(listed).toContain(
-      '<input type="checkbox" name="careful" value="phone" checked data-inf-recommended>',
+      '<input type="checkbox" name="careful" value="guard" aria-describedby="inf-plan-careful-rest-1">',
+    );
+    expect(listed).toContain(
+      '<input type="checkbox" name="careful" value="phone" checked data-inf-recommended aria-describedby="inf-plan-careful-rest-2">',
     );
     expect(listed).toContain(`<p class="inf-plan-careful-why">${PHONE.review}</p>`);
 

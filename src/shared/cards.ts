@@ -80,6 +80,14 @@ export const cardActionSchema = z.object({
   id: z.string(),
   label: z.string(),
   labelSaid: saidPartSchema.optional(),
+  /**
+   * What follows the press, one line the button shows on rest and focus: its
+   * author's words, or the app's (`withFollows`), whose fact is `followsSaid`.
+   * Absent on a card written before the line and on a button that has words of
+   * its own, such as a merge.
+   */
+  follows: z.string().optional(),
+  followsSaid: saidPartSchema.optional(),
   variant: z.enum(["primary", "secondary", "ghost", "danger"]).optional(),
   /**
    * The step the emitter would take (interaction P1, WI-10): a decision

@@ -78,6 +78,7 @@ La mayoría de las decisiones también tienen un discreto botón **Rechazar**, p
 
 Presiona un botón para elegir.
 ⌘1 (Ctrl+1 en Linux y Windows) presiona el botón principal, y de ⌘2 a ⌘4 los demás.
+Deja el puntero sobre un botón, o llega a él con Tab, para leer qué empieza y qué espera.
 
 Algunas tarjetas hacen más de una pregunta en su cuerpo, junto a la parte a la que se refiere cada pregunta.
 Elige una respuesta para cada una y luego presiona un botón para enviarlas todas juntas.

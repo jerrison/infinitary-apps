@@ -78,6 +78,7 @@ La plupart des décisions ont aussi un discret bouton **Refuser**, pour mettre f
 
 Appuyez sur un bouton pour choisir.
 ⌘1 (Ctrl+1 sous Linux et Windows) appuie sur le bouton principal, et ⌘2 à ⌘4 sur les autres.
+Laissez le pointeur sur un bouton, ou allez-y avec Tab, pour lire ce qu’il lance et ce qui attend.
 
 Certaines cartes posent plusieurs questions dans leur corps, à côté de la partie que concerne chaque question.
 Choisissez une réponse pour chacune, puis appuyez sur un bouton pour les envoyer toutes ensemble.

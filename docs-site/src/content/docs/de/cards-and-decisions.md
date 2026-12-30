@@ -78,6 +78,7 @@ Die meisten Entscheidungen haben außerdem eine dezente Schaltfläche **Ablehnen
 
 Drück eine Schaltfläche, um zu wählen.
 ⌘1 (Ctrl+1 unter Linux und Windows) drückt die Hauptschaltfläche, und ⌘2 bis ⌘4 die anderen.
+Halte den Zeiger auf eine Schaltfläche oder geh mit Tab zu ihr, um zu lesen, was sie startet und was wartet.
 
 Manche Karten stellen in ihrem Text mehr als eine Frage, jeweils neben dem Teil, auf den sich die Frage bezieht.
 Wähl für jede eine Antwort und drück dann eine Schaltfläche, um alle zusammen zu senden.

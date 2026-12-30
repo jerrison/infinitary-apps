@@ -56,12 +56,27 @@ What a card *is* follows from what it carries, and the host derives the chrome f
 
 | what the card carries | how it reads | body |
 |---|---|---|
-| actions | a **decision** (the "Decision" chip) | where the work stands, a one-sentence answer, then evidence and choices that each say what follows - or a working preview |
+| actions | a **decision** (the "Decision" chip) | where the work stands, a one-sentence answer, then evidence and options and buttons that each say what happens after them - or a working preview |
 | no actions | a **note** (the "Note" chip) | a semantic HTML fragment: a needed fact and the crew's next step |
 | actions, authored by the app itself | **attention** (the agent-down set: sign in, out of quota, a refusal, a paused or moved seat, a failed turn; and a crewmate stuck past the idle ladder) | the host's own copy |
 
-One general rule shapes every card and decides between the first two: every card is written for a captain who has forgotten its work, so it opens by naming the ask it serves, in their terms and with when they made it, or what the crew found, and where that work stands; then it gives its answer in one sentence and ends with what happens next, who does it and when.
-Anything waiting on the captain - a choice, a consent, a sign-in, work the crew proposes, or whether work stopped short of their ask goes on - makes the card a decision whose choices each say what follows, with the step the emitter would take marked `default`; any other card is a note that names the crew's next step and its owner.
+One general rule shapes every card and decides between the first two:
+every card is written for a captain who has forgotten its work,
+so it opens by naming the project and the ask it serves,
+in their terms and with when they made it,
+or what the crew found,
+then what the thing it touches does for people,
+how it works today and where the work stands;
+then it gives its answer in one sentence and ends with what happens next,
+who does it and when.
+Anything waiting on the captain - a choice,
+a consent,
+a sign-in,
+work the crew proposes,
+or whether work stopped short of their ask goes on - makes the card a decision whose every option and button says what happens after it,
+in words that need nothing the card has not said,
+with the step the emitter would take marked `default`;
+any other card is a note that names the crew's next step and its owner.
 What the crew decided or does next is a fact on the card with its owner, never a button, and a card's title and body each stand alone and name the work, never only a PR number or SHA, with any task key beside its task's title.
 A decision offers 2-3 declared options and marks exactly one `default`, and the shape lint refuses any other count.
 The app adds one more action, Decline, to every decision by the first mate or a crewmate whose author declared no way to say no (INF-3108, `appDeclineOf` in `src/shared/cardDecline.ts`).
@@ -105,7 +120,35 @@ A script inside a figure only moves that figure (FI3-796, the captain's yes), an
 
 ## Actions and effects
 
-An `emit_card` action is `{ id, label }` plus optional flags (`cardActionSchema` in `src/shared/cards.ts`):
+An `emit_card` action is `{ id, label, follows }` plus optional flags (`cardActionSchema` in `src/shared/cards.ts`):
+
+- `follows` is the button's one line on what comes after its press,
+  at most 20 words:
+  what starts,
+  what stays as it is,
+  what waits and what brings it back (INF-22223's approved plan,
+  the captain's "a tooltip per button").
+  Its author owes it for every action that returns to them,
+  one with neither an `effect` nor an `until`,
+  and `emit_card` refuses a card that leaves one out,
+  naming each such button (`refuseMissingFollows` in `src/core/pi/cardTool.ts`).
+  No code counts or judges the words.
+  Only the tool refuses: the home shows a card from a computer that runs work on an older version, with its buttons and no line.
+  The app words the line of every press it carries out itself - Decline,
+  Critique,
+  Advise,
+  Review carefully,
+  a put-off,
+  a discard,
+  Not now beside a merge and each `open` effect - over any its author gave (`withFollows` in `src/shared/cardFollows.ts`).
+  The core adds those to the card it shows, as it adds Decline, and the saved card holds only its author's words.
+  The desktop shows the line in the button's tooltip on the pointer's rest and the keyboard's focus, with the button's key, and a screen reader hears it as the button's description.
+  It gives way to words the tooltip already carries: why a button is off, that a merge closes the task, or where in Settings the press opens.
+  A plan part's Review carefully tick says its own the same way, on a line under the tick on the keyboard's focus.
+  The line is never drawn in the body, so a card's own words still say what follows each choice.
+  Touch screens draw no tooltip: the iPhone and iPad give the line to VoiceOver as the button's hint, and Android gives it to TalkBack.
+  The app's own cards, a merge's button, Merge anyway and a kept write's button have none, since the card beside them says what the press does; neither does a past card's button.
+  `src/core/orchestrator/cardFollows.bounded.test.ts` checks that each button shown has one line, its own, after any revision.
 
 - `default: true` marks the step the emitter would take.
   The host renders it as the primary button - never whichever option happened to be listed last.
@@ -1882,7 +1925,14 @@ They are scored by hand on recorded cards (`clear_copy_share`, `docs/replay-harn
 
 A card about a change (INF-2326) says near its start whether people using the project will notice it, naming any loss beside any gain, or that it changes only how the project is built, checked or documented.
 A card recommending for or against a change (INF-13270's approved plan) also says in the open, in one or two sentences beside its recommendation, how serious the problem is and which quality it touches, as far as its evidence shows, and what people would notice, lose or risk if the recommendation is followed, or that nothing changes for them.
-One recommending against a change also says what the change would put at risk, and another choice it offers gets a sentence only for a cost beyond leaving things as they are.
+One recommending against a change also says what the change would put at risk.
+Each other choice it offers,
+the one that says no included,
+gets a few words on what then happens:
+what starts,
+what stays as it is,
+and what waits until when (INF-22223's approved plan,
+the captain's "what would be the new wording?").
 `CARD_AUTHORING` carries both to every card author, and the merge card's What changed section asks for that effect first.
 The design skill's `copy/Vocabulary.prompt.md` ("A card about a change") is their home.
 They are scored by hand on recorded cards (`change_effect_share` and `change_stakes_share`, `docs/replay-harness.md`).

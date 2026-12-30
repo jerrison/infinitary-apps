@@ -51,6 +51,7 @@ export const APPLICATION_SUITES = [
   "batch-panel-controls.spec.ts",
   "batch-panel-left-out.spec.ts",
   "batch-panel-restart.spec.ts",
+  "card-button-lines.spec.ts",
   "card-libraries.spec.ts",
   "card-share.spec.ts",
   "ci-queue.spec.ts",

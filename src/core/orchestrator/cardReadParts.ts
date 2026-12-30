@@ -36,6 +36,7 @@ export function servedCardParts(
 /** A choice's fields that say only how its button is drawn or confirmed. */
 const DRAWN_FIELDS: ReadonlySet<string> = new Set([
   "labelSaid",
+  "followsSaid",
   "variant",
   "keepsOpen",
   "confirmDiscard",
