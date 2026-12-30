@@ -82,6 +82,9 @@ export const ANDROID_PARTS = [
   // Each web view the app draws, outside a frosted surface and with no layer of its own: an Android-only device check, as
   // Android's OpenGL renderer is what ends the app there.
   { name: "web-view-frost", test: "com.getinfinitary.app.WebViewUnderFrostTest" },
+  // The store capture's search for a card's words past a real crash dialog of the emulator's launcher: an Android-only
+  // device check, as what Android leaves out of accessibility under such a dialog is what it proves.
+  { name: "store-dialog", test: "com.getinfinitary.app.store.AppInFrontTest" },
   // The iPhone's join parts (docs/android.md, "The parity ledger"): each joins its own disposable test home through the
   // shared harness `Journey` (android/app/src/androidTest/.../journeys/Journey.kt), so a change to the harness reaches
   // every part and a change to the app reaches them all.
