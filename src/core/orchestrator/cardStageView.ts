@@ -53,7 +53,7 @@ export class CardStageView {
    */
   taskSnapshot(): Card[] {
     this.evidence.pruneChanges(); // Task flags need only the shown version and order.
-    return this.stagedVersions().map((card) => withAppDecline(card));
+    return this.stagedVersions().map((card) => withFollows(withAppDecline(card)));
   }
 
   /** Each card's shown version in stack order, as its author wrote it. */

@@ -45,7 +45,7 @@ import {
   crewScriptAnswer,
   MOCK_CLAUDE_HELD_PROGRESS,
 } from "./crewScripts";
-import { asDeclared } from "./mockCardFields";
+import { asDeclared, withFollowsLines } from "./mockCardFields";
 import { MOCK_MODEL_ID } from "./mockModels";
 import {
   contextRepos,
@@ -648,15 +648,17 @@ export async function startMockProvider(
           /** Where these calls stand in the answer a script gave: this request's own, or an earlier one's. */
           place = { request: requestNumber, index: 0 },
         ) => {
-          // A crewmate's completion decision carries its risk, as the real
-          // tool asks; the Firstmate's cards carry none. The mock first
-          // mate's own answers name the captain's message they answer, as
-          // the prompt asks beside any wake (INF-11307); a spec's scripted
-          // calls go as written.
+          // Every choice carries its line, and a crewmate's completion
+          // decision its risk, as the real tool asks; the Firstmate's cards
+          // carry no risk. The mock first mate's own answers name the
+          // captain's message they answer, as the prompt asks beside any
+          // wake (INF-11307); a spec's scripted calls name only what the
+          // spec named.
           const spoken = isFirstmate
-            ? asWritten || !captainAsk
-              ? scripted
-              : scripted.map((call) => namingAsk(call, captainAsk))
+            ? (asWritten || !captainAsk
+                ? scripted
+                : scripted.map((call) => namingAsk(call, captainAsk))
+              ).map(withFollowsLines)
             : scripted.map(asDeclared);
           const served = spoken.map((call) => asServed(rawBody, call, isFirstmate));
           // Pi runs the shell calls of one answer at once, so two commands of a

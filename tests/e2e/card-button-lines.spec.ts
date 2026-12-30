@@ -224,7 +224,7 @@ test("a card saved before its buttons had lines still shows, says none, and take
     await expect
       .poll(async () =>
         (await page.evaluate((id) => window.infinitary.tasks.detail(id), OLDER.taskId)).events.some(
-          (event) => event.kind === "card_resolved" && (event.text ?? "").includes(OLDER.customers),
+          (event) => event.kind === "card_resolved" && event.data?.action === "customers",
         ),
       )
       .toBe(true);

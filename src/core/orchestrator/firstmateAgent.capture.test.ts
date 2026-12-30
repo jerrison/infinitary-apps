@@ -627,8 +627,13 @@ describe("FirstmateAgent capture", () => {
         body: "<p>Its last run stopped.</p>",
         task_id: "t2",
         actions: [
-          { id: "retry", label: "Retry it", default: true },
-          { id: "drop", label: "Drop it" },
+          {
+            id: "retry",
+            label: "Retry it",
+            follows: "Its author takes it from here.",
+            default: true,
+          },
+          { id: "drop", label: "Drop it", follows: "Its author takes it from here." },
         ],
       });
     const cardId = shown?.content[0]?.text?.match(/\((card-fm-[^)]+)\)/)?.[1] ?? "";
@@ -654,8 +659,13 @@ describe("FirstmateAgent capture", () => {
       body: "<p>Its last run stopped.</p>",
       task_id: "t2",
       actions: [
-        { id: "retry", label: "Retry it", default: true },
-        { id: "drop", label: "Drop it" },
+        {
+          id: "retry",
+          label: "Retry it",
+          follows: "Its author takes it from here.",
+          default: true,
+        },
+        { id: "drop", label: "Drop it", follows: "Its author takes it from here." },
       ],
     });
     const cardId = shown?.content[0]?.text?.match(/\((card-fm-[^)]+)\)/)?.[1] ?? "";
@@ -729,8 +739,13 @@ describe("FirstmateAgent capture", () => {
       title: "Ship now or wait",
       body: "<p>The fix is ready to ship now.</p><ul><li>The release train leaves at noon.</li></ul>",
       actions: [
-        { id: "ship-now", label: "Ship now", default: true },
-        { id: "wait", label: "Wait for the train" },
+        {
+          id: "ship-now",
+          label: "Ship now",
+          follows: "Its author takes it from here.",
+          default: true,
+        },
+        { id: "wait", label: "Wait for the train", follows: "Its author takes it from here." },
       ],
     });
     const cardId = shown?.content[0]?.text?.match(/\((card-fm-[^)]+)\)/)?.[1] ?? "";
@@ -776,8 +791,8 @@ describe("FirstmateAgent capture", () => {
       title: "First choice",
       body: "<p>Pick A.</p><ul><li>B also works.</li></ul>",
       actions: [
-        { id: "b", label: "B" },
-        { id: "a", label: "A", default: true },
+        { id: "b", label: "B", follows: "Its author takes it from here." },
+        { id: "a", label: "A", follows: "Its author takes it from here.", default: true },
       ],
     });
     const second = await emit?.execute("c2", {

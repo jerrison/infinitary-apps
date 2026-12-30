@@ -1374,7 +1374,6 @@ async function emitCard(
   },
 ): Promise<string> {
   refuseActionFields(params.actions ?? [], options.schema);
-  refuseMissingFollows(params.actions ?? []);
   if (!options.firstmate && params.presentation !== undefined) {
     const actions = params.actions ?? [];
     const merges =
@@ -1471,6 +1470,7 @@ async function emitCard(
   if (options.firstmate && params.body_file !== undefined) {
     throw new Error("Card refused: the first mate's cards use inline body, not body_file.");
   }
+  refuseMissingFollows(params.actions ?? []);
   const sourceBody =
     params.body_file !== undefined
       ? await readCardBodyFile(params.body_file, options.cardBodiesDir)

@@ -43,7 +43,7 @@ function withDeclaredRisk(call: ScriptedCall): ScriptedCall {
  */
 const mockFollows = (label: string): string => `${label} goes to its author.`;
 
-function withFollowsLines(call: ScriptedCall): ScriptedCall {
+export function withFollowsLines(call: ScriptedCall): ScriptedCall {
   if (call.name !== "emit_card") return call;
   const args = call.args as ScriptedArgs<"emit_card">;
   if (!args.actions) return call;
@@ -60,6 +60,6 @@ function withFollowsLines(call: ScriptedCall): ScriptedCall {
   } as ScriptedCall;
 }
 
-/** A scripted call with the card fields the real emit_card asks of every model, where its script leaves them out. */
+/** A scripted crewmate call with the card fields the real emit_card asks of it, where its script leaves them out. */
 export const asDeclared = (call: ScriptedCall): ScriptedCall =>
   withFollowsLines(withDeclaredRisk(call));

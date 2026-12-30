@@ -29,8 +29,13 @@ describe("FirstmateAgent start held by its own open card", () => {
     title: "Each alpha leaves your App Store Connect key on the Mac",
     body: "<p>Every alpha cut leaves the notarization key in the Mac's home folder.</p>",
     actions: [
-      { id: "start-fix", label: "Start the fix now", default: true },
-      { id: "leave", label: "Leave it in the backlog" },
+      {
+        id: "start-fix",
+        label: "Start the fix now",
+        follows: "Its author takes it from here.",
+        default: true,
+      },
+      { id: "leave", label: "Leave it in the backlog", follows: "Its author takes it from here." },
     ],
   };
 
