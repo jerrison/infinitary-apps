@@ -7,7 +7,8 @@ import { answering, sinceLastUser } from "../providerRequest";
  * mate turn carrying `BUTTON_LINES_MARKER` spawns a planning task; its mock
  * planner first emits the card with one button's line left empty, which the
  * real emit_card refuses, then emits it with every line. The captain's reply
- * `BUTTON_LINES_REPLY` gets the same card back with other lines.
+ * `BUTTON_LINES_REPLY` gets the same card back with other lines and a third
+ * button that opens Settings.
  */
 export const BUTTON_LINES_MARKER = "plan the export page:";
 export const BUTTON_LINES_TITLE = "Plan: one export button for both lists";
@@ -58,13 +59,15 @@ const card = (lines: { build: string; keep: string }): ScriptedArgs<"emit_card">
   actions: [
     { ...BUILD, default: true, follows: lines.build },
     { ...KEEP, follows: lines.keep },
-    {
-      ...SETTINGS,
-      follows: PROMISED,
-      effect: { kind: "open", target: "settings", section: "integrations", item: "inbox" },
-    },
   ],
 });
+
+/** Only the revision has it: a plan card with a button the app carries out offers no Critique. */
+const OPENS_SETTINGS = {
+  ...SETTINGS,
+  follows: PROMISED,
+  effect: { kind: "open", target: "settings", section: "integrations", item: "inbox" },
+} as const;
 
 export const buttonLines: Scenario = () => {
   return ({ body, isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
@@ -88,12 +91,14 @@ export const buttonLines: Scenario = () => {
     }
     if (latestUserTail.includes(BUTTON_LINES_REPLY)) {
       if (hasToolResults) return { text: "done" };
+      const revised = card(REVISED_LINES);
       return {
         calls: [
           {
             name: "emit_card",
             args: {
-              ...card(REVISED_LINES),
+              ...revised,
+              actions: [...(revised.actions ?? []), OPENS_SETTINGS],
               reply: BUTTON_LINES_ANSWER,
               ...answering(latestUserTail),
             },

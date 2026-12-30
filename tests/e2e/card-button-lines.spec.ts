@@ -125,9 +125,6 @@ test("each button of a card says what follows its press, on the pointer, the key
       await expectLine(page, KEEP.label, FIRST_LINES.keep);
       await expectLine(page, m.cardPlanCritique(), CRITIQUE_LINE);
       await expectLine(page, m.cardDecline(), DECLINE_LINE);
-      // The app carries this press out, so its own words stand and the author's promise shows nowhere.
-      await expectLine(page, SETTINGS.label, PLACE);
-      await expect(page.getByText(PROMISED)).toHaveCount(0);
     });
 
     await test.step("a button's key stays beside its line", async () => {
@@ -180,6 +177,9 @@ test("each button of a card says what follows its press, on the pointer, the key
       });
       await expectLine(page, BUILD.label, REVISED_LINES.build);
       await expectLine(page, KEEP.label, REVISED_LINES.keep);
+      // The app carries this press out, so its own words stand and the author's promise shows nowhere.
+      await expectLine(page, SETTINGS.label, PLACE);
+      await expect(page.getByText(PROMISED)).toHaveCount(0);
     });
   } finally {
     await launched.close();
