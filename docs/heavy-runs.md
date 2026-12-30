@@ -471,10 +471,39 @@ If it confirms a new open task’s file writer later, the home sends one interna
 After 30 minutes of clear disk readings it wakes the first mate once to withdraw an unanswered offer, without asking for a card.
 A fresh CPU and memory reply without disk facts does not count as a disk reading or break the quiet stretch by itself; a failed, incomplete or interrupted disk stream still resets the stretch.
 The first mate steers an available crewmate when its task owns the writer and shows a card only when no task owns it, the data is needed, or no crewmate can act.
-For an unowned writer or a low disk with no identified writer, it offers the disk look while Computer cleanup is on.
+For an unowned writer or a low disk with no identified writer, it offers the disk look while Computer cleanup is on, after the crewmates whose tasks hold the most were asked (below).
 The captain’s yes authorizes a read-only look on the reporting computer and affected volume, not removal.
 The warning itself neither stops a program nor deletes a file.
 Starting and placing work do not depend on disk readings; the heavy-run line runs one heavy run at a time on a low disk, below.
+
+#### The tasks that hold the most
+
+While a low-disk warning is open for a computer,
+the first mate hears which open tasks there hold the most of the low disk,
+so their crewmates can clear their own files before the captain gets a cleanup card.
+The names come three ways:
+
+- on the `disk-filling` wake, for each volume it names (`largestTasks`); it comes once per warning, so a disk that fills again before the warning ended raises no second one;
+- on the `line-wait` wake when a heavy run has waited 30 minutes for disk space (`disk.largestTasks`), for the one volume under the floor;
+- on the first mate's own `computers.largest-tasks` read, which the Computer cleanup guide has it run before it offers a disk look because a report or reading said the disk is low.
+
+Nothing is measured without an open warning (`LowDiskTasks`, `src/core/placed/lowDiskTasks.ts`), and either wake goes out without names when nothing could be measured.
+The warning is open as soon as the pressure is confirmed, and its wake waits for the measurement; a home that quits meanwhile warns again when it starts.
+
+The computer that holds the tasks measures them (`src/core/placed/taskSpace.ts`), at the home's `inf:computer:disk-tasks` order when it is another computer.
+It reads each open task's temporary and evidence folders first, then its working copies in the app's own work area, four folders at a time, in a process of its own that ends after 60 seconds at most.
+A project's own folder that a task works in, and a folder two tasks share, are never measured.
+The answer names up to five tasks that hold at least 1 GiB, largest first, and counts the tasks the time limit or an unreadable folder left unmeasured (`unmeasuredTasks`).
+
+Only space no other file shares counts, so the size is what clearing the folder would give back (`src/core/placed/ownSpace.ts`).
+A file with several names counts once, and only when every name is inside the folder.
+On a Mac's APFS disk, a cloned file counts only the blocks it alone holds (`basis: "unshared"`), so two clones inside one task count for less than clearing both frees.
+Where the disk cannot tell a clone's blocks,
+as on Btrfs,
+XFS or a Mac disk that is not APFS,
+the size is what the file system allocated (`allocated`),
+and on Windows it is the file length (`logical`).
+The app deletes nothing: the wakes tell the first mate to ask each crewmate to delete files of its own that it can make again.
 
 #### The line runs one heavy run at a time on a low disk
 

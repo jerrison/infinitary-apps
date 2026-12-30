@@ -1355,7 +1355,7 @@
     {
       "from": "placed",
       "to": "workspace",
-      "why": "copies working copies in git bundles"
+      "why": "copies working copies in git bundles, and reads what each folder alone holds on a Mac disk"
     },
     {
       "from": "plugins",

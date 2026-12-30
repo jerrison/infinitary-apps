@@ -280,6 +280,7 @@ It moves when its turn ends, its run keeps its place in line, and the task's **A
 
 Activity warns once when a disk is filling fast enough to run out within two hours or has less than 20 GiB free, even while the crew is idle.
 Your first mate contacts the crewmate whose task is writing the file, or asks you when the crew cannot handle it.
+Before it offers you a cleanup, it also asks the crewmates whose open tasks hold the most of that disk to delete their own files that they can make again; Infinitary deletes nothing by itself.
 A warning does not prevent new tasks from starting.
 While the disk holding a task's work has less than 10 GiB free, a computer whose System resource scheduler is on runs one heavy run at a time on that disk, such as an install, build or check, so a small disk still gets its work done; runs already going keep going.
 The task record shows a run waiting its turn as waiting for disk space, with the free space, and it starts by itself once the run ahead ends or the disk has more.

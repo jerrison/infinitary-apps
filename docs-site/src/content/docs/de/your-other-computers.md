@@ -280,6 +280,7 @@ Sie zieht am Ende ihres Zugs um, ihr Lauf behält seinen Platz in der Warteschla
 
 Die Aktivität warnt einmal, wenn ein Datenträger voraussichtlich innerhalb von zwei Stunden voll ist oder weniger als 20 GiB frei hat, auch wenn die Crew gerade nicht arbeitet.
 Dein Erster Offizier wendet sich an das Crewmitglied, dessen Aufgabe die Datei schreibt, oder fragt dich, wenn die Crew nicht helfen kann.
+Bevor er dir ein Aufräumen anbietet, bittet er auch die Crewmitglieder, deren offene Aufgaben am meisten von diesem Datenträger belegen, ihre eigenen Dateien zu löschen, die sie neu erzeugen können; Infinitary löscht nichts von selbst.
 Eine Warnung verhindert nicht, dass neue Aufgaben starten.
 Solange das Laufwerk mit der Arbeit einer Aufgabe weniger als 10 GiB frei hat, startet ihr Computer, wenn sein Systemressourcen-Planer an ist, auf diesem Laufwerk nur einen rechenintensiven Lauf nach dem anderen, etwa eine Installation, einen Build oder eine Prüfung, damit auch ein kleines Laufwerk seine Arbeit schafft; laufende Läufe laufen weiter.
 Der Aufgabeneintrag zeigt einen Lauf, der auf seine Reihe wartet, als wartend auf Speicherplatz, mit dem freien Speicher, und er startet von selbst, sobald der Lauf davor endet oder das Laufwerk mehr frei hat.

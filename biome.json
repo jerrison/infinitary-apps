@@ -510,6 +510,7 @@
         "!src/core/placed/processResources.integration.test.ts",
         "!src/core/placed/computerNotices.integration.test.ts",
         "!src/core/placed/diskBrake.integration.test.ts",
+        "!src/core/placed/ownSpace.integration.test.ts",
         "!src/core/placed/diskWatch.integration.test.ts",
         "!src/core/placed/placementFacts.integration.test.ts",
         "!src/core/placed/placementSlowHost.integration.test.ts",

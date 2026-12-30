@@ -280,6 +280,7 @@ Elle se déplace à la fin de son tour, son exécution garde sa place dans la fi
 
 L’activité vous avertit une fois si un disque risque d’être plein dans les deux heures ou s’il reste moins de 20 Gio, même lorsque l’équipage ne travaille pas.
 Votre second contacte le membre d’équipage dont la tâche écrit le fichier, ou s’adresse à vous si l’équipage ne peut pas intervenir.
+Avant de vous proposer un nettoyage, il demande aussi aux membres d’équipage dont les tâches ouvertes occupent le plus ce disque de supprimer leurs propres fichiers qu’ils peuvent recréer ; Infinitary ne supprime rien de lui-même.
 Un avertissement n’empêche pas le démarrage de nouvelles tâches.
 Tant que le disque qui contient le travail d’une tâche a moins de 10 Gio libres, son ordinateur, si son Planificateur de ressources système est activé, lance une seule exécution lourde à la fois sur ce disque, comme une installation, une compilation ou une vérification, pour qu’un petit disque fasse quand même son travail ; celles déjà en cours continuent.
 La fiche de la tâche montre une exécution qui attend son tour comme en attente d’espace disque, avec l’espace libre, et elle démarre d’elle-même dès que l’exécution précédente se termine ou que le disque en a plus.

@@ -280,6 +280,7 @@ Ela se muda no fim do turno, sua execução mantém o lugar na fila, e a **Ativi
 
 A Atividade avisa uma vez quando o disco pode ficar cheio em até duas horas ou tem menos de 20 GiB livres, mesmo quando a tripulação não está trabalhando.
 Seu imediato avisa o tripulante cuja tarefa está gravando o arquivo ou consulta você se a tripulação não puder agir.
+Antes de oferecer uma limpeza, ele também pede aos tripulantes cujas tarefas abertas ocupam mais espaço nesse disco que excluam os próprios arquivos que possam gerar de novo; o Infinitary não exclui nada por conta própria.
 Um aviso não impede que novas tarefas sejam iniciadas.
 Enquanto o disco que guarda o trabalho de uma tarefa tiver menos de 10 GiB livres, o computador dela, se o Agendador de recursos do sistema estiver ativado, roda uma execução pesada por vez nesse disco, como uma instalação, um build ou uma verificação, para que um disco pequeno também conclua seu trabalho; as que já estão rodando continuam.
 O registro da tarefa mostra uma execução que aguarda a vez como aguardando espaço em disco, com o espaço livre, e ela começa sozinha assim que a execução anterior termina ou o disco tiver mais.

@@ -280,6 +280,7 @@ Tác vụ chuyển khi hết lượt, lượt chạy của nó giữ nguyên ch�
 
 Hoạt động cảnh báo một lần khi một ổ đĩa đầy nhanh đến mức sẽ hết chỗ trong vòng hai giờ hoặc còn trống dưới 20 GiB, ngay cả khi thủy thủ đoàn đang nghỉ.
 Thuyền phó liên hệ với thủy thủ có tác vụ đang ghi tệp đó, hoặc hỏi bạn khi thủy thủ đoàn không xử lý được.
+Trước khi đề nghị bạn dọn dẹp, thuyền phó cũng nhờ các thủy thủ có tác vụ đang mở chiếm nhiều chỗ nhất trên ổ đĩa đó xóa những tệp của chính họ mà họ có thể tạo lại; Infinitary không tự xóa gì cả.
 Một cảnh báo không ngăn các tác vụ mới bắt đầu.
 Khi đĩa chứa công việc của một tác vụ còn trống dưới 10 GiB, máy tính của nó, nếu đã bật Bộ điều phối tài nguyên hệ thống, chỉ chạy một lượt chạy nặng mỗi lần trên đĩa đó, như cài đặt, build hoặc kiểm tra, để đĩa nhỏ vẫn làm xong việc; các lượt đang chạy vẫn tiếp tục.
 Hồ sơ tác vụ cho thấy lượt chạy đang chờ đến lượt là đang chờ dung lượng đĩa, kèm dung lượng trống, và nó tự bắt đầu khi lượt chạy trước kết thúc hoặc đĩa có thêm chỗ.

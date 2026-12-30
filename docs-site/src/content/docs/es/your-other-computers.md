@@ -280,6 +280,7 @@ Se muda al final de su turno, su ejecución conserva su lugar en la cola, y la *
 
 Actividad avisa una vez si un disco se va a llenar en dos horas o tiene menos de 20 GiB libres, incluso cuando la tripulación no está trabajando.
 Tu primer oficial avisa al tripulante cuya tarea escribe el archivo o te pregunta si la tripulación no puede intervenir.
+Antes de ofrecerte una limpieza, también pide a los tripulantes cuyas tareas abiertas ocupan más espacio en ese disco que eliminen sus propios archivos que puedan volver a crear; Infinitary no elimina nada por su cuenta.
 Una advertencia no impide que se inicien tareas nuevas.
 Mientras el disco que guarda el trabajo de una tarea tenga menos de 10 GiB libres, su computadora, si tiene activado el Programador de recursos del sistema, ejecuta una sola ejecución pesada a la vez en ese disco, como una instalación, una compilación o una comprobación, para que un disco pequeño también termine su trabajo; las que ya están en marcha siguen.
 El registro de la tarea muestra una ejecución que espera su turno como en espera de espacio en disco, con el espacio libre, y empieza sola en cuanto termina la ejecución anterior o el disco tiene más.

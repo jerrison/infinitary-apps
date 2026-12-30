@@ -2,6 +2,7 @@ import type { LoadDemand, LoadRun } from "@shared/load";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import type { ComputerResourcesView } from "@shared/resources";
 import type { TypedWake } from "../orchestrator/wakes";
+import type { LargestTasks } from "./lowDiskTasks";
 import { pressureBlocksAdmission, resourceCapacity } from "./resourceCapacity";
 
 export const LINE_WAIT_BOUND_MS = 30 * 60_000;
@@ -35,7 +36,13 @@ export type LineMoveOffer = {
   waitsFor?: string[];
 };
 /** A run past the bound that its line holds for its disk's low free space. */
-export type LineDiskHold = { key: string; ageMs: number; freeBytes: number };
+export type LineDiskHold = {
+  key: string;
+  ageMs: number;
+  freeBytes: number;
+  /** The open tasks holding the most of that disk; absent where they were not measured. */
+  largestTasks?: LargestTasks;
+};
 /**
  * One computer's line with a choice for the first mate: tasks that can move
  * and are neither kept nor moved by the app itself, or a run its low disk
@@ -183,6 +190,8 @@ export class LineWait {
        * after a choice the next wait offers the next id in the series.
        */
       cardId?: (stableId: string) => string;
+      /** The open tasks holding the most of the one disk there that holds runs, while its warning is open. */
+      largestTasks?: (computerId: string | null) => Promise<LargestTasks | undefined>;
       notify: (wake: TypedWake) => unknown;
       heard: (prefix: string) => string[];
       now?: () => number;
@@ -305,23 +314,34 @@ export class LineWait {
     const room = this.lineRoom(computerId, this.options.snapshot());
     const told: Told = { card, at: this.now(), members };
     this.told.set(lineName(computerId), told);
-    const facts: LineWaitFacts = {
-      kind: "line-wait",
-      computerId,
-      label: first.label,
-      ...(movable.length ? { card, movable } : {}),
-      ...(room ? { lineRoom: room } : {}),
-      ...(held?.run.diskFreeBytes !== undefined
-        ? {
-            disk: {
-              key: held.run.key,
-              ageMs: held.run.ageMs,
-              freeBytes: held.run.diskFreeBytes,
-            },
-          }
-        : {}),
+    const tell = (largestTasks?: LargestTasks) => {
+      const facts: LineWaitFacts = {
+        kind: "line-wait",
+        computerId,
+        label: first.label,
+        ...(movable.length ? { card, movable } : {}),
+        ...(room ? { lineRoom: room } : {}),
+        ...(held?.run.diskFreeBytes !== undefined
+          ? {
+              disk: {
+                key: held.run.key,
+                ageMs: held.run.ageMs,
+                freeBytes: held.run.diskFreeBytes,
+                ...(largestTasks ? { largestTasks } : {}),
+              },
+            }
+          : {}),
+      };
+      this.options.notify({ facts, once: toldOnce(lineName(computerId), told) });
     };
-    this.options.notify({ facts, once: toldOnce(lineName(computerId), told) });
+    if (!held || !this.options.largestTasks) {
+      tell();
+      return;
+    }
+    void this.options
+      .largestTasks(computerId)
+      .catch(() => undefined)
+      .then(tell);
   }
 
   private keyed(run: LoadRun): TaskRun {

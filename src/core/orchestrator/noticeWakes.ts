@@ -48,6 +48,7 @@ import {
   lineMoveCard,
   lineMoveOffers,
 } from "../placed/lineWait";
+import type { LargestTasks } from "../placed/lowDiskTasks";
 import type {
   PressureLeftover,
   PressureMachine,
@@ -141,7 +142,7 @@ export type NoticeFacts =
       computerId: string | null;
       label: string;
       warningId: string;
-      volumes: Omit<DiskWarningVolume, "diagnosing">[];
+      volumes: (Omit<DiskWarningVolume, "diagnosing"> & { largestTasks?: LargestTasks })[];
     }
   | {
       kind: "disk-writer-confirmed";
@@ -1123,6 +1124,9 @@ export const NOTICE_WORDS: KindWords<NoticeFacts> = {
       `For an open task's writer, use ${seatTool("steer_crewmate")} at once. Name the task-relative file or measured folder, size, program and growth where known. Ask the crewmate to verify the writer, stop what writes it, and remove or empty the file unless the task needs it. Folder growth is a lead, not proof of a particular writer. Do not delete or stop anything yourself.`,
       // i18n-exempt: Operational instructions served only to the first mate.
       "Show at most one card for this warning ID, and only if the writer belongs to no task, the data is wanted, or no crewmate can act. For an unowned writer or a low disk with no identified writer, offer Computer cleanup's read-only disk look on this computer when the runbook is enabled; start it only on yes.",
+      ...(facts.volumes.some(({ largestTasks }) => largestTasks?.tasks.length)
+        ? [largestTasksWords("largestTasks")]
+        : []),
       readerSavedAnswer(facts.warningId, JSON.stringify(facts)),
     ].join("\n"),
   "disk-writer-confirmed": (facts) =>
@@ -1310,6 +1314,12 @@ function closedCopyStaysWords(facts: Extract<NoticeFacts, { kind: "closed-copy-s
   return `[fm-op] ${task.key} "${task.title}" is closed, and its working copy stays${where}: ${words}. The reason given: ${facts.reason}`;
 }
 
+/** Asking the crewmates that hold a low disk's space comes before any card (docs/heavy-runs.md, "The tasks that hold the most"). */
+function largestTasksWords(field: string): string {
+  // i18n-exempt: instructions served to the first mate
+  return `${field} names the open tasks whose own files hold the most of that disk, largest first, with bytes no file outside the folder shares; under basis allocated a cloned file still counts, under logical it is file length alone, and unmeasuredTasks counts tasks not fully measured in time. Before you offer a disk look, use ${seatTool("steer_crewmate")} for each: name the folders and sizes, and ask its crewmate to delete only its own files that it can make again, such as build output, downloads, test leftovers and throwaway copies, to keep its work, what its cards show and anything a running program uses, and to say what it freed. Delete nothing yourself. Offer the look only if the disk still reads low after they answered.`;
+}
+
 /**
  * One computer's line with a choice (`LineWait`): the tasks that can move and
  * are not kept, or a run its low disk holds. A wake saved before one wake per
@@ -1355,6 +1365,7 @@ function renderLineWait(facts: LineWaitFacts): string {
       ? [
           // i18n-exempt: instructions served to the first mate
           "disk.freeBytes is the free space on the disk holding that task's work, under the 10 GiB floor below which the line starts one heavy run at a time on that disk; the run starts once the run going there ends or that disk reads more. Say so beside its wait. While Computer cleanup is enabled, this wait alone is reason for one card offering its read-only disk look on this computer, unless an offer or look for disk space there is already open.",
+          ...(disk.largestTasks?.tasks.length ? [largestTasksWords("disk.largestTasks")] : []),
         ]
       : []),
     ...(room
