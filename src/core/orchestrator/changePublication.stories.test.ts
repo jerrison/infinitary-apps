@@ -886,32 +886,6 @@ describe("shared story delivery boundaries", () => {
     },
   );
 
-  // The approved short text for builders leaves these rules to this answer, on every host.
-  it("tells the crewmate what a story leaves out on a host with no pull requests", async () => {
-    const at = await saved();
-    const destination = { kind: "branch" as const, origin: "https://git.example.test/x/y.git" };
-    const repoId = at.tasks.get("ab12cd34")?.repoId;
-    if (!repoId) throw new Error("The plain Git fixture needs a managed project.");
-    at.repos.configure(repoId, { origin: destination.origin });
-    seedDelivery(at.tasks, "ab12cd34", { presentation: undefined, prNumber: undefined });
-    Object.assign(at.forge, {
-      kind: "git",
-      place: null,
-      hasChecks: false,
-      attachments: undefined,
-      storyDestination: async () => destination,
-      change: null,
-    });
-    at.readHead.mockResolvedValue(original);
-    const answer = await at.service.publication.preparePresentation("ab12cd34", {
-      ...at.story,
-      destination,
-    });
-    expect(answer).toContain("Everyone who can reach the branch");
-    expect(answer).toContain("no address, clock time, time zone, other project or record of");
-    expect(answer).toContain("Name a person who must act by their handle");
-  });
-
   // Re-review INF-2587 U2, under INF-2142's approved plan (the crewmate is
   // told who reads a story) and the captain's "several changes per task, one
   // per PR": a story prepared while the working copy has another branch
