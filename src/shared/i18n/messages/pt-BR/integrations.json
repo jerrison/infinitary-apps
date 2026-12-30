@@ -257,6 +257,7 @@
   "integrationsMcpRevokeResult": "Nada é guardado: o login termina lá",
   "integrationsMcpRunsHint": "Um programa e seus argumentos, iniciado neste computador quando alguém o usa, ou o endereço https do servidor. Coloque entre aspas um caminho com espaços.",
   "integrationsMcpRunsTooLong": "O que ele executa pode ter no máximo {max} caracteres.",
+  "integrationsMcpSignInNotListed": "{name} aceitou seu login, mas depois não conseguiu listar o que oferece, então o novo login não foi mantido. Nada mais mudou. Tente de novo em alguns minutos.",
   "integrationsMcpSignInOperation": "Concluir o login no {name} com o segredo do seu app",
   "integrationsMcpSignInReason": "O Infinitary conclui seu login no {name} com o segredo do seu app.",
   "integrationsMcpSignInResult": "Um login no {name}, com a chave duradoura guardada em Segredos",

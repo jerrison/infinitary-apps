@@ -249,6 +249,7 @@
   "integrationsMcpRevokeResult": "何も保持しません。サインインはそこで終わります",
   "integrationsMcpRunsHint": "プログラムとその引数（誰かが使うときにこのコンピューターで起動します）、またはサーバーの https アドレス。スペースを含むパスは引用符で囲んでください。",
   "integrationsMcpRunsTooLong": "実行する内容は {max} 文字以内にしてください。",
+  "integrationsMcpSignInNotListed": "{name} はサインインを受け付けましたが、その後、提供する内容の一覧を返せなかったため、新しいサインインは保存されませんでした。ほかには何も変わっていません。数分後にもう一度お試しください。",
   "integrationsMcpSignInOperation": "アプリのシークレットで {name} のサインインを完了する",
   "integrationsMcpSignInReason": "Infinitary がアプリのシークレットで {name} のサインインを完了します。",
   "integrationsMcpSignInResult": "{name} のサインイン。長期キーはシークレットに保管します",

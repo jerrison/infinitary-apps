@@ -257,6 +257,7 @@
   "integrationsMcpRevokeResult": "No se guarda nada: el inicio de sesión termina allí",
   "integrationsMcpRunsHint": "Un programa y sus argumentos, que se inicia en esta computadora cuando alguien lo usa, o la dirección https del servidor. Pon entre comillas una ruta con espacios.",
   "integrationsMcpRunsTooLong": "Lo que ejecuta puede tener como máximo {max} caracteres.",
+  "integrationsMcpSignInNotListed": "{name} aceptó tu inicio de sesión, pero luego no pudo mostrar la lista de lo que ofrece, así que el nuevo inicio de sesión no se guardó. No cambió nada más. Vuelve a intentarlo en unos minutos.",
   "integrationsMcpSignInOperation": "Terminar el inicio de sesión en {name} con el secreto de tu app",
   "integrationsMcpSignInReason": "Infinitary termina tu inicio de sesión en {name} con el secreto de tu app.",
   "integrationsMcpSignInResult": "Un inicio de sesión en {name}, con su clave duradera guardada en Secretos",

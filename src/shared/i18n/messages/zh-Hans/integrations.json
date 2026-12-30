@@ -249,6 +249,7 @@
   "integrationsMcpRevokeResult": "不保存任何内容：登录在那里结束",
   "integrationsMcpRunsHint": "一个程序及其参数（有人使用时在这台电脑上启动），或服务器的 https 地址。含空格的路径请放在引号中。",
   "integrationsMcpRunsTooLong": "运行内容最多 {max} 个字符。",
+  "integrationsMcpSignInNotListed": "{name} 接受了你的登录，但随后无法列出它提供的内容，因此新的登录没有保留。其他内容均未改变。请过几分钟再试。",
   "integrationsMcpSignInOperation": "用你的应用密钥完成 {name} 登录",
   "integrationsMcpSignInReason": "Infinitary 用你的应用密钥完成你的 {name} 登录。",
   "integrationsMcpSignInResult": "一个 {name} 登录，其长期密钥保存在机密中",

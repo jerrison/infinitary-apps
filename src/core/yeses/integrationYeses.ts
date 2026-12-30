@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import type { IntegrationEffect } from "@shared/integrations";
 import {
   type IntegrationPlacesView,
@@ -86,6 +87,9 @@ export const NO_LASTING_YES =
 export const PLACE_TOO_LONG =
   "This place is too long to keep as a lasting yes; Only this time can still run it. Nothing ran.";
 
+/** The rule mark of every action of a connection with none of its own; no action's name holds a star. */
+const EVERY_ACTION = "*";
+
 /** The most places one action keeps; past it the oldest goes, which only ever asks again. */
 export const PLACES_PER_ACTION = 64;
 
@@ -107,9 +111,13 @@ export class IntegrationYeses {
     private readonly now: () => number,
   ) {}
 
-  /** The action's rule mark now; empty until its rule or switch first changes. */
+  /**
+   * The action's rule mark now; until its rule or switch first changes, the
+   * one the connection's last sign in again left, or empty.
+   */
   ruleMark(ref: string, spec: IntegrationActionSpec): string {
-    return this.store.ruleMarks()[ref]?.[spec.name] ?? "";
+    const marks = this.store.ruleMarks()[ref];
+    return marks?.[spec.name] ?? marks?.[EVERY_ACTION] ?? "";
   }
 
   private live(
@@ -178,12 +186,32 @@ export class IntegrationYeses {
     this.store.writeGroupRules(all);
   }
 
-  /** Forget a connection's group rules, as signing in again does to Always allow. */
-  forgetGroups(ref: string): void {
-    const all = this.store.groupRules();
-    if (!all[ref]) return;
-    delete all[ref];
-    this.store.writeGroupRules(all);
+  /**
+   * End every yes given for one connection, as signing it in again does:
+   * Always allow, the places, the group rules and each task's Allow for this
+   * task. One new mark stands for every action, so a yes for one the server
+   * does not list now cannot come back with it.
+   */
+  endAll(ref: string): void {
+    const approvals = this.store.approvals();
+    if (approvals[ref]) {
+      delete approvals[ref];
+      this.store.writeApprovals(approvals);
+    }
+    this.store.writeRuleMarks({
+      ...this.store.ruleMarks(),
+      [ref]: { [EVERY_ACTION]: randomUUID() },
+    });
+    const places = this.store.places();
+    if (places[ref]) {
+      delete places[ref];
+      this.store.writePlaces(places);
+    }
+    const groups = this.store.groupRules();
+    if (groups[ref]) {
+      delete groups[ref];
+      this.store.writeGroupRules(groups);
+    }
   }
 
   /**
@@ -299,14 +327,6 @@ export class IntegrationYeses {
     if (left.length === kept.length) return false;
     this.write(all, ref, action, left);
     return true;
-  }
-
-  /** Forget every place of one connection, as signing in again does to Always allow. */
-  forgetConnection(ref: string): void {
-    const all = this.store.places();
-    if (!all[ref]) return;
-    delete all[ref];
-    this.store.writePlaces(all);
   }
 
   private write(

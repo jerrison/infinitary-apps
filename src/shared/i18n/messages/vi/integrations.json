@@ -249,6 +249,7 @@
   "integrationsMcpRevokeResult": "Không giữ lại gì: đăng nhập kết thúc tại đó",
   "integrationsMcpRunsHint": "Một chương trình và các đối số của nó, được khởi động trên máy tính này khi có người dùng, hoặc địa chỉ https của máy chủ. Hãy đặt đường dẫn có dấu cách trong dấu ngoặc kép.",
   "integrationsMcpRunsTooLong": "Nội dung lệnh chạy có thể dài tối đa {max} ký tự.",
+  "integrationsMcpSignInNotListed": "{name} đã chấp nhận đăng nhập của bạn, nhưng sau đó không liệt kê được những gì máy chủ cung cấp, nên đăng nhập mới không được giữ lại. Không có gì khác thay đổi. Hãy thử lại sau vài phút.",
   "integrationsMcpSignInOperation": "Hoàn tất đăng nhập {name} bằng mã bí mật của ứng dụng bạn",
   "integrationsMcpSignInReason": "Infinitary hoàn tất đăng nhập {name} của bạn bằng mã bí mật của ứng dụng bạn.",
   "integrationsMcpSignInResult": "Một đăng nhập {name}, khóa lâu dài giữ trong Bí mật",

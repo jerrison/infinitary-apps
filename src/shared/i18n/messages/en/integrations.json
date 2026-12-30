@@ -253,6 +253,7 @@
   "integrationsMcpRevokeResult": "Nothing kept: the sign-in ends there",
   "integrationsMcpRunsHint": "A program and its arguments, started on this computer when someone uses it, or the server's https address. Put a path with spaces in quotes.",
   "integrationsMcpRunsTooLong": "What it runs can be at most {max} characters long.",
+  "integrationsMcpSignInNotListed": "{name} accepted your sign-in, then could not list what it offers, so the new sign-in was not kept. Nothing else changed. Try again in a few minutes.",
   "integrationsMcpSignInOperation": "Finish the {name} sign-in with your app's secret",
   "integrationsMcpSignInReason": "Infinitary finishes your {name} sign-in with your app's secret.",
   "integrationsMcpSignInResult": "A {name} sign-in, its lasting key kept in Secrets",

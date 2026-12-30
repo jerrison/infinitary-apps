@@ -459,7 +459,9 @@ export function mcpIntegration(
     forgetSignIn,
     noteWho,
     signInFor,
+    takePlace,
     dropPending,
+    renewal,
     givenApps,
     stillNamed,
   } = mcpSignIns(options, {
@@ -578,17 +580,26 @@ export function mcpIntegration(
     return connectOver(link, () => transportOf(server, link, heard), heard ? undefined : server.id);
   };
 
-  /** Reach a server with the sign-in just made: a refusal now is the server's, not an ended sign-in. */
+  /**
+   * Reach a server and list it with the sign-in just made: a refusal now, of
+   * the handshake or of a list, is the server's, not an ended sign-in.
+   * `unlisted` words any other failure of its lists.
+   */
   const connectSignedIn = async (
     server: Pick<McpSavedServer, "id" | "name" | "runs" | "network">,
-  ): Promise<Link> => {
+    unlisted: (error: unknown, link: Link) => string,
+  ) => {
+    let link: Link | undefined;
     try {
-      return await connect(server);
+      link = await connect(server);
+      return { link, lists: await listed(link.client) };
     } catch (error) {
-      if (!(error instanceof McpSignedOutError)) throw error;
-      throw new McpConnectError(
-        `${server.name} refused the sign-in you just made. Check that the account you signed in with can use it.`,
-      );
+      await link?.client.close().catch(() => undefined);
+      if (signedOutBy(server.id, error))
+        throw new McpConnectError(
+          `${server.name} refused the sign-in you just made. Check that the account you signed in with can use it.`,
+        );
+      throw link ? new McpConnectError(unlisted(error, link)) : error;
     }
   };
 
@@ -906,13 +917,10 @@ export function mcpIntegration(
               `${name} asks for a sign-in, which the captain makes in their browser. Offer it with ${seatTool("app_change")} integration-add, value ${JSON.stringify({ kind: "mcp", name, runs: address })}: its card opens the ${INTEGRATION_KIND_NAMES.mcp} form filled in.`,
             );
           mine = await signInFor(id, name, address, network ?? "public", challenge, signIn);
-          link = await connectSignedIn({ id, name, runs, network });
-          try {
-            discovered = await listed(link.client);
-          } catch (error) {
-            await link.client.close().catch(() => undefined);
-            throw new McpConnectError(wordsOf(error, link));
-          }
+          ({ link, lists: discovered } = await connectSignedIn(
+            { id, name, runs, network },
+            wordsOf,
+          ));
         }
         try {
           const lists = takeLists(link, discovered);
@@ -999,7 +1007,7 @@ export function mcpIntegration(
     keyPlace,
     heldKeys: (id) => [...(namedRefs([serverOf(id)]) ?? [])],
 
-    signInAgain: async (id, handle) => {
+    signInAgain: async (id, handle, commit) => {
       const server = serverOf(id);
       if (!isAddress(server.runs))
         throw new McpConnectError(`${server.name} runs on this computer and has no sign-in.`);
@@ -1008,9 +1016,7 @@ export function mcpIntegration(
       // Before the probe and the browser: a blocked server is never signed in to.
       const held = heldByPolicy(server);
       if (held) throw new McpConnectError(heldWords(server, held));
-      await stop(id);
       const earlier = signIns().find((entry) => entry.id === id);
-      const earlierToken = access.get(id)?.token;
       // What the server asks for now, heard before any key is sent.
       let challenge: McpChallenge | undefined;
       const probe = await connect(server, (heard) => {
@@ -1021,29 +1027,36 @@ export function mcpIntegration(
       await probe?.client.close().catch(() => undefined);
       // A later Sign in again may have signed in while the server answered.
       handle.signal.throwIfAborted();
-      access.delete(id);
+      // The new sign-in is tried under an id no server has, so the row, its
+      // link and its earlier sign-in serve as they were until it is kept.
+      const trying = randomUUID();
+      adding.set(trying, { name: server.name, runs: server.runs, network });
       let mine: PendingSignIn | undefined;
+      let replaced: ReturnType<typeof takePlace>;
       try {
-        mine = await signInFor(id, server.name, url, network, challenge, handle, earlier);
-        const link = await connectSignedIn(server);
-        try {
-          await noteWho(id, url, link);
-          handle.signal.throwIfAborted();
-          const made = pendingSignIns.get(id);
-          if (made) saveSignIns([...signIns().filter((entry) => entry.id !== id), made]);
-          pendingSignIns.delete(id);
-          installLink(id, link);
-          await refresh(id, link);
-        } catch (error) {
-          await link.client.close().catch(() => undefined);
-          throw error;
-        }
-      } catch (error) {
-        await dropPending(id, network, mine);
-        throw error;
+        mine = await signInFor(id, server.name, url, network, challenge, handle, earlier, trying);
+        const { record } = mine;
+        const { link, lists } = await connectSignedIn({ ...server, id: trying }, () =>
+          m.integrationsMcpSignInNotListed({ name: server.name }),
+        );
+        await noteWho(trying, url, link).finally(() => link.client.close().catch(() => undefined));
+        // A renewal running now still hands the earlier sign-in new keys, which
+        // would outlive its end. Nothing waits between the last look and `commit`.
+        for (let running = renewal(id); running; running = renewal(id))
+          await running.catch(() => undefined);
+        commit(() => {
+          void stop(id);
+          // The lists first: a row left with them and the earlier sign-in lists again at its next use.
+          update(id, { ...takeLists(link, lists, serverOf(id)), health: "ok" });
+          replaced = takePlace(trying, record);
+        });
+      } finally {
+        await dropPending(trying, network, mine);
+        adding.delete(trying);
+        challenges.delete(trying);
       }
       // The sign-in this one replaced: the server forgets it, and so does Secrets.
-      if (earlier) await forgetSignIn(earlier, network, earlierToken);
+      if (replaced) await forgetSignIn(replaced.signIn, network, replaced.token);
     },
 
     check: async (id) => {

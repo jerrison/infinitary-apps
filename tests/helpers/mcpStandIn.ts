@@ -256,8 +256,15 @@ export async function serveNotesHttp(
   notebooks: () => string[] = () => [],
   guard?: (request: IncomingMessage, reply: ServerResponse) => boolean,
   offered: () => readonly string[] = () => [NOTES_URI],
-  /** Sees each request's parsed body after `guard` passed it, and answers it itself when it returns true. */
-  bodyGuard?: (reply: ServerResponse, body: unknown, bearer: string | undefined) => boolean,
+  /**
+   * Sees each request's parsed body after `guard` passed it, and answers it
+   * itself when it returns true; the server waits for one that takes its time.
+   */
+  bodyGuard?: (
+    reply: ServerResponse,
+    body: unknown,
+    bearer: string | undefined,
+  ) => boolean | Promise<boolean>,
 ): Promise<NotesHttpServer> {
   const book: NotesBook = { notes: [...SAMPLE_NOTES] };
   let tell: () => void;
@@ -334,11 +341,11 @@ export async function serveNotesHttp(
     }
     const chunks: Buffer[] = [];
     request.on("data", (chunk: Buffer) => chunks.push(chunk));
-    request.on("end", () => {
+    request.on("end", async () => {
       const text = Buffer.concat(chunks).toString("utf8");
       const body = text ? JSON.parse(text) : undefined;
       const bearer = /^Bearer (.+)$/.exec(request.headers.authorization ?? "")?.[1];
-      if (bodyGuard?.(reply, body, bearer)) return;
+      if (await bodyGuard?.(reply, body, bearer)) return;
       const call = body as {
         method?: string;
         params?: { name?: string; arguments?: { text?: string } };

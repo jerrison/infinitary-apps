@@ -257,6 +257,7 @@
   "integrationsMcpRevokeResult": "Rien n’est gardé : la connexion y prend fin",
   "integrationsMcpRunsHint": "Un programme et ses arguments, lancé sur cet ordinateur quand quelqu’un l’utilise, ou l’adresse https du serveur. Mettez entre guillemets un chemin qui contient des espaces.",
   "integrationsMcpRunsTooLong": "Ce qu’il exécute peut contenir au plus {max} caractères.",
+  "integrationsMcpSignInNotListed": "{name} a accepté votre connexion, puis n’a pas pu lister ce qu’il propose : la nouvelle connexion n’a donc pas été gardée. Rien d’autre n’a changé. Réessayez dans quelques minutes.",
   "integrationsMcpSignInOperation": "Terminer la connexion à {name} avec le secret de votre app",
   "integrationsMcpSignInReason": "Infinitary termine votre connexion à {name} avec le secret de votre app.",
   "integrationsMcpSignInResult": "Une connexion à {name}, sa clé durable gardée dans Secrets",

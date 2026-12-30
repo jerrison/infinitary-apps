@@ -261,6 +261,7 @@
   "integrationsMcpRevokeResult": "Nic se neuchovává: přihlášení tam končí",
   "integrationsMcpRunsHint": "Program a jeho argumenty, které se spustí na tomto počítači, když ho někdo použije, nebo adresa https serveru. Cestu s mezerami dejte do uvozovek.",
   "integrationsMcpRunsTooLong": "Nejvyšší počet znaků spouštěného příkazu: {max}.",
+  "integrationsMcpSignInNotListed": "Služba {name} přijala vaše přihlášení, ale pak nedokázala vypsat, co nabízí, takže se nové přihlášení neuložilo. Nic jiného se nezměnilo. Zkuste to znovu za pár minut.",
   "integrationsMcpSignInOperation": "Dokončit přihlášení ke službě {name} pomocí tajného klíče vaší aplikace",
   "integrationsMcpSignInReason": "Aplikace Infinitary dokončí vaše přihlášení ke službě {name} pomocí tajného klíče vaší aplikace.",
   "integrationsMcpSignInResult": "Přihlášení ke službě {name}, jehož trvalý klíč je uložený v Tajných údajích",

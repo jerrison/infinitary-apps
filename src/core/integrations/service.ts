@@ -108,7 +108,6 @@ import {
 } from "./readerReach";
 import { fenceLook, freshFence, keptLabelOf } from "./rowFence";
 import { grantRule, pressGroup } from "./rulePresses";
-import { writeRules } from "./ruleWrites";
 import { type PlacedCall, placedLine, screenCall, stillHeld } from "./screenCall";
 import {
   type IntegrationListen,
@@ -117,6 +116,7 @@ import {
   type PanelIntegrationsReach,
   type TaskIntegrations,
 } from "./serviceTypes";
+import { SignInTurns } from "./signInTurns";
 import type { IntegrationSettings } from "./store";
 import { ConnectionUseOnGate, USE_ON_ROSTER_WORDS } from "./useOn";
 import { watchConsent } from "./watchConsent";
@@ -168,6 +168,7 @@ export class IntegrationsService {
   private readonly consent: CallConsent;
   /** The names calls reached a removed row by, which its binding no longer says while its words are deleted. */
   private readonly removedCalls: LegacyCalls[] = [];
+  private readonly signInTurns: SignInTurns;
   readonly keyHandOver: KeyHandOver;
   /** The connection references kept (`StandingRefs`): the crew withdraws an ask kept for any other. */
   readonly standing: StandingRefs;
@@ -175,6 +176,7 @@ export class IntegrationsService {
   constructor(private readonly options: IntegrationsServiceOptions) {
     this.standing = new StandingRefs(options.store);
     this.yeses = new IntegrationYeses(options.store, options.asks, options.now ?? Date.now);
+    this.signInTurns = new SignInTurns(this.yeses);
     this.keeps = new IntegrationPlaceKeeps(options.store, options.now ?? Date.now);
     this.consent = new CallConsent(this.yeses, options);
     this.names = new IntegrationConnectionNames(options.bindings, options.store, () => this.rows());
@@ -1007,8 +1009,10 @@ export class IntegrationsService {
     };
     try {
       if (
-        row.connection.canEditRuns &&
-        this.options.store.connections()[row.connection.id]?.ref !== row.ref
+        (row.connection.canEditRuns &&
+          this.options.store.connections()[row.connection.id]?.ref !== row.ref) ||
+        // Signed in again since the call was checked: its yes ended with the earlier sign-in.
+        this.signInTurns.passed(row)
       )
         return { answer: { text: m.integrationsMcpEditChanged(), refused: "refused" } };
       // Read again here, the one door to the place, whatever let the call this far.
@@ -1300,8 +1304,9 @@ Do not repeat this call; read ${name} to check what happened first.`
 
   /**
    * Sign one connection in again in the person's browser (an MCP server
-   * whose sign-in ended). Its switches stay as they were; Always allow
-   * ends on each of its actions, since the sign-in may be another account.
+   * whose sign-in ended). Its switches stay as they were; every yes given
+   * under the earlier sign-in ends in the step that keeps the new one, since
+   * it may be another account, and one that fails before then ends none.
    */
   async signInAgain(id: string): Promise<IntegrationsView> {
     const row = this.byId(id);
@@ -1309,7 +1314,8 @@ Do not repeat this call; read ${name} to check what happened first.`
       throw new IntegrationRefusal(m.integrationsSignInNoneAgain({ name: this.viewOf(row).name }));
     const waiting = this.browserSignIn.start(this.viewOf(row).name);
     try {
-      await row.binding.signInAgain(row.connection.id, waiting.handle);
+      const keep = this.signInTurns.keep(row, waiting, () => this.rows());
+      await row.binding.signInAgain(row.connection.id, waiting.handle, keep);
     } catch (error) {
       const ended = waiting.ended();
       if (ended) throw new IntegrationRefusal(ended);
@@ -1317,12 +1323,6 @@ Do not repeat this call; read ${name} to check what happened first.`
     } finally {
       waiting.done();
     }
-    const after = this.byId(id);
-    const reads = this.options.store.ruleReads();
-    const allowed = after.connection.actions.filter((spec) => this.allowed(after, spec, reads));
-    writeRules(this.options.store, after.ref, allowed, false);
-    this.yeses.forgetConnection(after.ref);
-    this.yeses.forgetGroups(after.ref);
     const view = this.changed();
     this.options.ruleChanged?.();
     return view;
@@ -1688,6 +1688,7 @@ Do not repeat this call; read ${name} to check what happened first.`
     const away = reconcileRows(this.options.store, rows);
     this.yeses.prune(rows.map(yesRow), away);
     this.keeps.prune(rows.map((row) => row.ref));
+    this.signInTurns.note(rows);
     return rows;
   }
 

@@ -253,6 +253,7 @@
   "integrationsMcpRevokeResult": "Nichts wird behalten: Die Anmeldung endet dort",
   "integrationsMcpRunsHint": "Ein Programm mit seinen Argumenten, das auf diesem Computer startet, wenn jemand es verwendet, oder die https-Adresse des Servers. Setze einen Pfad mit Leerzeichen in Anführungszeichen.",
   "integrationsMcpRunsTooLong": "Was er ausführt, darf höchstens {max} Zeichen lang sein.",
+  "integrationsMcpSignInNotListed": "{name} hat deine Anmeldung angenommen, konnte dann aber nicht auflisten, was es anbietet. Die neue Anmeldung wurde deshalb nicht behalten. Sonst hat sich nichts geändert. Versuche es in ein paar Minuten erneut.",
   "integrationsMcpSignInOperation": "Die Anmeldung bei {name} mit dem Geheimnis deiner App abschließen",
   "integrationsMcpSignInReason": "Infinitary schließt deine Anmeldung bei {name} mit dem Geheimnis deiner App ab.",
   "integrationsMcpSignInResult": "Eine Anmeldung bei {name}, ihr dauerhafter Schlüssel in Geheimnisse",
