@@ -143,7 +143,11 @@ describe("words on their way", () => {
 });
 
 describe("a crewmate's message box", () => {
-  const changed = (status: "active" | "done" | "dropped"): FmEvent => ({
+  type Changed = Extract<FmEvent, { type: "task_changed" }>;
+  const changed = (
+    status: Changed["status"],
+    closedReason: Changed["closedReason"] = null,
+  ): Changed => ({
     type: "task_changed",
     taskId: "task-1",
     key: "NIA-1",
@@ -151,14 +155,18 @@ describe("a crewmate's message box", () => {
     status,
     from: null,
     activity: null,
+    closedReason,
     seq: 1,
   });
 
   // A closed task draws no message box, so words left in it could be neither sent nor cleared,
   // and the person's own update would wait for them for good.
-  it.each(["done", "dropped"] as const)(
+  it.each([
+    ["done", "landed"],
+    ["dropped", "cancelled"],
+  ] as const)(
     "holds an update only while its task is open, not once it is %s",
-    async (closed) => {
+    async (closed, reason) => {
       const box = pageQueue("task-1");
       state().setReplyDraft(box, "Start after the tide");
       // The board is not read yet: words of a task nobody knows closed are kept.
@@ -169,7 +177,7 @@ describe("a crewmate's message box", () => {
       state().applyEvent(changed("active"));
       expect(holdsUnsentWords(state())).toBe(true);
       state().attachReplyImages(box, [picture("screen")]);
-      state().applyEvent(changed(closed));
+      state().applyEvent(changed(closed, reason));
       expect(state().replyDrafts[box]).toBe("Start after the tide");
       expect(holdsUnsentWords(state())).toBe(false);
       await settle();
