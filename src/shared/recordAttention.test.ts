@@ -459,12 +459,12 @@ describe("the record's attention sentence", () => {
     ];
     const said = say(task({ blockedBy, waits }));
     expect(said?.title).toMatch(
-      /^Waiting on WEB-41, WEB-42, WEB-43 and 2 more; Scheduled start · start time was due /,
+      /^Waiting on WEB-41, WEB-42, WEB-43 and 2 more; Scheduled start\u2003start time was due /,
     );
     // Three named and 2 more are the five rows; the start time was told whole, so it is no row.
     expect(said?.rows).toHaveLength(5);
     blockedBy.forEach((key, at) => {
-      expect(said?.rows?.[at]).toMatch(new RegExp(`^${key} · wait recorded `));
+      expect(said?.rows?.[at]).toMatch(new RegExp(`^${key}\u2003wait recorded `));
     });
     expect(say(task({ blockedBy: blockedBy.slice(0, 3) }))).not.toHaveProperty("rows");
   });
