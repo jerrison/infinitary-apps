@@ -119,7 +119,7 @@ export async function takeTools({
     if (existsSync(copy)) log(`Using the Android tools in ${copy}`);
     else {
       log(`Making this Mac's copy of the Android tools in ${copy}: ${contents.join(" ")}`);
-      const partial = `${copy}.${process.pid}.partial`;
+      const partial = copy;
       mkdirSync(partial);
       await install(partial);
       setModes(partial, (mode) => mode & ~0o222);
