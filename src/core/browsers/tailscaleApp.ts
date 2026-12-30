@@ -82,7 +82,16 @@ function run(command: string, args: string[], timeout: number): Promise<string> 
     execFile(
       command,
       args,
-      { env: hostEnv(), timeout, maxBuffer: 4 * 1024 * 1024, windowsHide: true },
+      {
+        // The Mac app's program is its window and its command line in one, and takes itself for the
+        // window unless its environment looks like a terminal's (TERM, SHLVL). An app macOS opened
+        // has neither, and then it prints a window's error in place of the answer and still exits 0.
+        // This asks for the command line; Tailscale on Linux and Windows does not read it.
+        env: hostEnv({ TAILSCALE_BE_CLI: "1" }),
+        timeout,
+        maxBuffer: 4 * 1024 * 1024,
+        windowsHide: true,
+      },
       (error, stdout, stderr) => {
         if (error) fail(new Error(String(stderr).trim() || error.message));
         else done(String(stdout));

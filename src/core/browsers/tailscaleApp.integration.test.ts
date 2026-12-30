@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   disposableCertificate,
+  MAC_APP_OPENED_BY_MACOS,
   TAILSCALE_NAME as NAME,
   shellStandIn,
   tailscaleStatus as status,
@@ -91,14 +92,18 @@ describe.skipIf(process.platform === "win32")("the Tailscale app's reading", () 
 });
 
 describe.skipIf(process.platform === "win32")("the browser door at the Tailscale name", () => {
-  /** The Tailscale app answering status, and a certificate for each `cert`, each ask written to `asked`. */
-  function tailscaleApp() {
+  /**
+   * The Tailscale app answering status, and a certificate for each `cert`, each ask written to
+   * `asked`; `first` runs before any answer.
+   */
+  function tailscaleApp(first = "") {
     const made = disposableCertificate();
     writeFileSync(join(made, "status.json"), status());
     const asked = join(made, "asked");
     const command = shellStandIn(
       "tailscale",
       [
+        first,
         `echo "$1 $6" >> '${asked}'`,
         `[ "$1" = status ] && exec cat '${join(made, "status.json")}'`,
         `[ "$1" = cert ] && exec cat '${join(made, "cert.pem")}' '${join(made, "key.pem")}'`,
@@ -156,6 +161,21 @@ describe.skipIf(process.platform === "win32")("the browser door at the Tailscale
     expect(restarted.tailscale()).toEqual({ state: "ready", name: NAME });
     expect(certAsks()).toEqual([`cert ${NAME}`]);
     restarted.close();
+  });
+
+  // The person's report: with the Tailscale app running on the Mac, Settings still said to turn it on.
+  it("reads the Mac's Tailscale app and gets its certificate when macOS opened Infinitary", async () => {
+    const { command, certAsks } = tailscaleApp(MAC_APP_OPENED_BY_MACOS);
+    const home = door(command, scratchDir("browser-door-home-"));
+    await home.invite();
+    await home.read();
+    expect(home.tailscale()).toEqual({ state: "ask", name: NAME });
+    expect((await home.fetchTailscaleCertificate()).tailscale).toEqual({
+      state: "ready",
+      name: NAME,
+    });
+    expect(certAsks()).toEqual([`cert ${NAME}`]);
+    home.close();
   });
 
   // The careful review of the built-in device's door: with another program at the app's address,

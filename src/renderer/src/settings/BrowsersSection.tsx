@@ -6,6 +6,7 @@ import { TAILSCALE_CONSOLE_DNS_URL } from "@shared/tailscale";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Button, focusWithRing } from "../design";
 import { thisDesktop } from "../design/core/desktop";
+import { useHereAs } from "../devices/useFirstMatePlace";
 import { FirewallLine, useCopied } from "./DevicesLinks";
 import { linkTimeLeft } from "./devicesWords";
 import { notifyWords, useNotificationsHere } from "./notificationsHere";
@@ -37,6 +38,7 @@ export function BrowsersSection({
   firewall: DeviceFirewall | undefined;
   onLinkAtPort: (open: boolean) => void;
 }) {
+  const here = useHereAs();
   const [view, setView] = useState<BrowsersView | null>(null);
   const [invite, setInvite] = useState<BrowserInvite | null>(null);
   const [expired, setExpired] = useState(false);
@@ -211,7 +213,7 @@ export function BrowsersSection({
   return (
     <div data-browsers="" style={{ marginBottom: SECTION_GAP }}>
       <SectionLabel>{m.devicesBrowsersLabel()}</SectionLabel>
-      <div className="fm-devices-say">{m.devicesBrowsersSay()}</div>
+      <div className="fm-devices-say">{here(m.devicesBrowsersSay())}</div>
       {!view.allowed ? (
         <div className="fm-devices-say" role="status" data-browsers-not-allowed="">
           {m.devicesBrowserNotAllowed()}
@@ -238,7 +240,7 @@ export function BrowsersSection({
               {invite.tailscale ? (
                 <>
                   <div className="fm-devices-panel-say">{m.devicesBrowserPanelTailscale()}</div>
-                  <PhoneCode link={invite.tailscale} label={m.devicesBrowserCodeLabel()} />
+                  <PhoneCode link={invite.tailscale} label={here(m.devicesBrowserCodeLabel())} />
                   {atPort && <FirewallLine browsers={firewall} />}
                   <BrowserLink link={invite.tailscale} />
                 </>
@@ -417,7 +419,8 @@ function BrowserLink({ link, say, open }: { link: string; say?: string; open?: b
 /**
  * Where a browser on another device stands with Tailscale here, built in or its own app:
  * what to turn on, the public-logs notice before the first certificate, or
- * the certificate being fetched or refused.
+ * the certificate being fetched or refused. It is the first mate's computer's
+ * Tailscale in every window, so on one that controls it each line names it.
  */
 function TailscaleLine({
   tailscale,
@@ -426,19 +429,22 @@ function TailscaleLine({
   tailscale: BrowserTailscale;
   onCertificate: () => void;
 }) {
+  const here = useHereAs();
   switch (tailscale.state) {
     case "ready":
       return null;
     case "none":
       return (
         <div className="fm-browser-tailscale fm-devices-panel-say" data-browser-tailscale="none">
-          {m.devicesBrowserTailscaleNone()}
+          {here(m.devicesBrowserTailscaleNone())}
         </div>
       );
     case "no-certificates":
       return (
         <div className="fm-browser-tailscale" data-browser-tailscale="no-certificates">
-          <div className="fm-devices-panel-say">{m.devicesBrowserTailscaleNoCertificates()}</div>
+          <div className="fm-devices-panel-say">
+            {here(m.devicesBrowserTailscaleNoCertificates())}
+          </div>
           <div className="fm-devices-panel-foot">
             <Button
               variant="secondary"
@@ -454,7 +460,7 @@ function TailscaleLine({
       return (
         <div className="fm-browser-tailscale" data-browser-tailscale="ask">
           <div className="fm-devices-panel-say">
-            {m.devicesBrowserTailscaleAsk({ name: tailscale.name })}
+            {here(m.devicesBrowserTailscaleAsk({ name: tailscale.name }))}
           </div>
           <div className="fm-devices-panel-say" data-tone="warn" data-browser-public-logs="">
             {m.devicesBrowserTailscalePublic({ name: tailscale.name })}

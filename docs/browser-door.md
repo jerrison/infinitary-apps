@@ -71,6 +71,12 @@ A browser keeps its key for one origin, so one paired at the app's name pairs ag
 `HomeBrowserDoor` (`src/core/browsers/homeBrowserDoor.ts`) reads the Tailscale app on this computer every minute while a browser is paired or a link is open,
 and never otherwise (`tailscale status --json`,
 `src/core/browsers/tailscaleApp.ts`).
+Every run of the app's command line sets `TAILSCALE_BE_CLI=1`.
+The Mac app's program is its window and its command line in one,
+and tells which it is asked for by a terminal's variables, such as `TERM` and `SHLVL`,
+which Infinitary does not have when macOS opened it.
+Without the setting it then prints that its window failed to start, still exits 0,
+and the door would read no Tailscale.
 It hears where the built-in device stands from its own status (`builtInReading`, `src/core/browsers/builtInTailscale.ts`).
 The look at a Linux home's firewall also asks it whether its own packet rules are off (`tailscale debug prefs`,
 `docs/devices.md`, "A home's firewall").
@@ -82,6 +88,10 @@ Settings -> Devices says where that leaves a browser on another device:
 | Running, with no certificate domain | To turn on MagicDNS and HTTPS in Tailscale's DNS settings, with a button that opens them |
 | Offering a certificate, none fetched yet | That the computer's name will appear in public certificate logs, with Get the certificate |
 | Fetching, or refused | So, with Try again after a refusal |
+
+"Here" is always the first mate's computer,
+so a window on another computer names that computer in these lines where its own window says this computer (`useHereAs`,
+`src/renderer/src/devices/useFirstMatePlace.ts`).
 
 Only the captain's press on Get the certificate asks for one,
 of the Tailscale app (`tailscale cert`) or the built-in device (`TailscaleService.getCertificate`),
